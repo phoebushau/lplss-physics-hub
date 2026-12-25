@@ -1,0 +1,3755 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="showroom">
+  <title>中四物理下學期核心概念互動溫習網 | F.4 Force &amp; Motion Concept Hub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230055a4'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EΦ%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page & surfaces (Showroom) */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+      --surface-white: #ffffff;
+
+      /* Ink */
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #5c5c61;
+
+      /* Rules & dividers */
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      /* Chapter Theme Palettes (WCAG AA compliant on white/light tiles) */
+      --ch1-primary: #004f9e;
+      --ch1-container: #e6f0fa;
+      --ch1-on-container: #003b77;
+
+      --ch2-primary: #006bd6;
+      --ch2-container: #e8f1fd;
+      --ch2-on-container: #004c99;
+
+      --ch3-primary: #b84400;
+      --ch3-container: #fdf0e6;
+      --ch3-on-container: #8c3300;
+
+      --ch4-primary: #157a3c;
+      --ch4-container: #e7f5ec;
+      --ch4-on-container: #0e592b;
+
+      --ch5-primary: #6b2ec9;
+      --ch5-container: #f1eafb;
+      --ch5-on-container: #4d1c99;
+
+      /* Active Accent (defaults to Ch 1) */
+      --primary: var(--ch1-primary);
+      --on-primary: #ffffff;
+      --primary-container: var(--ch1-container);
+      --on-primary-container: var(--ch1-on-container);
+
+      /* Semantic */
+      --secondary: #b84400;
+      --tertiary: #1d1d1f;
+      --positive: #157a3c;
+      --positive-bg: #e7f5ec;
+      --warning: #9a5b00;
+      --warning-bg: #fef4e2;
+      --error: #c41224;
+      --error-bg: #fdebec;
+      --error-border: #f5bfc5;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: var(--primary);
+      --data-2: #b84400;
+      --data-3: #157a3c;
+      --data-4: #6b2ec9;
+      --data-context: #9a9aa0;
+
+      /* Typography */
+      --font-headline: 'Inter Tight', 'Noto Sans TC', sans-serif;
+      --font-body: 'Inter', 'Noto Sans TC', sans-serif;
+      --font-label: 'Inter', 'Noto Sans TC', sans-serif;
+
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.875rem;
+      --rounded-lg: 1.25rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Effects & Focus */
+      --focus: var(--primary);
+      --headline-tracking: -0.025em;
+      --figure-tracking: -0.02em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --drawer-shadow: -12px 0 36px rgb(0 0 0 / 0.12);
+      --backdrop-scrim: rgb(29 29 31 / 0.36);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    body[data-chapter="ch1"] {
+      --primary: var(--ch1-primary);
+      --primary-container: var(--ch1-container);
+      --on-primary-container: var(--ch1-on-container);
+    }
+    body[data-chapter="ch2"] {
+      --primary: var(--ch2-primary);
+      --primary-container: var(--ch2-container);
+      --on-primary-container: var(--ch2-on-container);
+    }
+    body[data-chapter="ch3"] {
+      --primary: var(--ch3-primary);
+      --primary-container: var(--ch3-container);
+      --on-primary-container: var(--ch3-on-container);
+    }
+    body[data-chapter="ch4"] {
+      --primary: var(--ch4-primary);
+      --primary-container: var(--ch4-container);
+      --on-primary-container: var(--ch4-on-container);
+    }
+    body[data-chapter="ch5"] {
+      --primary: var(--ch5-primary);
+      --primary-container: var(--ch5-container);
+      --on-primary-container: var(--ch5-on-container);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Centered Showroom Headline Stack */
+    .headline-stack {
+      text-align: center;
+      padding-block: var(--space-lg) var(--space-md);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
+    .headline-stack h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline-stack .lede {
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-sm) auto 0;
+      font-size: var(--body-size);
+    }
+
+    /* Top Toolbar Tile */
+    .toolbar-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* 5 Chapter Tabs */
+    .chapter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: center;
+    }
+    .chapter-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .chapter-tab:hover {
+      background: var(--surface-container);
+    }
+    .chapter-tab[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .tab-badge {
+      font-size: var(--label-size);
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .chapter-tab[aria-selected="true"] .tab-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Utility Row */
+    .utility-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .utility-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .field-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .search-input {
+      min-height: 44px;
+      min-width: 220px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Segmented Control */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-container);
+      padding: 3px;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      align-items: center;
+    }
+    .seg-btn {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out);
+    }
+    .seg-btn.active {
+      background: var(--surface-white);
+      color: var(--on-surface);
+    }
+
+    /* Action Pills */
+    .pill-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .pill-btn:hover {
+      background: var(--surface-container);
+    }
+    .pill-btn.primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .pill-btn.primary:hover {
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .pill-btn.trap-active {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .pill-btn.zpd-btn {
+      background: var(--tertiary);
+      color: var(--background);
+    }
+
+    /* Status / Progress Strip */
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-white);
+      border-radius: var(--rounded-md);
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex: 1 1 260px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .status-text {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .toast-inline {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      min-height: 1.2em;
+    }
+
+    /* Chapter Banner */
+    .chapter-header-tile {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .chapter-header-tile h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      margin: 0;
+    }
+    .chapter-header-tile p {
+      margin: var(--space-xs) 0 0;
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+    .chapter-kpis {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .kpi-chip {
+      background: var(--surface-white);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      text-align: center;
+    }
+    .kpi-chip .kpi-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-chip .kpi-lbl {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Bento Grid Layout */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+
+    /* Showroom Borderless Rounded Tile */
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+      animation: tileEnter var(--dur-long) var(--ease-out) both;
+    }
+    .tile-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .tile-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-eyebrow {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Intuition & Causal Chain */
+    .intuition-box {
+      background: var(--surface-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md) var(--space-lg);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      border-left: 4px solid var(--primary);
+    }
+    .causal-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .causal-step-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .causal-step-btn:hover {
+      background: var(--surface-container);
+    }
+    .causal-step-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .causal-detail {
+      background: var(--surface-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      min-height: 84px;
+    }
+
+    /* Interactive SVG Stage */
+    .svg-stage-wrap {
+      background: var(--surface-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .svg-canvas-box {
+      width: 100%;
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .svg-canvas-box svg {
+      width: 100%;
+      height: auto;
+      max-height: 320px;
+      display: block;
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .slider-field {
+      flex: 1 1 180px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 32px;
+      cursor: pointer;
+    }
+    .sim-readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: var(--space-sm);
+    }
+    .readout-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+    }
+    .readout-card .r-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .readout-card .r-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* DSE Common Trap Card */
+    .trap-tile {
+      background: var(--error-bg);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 2px solid var(--error-border);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .trap-tile .tile-title {
+      color: var(--error);
+    }
+    .trap-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .trap-item {
+      background: var(--surface-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      border-left: 4px solid var(--error);
+    }
+    .trap-item strong {
+      display: block;
+      color: var(--error);
+      margin-bottom: var(--space-xs);
+    }
+    .trap-ref {
+      display: inline-block;
+      margin-top: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      padding: 0.1rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Comparison Table */
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--surface-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-xs) var(--space-md);
+    }
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--body-size);
+    }
+    .clean-table th {
+      text-align: left;
+      padding: var(--space-md) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      border-bottom: 1px solid var(--outline);
+    }
+    .clean-table td {
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+    .clean-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Experiment / Application Cards */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .exp-card {
+      background: var(--surface-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .exp-card:hover {
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .exp-card h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+    .exp-tag {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.15rem 0.6rem;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      width: fit-content;
+    }
+    .check-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .check-btn.checked {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    /* Pure Native HTML + CSS Textbook Math Formatting (Zero External CDN) */
+    .math-expr {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22em;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, 'Noto Sans TC', serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 6px 12px;
+      border-radius: 0.65rem;
+      vertical-align: middle;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .math-expr i, .clean-table i, .tile i, .trap-tile i, .drawer-panel i, .readout-card i, .slider-header i {
+      font-style: italic;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-weight: 600;
+    }
+    .app-shell sub, .app-shell sup,
+    .drawer-panel sub, .drawer-panel sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      font-style: normal;
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+    .app-shell sub, .drawer-panel sub { bottom: -0.24em; }
+    .app-shell sup, .drawer-panel sup { top: -0.44em; }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.16em;
+      line-height: 1.1;
+      font-size: 0.9em;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.28em 0.12em;
+      text-align: center;
+    }
+    .frac-den {
+      padding: 0.12em 0.28em 0;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      vertical-align: middle;
+      margin: 0 0.08em;
+    }
+    .sqrt-rad {
+      font-size: 1.12em;
+      line-height: 1;
+      margin-right: 0.04em;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid currentColor;
+      padding: 0.06em 0.22em 0;
+      line-height: 1.15;
+    }
+    a.pill-btn {
+      text-decoration: none;
+    }
+    .pill-btn.zpd-btn {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--tertiary) 100%);
+      color: var(--on-primary);
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.14);
+    }
+    .pill-btn.zpd-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Core Concept Checklist Chips */
+    .concept-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .concept-chip {
+      background: var(--surface-white);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-md);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    /* Consolidated Traps View (when Trap-Only Mode active) */
+    .trap-only-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Search Highlight */
+    .search-match-banner {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      font-weight: 600;
+      font-size: var(--label-size);
+    }
+
+    /* Quiz & ZPD Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      z-index: 90;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(560px, 100vw);
+      background: var(--background);
+      z-index: 100;
+      box-shadow: var(--drawer-shadow);
+      padding: var(--space-lg);
+      overflow-y: auto;
+      display: none;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .drawer-panel.open { display: grid; }
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .drawer-header h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover { background: var(--surface-container); }
+    .quiz-opt-btn.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-explain {
+      background: var(--surface-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-left: 3px solid var(--primary);
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: var(--space-lg);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* SVG Theme Token Classes */
+    .svg-bg { fill: var(--surface-container-low); }
+    .svg-card { fill: var(--surface-white); stroke: var(--outline-variant); stroke-width: 1.5; }
+    .svg-axis { stroke: var(--on-surface-variant); stroke-width: 1.5; }
+    .svg-grid { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 4 4; }
+    .svg-primary { stroke: var(--primary); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-primary-fill { fill: var(--primary); }
+    .svg-primary-soft { fill: var(--primary-container); }
+    .svg-secondary { stroke: var(--data-2); fill: none; stroke-width: 3; stroke-linecap: round; }
+    .svg-secondary-fill { fill: var(--data-2); }
+    .svg-green { stroke: var(--data-3); fill: none; stroke-width: 3; stroke-linecap: round; }
+    .svg-green-fill { fill: var(--data-3); }
+    .svg-purple { stroke: var(--data-4); fill: none; stroke-width: 3; stroke-linecap: round; }
+    .svg-purple-fill { fill: var(--data-4); }
+    .svg-error { stroke: var(--error); fill: none; stroke-width: 3; stroke-linecap: round; }
+    .svg-error-fill { fill: var(--error); }
+    .svg-ink { fill: var(--on-surface); font-family: var(--font-body); font-size: 13px; font-weight: 600; }
+    .svg-muted { fill: var(--on-surface-variant); font-family: var(--font-body); font-size: 11px; }
+    .svg-plank { fill: var(--surface-container-high); stroke: var(--on-surface); stroke-width: 1.5; }
+
+    @keyframes tileEnter {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 960px) {
+      .span-8, .span-6, .span-4 { grid-column: span 12; }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm) var(--space-sm) var(--space-xl); }
+      .toolbar-tile { padding: var(--space-md); }
+      .utility-row { flex-direction: column; align-items: stretch; }
+      .search-input { width: 100%; min-width: 0; }
+      .chapter-tab { flex: 1 1 calc(50% - var(--space-xs)); justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .sim-goal-banner {
+      background: #fef3c7;
+      color: #78350f;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      border-left: 4px solid #d97706;
+      line-height: 1.45;
+    }
+    .ai-inline-drawer {
+      display: none;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 18px;
+      margin: 14px 0;
+      gap: 14px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+    }
+    .ai-inline-drawer.open { display: grid; }
+    .cornell-sheet { border: 1.5px solid #18181b; border-radius: 12px; overflow: hidden; background: #fff; }
+    .cornell-hdr { background: #f4f5f8; padding: 10px 14px; border-bottom: 1.5px solid #18181b; font-weight: 700; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 0.9rem; }
+    .cornell-body { display: grid; grid-template-columns: minmax(180px, 32%) 1fr; border-bottom: 1.5px solid #18181b; }
+    .cornell-cues { padding: 12px; border-right: 1.5px solid #18181b; background: #fafafa; display: grid; gap: 10px; align-content: start; font-size: 0.88rem; }
+    .cornell-notes { padding: 12px; display: grid; gap: 9px; font-size: 0.9rem; transition: filter 0.18s ease; }
+    .cornell-notes.masked { filter: blur(7px); user-select: none; }
+    .cornell-sum { padding: 11px 14px; background: #e8f1fd; color: #003d7a; font-size: 0.9rem; }
+    .fab-ai-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      background: var(--primary);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+    @media (max-width: 760px) {
+      .cornell-body { grid-template-columns: 1fr; }
+      .cornell-cues { border-right: 0; border-bottom: 1.5px solid #18181b; }
+    }
+
+  </style>
+</head>
+<body data-chapter="ch1">
+  <div class="app-shell">
+    <!-- Centered Headline Stack -->
+    <header class="headline-stack">
+      <div class="eyebrow" id="hero-eyebrow">HKDSE Physics · Book 2 Force &amp; Motion · F.4 Term 2</div>
+      <h1 id="hero-title">中四物理下學期核心概念互動溫習網</h1>
+      <p class="lede" id="hero-lede">涵蓋 Ch 1–5 核心物理模型、互動 SVG 實驗模擬、DSE 歷屆易錯陷阱、易混概念對比及標準公式單位表（g = 9.81 m s<sup>−2</sup>）</p>
+    </header>
+
+    <!-- Top Navigation & Utility Toolbar -->
+    <section class="toolbar-tile" aria-label="Chapter navigation and study tools">
+      <nav class="chapter-tabs" role="tablist" aria-label="Force and Motion Chapters">
+        <button class="chapter-tab" role="tab" id="tab-ch1" aria-selected="true" onclick="selectChapter('ch1')">
+          <span id="tab-label-ch1">Ch 1 位置與移動</span>
+          <span class="tab-badge" id="badge-ch1"></span>
+        </button>
+        <button class="chapter-tab" role="tab" id="tab-ch2" aria-selected="false" onclick="selectChapter('ch2')">
+          <span id="tab-label-ch2">Ch 2 力與運動</span>
+          <span class="tab-badge" id="badge-ch2"></span>
+        </button>
+        <button class="chapter-tab" role="tab" id="tab-ch3" aria-selected="false" onclick="selectChapter('ch3')">
+          <span id="tab-label-ch3">Ch 3 力矩</span>
+          <span class="tab-badge" id="badge-ch3"></span>
+        </button>
+        <button class="chapter-tab" role="tab" id="tab-ch4" aria-selected="false" onclick="selectChapter('ch4')">
+          <span id="tab-label-ch4">Ch 4 功、能量與功率</span>
+          <span class="tab-badge" id="badge-ch4"></span>
+        </button>
+        <button class="chapter-tab" role="tab" id="tab-ch5" aria-selected="false" onclick="selectChapter('ch5')">
+          <span id="tab-label-ch5">Ch 5 動量</span>
+          <span class="tab-badge" id="badge-ch5"></span>
+        </button>
+      </nav>
+
+      <div class="utility-row">
+        <div class="utility-group">
+          <div class="field-wrap">
+            <label class="field-label" for="search-input" id="lbl-search">即時關鍵字搜尋</label>
+            <input type="search" id="search-input" class="search-input" placeholder="如：終端速度、力偶、反彈…" oninput="handleSearch(this.value)">
+          </div>
+          <div class="field-wrap">
+            <span class="field-label" id="lbl-lang">語言模式</span>
+            <div class="segmented" role="group" aria-label="Language Mode">
+              <button class="seg-btn active" id="lang-zh" onclick="setLanguage('zh')">繁中</button>
+              <button class="seg-btn" id="lang-en" onclick="setLanguage('en')">EN</button>
+              <button class="seg-btn" id="lang-bi" onclick="setLanguage('bi')">雙語</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="utility-group">
+          <button class="pill-btn" id="btn-trap-filter" aria-pressed="false" onclick="toggleTrapMode()">⚠ 只看 DSE 易錯陷阱</button>
+          <button class="pill-btn primary" id="btn-quiz" onclick="openQuizDrawer()">📝 歷屆重點快測 (0/10)</button>
+          <button class="pill-btn" id="btn-download" onclick="downloadSingleHtml()">⬇ 下載單檔 HTML</button>
+          <a href="index.html" class="pill-btn" style="text-decoration:none;">🏠 總目錄</a>
+          <a class="pill-btn zpd-btn" id="btn-zpd-top" href="#" target="_blank" rel="noopener noreferrer">⚡ ZPD 實戰操練 ↗</a>
+        </div>
+      </div>
+
+      <div class="status-strip">
+        <div class="progress-wrap">
+          <span class="status-text" id="progress-label">溫習進度：0 / 15 項實驗與應用</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="toast-inline" id="inline-toast" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Dynamic Main Bento Stage -->
+    <section class="ai-inline-drawer" id="f42-ai-drawer" aria-label="DSE 物理 AI 助教與康乃爾筆記">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h3 style="margin:0;font-size:1.12rem;">🤖 LPLSS DSE 物理 AI 助教（Gemini Skill）&amp; 康乃爾筆記</h3>
+          <p style="margin:3px 0 0;font-size:0.84rem;color:var(--on-surface-variant);">自動鎖定當前中四下力學課題與 HKDSE 範圍，支援三層鷹架提問及康乃爾遮蓋默寫。</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="seg-btn active" id="f42-tab-tutor" onclick="switchF42AiTab('tutor')">🤖 問 Gemini 助教</button>
+          <button type="button" class="seg-btn" id="f42-tab-cornell" onclick="switchF42AiTab('cornell')">📝 本課康乃爾筆記</button>
+          <button type="button" class="seg-btn" onclick="toggleF42Ai()">收合</button>
+        </div>
+      </div>
+      <div id="f42-pane-tutor" style="display:grid;gap:10px;">
+        <div class="segmented" style="justify-self:start;">
+          <button type="button" class="seg-btn active" id="f42-tier-Support" onclick="setF42Tier('Support')">保底直覺 (Lv 2–3)</button>
+          <button type="button" class="seg-btn" id="f42-tier-Standard" onclick="setF42Tier('Standard')">標準取分 (Lv 4–5)</button>
+          <button type="button" class="seg-btn" id="f42-tier-Elite" onclick="setF42Tier('Elite')">奪星變式 (Lv 5+)</button>
+        </div>
+        <textarea id="f42-ai-q" rows="3" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--outline);font-family:inherit;" placeholder="輸入力學問題或 DSE 題目（例如：點解升降機向上減速時，體重計讀數 R 會細過真實體重 mg？）…"></textarea>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.82rem;color:var(--on-surface-variant);">自動附上「先畫自由體圖 FBD＋正負方向約定＋g = 9.81 m s⁻²」護欄提示詞。</span>
+          <button type="button" class="btn btn-primary" onclick="launchF42Gemini()">複製專屬提問並開啟 Gemini Skill ↗</button>
+        </div>
+      </div>
+      <div id="f42-pane-cornell" style="display:none;gap:10px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.84rem;color:var(--on-surface-variant);">遮住右欄，看著左欄關鍵提問測試自己能否默出力學定律與陷阱！</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" id="f42-mask-btn" onclick="toggleF42Mask()">🙈 遮住右欄自我默寫</button>
+            <button type="button" class="btn btn-primary" onclick="launchF42CornellGemini()">複製去 Gemini 出康乃爾自測題 ↗</button>
+          </div>
+        </div>
+        <div id="f42-cornell-box"></div>
+      </div>
+    </section>
+    <main id="main-stage" class="bento-grid" aria-live="polite"></main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <div id="footer-source-note">資料整理自 HKDSE Physics Book 2 (Force &amp; Motion Ch 1–5) 課堂筆記及 DSE 歷屆試題分析 · 標準重力加速度 g = 9.81 m s<sup>−2</sup> · 數值取三位有效數字</div>
+      <div class="utility-group">
+        <a class="pill-btn zpd-btn" id="btn-zpd-footer" href="#" target="_blank" rel="noopener noreferrer">⚡ ZPD 實戰操練 ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-over Quiz & ZPD Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawers()"></div>
+
+  <aside class="drawer-panel" id="quiz-drawer" role="dialog" aria-modal="true" aria-labelledby="quiz-drawer-title">
+    <div class="drawer-header">
+      <h3 id="quiz-drawer-title">歷屆重點概念快測 (10 題)</h3>
+      <button class="pill-btn" onclick="closeDrawers()" id="btn-close-quiz">關閉 ✕</button>
+    </div>
+    <div class="status-strip">
+      <span class="status-text" id="quiz-score-label">得分：0 / 10</span>
+      <button class="pill-btn" id="btn-reset-quiz" onclick="resetQuiz(this)">重設測驗</button>
+    </div>
+    <div id="quiz-questions-host" style="display:grid; gap: var(--space-md);"></div>
+  </aside>
+
+  <aside class="drawer-panel" id="zpd-drawer" role="dialog" aria-modal="true" aria-labelledby="zpd-drawer-title">
+    <div class="drawer-header">
+      <h3 id="zpd-drawer-title">⚡ ZPD 實戰操練模組</h3>
+      <button class="pill-btn" onclick="closeDrawers()" id="btn-close-zpd">關閉 ✕</button>
+    </div>
+    <div class="tile">
+      <p id="zpd-desc" style="margin:0;">此按鍵已預留教師自訂實戰連結常數 <code>ZPD_APP_URL</code>，方便學校或 Google Sites 嵌入後直接接駁高階 ZPD 計時操練系統。</p>
+      <div class="readout-card" style="text-align:left;">
+        <div class="r-label" id="zpd-url-label">目前設定目標識別碼 (ZPD_APP_URL)</div>
+        <div class="r-val" id="zpd-url-display" style="font-size:0.95rem; word-break:break-all;"></div>
+      </div>
+      <p id="zpd-sandbox-note" style="margin:0; color: var(--on-surface-variant); font-size: var(--label-size);">提示：在互動預覽環境中外部跳轉會受沙盒保護，建議立即使用本頁內建的「10 題歷屆重點概念快測」，或下載單檔 HTML 後於程式碼頂部替換 ZPD_APP_URL。</p>
+      <button class="pill-btn primary" onclick="switchFromZpdToQuiz()" id="btn-launch-builtin-quiz">立即開始 10 題 DSE 概念快測</button>
+    </div>
+  </aside>
+
+    <button type="button" class="fab-ai-btn" onclick="openF42Ai()">🤖 問物理 AI / 康乃爾</button>
+
+  <script>
+    const GEMINI_SKILL_URL = "https://gemini.google.com/app";
+    const GEMINI_SKILL_HANDLE = "@LPLSS物理助教";
+    // =========================================================================
+    // ZPD External Practice Placeholder Constant (Teacher-Configurable)
+    // Replace with your live ZPD Practice App destination after downloading HTML
+    // =========================================================================
+    const ZPD_APP_URL = 'https://script.google.com/a/macros/lplss.edu.hk/s/AKfycbzFene3N-0Pm5Q86aRm4MiZG8fYp5M6zpUXnPfjueDA5TmAv0GLCrmoGORnZFYe-EK6/exec';
+    const STORAGE_KEY_ID = 'lplss_f4_force_concept_hub_v1';
+
+    // Global Application State
+    const appState = {
+      stateKey: STORAGE_KEY_ID,
+      chapter: 'ch1',
+      lang: 'zh',
+      trapOnly: false,
+      searchQuery: '',
+      activeLabByChapter: { ch1: 0, ch2: 0, ch3: 0, ch4: 0, ch5: 0 },
+      activeStepByChapter: { ch1: 0, ch2: 0, ch3: 0, ch4: 0, ch5: 0 },
+      activeTableByChapter: { ch1: 0, ch2: 0, ch3: 0, ch4: 0, ch5: 0 },
+      reviewedItems: [],
+      quizAnswers: {},
+      simParams: {
+        ch1_t: 4.5,
+        ch1_u: 18,
+        ch1_tr: 0.7,
+        ch1_a: 6.0,
+        ch2_fbd: 0,
+        ch2_inclineDir: 'down',
+        ch2_liftMode: 'up',
+        ch2_theta: 30,
+        ch2_mass: 4,
+        ch3_theta: 55,
+        ch3_force: 40,
+        ch3_personX: 2.2,
+        ch4_friction: false,
+        ch4_pos: 0.15,
+        ch4_h: 2.5,
+        ch4_play: false,
+        ch5_dt: 0.30,
+        ch5_collisionType: 'elastic',
+        ch5_m1: 2,
+        ch5_u1: 6,
+        ch5_m2: 4,
+        ch5_u2: 0
+      }
+    };
+
+    // Pure Native HTML+CSS Math Formatter (Zero underscores, zero external CDN)
+    function formatMathHTML(str) {
+      if (!str) return '';
+      return String(str)
+        // Native square root: √(expr) -> .sqrt-wrap
+        .replace(/√\(([^)]+)\)/g, function (_, inner) {
+          return `<span class="sqrt-wrap"><span class="sqrt-rad">√</span><span class="sqrt-body">${inner}</span></span>`;
+        })
+        // Special Area_above / Area_below
+        .replace(/\bArea_(above|below)\b/g, 'Area<sub>$1</sub>')
+        // Physics var_sub (supports English, ⊥, and Chinese subscripts like a_上, t_陡, v_底)
+        .replace(/(?<![a-zA-Z0-9="\/])([A-Za-z])_([A-Za-z0-9⊥\u4e00-\u9fff]+)/g, '<i>$1</i><sub>$2</sub>')
+        // Unicode 10^power
+        .replace(/10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, function (_, p) {
+          const map = {'⁻':'−','⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+          return '10<sup>' + p.split('').map(c => map[c] || c).join('') + '</sup>';
+        })
+        // SI unit negative exponents
+        .replace(/([smhkgN])⁻([123])/g, '$1<sup>−$2</sup>')
+        .replace(/([smhkgN])⁻¹/g, '$1<sup>−1</sup>')
+        .replace(/([smhkgN])⁻²/g, '$1<sup>−2</sup>')
+        .replace(/([smhkgN])⁻³/g, '$1<sup>−3</sup>')
+        // Variable subscripts with Unicode digits (s₁, F₁, m₂, u₁, v₂)
+        .replace(/\b([A-Za-z])([₀₁₂₃]+)/g, function (_, v, d) {
+          const map = {'₀':'0','₁':'1','₂':'2','₃':'3'};
+          return '<i>' + v + '</i><sub>' + d.split('').map(c => map[c] || c).join('') + '</sub>';
+        })
+        // Squared / cubed variables (u², v², t², p², 3², 4²)
+        .replace(/([A-Za-z0-9)])²/g, '$1<sup>2</sup>')
+        .replace(/([A-Za-z0-9)])³/g, '$1<sup>3</sup>')
+        // Clean ½ fraction
+        .replace(/½/g, '<span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>');
+    }
+
+    // Helper for bilingual text selection (with native HTML math formatting)
+    function t(zh, en) {
+      if (appState.lang === 'zh') return formatMathHTML(zh);
+      if (appState.lang === 'en') return formatMathHTML(en);
+      return `${formatMathHTML(zh)} <span style="color:var(--on-surface-variant);font-weight:400;">(${formatMathHTML(en)})</span>`;
+    }
+    function tPlain(zh, en) {
+      if (appState.lang === 'zh') return zh;
+      if (appState.lang === 'en') return en;
+      return `${zh} (${en})`;
+    }
+    function tHtml(zh, en) {
+      return formatMathHTML(tPlain(zh, en));
+    }
+
+    // Native HTML Math Helpers
+    function frac(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+    function sqrtHtml(expr) {
+      return `<span class="sqrt-wrap"><span class="sqrt-rad">√</span><span class="sqrt-body">${expr}</span></span>`;
+    }
+
+    // =========================================================================
+    // Curriculum Data: Force & Motion Ch 1-5 (Grounded in Source Notes & DSE)
+    // =========================================================================
+    const CHAPTERS = {
+      ch1: {
+        id: 'ch1',
+        tabZh: 'Ch 1 位置與移動',
+        tabEn: 'Ch 1 Position & Movement',
+        titleZh: '課題 1：位置與移動 (Position and Movement)',
+        titleEn: 'Ch 1: Position and Movement',
+        subtitleZh: '運動學描述物體如何運動：先定正方向，善用線圖斜率與面積，精準掌握勻加速公式與停車安全距離。',
+        subtitleEn: 'Kinematics describes motion: define positive direction first, read graph slopes and areas, and master SUVAT & stopping distance.',
+        keyConcepts: [
+          { zh: 'SI 基本單位 (kg, m, s) 與字首 (k, M, c, m, μ, n)', en: 'SI base units (kg, m, s) & prefixes' },
+          { zh: '標量 vs 矢量（正負號代表方向）', en: 'Scalar vs Vector (sign = direction)' },
+          { zh: '路程 d vs 位移 s；平均速率 vs 平均速度', en: 'Distance vs Displacement; Speed vs Velocity' },
+          { zh: '瞬時速率（汽車車速計）', en: 'Instantaneous speed (speedometer)' },
+          { zh: '勻加速四大黃金公式 (SUVAT)', en: '4 Uniform Acceleration Equations' },
+          { zh: 's–t、v–t、a–t 線圖斜率與面積', en: 's–t, v–t, a–t Slopes & Areas' },
+          { zh: '自由落體 g = 9.81 m s⁻²', en: 'Free fall g = 9.81 m s⁻²' },
+          { zh: '停車距離 = 反應距離 + 制動距離', en: 'Stopping = Thinking + Braking distance' }
+        ],
+        intuitionZh: '先定正方向再代入正負號；運動線圖看「斜率」與「面積」就能秒解——s–t 圖斜率是速度 v，v–t 圖斜率是加速度 a、面積是位移 Δs！',
+        intuitionEn: 'Set the positive direction first; read slopes and areas on motion graphs—s–t slope gives v, v–t slope gives a and v–t area gives displacement Δs!',
+        causalSteps: [
+          {
+            labelZh: '1. 定正方向與矢量正負',
+            labelEn: '1. Positive Direction & Signs',
+            bodyZh: '在直線運動中，位移 s、速度 v 與加速度 a 均為矢量。必須先選定一個正方向（例如向東或向上為正），反方向一律代入負值；比較矢量大小時只看量值（絕對值）。',
+            bodyEn: 'For rectilinear motion, s, v, and a are vectors. Choose one positive direction (e.g. east or upward); assign negative signs to the opposite direction. Magnitude compares absolute values only.'
+          },
+          {
+            labelZh: '2. 區分速率與速度',
+            labelEn: '2. Speed vs Velocity',
+            bodyZh: '平均速率 = 總路程 ÷ 總時間（標量）；平均速度 = 總位移 ÷ 總時間（矢量）。若粒子先向東 3.0 m 再向北 4.0 m，總路程為 7.0 m，但總位移量值為 √(3²+4²) = 5.0 m。',
+            bodyEn: 'Average speed = total distance / time (scalar); average velocity = total displacement / time (vector). Moving 3.0 m east then 4.0 m north gives 7.0 m distance, but 5.0 m displacement magnitude.'
+          },
+          {
+            labelZh: '3. 線圖斜率與面積轉換',
+            labelEn: '3. Graph Slopes & Areas',
+            bodyZh: 's–t 圖的斜率 = 瞬時速度 v；v–t 圖的斜率 = 加速度 a；v–t 圖線下的淨面積 = 位移 Δs（時間軸以上為正向位移，以下為負向位移）。當 v–t 圖穿過時間軸 (v = 0)，物體即反轉運動方向。',
+            bodyEn: 'Slope of s–t = v; slope of v–t = a; signed area under v–t = displacement Δs (above axis = forward, below = backward). Crossing the t-axis (v = 0) marks a reversal in motion direction.'
+          },
+          {
+            labelZh: '4. 自由落體與停車模型',
+            labelEn: '4. Free Fall & Stopping Distance',
+            bodyZh: '忽略空氣阻力時，所有物體自由下落或上拋的加速度恆為 g = 9.81 m s⁻²（向下）。汽車總停車距離 = 反應距離 (u × t_r) + 制動距離 (u² / 2a)；初速加倍，制動距離變為 4 倍！',
+            bodyEn: 'Neglecting air resistance, free-fall/vertical throw acceleration is always g = 9.81 m s⁻² downward. Total stopping distance = u·t_r + u²/(2a); doubling u quadruples braking distance!'
+          }
+        ],
+        labs: [
+          { titleZh: '互動實驗 A：v–t 線圖分析（斜率=a、面積=Δs、過軸反轉）', titleEn: 'Lab A: v–t Graph Analysis (Slope, Area & Reversal)' },
+          { titleZh: '互動實驗 B：停車距離模擬器（反應距離 ∝ u、制動距離 ∝ u²）', titleEn: 'Lab B: Stopping Distance Simulator' }
+        ],
+        traps: [
+          {
+            titleZh: '誤以為上拋最高點加速度為零',
+            titleEn: 'Thinking a = 0 at the highest point',
+            detailZh: '物體豎直上拋到達最高點時，瞬時速度 v = 0，但重力仍然作用，加速度依然是 g = 9.81 m s⁻²（向下），絕不是零！',
+            detailEn: 'At the peak of a vertical throw, instantaneous velocity v = 0, but gravity still acts so acceleration remains 9.81 m s⁻² downward—never zero!',
+            ref: 'DSE 自由落體必考'
+          },
+          {
+            titleZh: '反彈運動忘記代入負號（方向改變＝有加速）',
+            titleEn: 'Forgetting negative sign on rebound',
+            detailZh: '粒子以 0.5 m s⁻¹ 向右撞牆後以 0.5 m s⁻¹ 向左反彈（歷時 0.2 s），速度改變 Δv = (−0.5) − (+0.5) = −1.0 m s⁻¹，平均加速度量值為 5.0 m s⁻²，絕不是 0！',
+            detailEn: 'Reversing from +0.5 m s⁻¹ to −0.5 m s⁻¹ in 0.2 s gives Δv = −1.0 m s⁻¹, so |a| = 5.0 m s⁻², NOT 0!',
+            ref: 'DSE 2018/IA/9'
+          },
+          {
+            titleZh: '誤將總路程當作總位移算面積',
+            titleEn: 'Confusing total distance with net displacement',
+            detailZh: 'v–t 圖時間軸以下的面積代表反方向位移。求總位移 Δs 須「上面積 − 下面積」；求總路程才「上面積 + 下面積」。',
+            detailEn: 'Area below the t-axis is negative displacement. Net displacement = Area_above − Area_below, whereas total distance = Area_above + Area_below.',
+            ref: 'DSE 2013/IA/11'
+          },
+          {
+            titleZh: '車速計誤當作平均速率或瞬時速度',
+            titleEn: 'Speedometer reading misconception',
+            detailZh: '汽車車速計只顯示量值不顯示方向，故讀數為「瞬時速率 (instantaneous speed)」，並非瞬時速度或全程平均速率。',
+            detailEn: 'A car speedometer has no direction information; it shows instantaneous speed only, not velocity or average speed.',
+            ref: 'DSE 2016/IA/4'
+          }
+        ],
+        tables: [
+          {
+            labelZh: '① 路程 vs 位移・速率 vs 速度',
+            labelEn: '① Distance vs Displacement · Speed vs Velocity',
+            headersZh: ['比較項目', '路程 (d) / 速率 (v)', '位移 (s) / 速度 (v)'],
+            headersEn: ['Feature', 'Distance (d) / Speed', 'Displacement (s) / Velocity'],
+            rows: [
+              { c1Zh: '物理量性質', c1En: 'Quantity Type', c2Zh: '標量（只有量值，永遠 ≥ 0）', c2En: 'Scalar (magnitude only, ≥ 0)', c3Zh: '矢量（具量值與方向，可正可負）', c3En: 'Vector (magnitude + direction, signed)' },
+              { c1Zh: '計算定義', c1En: 'Definition', c2Zh: '實際走過路徑總長度；速率 = d / t', c2En: 'Total path length; speed = d / t', c3Zh: '起點指向終點直線距離；速度 = Δs / t', c3En: 'Straight line start-to-end; velocity = Δs / t' },
+              { c1Zh: '折返運動結果', c1En: 'Round-trip Result', c2Zh: '來回一圈後路程繼續累加（非零）', c2En: 'Accumulates continuously (non-zero)', c3Zh: '回到起點時總位移 = 0，平均速度 = 0', c3En: 'Returning to start gives Δs = 0, v_avg = 0' },
+              { c1Zh: '單位換算', c1En: 'Unit Conversion', c2Zh: '72 km h⁻¹ ÷ 3.6 = 20.0 m s⁻¹', c2En: '72 km h⁻¹ ÷ 3.6 = 20.0 m s⁻¹', c3Zh: 'SI 標準單位：m 及 m s⁻¹', c3En: 'SI units: m and m s⁻¹' }
+            ]
+          },
+          {
+            labelZh: '② s–t 圖 vs v–t 圖核心判讀',
+            labelEn: '② s–t Graph vs v–t Graph Reading',
+            headersZh: ['圖像特徵', '位移–時間圖 (s–t)', '速度–時間圖 (v–t)'],
+            headersEn: ['Graph Feature', 's–t Graph', 'v–t Graph'],
+            rows: [
+              { c1Zh: '線圖斜率', c1En: 'Slope', c2Zh: '瞬時速度 v（水平線代表靜止）', c2En: 'Instantaneous velocity v (flat = at rest)', c3Zh: '加速度 a（水平線代表勻速運動）', c3En: 'Acceleration a (flat = uniform velocity)' },
+              { c1Zh: '線圖面積', c1En: 'Area Under Curve', c2Zh: '無物理意義', c2En: 'No physical meaning', c3Zh: '位移 Δs（過軸下方面積為負位移）', c3En: 'Displacement Δs (below axis = negative)' },
+              { c1Zh: '過時間軸 (y=0)', c1En: 'Crossing t-axis', c2Zh: '經過原點 (s = 0)，方向無必改', c2En: 'Passes origin (s = 0), direction unchanged', c3Zh: '瞬時靜止並反轉運動方向 (v = 0)', c3En: 'Momentarily at rest & reverses direction' },
+              { c1Zh: '兩線相交點', c1En: 'Intersection', c2Zh: '兩物體在同一時刻位於同一位置（相遇）', c2En: 'Same position at that instant (meet)', c3Zh: '兩物體速度相等（未必相遇，常為最大間距點）', c3En: 'Same velocity (often max separation, not meeting)' }
+            ]
+          }
+        ],
+        experiments: [
+          {
+            id: 'ch1_exp1',
+            tagZh: '必考實驗',
+            tagEn: 'Core Experiment',
+            titleZh: '紙帶計時器 / 運動感應器測勻加速度',
+            titleEn: 'Ticker-tape Timer / Motion Sensor Acceleration',
+            bodyZh: '利用 50 Hz 打點計時器（每點相隔 0.02 s，5 點時距 = 0.10 s）量度連續紙帶長度。畫出各段平均速度–時間棒形圖，斜率即為加速度 a；把斜面略微墊高可補償摩擦力誤差。',
+            bodyEn: 'A 50 Hz ticker-tape timer marks every 0.02 s (5-tick interval = 0.10 s). Plotting segment speeds against time gives slope = acceleration a. Tilt the runway slightly to friction-compensate.'
+          },
+          {
+            id: 'ch1_exp2',
+            tagZh: 'DSE 生活應用',
+            tagEn: 'DSE Application',
+            titleZh: '反應時間直尺測試與安全跟車距離',
+            titleEn: 'Reaction Time Ruler Drop & Safe Following Distance',
+            bodyZh: '以 s = ½ g t² 計算直尺自由下落距離即可得人手反應時間 <i>t</i><sub>r</sub>（約 0.2 s）。駕駛時若車速由 50 km h⁻¹ 增至 100 km h⁻¹，思考反應距離變 2 倍，但煞車制動距離暴增至 4 倍，故濕滑路面必須大幅減速。',
+            bodyEn: 'From s = ½ g t², ruler drop distance reveals reaction time t_r (~0.2 s). Doubling driving speed from 50 to 100 km h⁻¹ doubles thinking distance but quadruples braking distance.'
+          },
+          {
+            id: 'ch1_exp3',
+            tagZh: '頻閃分析技巧',
+            tagEn: 'Strobe Analysis',
+            titleZh: '連續時距位置圖比較兩物瞬時速率',
+            titleEn: 'Successive Instant Position Diagrams',
+            bodyZh: '在等時距位置圖（如 DSE 2018/IA/7）中，某區間平均速率 = 該段位移 ÷ Δt，約等於該區間中點時刻的瞬時速率。若 X 與 Y 在第 4–5 格間距變化趨勢交叉，代表兩者曾在該時段內達相同瞬時速率。',
+            bodyEn: 'In strobe diagrams (DSE 2018/IA/7), average speed over an equal time interval approximates instantaneous speed at the mid-instant. Compare spacing changes between consecutive numbers.'
+          }
+        ],
+        formulas: [
+          { nameZh: '平均速度', nameEn: 'Average velocity', expr: `<i>v</i><sub>avg</sub> = ${frac('Δ<i>s</i>', 'Δ<i>t</i>')}`, symbolsZh: 'Δs: 位移 (m)，Δt: 時距 (s)', symbolsEn: 'Δs: displacement, Δt: time interval', unit: 'm s⁻¹' },
+          { nameZh: '平均加速度', nameEn: 'Average acceleration', expr: `<i>a</i> = ${frac('<i>v</i> − <i>u</i>', '<i>t</i>')}`, symbolsZh: 'u: 初速，v: 末速，t: 時間', symbolsEn: 'u: initial vel., v: final vel., t: time', unit: 'm s⁻²' },
+          { nameZh: '勻加速公式 (1)', nameEn: 'SUVAT (1)', expr: '<i>v</i> = <i>u</i> + <i>at</i>', symbolsZh: '無 s 時首選（a 必須恆定）', symbolsEn: 'Constant a, no s', unit: 'm s⁻¹' },
+          { nameZh: '勻加速公式 (2)', nameEn: 'SUVAT (2)', expr: `<i>s</i> = <i>ut</i> + ${frac('1', '2')} <i>at</i><sup>2</sup>`, symbolsZh: '無末速 v 時使用', symbolsEn: 'Constant a, no v', unit: 'm' },
+          { nameZh: '勻加速公式 (3)', nameEn: 'SUVAT (3)', expr: '<i>v</i><sup>2</sup> = <i>u</i><sup>2</sup> + 2<i>as</i>', symbolsZh: '無時間 t 時使用（含制動距離）', symbolsEn: 'Constant a, no t', unit: 'm² s⁻²' },
+          { nameZh: '勻加速公式 (4)', nameEn: 'SUVAT (4)', expr: `<i>s</i> = ${frac('1', '2')}(<i>u</i> + <i>v</i>)<i>t</i>`, symbolsZh: '無加速度 a 時使用（梯形面積）', symbolsEn: 'Constant a, no a', unit: 'm' },
+          { nameZh: '總停車距離', nameEn: 'Stopping distance', expr: `<i>s</i><sub>total</sub> = <i>ut</i><sub>r</sub> + ${frac('<i>u</i><sup>2</sup>', '2<i>a</i>')}`, symbolsZh: 't<sub>r</sub>: 反應時間，a: 制動減速度量值', symbolsEn: 't_r: reaction time, a: deceleration', unit: 'm' }
+        ]
+      },
+
+      ch2: {
+        id: 'ch2',
+        tabZh: 'Ch 2 力與運動',
+        tabEn: 'Ch 2 Force & Motion',
+        titleZh: '課題 2：力與運動 (Force and Motion)',
+        titleEn: 'Ch 2: Force and Motion (Newton’s Laws)',
+        subtitleZh: '掌握牛頓三大定律、自由體圖繪製、斜面重力分解、升降機視重、跳傘終端速度及滑輪連接體兩步法。',
+        subtitleEn: 'Master Newton’s 3 Laws, Free-Body Diagrams, incline resolution, apparent weight in lifts, terminal velocity, and pulley systems.',
+        keyConcepts: [
+          { zh: '慣性與牛頓第一定律', en: 'Inertia & Newton’s 1st Law' },
+          { zh: '力的合成（平行四邊形／畢氏定理）與斜面分解', en: 'Force composition & incline resolution' },
+          { zh: '牛頓第二定律 F_net = ma', en: 'Newton’s 2nd Law F_net = ma' },
+          { zh: '靜摩擦力 vs 動摩擦力（來回斜坡方向逆轉）', en: 'Static vs Kinetic friction' },
+          { zh: '牛頓第三定律（兩物、成對、反向、不抵消）', en: 'Newton’s 3rd Law (Action-Reaction)' },
+          { zh: '升降機視重 R = m(g ± a)', en: 'Apparent weight in lift R = m(g ± a)' },
+          { zh: '跳傘五階段與終端速度', en: 'Skydiving 5 stages & terminal velocity' },
+          { zh: '滑輪連接體兩步法 (T < mg)', en: 'Two-step pulley method (T < mg)' }
+        ],
+        intuitionZh: '淨力決定加速度（F_net = ma），而非決定速度！畫出正確的自由體圖，升降機視重只看「加速度方向」，作用力與反作用力必屬「兩物、成對、反向、不抵消」！',
+        intuitionEn: 'Net force determines acceleration (F_net = ma), NOT velocity! Lift apparent weight depends solely on acceleration direction; action–reaction pairs act on two different bodies.',
+        causalSteps: [
+          {
+            labelZh: '1. 慣性與淨力為零',
+            labelEn: '1. Inertia & Zero Net Force',
+            bodyZh: '質量越大慣性越大。當物體靜止或勻速直線運動時，淨力 F_net = 0；即使高速飛行（如終端速度），只要 a = 0，向上阻力與向下重力即大小相等。',
+            bodyEn: 'Larger mass means greater inertia. Both rest and uniform velocity mean F_net = 0. At terminal velocity, upward air resistance equals downward weight so a = 0.'
+          },
+          {
+            labelZh: '2. 斜面受力分解',
+            labelEn: '2. Incline Force Resolution',
+            bodyZh: '把重力 W = mg 分解為沿斜面向下的分量 mg sinθ 及垂直斜面的分量 mg cosθ。無其他垂直力時，法向反作用力 R = mg cosθ；若 θ 增大，沿坡滑力增大而 R 減小。',
+            bodyEn: 'Resolve W = mg into mg sinθ down the slope and mg cosθ perpendicular to it. Normally R = mg cosθ; increasing θ raises mg sinθ and lowers R.'
+          },
+          {
+            labelZh: '3. 牛頓第二與第三定律',
+            labelEn: '3. Newton’s 2nd & 3rd Laws',
+            bodyZh: 'F_net = ma 中 a 的方向必與 F_net 相同。作用力與反作用力必屬同一性質、大小相等、方向相反，但作用於「兩個不同物體」，因此永不互相抵消。',
+            bodyEn: 'In F_net = ma, acceleration always points along F_net. Action–reaction forces have identical nature, equal size, opposite direction, and act on TWO different objects—never cancelling.'
+          },
+          {
+            labelZh: '4. 滑輪連接體兩步法',
+            labelEn: '4. Two-Step Pulley Method',
+            bodyZh: '第一步「整體法」：將 A 與 B 視為整體求共同加速度 a = F_net / (m_A + m_B)。第二步「隔離體圖」：單獨分析其中一物體（如懸垂物 B：m_B g − T = m_B a），即可求出繩張力 T（向下加速時 T < m_B g）。',
+            bodyEn: 'Step 1 (System): find common acceleration a = F_net / (m_A + m_B). Step 2 (Isolate one body): e.g. m_B g − T = m_B a to solve tension T (T < m_B g when accelerating downward).'
+          }
+        ],
+        labs: [
+          { titleZh: '互動實驗 A：3 大自由體圖（斜面／升降機／滑輪）', titleEn: 'Lab A: 3 Classic Free-Body Diagrams' },
+          { titleZh: '互動實驗 B：斜面受力分解器（傾角 θ 調控）', titleEn: 'Lab B: Incline Force Resolver (Angle θ)' }
+        ],
+        traps: [
+          {
+            titleZh: '誤以為靜摩擦力等於最大靜摩擦力或 f = μR',
+            titleEn: 'Assuming static friction is always fixed',
+            detailZh: '物體靜止在粗糙平面受推力 F 而未移動時，靜摩擦力 f 等於外推力 F（自我調節），而非固定值；只有開始滑動後動摩擦力才大致恆定。',
+            detailEn: 'Before sliding, static friction self-adjusts to equal the applied parallel force (f = F_applied), only reaching its maximum just before motion.',
+            ref: 'DSE 摩擦力核心陷阱'
+          },
+          {
+            titleZh: '升降機視重看「運動方向」而非「加速方向」',
+            titleEn: 'Using motion direction instead of acceleration in lifts',
+            detailZh: '升降機「向上行駛但減速煞車」時，加速度 a 向下，因此視重 R = m(g − a) < mg（感覺變輕）！視重只看加速度方向。',
+            detailEn: 'When a lift moves UPWARD while decelerating, acceleration a points DOWNWARD, so apparent weight R = m(g − a) < mg!',
+            ref: 'DSE 升降機視重陷阱'
+          },
+          {
+            titleZh: '將書本重力與桌面支持力當成作用力與反作用力',
+            titleEn: 'Confusing balanced forces with 3rd Law pairs',
+            detailZh: '書受地球重力 W 與桌面支持力 R 皆作用於「同一本書」，屬於「平衡力」；書的重力的反作用力是「書吸引地球的引力」。',
+            detailEn: 'Weight W and normal reaction R act on the SAME book (balanced forces). The 3rd-Law partner of Earth pulling the book is the book pulling Earth.',
+            ref: 'DSE 牛頓第三定律必考'
+          },
+          {
+            titleZh: '連接體誤當繩張力 T 等於懸垂物重量 mg',
+            titleEn: 'Assuming tension T = mg in accelerating pulleys',
+            detailZh: '當懸垂砝碼 B 向下加速時，必須向下有淨力，故 mg − T = ma > 0，繩張力 T 必定小於 mg！',
+            detailEn: 'When hanging mass B accelerates downward, net downward force mg − T = ma > 0, so tension T MUST be less than mg.',
+            ref: 'DSE 連接體高頻陷阱'
+          }
+        ],
+        tables: [
+          {
+            labelZh: '① 平衡力 vs 作用力與反作用力',
+            labelEn: '① Balanced Forces vs Action–Reaction Pair',
+            headersZh: ['比較維度', '平衡力 (Balanced Forces)', '作用力與反作用力 (3rd Law Pair)'],
+            headersEn: ['Feature', 'Balanced Forces', 'Action–Reaction Pair'],
+            rows: [
+              { c1Zh: '受力物體數量', c1En: 'Number of Bodies', c2Zh: '作用於「同一個」物體', c2En: 'Act on the SAME single body', c3Zh: '分別作用於「兩個不同」物體', c3En: 'Act on TWO different bodies' },
+              { c1Zh: '力的性質', c1En: 'Nature of Forces', c2Zh: '可屬不同性質（如重力 vs 靜電力/支持力）', c2En: 'Can be different natures (gravity vs normal)', c3Zh: '必須屬完全相同性質（同為重力或同為接觸力）', c3En: 'MUST be the exact same nature' },
+              { c1Zh: '是否互相抵消', c1En: 'Cancellation', c2Zh: '合力為零，互相抵消', c2En: 'Cancel each other (F_net = 0)', c3Zh: '永不抵消（因在不同物體上）', c3En: 'NEVER cancel (different bodies)' },
+              { c1Zh: '加速時成立否', c1En: 'During Acceleration', c2Zh: '若物體加速，該方向受力不再平衡', c2En: 'Not equal when accelerating', c3Zh: '任何時刻（靜止、勻速或碰撞加速）永遠相等', c3En: 'ALWAYS equal even during acceleration' }
+            ]
+          },
+          {
+            labelZh: '② 升降機運動狀態與磅秤視重 (R)',
+            labelEn: '② Lift Motion & Apparent Weight (R)',
+            headersZh: ['升降機運動情況', '加速度 a 方向', '視重公式 (R)'],
+            headersEn: ['Lift Motion', 'Direction of a', 'Apparent Weight (R)'],
+            rows: [
+              { c1Zh: '靜止 或 勻速上下行駛', c1En: 'At rest or uniform speed', c2Zh: 'a = 0', c2En: 'a = 0', c3Zh: 'R = mg（視重等於真實重量）', c3En: 'R = mg (normal)' },
+              { c1Zh: '向上加速 或 向下減速', c1En: 'Accelerating up / decelerating down', c2Zh: 'a 向上', c2En: 'Upward', c3Zh: 'R = m(g + a) > mg（超重感覺）', c3En: 'R = m(g + a) > mg (heavier)' },
+              { c1Zh: '向下加速 或 向上減速', c1En: 'Accelerating down / decelerating up', c2Zh: 'a 向下', c2En: 'Downward', c3Zh: 'R = m(g − a) < mg（變輕感覺）', c3En: 'R = m(g − a) < mg (lighter)' },
+              { c1Zh: '纜繩斷裂自由下墜', c1En: 'Free fall (cable snaps)', c2Zh: 'a = g（向下）', c2En: 'a = g downward', c3Zh: 'R = 0（完全失重狀態）', c3En: 'R = 0 (weightlessness)' }
+            ]
+          }
+        ],
+        experiments: [
+          {
+            id: 'ch2_exp1',
+            tagZh: '必考過程',
+            tagEn: 'Core Process',
+            titleZh: '跳傘運動五階段與終端速度',
+            titleEn: '5 Stages of Skydiving & Terminal Velocity',
+            bodyZh: '① 剛跳出時 v = 0，阻力 = 0，a = g；② 速度增大使空氣阻力上升，淨力減小故加速度遞減（速度仍增！）；③ 阻力 = 重力時達第一終端速度；④ 開傘瞬間阻力暴增遠大於重力，產生向上大減速度；⑤ 減速至阻力再次等於重力，以較低安全終端速度著地。',
+            bodyEn: '① At release v=0, drag=0, a=g; ② speed rises so drag rises, net force & a drop while v still grows; ③ drag = W gives 1st terminal velocity; ④ opening parachute causes huge upward net force & deceleration; ⑤ settles at a slower safe terminal velocity.'
+          },
+          {
+            id: 'ch2_exp2',
+            tagZh: '斜面實驗',
+            tagEn: 'Slope Analysis',
+            titleZh: '物體沿粗糙斜坡上衝再滑下的摩擦力逆轉',
+            titleEn: 'Friction Reversal on a Rough Slope',
+            bodyZh: '物體沿粗糙斜面向上滑行時，動摩擦力 f 沿斜面向下（與重力分量 mg sinθ 同向），總減速度 a_上 = g sinθ + f/m；到達最高點後開始下滑時，f 逆轉為沿斜面向上，加速度 a_下 = g sinθ − f/m，故上衝減速度大於下滑加速度！',
+            bodyEn: 'Going up a rough slope, friction f acts down-slope alongside mg sinθ, so deceleration a_up = g sinθ + f/m. Sliding back down, f reverses up-slope so a_down = g sinθ − f/m.'
+          },
+          {
+            id: 'ch2_exp3',
+            tagZh: '力的合成',
+            tagEn: 'Vector Addition',
+            titleZh: '兩力夾角變化與合力範圍 (DSE 2012/IA/5)',
+            titleEn: 'Resultant Force vs Angle Between Two Forces',
+            bodyZh: '兩定值力 F₁ 與 F₂ 夾角 θ 由 0° 增至 180° 時，合力由最大值 (F₁ + F₂) 單調遞減至最小值 |F₁ − F₂|。當 θ = 90° 時可用畢氏定理 √(F₁² + F₂²) 計算合力。',
+            bodyEn: 'As angle θ between constant F₁ and F₂ increases from 0° to 180°, resultant force decreases throughout from (F₁ + F₂) to |F₁ − F₂|. At 90°, resultant = √(F₁² + F₂²).'
+          }
+        ],
+        formulas: [
+          { nameZh: '牛頓第二定律', nameEn: 'Newton’s 2nd Law', expr: '<i>F</i><sub>net</sub> = <i>ma</i>', symbolsZh: 'F<sub>net</sub>: 淨力，m: 質量 (kg)', symbolsEn: 'F_net: net force, m: mass (kg)', unit: 'N (= kg m s⁻²)' },
+          { nameZh: '物體重量', nameEn: 'Weight', expr: '<i>W</i> = <i>mg</i>', symbolsZh: 'g = 9.81 m s⁻²（近地面）', symbolsEn: 'g = 9.81 m s⁻² near Earth', unit: 'N' },
+          { nameZh: '斜面重力平行分量', nameEn: 'Incline parallel component', expr: '<i>W</i><sub>∥</sub> = <i>mg</i> sin <i>θ</i>', symbolsZh: 'θ: 斜面傾角', symbolsEn: 'θ: angle of inclination', unit: 'N' },
+          { nameZh: '斜面法向反作用力', nameEn: 'Normal reaction on slope', expr: '<i>R</i> = <i>mg</i> cos <i>θ</i>', symbolsZh: '無其他垂直外力時成立', symbolsEn: 'When no other normal force acts', unit: 'N' },
+          { nameZh: '升降機視重', nameEn: 'Apparent weight in lift', expr: '<i>R</i> = <i>m</i>(<i>g</i> ± <i>a</i>)', symbolsZh: 'a 向上取 (+)，a 向下取 (−)', symbolsEn: '(+) for upward a, (−) for downward a', unit: 'N' },
+          { nameZh: '雙物滑輪加速度', nameEn: 'Pulley acceleration', expr: `<i>a</i> = ${frac('<i>m</i><sub>B</sub><i>g</i> − <i>f</i>', '<i>m</i><sub>A</sub> + <i>m</i><sub>B</sub>')}`, symbolsZh: 'A 在水平面，B 懸垂下落', symbolsEn: 'A on table, B hanging', unit: 'm s⁻²' }
+        ]
+      },
+
+      ch3: {
+        id: 'ch3',
+        tabZh: 'Ch 3 力矩',
+        tabEn: 'Ch 3 Moment of a Force',
+        titleZh: '課題 3：力矩 (Moment of a Force)',
+        titleEn: 'Ch 3: Moment of a Force & Equilibrium',
+        subtitleZh: '力矩量度力的轉動效果；掌握垂直距離 d_⊥ 判斷、剛體平衡兩大條件、力偶特性與木板傾倒臨界點。',
+        subtitleEn: 'Moment measures turning effect; master perpendicular distance d_⊥, the 2 equilibrium conditions, couples, and tipping thresholds.',
+        keyConcepts: [
+          { zh: '力矩定義 Moment = F × d_⊥（單位 N m 非 J）', en: 'Moment = F × d_⊥ (unit N m, not J)' },
+          { zh: '力矩原理：Σ順時針力矩 = Σ逆時針力矩', en: 'Principle of Moments: ΣCW = ΣACW' },
+          { zh: '剛體平衡兩條件：ΣF = 0 與 Στ = 0', en: 'Equilibrium: ΣF = 0 and Στ = 0' },
+          { zh: '選取未知力點作支點技巧', en: 'Choosing unknown force point as pivot' },
+          { zh: '三力匯聚平衡原理', en: 'Three coplanar forces concurrence' },
+          { zh: '力偶 (Couple = F × d) 不能被單一力平衡', en: 'Couple cannot be balanced by 1 force' },
+          { zh: '重心 (CG) 與鉛垂線實驗', en: 'Centre of Gravity & plumb-line lab' },
+          { zh: '雙支點木板傾倒臨界條件 (R_X = 0)', en: 'Tipping critical condition (R_X = 0)' }
+        ],
+        intuitionZh: '力矩量度力的轉動效應（Moment = F × d_⊥），距離必須是「支點到力作用線的垂直距離」；剛體完全靜止必須同時滿足「淨力為零」與「淨力矩為零」！',
+        intuitionEn: 'Moment measures turning effect (F × d_⊥) where d_⊥ is perpendicular from pivot to the line of action. Complete equilibrium requires BOTH zero net force and zero net moment!',
+        causalSteps: [
+          {
+            labelZh: '1. 找出正確垂直力臂 d_⊥',
+            labelEn: '1. Perpendicular Distance d_⊥',
+            bodyZh: '延伸力的作用線，從支點畫出與作用線成 90° 的垂直線段即為 d_⊥。若力 F 與長度 d 的棒夾角為 θ，則 d_⊥ = d sinθ，力矩 = F d sinθ；當作用線通過支點時，d_⊥ = 0，不產生任何力矩。',
+            bodyEn: 'Extend the force’s line of action and drop a 90° perpendicular from the pivot to find d_⊥ = d sinθ. Any force whose line of action passes through the pivot creates zero moment.'
+          },
+          {
+            labelZh: '2. 巧選支點消去未知力',
+            labelEn: '2. Strategic Pivot Selection',
+            bodyZh: '剛體平衡時，對「任何位置」取力矩合力均為零。解題時（如 DSE 2017/IA/8 自拍棒題）應選擇「不需計算的未知力作用點」作為支點，令該未知力矩變零，直接一式求出目標力！',
+            bodyEn: 'In equilibrium, net moment is zero about ANY point. Pick the point of an unwanted unknown force as pivot (e.g. F₁ in the selfie stick) so its moment vanishes, solving the target force directly.'
+          },
+          {
+            labelZh: '3. 平移平衡 + 轉動平衡',
+            labelEn: '3. Translational + Rotational',
+            bodyZh: '僅 ΣF = 0 並不代表靜止（一對力偶合力為零但會旋轉！）；僅 Στ = 0 亦可能直線加速。必須同時符合 ΣF = 0（向上力 = 向下力，向左力 = 向右力）及 Σ順時針 = Σ逆時針。',
+            bodyEn: 'ΣF = 0 alone allows rotation (e.g. a couple); Στ = 0 alone allows translation. Both ΣF = 0 and Στ = 0 must hold simultaneously for static equilibrium.'
+          },
+          {
+            labelZh: '4. 臨界傾倒條件 (R = 0)',
+            labelEn: '4. Critical Tipping Point',
+            bodyZh: '當人沿雙支點木板向外行過支點 Y 時，另一支點 X 的支持力 R_X 逐步下降。當人走至令 R_X 恰好降至 0 N 的位置，即為木板開始繞 Y 翻轉傾倒的臨界極限！',
+            bodyEn: 'As a person walks past support Y on a two-support plank, reaction R_X decreases linearly. Tipping begins the exact instant R_X drops to 0 N and the plank pivots about Y.'
+          }
+        ],
+        labs: [
+          { titleZh: '互動實驗 A：槓桿力矩平衡與斜拉角度 θ', titleEn: 'Lab A: Lever Moment & Oblique Angle θ' },
+          { titleZh: '互動實驗 B：雙支點木板傾倒臨界模擬 (R_X → 0)', titleEn: 'Lab B: Two-Support Plank Tipping Simulator' }
+        ],
+        traps: [
+          {
+            titleZh: '斜拉槓桿忘記乘 sinθ（直接把棒長當 d_⊥）',
+            titleEn: 'Using rod length directly instead of d sinθ',
+            detailZh: '當拉繩與槓桿成 θ 角時，垂直力臂是 d sinθ 而非棒長 d。只有當力垂直於槓桿（θ = 90°）時力臂才等於 d。',
+            detailEn: 'For an oblique force at angle θ to a rod of length d, the perpendicular lever arm is d sinθ, not d!',
+            ref: 'DSE 力矩基本功陷阱'
+          },
+          {
+            titleZh: '力矩單位誤寫成焦耳 J',
+            titleEn: 'Writing moment unit as J instead of N m',
+            detailZh: '雖然力矩公式 F×d_⊥ 與功 F×s 量綱相同，但功是標量用焦耳 (J)，力矩是轉動量必須寫作「牛頓米 (N m)」，絕不可寫 J！',
+            detailEn: 'Although dimensions look identical to work, work is a scalar in Joules (J) while moment MUST be written in N m—never J!',
+            ref: 'HKDSE 單位規範'
+          },
+          {
+            titleZh: '誤以為單一力可以平衡一個力偶',
+            titleEn: 'Thinking a single force can balance a couple',
+            detailZh: '力偶（大小相等、方向相反、不共線的兩平行力）合力為零但有淨力矩。加上單一力會令系統合力變為非零，無法達成平衡，必須用另一個相反力偶才可平衡！',
+            detailEn: 'A couple has zero net force but non-zero torque. Adding one single force creates a non-zero net force—only another couple can balance a couple.',
+            ref: 'DSE 力偶高頻概念'
+          },
+          {
+            titleZh: '計算槓桿平衡時漏掉「均勻棒自身重量」',
+            titleEn: 'Omitting the uniform rod’s own weight',
+            detailZh: '除非題目明言「輕棒 (light rod)」，否則均勻長棒本身有重量 W，必須畫在棒子的幾何中點（重心）並計入力矩方程！',
+            detailEn: 'Unless stated "light", a uniform beam has weight acting at its midpoint (CG) which MUST be included in moment equations.',
+            ref: 'DSE/2017/IA/8 自拍棒'
+          }
+        ],
+        tables: [
+          {
+            labelZh: '① 力矩 (N m) vs 功 (J)',
+            labelEn: '① Moment (N m) vs Work Done (J)',
+            headersZh: ['比較項目', '力矩 (Moment of a Force)', '功 (Work Done)'],
+            headersEn: ['Feature', 'Moment', 'Work Done'],
+            rows: [
+              { c1Zh: '物理意義', c1En: 'Physical Meaning', c2Zh: '量度力的轉動效應', c2En: 'Measures turning effect of a force', c3Zh: '量度透過力與位移傳遞的能量', c3En: 'Measures energy transferred by force' },
+              { c1Zh: '距離定義', c1En: 'Distance Definition', c2Zh: '支點到力作用線的「垂直距離」d_⊥', c2En: 'Perpendicular distance from pivot', c3Zh: '物體「沿力方向」移動的位移 s cosθ', c3En: 'Displacement along force direction' },
+              { c1Zh: '夾角公式', c1En: 'Angle Formula', c2Zh: 'M = F d sinθ（θ=90° 時最大）', c2En: 'M = F d sinθ (max at 90°)', c3Zh: 'W = F s cosθ（θ=0° 時最大，90° 時為零）', c3En: 'W = F s cosθ (0 at 90°)' },
+              { c1Zh: '規定單位', c1En: 'Standard Unit', c2Zh: 'N m（不可寫成 J）', c2En: 'N m (NEVER J)', c3Zh: 'J（焦耳，= N m）', c3En: 'J (Joule)' }
+            ]
+          },
+          {
+            labelZh: '② 平移平衡 vs 轉動平衡 vs 力偶',
+            labelEn: '② Translational vs Rotational Equilibrium & Couple',
+            headersZh: ['平衡 / 系統類型', '合力條件 (ΣF)', '合力矩條件 (Στ)'],
+            headersEn: ['State / System', 'Net Force (ΣF)', 'Net Moment (Στ)'],
+            rows: [
+              { c1Zh: '完全靜力平衡', c1En: 'Static Equilibrium', c2Zh: 'ΣF = 0（無平動加速）', c2En: 'ΣF = 0', c3Zh: '對任意點 Στ = 0（無轉動加速）', c3En: 'Στ = 0 about any point' },
+              { c1Zh: '力偶 (Couple)', c1En: 'Couple', c2Zh: 'ΣF = 0（兩平行反向等大力量抵消）', c2En: 'ΣF = 0', c3Zh: 'Στ = F × d ≠ 0（對任何點力矩相同）', c3En: 'Στ = F × d ≠ 0 (same about any point)' },
+              { c1Zh: '三力共面平衡', c1En: '3 Coplanar Forces', c2Zh: '三力首尾相接成封閉三角形', c2En: 'Closed force triangle', c3Zh: '若不平行，三力作用線必匯聚於同一點', c3En: 'Lines of action must meet at one point' }
+            ]
+          }
+        ],
+        experiments: [
+          {
+            id: 'ch3_exp1',
+            tagZh: '必考實驗',
+            tagEn: 'Core Experiment',
+            titleZh: '不規則薄片重心 (CG) 鉛垂線實驗',
+            titleEn: 'Plumb-Line Method for Centre of Gravity',
+            bodyZh: '在薄片邊緣鑽兩個孔 A 與 B。先從 A 孔自由懸掛薄片，待靜止後沿鉛垂線畫直線（CG 必在懸點正下方以保持力矩為零）；再換 B 孔重複畫線，兩線交點即為薄片重心位置（可加第三孔作驗證）。',
+            bodyEn: 'Hang an irregular lamina freely from pin A and trace the plumb line; repeat from pin B. The intersection of the two lines is the Centre of Gravity (a third pin checks accuracy).'
+          },
+          {
+            id: 'ch3_exp2',
+            tagZh: 'DSE 真題拆解',
+            tagEn: 'DSE Past Paper',
+            titleZh: '自拍棒雙手握持力矩分析 (DSE 2017/IA/8)',
+            titleEn: 'Selfie Stick Hand Forces (DSE 2017/IA/8)',
+            bodyZh: '手掌前緣 F₂ 向上托、尾端手掌 F₁ 向下壓，以抗衡棒重 (1.5 N) 與手機重 (2.0 N) 的順時針力矩。欲求 F₂ 時，選取 F₁ 作用點作為支點，即可消去未知數 F₁，一步列出 F₂ × d₂ = 1.5×d_stick + 2.0×d_phone。',
+            bodyEn: 'When holding a horizontal selfie stick, F₁ pushes down at the tail and F₂ pushes up near the front. Take moments about F₁ to eliminate F₁ and directly calculate F₂.'
+          },
+          {
+            id: 'ch3_exp3',
+            tagZh: '工程與穩定性',
+            tagEn: 'Stability',
+            titleZh: '重心高低、支撐底面積與防傾倒設計',
+            titleEn: 'CG Height, Base Area & Anti-Tipping Design',
+            bodyZh: '降低重心（如賽車底盤、不倒翁底部配重）及擴大支撐底面積（如天秤底座、起重機伸出支腳），皆可令重力作用線在更大傾斜角下仍落於底面積內，產生回復力矩而非傾倒力矩。',
+            bodyEn: 'Lowering the CG and widening the base area ensure the weight’s line of action stays inside the base over larger tilt angles, producing a restoring moment rather than a toppling one.'
+          }
+        ],
+        formulas: [
+          { nameZh: '力矩定義', nameEn: 'Moment of a force', expr: 'Moment = <i>F</i><i>d</i><sub>⊥</sub> = <i>Fd</i> sin <i>θ</i>', symbolsZh: 'd<sub>⊥</sub>: 支點到力作用線的垂直距離', symbolsEn: 'd_⊥: perpendicular distance to line of action', unit: 'N m' },
+          { nameZh: '力矩平衡原理', nameEn: 'Principle of moments', expr: 'Σ<i>τ</i><sub>CW</sub> = Σ<i>τ</i><sub>ACW</sub>', symbolsZh: '總順時針力矩 = 總逆時針力矩', symbolsEn: 'Total clockwise = Total anticlockwise moment', unit: 'N m' },
+          { nameZh: '力偶矩', nameEn: 'Moment of a couple', expr: '<i>τ</i><sub>couple</sub> = <i>Fd</i>', symbolsZh: 'd: 兩平行反向力之間的垂直距離', symbolsEn: 'd: perpendicular separation between forces', unit: 'N m' },
+          { nameZh: '剛體靜止雙條件', nameEn: 'Equilibrium conditions', expr: 'Σ<i>F</i> = 0 , &nbsp; Σ<i>τ</i> = 0', symbolsZh: '平移平衡與轉動平衡同時成立', symbolsEn: 'Both translational & rotational equilibrium', unit: 'N / N m' }
+        ]
+      },
+
+      ch4: {
+        id: 'ch4',
+        tabZh: 'Ch 4 功、能量與功率',
+        tabEn: 'Ch 4 Work, Energy & Power',
+        titleZh: '課題 4：功、能量和功率 (Work, Energy and Power)',
+        titleEn: 'Ch 4: Work, Energy and Power',
+        subtitleZh: '深入理解作功定義、無作功三種情境、機械能守恆與阻力耗散之區別，以及驅動系統功率 P = Fv。',
+        subtitleEn: 'Understand work done, the 3 zero-work cases, mechanical vs total energy conservation, and driving power P = Fv.',
+        keyConcepts: [
+          { zh: '作功定義 W = Fs cosθ（標量，單位 J）', en: 'Work W = Fs cosθ (scalar, J)' },
+          { zh: '無作功三大情況 (F=0, s=0, F⊥s)', en: '3 Zero-work cases (F=0, s=0, F⊥s)' },
+          { zh: 'F–s 線圖下的面積 = 作功 W', en: 'Area under F–s graph = Work done' },
+          { zh: '動能 KE = ½mv²、重力勢能 PE = mgh、彈性勢能', en: 'KE = ½mv², PE = mgh, Elastic PE' },
+          { zh: '能量守恆 vs 機械能守恆（阻力轉內能 W_f = fs）', en: 'Total energy vs Mechanical energy' },
+          { zh: '光滑斜面同高滑下 v₁ = v₂ 但 t_陡 < t_緩', en: 'Smooth slopes same h: equal v, shorter t' },
+          { zh: '單擺與笨豬跳能量轉換', en: 'Pendulum & Bungee jump energy transfer' },
+          { zh: '平均功率 P = W/t 與瞬時功率 P = Fv', en: 'Power P = W/t and P = Fv' }
+        ],
+        intuitionZh: '作功是透過力與位移傳遞能量的過程（W = Fs cosθ）；能量永遠守恆，但「機械能 (KE + PE)」只在無阻力作功時才守恆——有摩擦力時必寫「初機械能 = 末機械能 + 克服阻力作功」！',
+        intuitionEn: 'Work transfers energy via force and displacement (W = Fs cosθ). Total energy is ALWAYS conserved, whereas Mechanical Energy (KE + PE) is conserved ONLY when no friction does work!',
+        causalSteps: [
+          {
+            labelZh: '1. 何時有作功／無作功',
+            labelEn: '1. When Work Is Done or Zero',
+            bodyZh: 'W = Fs cosθ。若無施力 (F = 0，光滑水平面勻速滑行)、無位移 (s = 0，推牆不動) 或力與位移垂直 (θ = 90°，提重物水平行走)，該力作功皆為零！',
+            bodyEn: 'W = Fs cosθ. Work is zero if F = 0 (gliding on smooth ice), s = 0 (pushing a wall), or F ⊥ s (θ = 90°, carrying a bag horizontally at steady height).'
+          },
+          {
+            labelZh: '2. 機械能三大儲備形式',
+            labelEn: '2. Forms of Mechanical Energy',
+            bodyZh: '動能 KE = ½mv²（與速率平方成正比）、重力勢能 PE = mgh（必須選定參考零勢能面）、彈性勢能（彈簧或笨豬繩拉長/壓縮時儲存）。',
+            bodyEn: 'Kinetic Energy KE = ½mv², Gravitational PE = mgh (relative to a chosen reference level), and Elastic PE stored in deformed springs or bungee cords.'
+          },
+          {
+            labelZh: '3. 光滑 vs 粗糙能量方程',
+            labelEn: '3. Smooth vs Rough Energy Accounting',
+            bodyZh: '光滑無阻時：減少的 PE = 增加的 KE，底部速率 v = √(2gh) 只取決於垂直高度 h，與路徑形狀或質量無關！有阻力 f 時：初機械能 = 末機械能 + f × s（摩擦力作功化為內能與聲能）。',
+            bodyEn: 'Smooth: Loss in PE = Gain in KE, so bottom speed v = √(2gh) depends only on height h! Rough: Initial ME = Final ME + f·s (energy dissipates as internal/heat & sound).'
+          },
+          {
+            labelZh: '4. 驅動功率 P = Fv',
+            labelEn: '4. Driving Power P = Fv',
+            bodyZh: '功率是作功或能量轉移速率 P = W/t = ΔE/t（單位 W）。當汽車以勻速 v 沿斜角 θ 上坡時，牽引力 F = mg sinθ + f，所需維持功率 P = (mg sinθ + f) v。',
+            bodyEn: 'Power is the rate of work or energy transfer P = W/t. For a vehicle moving at steady speed v up a slope θ, driving force F = mg sinθ + f, so P = (mg sinθ + f)v.'
+          }
+        ],
+        labs: [
+          { titleZh: '互動實驗 A：滑板手軌道能量轉換棒形圖（光滑 vs 粗糙）', titleEn: 'Lab A: Skater Track Energy Bar Chart (Smooth vs Rough)' },
+          { titleZh: '互動實驗 B：兩不同傾角光滑斜面同高滑下比較', titleEn: 'Lab B: Two Smooth Slopes from Equal Height Comparison' }
+        ],
+        traps: [
+          {
+            titleZh: '提著重物水平勻速行走誤以為手對重物作功',
+            titleEn: 'Thinking lifting force does work during horizontal walk',
+            detailZh: '手向上的托力與水平位移成 90°（cos 90° = 0），故手對重物沒有作功！只有「上樓梯」產生垂直位移時才對抗重力作功。',
+            detailEn: 'The upward holding force is perpendicular (90°) to horizontal displacement, so W = 0! Work against gravity only occurs when moving vertically.',
+            ref: 'DSE 作功判斷陷阱'
+          },
+          {
+            titleZh: '光滑斜坡滑下誤以為較陡斜坡底部速率較大',
+            titleEn: 'Thinking steeper smooth slope gives higher bottom speed',
+            detailZh: '由 mgh = ½mv²，兩光滑斜面只要垂直高度 h 相同，到達底部的速率 v = √(2gh) 完全相等！較陡斜面只是加速度較大，因此「到達底部的時間較短」。',
+            detailEn: 'By mgh = ½mv², bottom speed v = √(2gh) is identical for equal height h! A steeper slope simply has greater acceleration, so it reaches the bottom in LESS time.',
+            ref: 'DSE 2014/IA/6'
+          },
+          {
+            titleZh: '有阻力時說「能量不守恆」或忘記減去 fs',
+            titleEn: 'Saying energy is lost/not conserved with friction',
+            detailZh: '宇宙總能量永遠守恆！有摩擦力時是「機械能 (KE + PE) 不守恆」，損失的機械能等於克服摩擦力所作的功 W_f = f × s，轉化為內能（熱能）。',
+            detailEn: 'Total energy is ALWAYS conserved; it is MECHANICAL energy that decreases by W_f = f × s, turning into internal (thermal) energy.',
+            ref: 'DSE 2013/IA/12'
+          },
+          {
+            titleZh: '算汽車上斜坡功率只用 mg sinθ 而漏掉阻力 f 或誤乘 s',
+            titleEn: 'Forgetting friction or confusing W with P on slopes',
+            detailZh: '題目求「功率」時要用 P = Fv，且勻速上斜牽引力必須同時克服重力分量與阻力：F = mg sinθ + f。',
+            detailEn: 'For steady speed v up a slope, driving force is F = mg sinθ + f, and power is P = Fv.',
+            ref: 'DSE 2012/1B/5'
+          }
+        ],
+        tables: [
+          {
+            labelZh: '① 總能量守恆 vs 機械能守恆',
+            labelEn: '① Total Energy vs Mechanical Energy Conservation',
+            headersZh: ['比較維度', '總能量守恆 (Total Energy)', '機械能守恆 (KE + PE)'],
+            headersEn: ['Feature', 'Total Energy', 'Mechanical Energy (KE + PE)'],
+            rows: [
+              { c1Zh: '成立條件', c1En: 'Condition', c2Zh: '孤立系統內永遠成立（任何情況皆成立）', c2En: 'ALWAYS holds for isolated systems', c3Zh: '僅在「無摩擦力及空氣阻力作功」時成立', c3En: 'Holds ONLY when no resistive forces do work' },
+              { c1Zh: '能量形式', c1En: 'Energy Forms', c2Zh: '包括機械能 + 內能（熱能）+ 聲能 + 電能等', c2En: 'Includes ME + internal + sound + electrical', c3Zh: '僅計動能 KE、重力勢能 PE 及彈性勢能', c3En: 'Counts KE, gravitational PE & elastic PE only' },
+              { c1Zh: '粗糙斜坡方程', c1En: 'Rough Slope Equation', c2Zh: '初機械能 = 末機械能 + f s（熱能）', c2En: 'Initial ME = Final ME + f s', c3Zh: '機械能減少量 = f s ≠ 0（不守恆）', c3En: 'Loss in ME = f s (NOT conserved)' }
+            ]
+          },
+          {
+            labelZh: '② 作功 (W) vs 功率 (P) · 兩斜面比較',
+            labelEn: '② Work (W) vs Power (P) · Two Smooth Slopes',
+            headersZh: ['比較對象', '特徵 A', '特徵 B'],
+            headersEn: ['Comparison', 'Aspect A', 'Aspect B'],
+            rows: [
+              { c1Zh: '功 (W) vs 功率 (P)', c1En: 'Work vs Power', c2Zh: '功 W = ΔE：能量轉移總量（單位 J）', c2En: 'Work W = ΔE: total energy transferred (J)', c3Zh: '功率 P = ΔE/t = Fv：能量轉移快慢（單位 W）', c3En: 'Power P = ΔE/t = Fv: rate of transfer (W)' },
+              { c1Zh: '同高光滑斜面（陡 vs 緩）', c1En: 'Smooth Slopes (Steep vs Gentle)', c2Zh: '底部速率：v_陡 = v_緩 = √(2gh)', c2En: 'Bottom speed: v_steep = v_gentle = √(2gh)', c3Zh: '滑下時間：t_陡 < t_緩（因 a_陡 = g sinθ 較大）', c3En: 'Time taken: t_steep < t_gentle (larger a)' },
+              { c1Zh: '單擺擺動最高點', c1En: 'Pendulum Swing Peak', c2Zh: '無外推力下擺回高度絕不會超過釋放高度', c2En: 'Never rises above release height without push', c3Zh: '最低點速率最大 (KE 最大，PE 最小)', c3En: 'Max speed & KE at lowest point' }
+            ]
+          }
+        ],
+        experiments: [
+          {
+            id: 'ch4_exp1',
+            tagZh: '經典示範',
+            tagEn: 'Classic Demo',
+            titleZh: '單擺打鼻子演示 (機械能守恆驗證)',
+            titleEn: 'Bowling-Ball Pendulum Nose Test',
+            bodyZh: '將重球拉至鼻尖前由靜止釋放（初動能 = 0）。擺盪至最低點時重力勢能全轉為動能；擺回時縱使有極微空氣阻力，回擺最高高度只會略低於起始鼻尖位置，絕不會撞傷實驗者！',
+            bodyEn: 'Releasing a heavy pendulum from rest right at the nose gives zero initial KE. Without an extra push, total mechanical energy cannot exceed initial PE, so it never strikes the nose on return.'
+          },
+          {
+            id: 'ch4_exp2',
+            tagZh: '三能轉換',
+            tagEn: '3-Way Transfer',
+            titleZh: '笨豬跳 (Bungee Jump) 全程能量轉換',
+            titleEn: 'Bungee Jump Energy Transformations',
+            bodyZh: '① 跳下初段（繩未拉緊）：重力勢能 → 動能（最大速率出現在繩子剛拉緊後「向下拉力 = 重力」的平衡點，並非繩剛拉直時！）；② 繩拉長後至最低點：重力勢能與動能 → 彈性勢能（最低點 v = 0，彈性勢能最大）。',
+            bodyEn: '① Slack cord: PE → KE; max speed occurs later when upward cord tension equals weight (a = 0)! ② Stretched to bottom: PE + KE → Elastic PE (max at lowest point where v = 0).'
+          },
+          {
+            id: 'ch4_exp3',
+            tagZh: '效率分析',
+            tagEn: 'Efficiency',
+            titleZh: '電梯 / 電動機功率與機械效率',
+            titleEn: 'Motor Power & Mechanical Efficiency',
+            bodyZh: '輸出有用功率 P_out = (提升重量之功 mgh + 動能增量) ÷ t。由於摩阻及馬達發熱，輸入電功率 P_in 必大於 P_out，效率 η = (P_out / P_in) × 100% < 100%。',
+            bodyEn: 'Useful output power P_out = Δ(PE + KE)/t. Due to friction and electrical heating, input power P_in > P_out, giving efficiency η = (P_out / P_in) × 100% < 100%.'
+          }
+        ],
+        formulas: [
+          { nameZh: '力所作的功', nameEn: 'Work done', expr: '<i>W</i> = <i>Fs</i> cos <i>θ</i>', symbolsZh: 'θ: 力與位移夾角（平行時 cos0°=1）', symbolsEn: 'θ: angle between F and s', unit: 'J (= N m)' },
+          { nameZh: '動能', nameEn: 'Kinetic energy', expr: `KE = ${frac('1', '2')}<i>mv</i><sup>2</sup>`, symbolsZh: 'm: 質量，v: 速率', symbolsEn: 'm: mass, v: speed', unit: 'J' },
+          { nameZh: '重力勢能變化', nameEn: 'Gravitational PE change', expr: 'ΔPE = <i>mg</i>Δ<i>h</i>', symbolsZh: 'Δh: 垂直高度變化（g = 9.81 m s⁻²）', symbolsEn: 'Δh: vertical height change', unit: 'J' },
+          { nameZh: '含阻力能量方程', nameEn: 'Energy conservation with friction', expr: 'ME<sub>i</sub> + <i>W</i><sub>ext</sub> = ME<sub>f</sub> + <i>fs</i>', symbolsZh: 'f s: 克服阻力作功（轉化為內能）', symbolsEn: 'f s: work done against friction', unit: 'J' },
+          { nameZh: '平均功率', nameEn: 'Average power', expr: `<i>P</i> = ${frac('<i>W</i>', '<i>t</i>')} = ${frac('Δ<i>E</i>', '<i>t</i>')}`, symbolsZh: '作功或能量轉移速率', symbolsEn: 'Rate of work or energy transfer', unit: 'W (= J s⁻¹)' },
+          { nameZh: '瞬時驅動功率', nameEn: 'Instantaneous power', expr: '<i>P</i> = <i>Fv</i>', symbolsZh: 'F: 沿運動方向的驅動力，v: 瞬時速率', symbolsEn: 'F: driving force along v, v: speed', unit: 'W' }
+        ]
+      },
+
+      ch5: {
+        id: 'ch5',
+        tabZh: 'Ch 5 動量',
+        tabEn: 'Ch 5 Momentum',
+        titleZh: '課題 5：動量 (Momentum)',
+        titleEn: 'Ch 5: Momentum & Collisions',
+        subtitleZh: '動量是有正負號的矢量！掌握衝量 F = Δp/Δt 與緩衝保護原理、連續流體推力、動量守恆及三大碰撞類型。',
+        subtitleEn: 'Momentum is a signed vector! Master impulse F = Δp/Δt, impact cushioning, continuous fluid force, momentum conservation, and collisions.',
+        keyConcepts: [
+          { zh: '動量定義 p = mv（矢量正負號，單位 kg m s⁻¹ = N s）', en: 'Momentum p = mv (signed vector, N s)' },
+          { zh: '動量改變 Δp = mv − mu（反彈速度相加）', en: 'Change in momentum Δp = mv − mu' },
+          { zh: '牛頓第二定律動量式 F = Δp / Δt', en: 'Newton’s 2nd Law: F = Δp / Δt' },
+          { zh: 'p–t 圖斜率 = 淨力；F–t 圖面積 = 衝量', en: 'p–t slope = F_net; F–t area = Impulse' },
+          { zh: '緩衝原理（延長撞擊時間 t 減小衝力 F）', en: 'Cushioning (increase t to reduce F)' },
+          { zh: '連續流體作用力 F = (m/t)(v − u) 與火箭推力', en: 'Fluid stream force & rocket thrust' },
+          { zh: '動量守恆定律 m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂', en: 'Conservation of linear momentum' },
+          { zh: '爆開反衝與三大碰撞（彈性 / 非彈性 / 完全非彈性）', en: 'Explosion & Elastic vs Inelastic collisions' }
+        ],
+        intuitionZh: '動量是矢量（p = mv，反彈必變號！）；所有碰撞與爆開在無外淨力下「總動量永遠守恆」，而緩衝保護的物理本質全都是「延長撞擊時間 t 以減小衝力 F = Δp / t」！',
+        intuitionEn: 'Momentum p = mv is a signed vector (reverse = flip sign!). Total momentum is always conserved when F_net = 0, and every safety cushion works by extending impact time Δt to cut peak force F = Δp/Δt!',
+        causalSteps: [
+          {
+            labelZh: '1. 動量改變與反彈變號',
+            labelEn: '1. Rebound Sign Flip',
+            bodyZh: '設向右為正：球以 +u 撞牆並以 −v 反彈，動量改變 Δp = m(−v) − m(+u) = −m(v + u)，量值為速率相加而非相減！反彈得越快，對牆壁的衝量越大。',
+            bodyEn: 'Taking right as positive: hitting at +u and rebounding at −v gives Δp = m(−v) − m(+u) = −m(v+u). Rebounding adds speeds, creating greater impulse than stopping dead.'
+          },
+          {
+            labelZh: '2. 衝量定理與緩衝護具',
+            labelEn: '2. Impulse & Safety Cushioning',
+            bodyZh: '由 F_avg = Δp / Δt，同一跌落過程中總動量改變 Δp 固定（由 m 與著地前速率決定）。安全氣袋、泡泡足球、氣墊鞋或跳下時屈膝，皆是「延長撞擊時間 Δt」從而大幅降低平均衝力 F！',
+            bodyEn: 'Since Δp is fixed for a given fall speed, F_avg = Δp / Δt. Airbags, bubble suits, foam mats, and bending knees all lengthen impact time Δt to slash the impact force F.'
+          },
+          {
+            labelZh: '3. 系統總動量守恆',
+            labelEn: '3. System Momentum Conservation',
+            bodyZh: '碰撞或爆開瞬間，兩物體間的內力屬作用力與反作用力（等大反向且歷時相等），故雙物系統總衝量為零：m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂。爆開後較輕碎片速度與動能均較大！',
+            bodyEn: 'Internal collision forces are equal and opposite over identical Δt, so total momentum is conserved if no net external force acts. After an explosion, the lighter piece gains greater speed and KE!'
+          },
+          {
+            labelZh: '4. 動量守恆 vs 動能變化',
+            labelEn: '4. Momentum vs Kinetic Energy',
+            bodyZh: '無外淨力下「總動量永遠守恆」；但「總動能」只在彈性碰撞（如剛球或磁力相斥無形變）才守恆。一般碰撞及完全非彈性黏合皆會將部分動能轉為內能與聲能。',
+            bodyEn: 'Total momentum is conserved in ALL isolated collisions, whereas total KE is conserved ONLY in elastic collisions. Inelastic collisions convert some KE into heat and sound.'
+          }
+        ],
+        labs: [
+          { titleZh: '互動實驗 A：緩衝時間與衝力 F–t 圖（短時尖峰 vs 軟墊平峰）', titleEn: 'Lab A: Cushioning Time & Force–Time Graph' },
+          { titleZh: '互動實驗 B：一維碰撞模擬器（彈性 vs 完全非彈性黏合）', titleEn: 'Lab B: 1D Collision Simulator (Elastic vs Sticking)' }
+        ],
+        traps: [
+          {
+            titleZh: '計算反彈動量改變時忘記負號（直接相減 mv − mu）',
+            titleEn: 'Forgetting negative sign on rebound Δp',
+            detailZh: '速度是矢量！球以 4 m s⁻¹ 撞牆再以 3 m s⁻¹ 反彈，Δv 不是 3 − 4，而是 (−3) − (+4) = −7 m s⁻¹（速率相加）。',
+            detailEn: 'Velocity is a vector! Rebounding from +4 m s⁻¹ to −3 m s⁻¹ gives Δv = −3 − 4 = −7 m s⁻¹, NOT −1 m s⁻¹.',
+            ref: 'PP/IA/13 必考陷阱'
+          },
+          {
+            titleZh: '泡泡足球／氣袋說成「減少了動量改變」或「提供浮力」',
+            titleEn: 'Saying airbags reduce Δp or add buoyancy',
+            detailZh: '同一碰撞速率下動量改變 Δp 由質量和初末速決定，軟墊／安全氣袋並不能減少 Δp，也不能減少阻力；其真正原理是「延長碰撞時間 t」以減小衝力！',
+            detailEn: 'Cushions/airbags do NOT reduce Δp (nor lift the player); they lengthen collision time Δt so F = Δp/Δt decreases!',
+            ref: 'DSE 泡泡足球真題'
+          },
+          {
+            titleZh: '球撞擊牆壁或地面時誤以為「單一球體」動量守恆',
+            titleEn: 'Thinking single ball momentum is conserved at a wall',
+            detailZh: '地面或牆壁對球施加了外衝力（法向力），因此單一球體的動量並不守恆；必須把「球 + 地球」合為一個系統才總動量守恆！',
+            detailEn: 'The wall/ground exerts an external impulse on the ball, so the ball alone does NOT conserve momentum—only the (ball + Earth) system does.',
+            ref: 'Ch 5 重點提醒'
+          },
+          {
+            titleZh: '爆開後誤以為輕重兩碎片獲得相同動能',
+            titleEn: 'Assuming equal KE for explosion fragments',
+            detailZh: '靜止物體爆開成 m₁ 與 m₂，兩者動量大小相等 (p₁ = p₂)。由 KE = p²/(2m)，質量越小的碎片「速率越大，且獲得的動能越多」！',
+            detailEn: 'Equal and opposite momenta (p₁ = p₂) mean KE = p²/(2m): the lighter fragment gets HIGHER speed AND MORE kinetic energy!',
+            ref: 'DSE 爆開經典陷阱'
+          }
+        ],
+        tables: [
+          {
+            labelZh: '① 動量 (p) vs 衝量 (J = Δp) vs 衝力 (F)',
+            labelEn: '① Momentum vs Impulse vs Impact Force',
+            headersZh: ['物理量', '公式與線圖意義', 'SI 單位與性質'],
+            headersEn: ['Quantity', 'Formula & Graph Meaning', 'SI Unit & Nature'],
+            rows: [
+              { c1Zh: '線性動量 p', c1En: 'Linear Momentum p', c2Zh: 'p = m v（描寫物體當刻運動狀態）', c2En: 'p = mv (instantaneous state)', c3Zh: 'kg m s⁻¹（或 N s），矢量', c3En: 'kg m s⁻¹ (or N s), vector' },
+              { c1Zh: '衝量 J / 動量改變 Δp', c1En: 'Impulse / Δp', c2Zh: 'Δp = mv − mu = F_avg Δt（F–t 圖線下面積）', c2En: 'Δp = F_avg Δt (area under F–t)', c3Zh: 'N s（或 kg m s⁻¹），矢量', c3En: 'N s (or kg m s⁻¹), vector' },
+              { c1Zh: '平均衝力 F_avg', c1En: 'Average Force F', c2Zh: 'F_avg = Δp / Δt（p–t 圖線的斜率）', c2En: 'F_avg = Δp / Δt (slope of p–t)', c3Zh: 'N（牛頓），方向與 Δp 相同', c3En: 'N (Newton), along Δp' }
+            ]
+          },
+          {
+            labelZh: '② 三大碰撞類型與爆開比較',
+            labelEn: '② 3 Collision Types & Explosion Comparison',
+            headersZh: ['碰撞 / 過程類型', '總動量守恆？', '總動能守恆？與特徵'],
+            headersEn: ['Interaction Type', 'Total Momentum?', 'Total KE & Features'],
+            rows: [
+              { c1Zh: '彈性碰撞 (Elastic)', c1En: 'Elastic Collision', c2Zh: '守恆（無外淨力時）', c2En: 'Conserved', c3Zh: '守恆！（無熱能及永久形變損失）', c3En: 'Conserved! (No heat/deformation loss)' },
+              { c1Zh: '非彈性碰撞 (Inelastic)', c1En: 'Inelastic Collision', c2Zh: '守恆（無外淨力時）', c2En: 'Conserved', c3Zh: '減少（部分動能轉為內能及聲能）', c3En: 'Decreases (turns into heat & sound)' },
+              { c1Zh: '完全非彈性黏合', c1En: 'Completely Inelastic', c2Zh: '守恆（m₁u₁+m₂u₂ = (m₁+m₂)v）', c2En: 'Conserved', c3Zh: '動能損失最多，撞後兩物以共同速度 v 移動', c3En: 'Max KE loss; objects stick together at common v' },
+              { c1Zh: '爆開 / 反衝 (Explosion)', c1En: 'Explosion / Recoil', c2Zh: '守恆（靜止爆開初總動量 = 0）', c2En: 'Conserved', c3Zh: '總動能增加！（內能/化學能轉為動能）', c3En: 'Increases! (Chemical/internal → KE)' }
+            ]
+          }
+        ],
+        experiments: [
+          {
+            id: 'ch5_exp1',
+            tagZh: '必考實驗',
+            tagEn: 'Core Experiment',
+            titleZh: '氣墊導軌 (Air Track) 驗證動量守恆',
+            titleEn: 'Air Track Conservation of Momentum Lab',
+            bodyZh: '利用氣墊消除導軌摩擦（確保水平方向無外淨力），以兩組光電門 (Light Gates) 配合遮光片量度滑車 A 與 B 碰撞前後的瞬時速度（含黏合膠泥或彈性彈簧片對比）。',
+            bodyEn: 'An air track removes track friction so horizontal F_net ≈ 0. Light gates with interrupter cards measure glider speeds before and after elastic (spring) or sticking (plasticine) collisions.'
+          },
+          {
+            id: 'ch5_exp2',
+            tagZh: '生活安全原理',
+            tagEn: 'Safety Engineering',
+            titleZh: '安全氣袋、頭盔泡棉與潰縮區 (Crumple Zone)',
+            titleEn: 'Airbags, Helmets & Car Crumple Zones',
+            bodyZh: '汽車車頭潰縮區及安全氣袋在撞擊時會壓縮變形，將原本數十毫秒的煞停撞擊延長至數百毫秒。因 Δp 不變，平均衝力 F = Δp / Δt 大幅下降，避免乘客承受致命加速度。',
+            bodyEn: 'Front crumple zones and airbags deform during impact, stretching stopping duration Δt several-fold. With Δp unchanged, peak impact force F = Δp/Δt drops dramatically.'
+          },
+          {
+            id: 'ch5_exp3',
+            tagZh: '連續流體模型',
+            tagEn: 'Fluid Stream',
+            titleZh: '高壓水柱衝擊牆壁與火箭推進原理',
+            titleEn: 'Water Jet Impact & Rocket Propulsion',
+            bodyZh: '設水柱每秒以質量流率 (m/t) 撞向牆壁並停下 (v = 0)，牆對水施加的力 F = (m/t)(0 − u)。由牛頓第三定律，水對牆衝力大小相等。火箭向下高速噴出燃氣獲得等大向上的推力。',
+            bodyEn: 'Water hitting a wall at mass flow rate (m/t) and stopping experiences F = (m/t)(0 − u); by 3rd Law the wall feels equal force. Rockets expel exhaust gas backward to gain forward thrust.'
+          }
+        ],
+        formulas: [
+          { nameZh: '線性動量', nameEn: 'Linear momentum', expr: '<i>p</i> = <i>mv</i>', symbolsZh: '矢量（注意正負號方向）', symbolsEn: 'Vector (signed direction)', unit: 'kg m s⁻¹ (= N s)' },
+          { nameZh: '動量改變 / 衝量', nameEn: 'Impulse / Δp', expr: 'Δ<i>p</i> = <i>mv</i> − <i>mu</i> = <i>F</i><sub>avg</sub>Δ<i>t</i>', symbolsZh: '反彈時 v 與 u 異號（量值相加）', symbolsEn: 'Opposite signs on rebound', unit: 'N s' },
+          { nameZh: '牛頓第二定律 (動量式)', nameEn: 'Newton’s 2nd Law (Momentum)', expr: `<i>F</i><sub>net</sub> = ${frac('Δ<i>p</i>', 'Δ<i>t</i>')}`, symbolsZh: '淨力 = 動量改變速率（p–t 圖斜率）', symbolsEn: 'Rate of change of momentum', unit: 'N' },
+          { nameZh: '動量守恆定律', nameEn: 'Momentum conservation', expr: '<i>m</i><sub>1</sub><i>u</i><sub>1</sub> + <i>m</i><sub>2</sub><i>u</i><sub>2</sub> = <i>m</i><sub>1</sub><i>v</i><sub>1</sub> + <i>m</i><sub>2</sub><i>v</i><sub>2</sub>', symbolsZh: '無外淨力作用於系統時成立', symbolsEn: 'When net external force = 0', unit: 'kg m s⁻¹' },
+          { nameZh: '完全非彈性黏合', nameEn: 'Sticking collision', expr: '<i>m</i><sub>1</sub><i>u</i><sub>1</sub> + <i>m</i><sub>2</sub><i>u</i><sub>2</sub> = (<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)<i>v</i>', symbolsZh: '撞後合為一體共速 v 運動', symbolsEn: 'Common final velocity v', unit: 'kg m s⁻¹' },
+          { nameZh: '連續流體作用力', nameEn: 'Fluid jet force', expr: `<i>F</i> = (${frac('<i>m</i>', '<i>t</i>')})(<i>v</i> − <i>u</i>)`, symbolsZh: 'm/t: 每秒流過之質量流率 (kg s⁻¹)', symbolsEn: 'm/t: mass flow rate (kg s⁻¹)', unit: 'N' }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 10-Question DSE Concept Quick Quiz (Grounded in Source Past Papers)
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        id: 'q1',
+        ch: 'ch1',
+        qZh: '[DSE 2016/IA/4] 汽車儀表板上的車速計 (speedometer) 所顯示的是汽車的什麼物理量？',
+        qEn: '[DSE 2016/IA/4] What quantity does a car’s speedometer indicate?',
+        optsZh: ['A. 瞬時速率 (Instantaneous speed)', 'B. 瞬時速度 (Instantaneous velocity)', 'C. 全程平均速率', 'D. 全程平均速度'],
+        optsEn: ['A. Instantaneous speed', 'B. Instantaneous velocity', 'C. Average speed of whole journey', 'D. Average velocity of whole journey'],
+        ans: 0,
+        expZh: '車速計只能量度該刻的快慢數值，並不顯示行駛方向，因此表示「瞬時速率」。',
+        expEn: 'A speedometer shows magnitude only without direction at that instant, hence instantaneous speed.'
+      },
+      {
+        id: 'q2',
+        ch: 'ch1',
+        qZh: '[DSE 2018/IA/9] 一粒子以 0.5 m s⁻¹ 沿直線運動，在 0.2 s 內改變方向並以相同速率沿相反方向運動。這段時間內平均加速度的量值是多少？',
+        qEn: '[DSE 2018/IA/9] A particle at 0.5 m s⁻¹ reverses direction in 0.2 s and moves at the same speed oppositely. Find |a_avg|.',
+        optsZh: ['A. 0 m s⁻²', 'B. 2.5 m s⁻²', 'C. 5.0 m s⁻²', 'D. 取決於粒子質量'],
+        optsEn: ['A. 0 m s⁻²', 'B. 2.5 m s⁻²', 'C. 5.0 m s⁻²', 'D. Depends on mass'],
+        ans: 2,
+        expZh: '設原方向為正，u = +0.5 m s⁻¹，v = −0.5 m s⁻¹。a = (−0.5 − 0.5) / 0.2 = −5.0 m s⁻²，量值為 5.0 m s⁻²。',
+        expEn: 'Taking initial direction positive: a = (−0.5 − 0.5)/0.2 = −5.0 m s⁻², magnitude = 5.0 m s⁻².'
+      },
+      {
+        id: 'q3',
+        ch: 'ch1',
+        qZh: '[DSE 2014/IA/9] 從屋頂以 2.0 m s⁻¹ 豎直向下擲出粒子，著地速率為 11 m s⁻¹（g = 9.81 m s⁻²）。屋頂高度約為多少？',
+        qEn: '[DSE 2014/IA/9] Projected downward at 2.0 m s⁻¹, a particle hits the ground at 11 m s⁻¹ (g = 9.81 m s⁻²). Estimate the height.',
+        optsZh: ['A. 3.3 m', 'B. 6.0 m', 'C. 6.5 m', 'D. 12 m'],
+        optsEn: ['A. 3.3 m', 'B. 6.0 m', 'C. 6.5 m', 'D. 12 m'],
+        ans: 1,
+        expZh: '用 v² = u² + 2as：11² = 2.0² + 2(9.81)s ⇒ s = (121 − 4)/19.62 ≈ 5.96 m ≈ 6.0 m。',
+        expEn: 'Using v² = u² + 2as: 11² = 2.0² + 2(9.81)s ⇒ s = 117/19.62 ≈ 5.96 m ≈ 6.0 m.'
+      },
+      {
+        id: 'q4',
+        ch: 'ch2',
+        qZh: '[DSE 2012/IA/5] 兩定值力 F₁ 及 F₂ 作用於同一點，當它們之間的夾角 θ 由 0° 增至 180° 時，合力的量值會如何變化？',
+        qEn: '[DSE 2012/IA/5] Two constant forces F₁ and F₂ act at a point. As angle θ increases from 0° to 180°, the resultant magnitude:',
+        optsZh: ['A. 一直減小', 'B. 一直增大', 'C. 先減後增', 'D. 先增後減'],
+        optsEn: ['A. Decreases throughout', 'B. Increases throughout', 'C. Decreases then increases', 'D. Increases then decreases'],
+        ans: 0,
+        expZh: '夾角 0° 時合力最大 (F₁ + F₂)，隨角度增大至 180° 時單調減小至最小值 |F₁ − F₂|。',
+        expEn: 'Resultant force is max (F₁ + F₂) at 0° and decreases monotonically to min |F₁ − F₂| at 180°.'
+      },
+      {
+        id: 'q5',
+        ch: 'ch2',
+        qZh: '一名質量 m 的學生站在升降機內電子磅上。當升降機「向上移動但正在減速煞車」時，電子磅讀數 R 為何？',
+        qEn: 'A student of mass m stands on a scale in a lift moving UPWARD while DECELERATING. What is the scale reading R?',
+        optsZh: ['A. R > mg', 'B. R = mg', 'C. R < mg', 'D. R = 0'],
+        optsEn: ['A. R > mg', 'B. R = mg', 'C. R < mg', 'D. R = 0'],
+        ans: 2,
+        expZh: '向上運動但減速，代表加速度 a 方向向下！故 mg − R = ma ⇒ R = m(g − a) < mg。',
+        expEn: 'Moving up while slowing down means acceleration a points DOWNWARD, so R = m(g − a) < mg.'
+      },
+      {
+        id: 'q6',
+        ch: 'ch3',
+        qZh: '下列哪項關於「力偶 (Couple)」的敘述是正確的？',
+        qEn: 'Which statement about a couple is correct?',
+        optsZh: ['A. 力偶的單位是焦耳 J', 'B. 力偶的合力不等於零', 'C. 可用單一力來平衡一個力偶', 'D. 力偶對平面上任何一點的力矩均相同'],
+        optsEn: ['A. Its unit is Joule (J)', 'B. Net force of a couple is non-zero', 'C. A single force can balance a couple', 'D. Moment of a couple is the same about any point'],
+        ans: 3,
+        expZh: '力偶由兩個平行、等大、反向的力組成，ΣF = 0，對任何支點的力矩恆為 F × d，單位是 N m，且無法用單一力平衡。',
+        expEn: 'A couple has ΣF = 0 and constant torque F × d about any point; unit is N m and it cannot be balanced by a single force.'
+      },
+      {
+        id: 'q7',
+        ch: 'ch3',
+        qZh: '一塊均勻木板橫跨於支點 X 與 Y 之上。當一名學生從中央向右走過支點 Y 時，木板剛開始繞 Y 傾倒的臨界條件是什麼？',
+        qEn: 'A uniform plank rests on supports X and Y. When a student walks right past Y, what is the critical condition when tipping just begins?',
+        optsZh: ['A. 支點 Y 的支持力 R_Y = 0', 'B. 支點 X 的支持力 R_X = 0', 'C. 學生重量等於木板重量', 'D. R_X = R_Y'],
+        optsEn: ['A. Reaction at Y, R_Y = 0', 'B. Reaction at X, R_X = 0', 'C. Student weight equals plank weight', 'D. R_X = R_Y'],
+        ans: 1,
+        expZh: '當木板剛要繞 Y 向上翹起離地時，木板剛好離開支點 X，故 R_X 跌至 0 N。',
+        expEn: 'As the plank starts lifting off support X to pivot about Y, the normal reaction R_X drops to 0 N.'
+      },
+      {
+        id: 'q8',
+        ch: 'ch4',
+        qZh: '兩物塊從同一垂直高度 h 分別沿光滑陡斜坡與光滑緩斜坡由靜止滑下（無摩擦）。到達坡底時何者正確？',
+        qEn: 'Two blocks slide from rest down a steep and a gentle smooth slope from the same height h. At the bottom:',
+        optsZh: ['A. 陡坡物塊底部速率較大，時間較短', 'B. 兩者底部速率相等，且陡坡用時較短', 'C. 兩者底部速率相等，且用時相同', 'D. 緩坡物塊底部動能較大'],
+        optsEn: ['A. Steep one has higher speed & shorter time', 'B. Both have equal speed, steep takes shorter time', 'C. Both have equal speed & equal time', 'D. Gentle one has greater KE'],
+        ans: 1,
+        expZh: '由機械能守恆 mgh = ½mv²，兩者底部速率皆為 √(2gh)；但陡坡沿斜加速 g sinθ 較大且路程較短，故時間 t_陡 < t_緩。',
+        expEn: 'By mgh = ½mv², both reach v = √(2gh); steeper slope has larger acceleration g sinθ and shorter path, so shorter time.'
+      },
+      {
+        id: 'q9',
+        ch: 'ch5',
+        qZh: '[DSE 泡泡足球] 球員穿上充氣泡泡後撞擊受傷機會大減，主要物理原因是什麼？',
+        qEn: '[DSE Bubble Soccer] Wearing an inflatable bubble reduces collision injury mainly because it:',
+        optsZh: ['A. 增加球員質量從而增加動量', 'B. 減少球員在碰撞中的動量改變', 'C. 延長撞擊時的碰撞時間', 'D. 像氣球一樣提供向上托力'],
+        optsEn: ['A. Increases mass and momentum', 'B. Reduces change in momentum', 'C. Lengthens the impact time during collision', 'D. Provides an upward lifting force'],
+        ans: 2,
+        expZh: '由 F = Δp / Δt，泡泡壓縮變形延長碰撞時間 Δt，從而大幅減小平均衝力 F。',
+        expEn: 'By F = Δp / Δt, compressing the bubble lengthens impact time Δt and reduces the impact force F.'
+      },
+      {
+        id: 'q10',
+        ch: 'ch5',
+        qZh: '一個靜止炸彈在空中爆開成質量 1 kg 及 3 kg 兩碎片。以下哪項正確描述兩碎片剛爆開後的物理量？',
+        qEn: 'A stationary bomb explodes into 1 kg and 3 kg fragments. Which is correct immediately after explosion?',
+        optsZh: ['A. 兩者動量大小相等，1 kg 碎片動能較大', 'B. 兩者動量大小相等，動能亦相等', 'C. 3 kg 碎片動量較大，動能較大', 'D. 系統總動量增加'],
+        optsEn: ['A. Equal |p|, 1 kg fragment has greater KE', 'B. Equal |p| and equal KE', 'C. 3 kg fragment has greater p and KE', 'D. Total momentum increases'],
+        ans: 0,
+        expZh: '無外淨力下總動量保持為 0，故 p₁ = p₂（等大反向）。由 KE = p²/(2m)，質量較輕的 1 kg 碎片獲得 3 倍的動能！',
+        expEn: 'Total momentum stays 0 so |p₁| = |p₂|. Since KE = p²/(2m), the lighter 1 kg fragment gains 3 times the KE!'
+      }
+    ];
+
+    // =========================================================================
+    // Core Rendering Functions
+    // =========================================================================
+    function renderAll() {
+      document.body.setAttribute('data-chapter', appState.chapter);
+      updateStaticLabels();
+      updateTabStates();
+      updateProgressUI();
+
+      if (appState.trapOnly) {
+        renderTrapOnlyView();
+      } else {
+        renderChapterView(appState.chapter);
+      }
+      renderQuizQuestions();
+    }
+
+    function updateStaticLabels() {
+      const elTitle = document.getElementById('hero-title');
+      const elLede = document.getElementById('hero-lede');
+      const elSearchLbl = document.getElementById('lbl-search');
+      const elSearchInp = document.getElementById('search-input');
+      const elLangLbl = document.getElementById('lbl-lang');
+      const elTrapBtn = document.getElementById('btn-trap-filter');
+      const elDownBtn = document.getElementById('btn-download');
+      const elZpdTop = document.getElementById('btn-zpd-top');
+      const elZpdFoot = document.getElementById('btn-zpd-footer');
+      const elFooter = document.getElementById('footer-source-note');
+
+      if (elTitle) elTitle.innerHTML = tPlain('中四物理下學期核心概念互動溫習網', 'F.4 Force & Motion Concept Hub');
+      if (elLede) elLede.innerHTML = tHtml('涵蓋 Ch 1–5 核心物理模型、互動 SVG 實驗模擬、DSE 歷屆易錯陷阱、易混概念對比及標準公式單位表（g = 9.81 m s⁻²）', 'Ch 1–5 core models, interactive SVG labs, HKDSE traps, comparison tables & SI formulas (g = 9.81 m s⁻²)');
+      if (elSearchLbl) elSearchLbl.textContent = tPlain('即時關鍵字搜尋', 'Keyword Search');
+      if (elSearchInp) elSearchInp.placeholder = appState.lang === 'en' ? 'e.g. terminal velocity, couple, rebound…' : '如：終端速度、力偶、反彈…';
+      if (elLangLbl) elLangLbl.textContent = tPlain('語言模式', 'Language');
+      if (elTrapBtn) {
+        elTrapBtn.textContent = appState.trapOnly
+          ? tPlain('✓ 正在只看 DSE 陷阱（按此返回全課）', '✓ Traps Only (Click to Exit)')
+          : tPlain('⚠ 只看 DSE 易錯陷阱', '⚠ DSE Traps Only');
+        elTrapBtn.classList.toggle('trap-active', appState.trapOnly);
+        elTrapBtn.setAttribute('aria-pressed', appState.trapOnly ? 'true' : 'false');
+      }
+      if (elDownBtn) elDownBtn.textContent = tPlain('⬇ 下載單檔 HTML', '⬇ Download HTML');
+      if (elZpdTop) { elZpdTop.textContent = tPlain('⚡ ZPD 實戰操練 ↗', '⚡ ZPD Practice ↗'); elZpdTop.href = ZPD_APP_URL; }
+      if (elZpdFoot) { elZpdFoot.textContent = tPlain('⚡ ZPD 實戰操練 ↗', '⚡ ZPD Practice ↗'); elZpdFoot.href = ZPD_APP_URL; }
+      if (elFooter) elFooter.innerHTML = tPlain('資料整理自 HKDSE Physics Book 2 (Force & Motion Ch 1–5) 課堂筆記及 DSE 歷屆試題分析 · 標準重力加速度 g = 9.81 m s<sup>−2</sup> · 數值取三位有效數字', 'Curated from HKDSE Physics Book 2 (Ch 1–5) Notes & Past Papers · g = 9.81 m s<sup>−2</sup> · 3 sig. fig.');
+
+      // Segmented language buttons
+      ['zh', 'en', 'bi'].forEach((code) => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (btn) btn.classList.toggle('active', appState.lang === code);
+      });
+
+      // Tab Labels & Match counts
+      Object.keys(CHAPTERS).forEach((chId) => {
+        const ch = CHAPTERS[chId];
+        const lbl = document.getElementById(`tab-label-${chId}`);
+        const badge = document.getElementById(`badge-${chId}`);
+        if (lbl) lbl.textContent = appState.lang === 'en' ? ch.tabEn : ch.tabZh;
+        if (badge) {
+          const q = appState.searchQuery.trim().toLowerCase();
+          if (q) {
+            const count = countChapterMatches(ch, q);
+            badge.textContent = `${count}`;
+          } else {
+            const doneCount = ch.experiments.filter((ex) => appState.reviewedItems.includes(ex.id)).length;
+            badge.textContent = `${doneCount}/${ch.experiments.length}`;
+          }
+        }
+      });
+    }
+
+    function updateTabStates() {
+      Object.keys(CHAPTERS).forEach((chId) => {
+        const tab = document.getElementById(`tab-${chId}`);
+        if (tab) tab.setAttribute('aria-selected', appState.chapter === chId ? 'true' : 'false');
+      });
+    }
+
+    function updateProgressUI() {
+      const totalExp = 15;
+      const done = appState.reviewedItems.length;
+      const pct = Math.round((done / totalExp) * 100);
+      const lbl = document.getElementById('progress-label');
+      const fill = document.getElementById('progress-fill');
+      if (lbl) lbl.textContent = tPlain(`溫習進度：${done} / ${totalExp} 項實驗與應用 (${pct}%)`, `Study Progress: ${done} / ${totalExp} Labs & Apps (${pct}%)`);
+      if (fill) fill.style.width = `${pct}%`;
+
+      const score = computeQuizScore();
+      const quizBtn = document.getElementById('btn-quiz');
+      if (quizBtn) quizBtn.textContent = tPlain(`📝 歷屆重點快測 (${score}/10)`, `📝 DSE Quiz (${score}/10)`);
+      const scoreLbl = document.getElementById('quiz-score-label');
+      if (scoreLbl) scoreLbl.textContent = tPlain(`目前得分：${score} / 10`, `Current Score: ${score} / 10`);
+    }
+
+    function countChapterMatches(ch, q) {
+      let count = 0;
+      const haystacks = [
+        ch.titleZh, ch.titleEn, ch.intuitionZh, ch.intuitionEn,
+        ...ch.keyConcepts.map((k) => `${k.zh} ${k.en}`),
+        ...ch.causalSteps.map((s) => `${s.labelZh} ${s.bodyZh} ${s.labelEn} ${s.bodyEn}`),
+        ...ch.traps.map((tr) => `${tr.titleZh} ${tr.detailZh} ${tr.titleEn} ${tr.detailEn} ${tr.ref}`),
+        ...ch.experiments.map((ex) => `${ex.titleZh} ${ex.bodyZh} ${ex.titleEn} ${ex.bodyEn}`),
+        ...ch.formulas.map((f) => `${f.nameZh} ${f.nameEn} ${f.symbolsZh} ${f.unit}`)
+      ];
+      haystacks.forEach((txt) => {
+        if (txt.toLowerCase().includes(q)) count += 1;
+      });
+      return count;
+    }
+
+    function matchesQuery(text) {
+      const q = appState.searchQuery.trim().toLowerCase();
+      if (!q) return true;
+      return text.toLowerCase().includes(q);
+    }
+
+    function renderTrapOnlyView() {
+      const host = document.getElementById('main-stage');
+      if (!host) return;
+      const q = appState.searchQuery.trim();
+      let html = `
+        <div class="span-12 chapter-header-tile" style="background: var(--error-bg); color: var(--error); border: 2px solid var(--error-border);">
+          <div>
+            <h2>${tPlain('⚠ 全書 DSE 易錯陷阱總覽 (Ch 1–5)', '⚠ Consolidated HKDSE Common Traps (Ch 1–5)')}</h2>
+            <p>${tPlain('考試前快速掃描 20 個最致命的物理概念與符號陷阱，確保不因漏負號或錯用守恆條件失分。', 'Review the 20 deadliest DSE physics pitfalls across all 5 chapters before your exam.')}</p>
+          </div>
+          <button class="pill-btn primary" onclick="toggleTrapMode()">${tPlain('返回章節詳細內容', 'Back to Chapter View')}</button>
+        </div>
+        <div class="span-12 trap-only-grid">
+      `;
+
+      Object.keys(CHAPTERS).forEach((chId) => {
+        const ch = CHAPTERS[chId];
+        const filteredTraps = ch.traps.filter((tr) => matchesQuery(`${tr.titleZh} ${tr.detailZh} ${tr.titleEn} ${tr.detailEn} ${tr.ref}`));
+        if (q && filteredTraps.length === 0) return;
+        html += `
+          <article class="trap-tile">
+            <div class="tile-head">
+              <h3 class="tile-title">${appState.lang === 'en' ? ch.tabEn : ch.tabZh}</h3>
+              <button class="pill-btn" onclick="jumpToChapterFromTrap('${chId}')">${tPlain('進入此課 ›', 'Open Chapter ›')}</button>
+            </div>
+            <ul class="trap-list">
+              ${filteredTraps.map((tr) => `
+                <li class="trap-item">
+                  <strong>${t(tr.titleZh, tr.titleEn)}</strong>
+                  <span>${t(tr.detailZh, tr.detailEn)}</span>
+                  <div><span class="trap-ref">${tr.ref}</span></div>
+                </li>
+              `).join('')}
+            </ul>
+          </article>
+        `;
+      });
+
+      html += `</div>`;
+      host.innerHTML = html;
+    }
+
+    function renderChapterView(chId) {
+      const host = document.getElementById('main-stage');
+      if (!host) return;
+      const ch = CHAPTERS[chId];
+      const q = appState.searchQuery.trim();
+      const activeStep = appState.activeStepByChapter[chId] || 0;
+      const activeLab = appState.activeLabByChapter[chId] || 0;
+      const activeTable = appState.activeTableByChapter[chId] || 0;
+
+      const filteredTraps = ch.traps.filter((tr) => matchesQuery(`${tr.titleZh} ${tr.detailZh} ${tr.titleEn} ${tr.detailEn} ${tr.ref}`));
+      const filteredExps = ch.experiments.filter((ex) => matchesQuery(`${ex.titleZh} ${ex.bodyZh} ${ex.titleEn} ${ex.bodyEn} ${ex.tagZh}`));
+      const filteredFormulas = ch.formulas.filter((f) => matchesQuery(`${f.nameZh} ${f.nameEn} ${f.symbolsZh} ${f.symbolsEn} ${f.unit}`));
+      const doneInChapter = ch.experiments.filter((ex) => appState.reviewedItems.includes(ex.id)).length;
+
+      const tableData = ch.tables[activeTable] || ch.tables[0];
+
+      const searchBanner = q ? `
+        <div class="span-12 search-match-banner">
+          ${tPlain(`搜尋「${q}」：本課共有 ${countChapterMatches(ch, q.toLowerCase())} 項相關內容（上方分頁標籤數字顯示各課匹配數）`, `Search "${q}": ${countChapterMatches(ch, q.toLowerCase())} matches in this chapter`)}
+        </div>
+      ` : '';
+
+      host.innerHTML = `
+        ${searchBanner}
+
+        <!-- Chapter Hero Banner -->
+        <section class="span-12 chapter-header-tile">
+          <div>
+            <h2>${t(ch.titleZh, ch.titleEn)}</h2>
+            <p>${t(ch.subtitleZh, ch.subtitleEn)}</p>
+          </div>
+          <div class="chapter-kpis">
+            <div class="kpi-chip">
+              <div class="kpi-num">${ch.keyConcepts.length}</div>
+              <div class="kpi-lbl">${tPlain('核心概念', 'Concepts')}</div>
+            </div>
+            <div class="kpi-chip">
+              <div class="kpi-num">${ch.traps.length}</div>
+              <div class="kpi-lbl">${tPlain('DSE 陷阱', 'DSE Traps')}</div>
+            </div>
+            <div class="kpi-chip">
+              <div class="kpi-num">${doneInChapter}/${ch.experiments.length}</div>
+              <div class="kpi-lbl">${tPlain('實驗檢核', 'Labs Done')}</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Area 1A: Core Model & Micro Causal Chain -->
+        <section class="tile span-12">
+          <div class="tile-head">
+            <div>
+              <div class="section-eyebrow">${tPlain('區域一 · 核心模型與因果脈絡', 'Section 1 · Core Model & Causal Chain')}</div>
+              <h3 class="tile-title">${tPlain('一句話物理直覺 & 逐步微觀因果鏈', 'One-Line Intuition & Micro Causal Chain')}</h3>
+            </div>
+          </div>
+          <div class="intuition-box">${t(ch.intuitionZh, ch.intuitionEn)}</div>
+          <div class="concept-pills">
+            ${ch.keyConcepts.map((kc) => `<span class="concept-chip">${t(kc.zh, kc.en)}</span>`).join('')}
+          </div>
+          <div class="causal-steps" role="group" aria-label="Causal chain steps">
+            ${ch.causalSteps.map((st, idx) => `
+              <button class="causal-step-btn ${idx === activeStep ? 'active' : ''}" onclick="setCausalStep('${chId}', ${idx})">
+                ${appState.lang === 'en' ? st.labelEn : st.labelZh}
+              </button>
+            `).join('')}
+          </div>
+          <div class="causal-detail">
+            <strong>${t(ch.causalSteps[activeStep].labelZh, ch.causalSteps[activeStep].labelEn)}：</strong>
+            ${t(ch.causalSteps[activeStep].bodyZh, ch.causalSteps[activeStep].bodyEn)}
+          </div>
+        </section>
+
+        <!-- Area 1B: Interactive SVG Lab (Wide 8 cols) -->
+        <section class="tile span-8">
+          <div class="tile-head">
+            <div>
+              <div class="section-eyebrow">${tPlain('互動 SVG 圖解模擬', 'Interactive SVG Lab')}</div>
+              <h3 class="tile-title">${t(ch.labs[activeLab].titleZh, ch.labs[activeLab].titleEn)}</h3>
+            </div>
+            <div class="segmented" role="group" aria-label="Lab Switcher">
+              ${ch.labs.map((lb, idx) => `
+                <button class="seg-btn ${idx === activeLab ? 'active' : ''}" onclick="setActiveLab('${chId}', ${idx})">
+                  ${tPlain(`圖解 ${idx + 1}`, `Lab ${idx + 1}`)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="sim-goal-banner" id="f42-lab-goal"></div>
+          <div class="svg-stage-wrap" data-lab-host="true"></div>
+        </section>
+
+        <!-- Area 1C: DSE Common Traps (4 cols) -->
+        <section class="trap-tile span-4">
+          <div class="tile-head">
+            <div>
+              <div class="section-eyebrow" style="color:var(--error);">${tPlain('高危失分區', 'High-Risk Pitfalls')}</div>
+              <h3 class="tile-title">${tPlain('⚠ DSE 易錯陷阱 (Common Traps)', '⚠ DSE Common Traps')}</h3>
+            </div>
+          </div>
+          <ul class="trap-list">
+            ${filteredTraps.length ? filteredTraps.map((tr) => `
+              <li class="trap-item">
+                <strong>${t(tr.titleZh, tr.titleEn)}</strong>
+                <span>${t(tr.detailZh, tr.detailEn)}</span>
+                <div><span class="trap-ref">${tr.ref}</span></div>
+              </li>
+            `).join('') : `<li class="trap-item">${tPlain('此課陷阱無符合搜尋條件之結果。', 'No matching traps in this chapter.')}</li>`}
+          </ul>
+        </section>
+
+        <!-- Area 2: Interactive Confused-Concepts Comparison Table -->
+        <section class="tile span-12">
+          <div class="tile-head">
+            <div>
+              <div class="section-eyebrow">${tPlain('區域二 · 易混概念互動對比表', 'Section 2 · Confused Concepts Comparison')}</div>
+              <h3 class="tile-title">${t(tableData.labelZh, tableData.labelEn)}</h3>
+            </div>
+            <div class="segmented" role="group" aria-label="Comparison Table Switcher">
+              ${ch.tables.map((tb, idx) => `
+                <button class="seg-btn ${idx === activeTable ? 'active' : ''}" onclick="setActiveTable('${chId}', ${idx})">
+                  ${appState.lang === 'en' ? tb.labelEn : tb.labelZh}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>${appState.lang === 'en' ? tableData.headersEn[0] : tableData.headersZh[0]}</th>
+                  <th>${appState.lang === 'en' ? tableData.headersEn[1] : tableData.headersZh[1]}</th>
+                  <th>${appState.lang === 'en' ? tableData.headersEn[2] : tableData.headersZh[2]}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tableData.rows.map((r) => `
+                  <tr>
+                    <td><strong>${t(r.c1Zh, r.c1En)}</strong></td>
+                    <td>${t(r.c2Zh, r.c2En)}</td>
+                    <td>${t(r.c3Zh, r.c3En)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Area 3: Experiments, Apparatus & Real-World Applications -->
+        <section class="tile span-12">
+          <div class="tile-head">
+            <div>
+              <div class="section-eyebrow">${tPlain('區域三 · 必考實驗、裝置與生活應用拆解', 'Section 3 · Core Experiments & Applications')}</div>
+              <h3 class="tile-title">${tPlain('實驗步驟、誤差分析與安全原理（可打勾累積溫習進度）', 'Procedures, Error Analysis & Safety Physics')}</h3>
+            </div>
+          </div>
+          <div class="exp-grid">
+            ${filteredExps.length ? filteredExps.map((ex) => {
+              const checked = appState.reviewedItems.includes(ex.id);
+              return `
+                <article class="exp-card">
+                  <div>
+                    <span class="exp-tag">${t(ex.tagZh, ex.tagEn)}</span>
+                    <h4 style="margin-top:var(--space-sm);">${t(ex.titleZh, ex.titleEn)}</h4>
+                    <p style="margin:var(--space-xs) 0 0; color:var(--on-surface-variant);">${t(ex.bodyZh, ex.bodyEn)}</p>
+                  </div>
+                  <button class="check-btn ${checked ? 'checked' : ''}" onclick="toggleReviewed('${ex.id}')">
+                    ${checked ? tPlain('✓ 已溫習掌握', '✓ Reviewed') : tPlain('○ 標記為已溫習', '○ Mark as Reviewed')}
+                  </button>
+                </article>
+              `;
+            }).join('') : `<div class="exp-card">${tPlain('此課實驗與應用無符合搜尋條件之結果。', 'No matching experiments in this chapter.')}</div>`}
+          </div>
+        </section>
+
+        <!-- Area 4: HKDSE Formulas, Symbols & SI Units Table -->
+        <section class="tile span-12">
+          <div class="tile-head">
+            <div>
+              <div class="section-eyebrow">${tPlain('區域四 · 公式、符號定義與 SI 單位總表', 'Section 4 · Formulas, Symbols & SI Units')}</div>
+              <h3 class="tile-title">${tHtml('HKDSE 官方符號與常數對照（g = 9.81 m s⁻²，答案取三位有效數字）', 'HKDSE Standard Symbols & Constants (g = 9.81 m s⁻², 3 sig. fig.)')}</h3>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>${tPlain('物理公式名稱', 'Formula')}</th>
+                  <th>${tPlain('數學表達式', 'Expression')}</th>
+                  <th>${tPlain('符號定義與適用條件', 'Symbols & Conditions')}</th>
+                  <th>${tPlain('SI 標準單位', 'SI Unit')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredFormulas.length ? filteredFormulas.map((f) => `
+                  <tr>
+                    <td><strong>${t(f.nameZh, f.nameEn)}</strong></td>
+                    <td><span class="math-expr">${f.expr}</span></td>
+                    <td>${t(f.symbolsZh, f.symbolsEn)}</td>
+                    <td><strong>${formatMathHTML(f.unit)}</strong></td>
+                  </tr>
+                `).join('') : `<tr><td colspan="4">${tPlain('無符合搜尋條件的公式。', 'No matching formulas.')}</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+
+      renderActiveSvgLab(chId, activeLab);
+    }
+
+    // =========================================================================
+    // Interactive SVG Labs (10 Distinct Interactive Simulations across Ch 1-5)
+    // =========================================================================
+    
+    const F42_LAB_GOALS = {
+      'ch1_0': '🎯 觀察任務：調節初速與加速度，觀察 v–t 圖斜率 (= 加速度 a) 及曲線與時間軸圍成的有號面積 (= 位移 Δs，跨過時間軸代表掉頭反轉)！',
+      'ch1_1': '🎯 觀察任務：將車速 u 加倍，驗證「思考反應距離只變 2 倍 (∝ u)，但煞車制動距離會暴增為 4 倍 (∝ u²)」！',
+      'ch2_0': '🎯 觀察任務：切換斜面、升降機與滑輪三大必考情境，特別留意升降機視重 R 只看「加速度方向（向上加速或向下減速皆 R > mg）」！',
+      'ch2_1': '🎯 觀察任務：拉高斜面傾角 θ，觀察下滑分力 mg sin θ 增大而垂直壓面分力 R = mg cos θ 減小！',
+      'ch3_0': '🎯 觀察任務：改變斜拉角度 θ，確認力矩 τ = F × (d sin θ) 只取決於支點到力作用線的「垂直距離 d_⊥」！',
+      'ch3_1': '🎯 觀察任務：讓人向右走越過支點 Y，觀察左支點支持力 R_X 如何遞減至 0（剛要離地傾倒的臨界條件：R_X = 0）！',
+      'ch4_0': '🎯 觀察任務：切換「光滑」與「有摩擦」，觀察粗糙軌道上機械能 (KE+PE) 如何轉為內能（發熱），但四柱總能量永遠守恆！',
+      'ch4_1': '🎯 觀察任務：按「▶ 同時放手滑下比較」，親眼驗證同高度兩光滑斜面的球「到底速率完全相同 v=√(2gh)，但陡坡加速度大故先到底」！',
+      'ch5_0': '🎯 觀察任務：拉長軟墊撞擊時間 Δt，觀察 F–t 鐘形曲線下方面積（衝量 Δp）保持不變，而峰值衝力 F_peak 大幅下降！',
+      'ch5_1': '🎯 觀察任務：設 u₂ 為負數（迎面相撞）並按「▶ 播放碰撞」，比較彈性與黏合碰撞：兩者總動量皆守恆，唯黏合會損失最多動能！'
+    };
+
+    let __f42Tier = 'Support', __f42Mask = false;
+    function toggleF42Ai() { const d = document.getElementById('f42-ai-drawer'); if (d) { d.classList.toggle('open'); renderF42Cornell(); } }
+    function openF42Ai() { const d = document.getElementById('f42-ai-drawer'); if (d) { d.classList.add('open'); renderF42Cornell(); d.scrollIntoView({behavior:'smooth'}); } }
+    function switchF42AiTab(tab) {
+      document.getElementById('f42-pane-tutor').style.display = tab === 'tutor' ? 'grid' : 'none';
+      document.getElementById('f42-pane-cornell').style.display = tab === 'cornell' ? 'grid' : 'none';
+      document.getElementById('f42-tab-tutor').classList.toggle('active', tab === 'tutor');
+      document.getElementById('f42-tab-cornell').classList.toggle('active', tab === 'cornell');
+      renderF42Cornell();
+    }
+    function setF42Tier(tKey) {
+      __f42Tier = tKey;
+      ['Support','Standard','Elite'].forEach(k => document.getElementById('f42-tier-'+k).classList.toggle('active', k===tKey));
+    }
+    function toggleF42Mask() {
+      __f42Mask = !__f42Mask;
+      const p = document.getElementById('f42-cn-notes');
+      const b = document.getElementById('f42-mask-btn');
+      if (p) p.classList.toggle('masked', __f42Mask);
+      if (b) b.textContent = __f42Mask ? '👁 顯示右欄核對答案' : '🙈 遮住右欄自我默寫';
+    }
+    function renderF42Cornell() {
+      const box = document.getElementById('f42-cornell-box');
+      if (!box) return;
+      const ch = CHAPTERS.find(c => c.id === appState.activeChapter) || CHAPTERS[0];
+      const cues = ch.traps.map(tr => `<div><strong>❓ 防坑提問：</strong>${tr.titleZh} (${tr.ref})</div>`).join('');
+      const notes = ch.causalSteps.map(s => `<div><strong>• ${s.labelZh}：</strong>${s.bodyZh}</div>`).concat(
+        ch.traps.map(tr => `<div style="background:#fef2f2;color:#b91c1c;padding:6px 9px;border-radius:8px;"><strong>⚠ DSE 保命：</strong>${tr.detailZh}</div>`)
+      ).join('');
+      box.innerHTML = `<div class="cornell-sheet"><div class="cornell-hdr"><span>LPLSS 中四下力學康乃爾筆記｜${ch.titleZh}</span><span>Zimmerman 自主默寫表</span></div><div class="cornell-body"><div class="cornell-cues">${cues}</div><div class="cornell-notes ${__f42Mask?'masked':''}" id="f42-cn-notes">${notes}</div></div><div class="cornell-sum"><strong>📝 單元核心總結 (Summary)：</strong>${ch.intuitionZh}</div></div>`;
+    }
+    function launchF42Gemini() {
+      const ch = CHAPTERS.find(c => c.id === appState.activeChapter) || CHAPTERS[0];
+      const q = (document.getElementById('f42-ai-q').value || '').trim() || `請用三步鷹架幫我複習「${ch.titleZh}」的受力分析與常犯陷阱，並出一題 DSE MC 考我！`;
+      const prompt = `${GEMINI_SKILL_HANDLE}\n【LPLSS HKDSE 物理導師｜嚴格只限 HKDSE 物理課程範圍】\n當前課題：中四物理下學期（力和運動）— ${ch.titleZh}\n教學模式：${__f42Tier} Mode\n學生提問：${q}\n（請先引導畫自由體圖 FBD 及選定正方向，使用 g = 9.81 m s⁻² 及考評局中英術語。）`;
+      if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(()=>{});
+      showToast('已複製專屬提問！正在開啟 Gemini Skill…');
+      setTimeout(() => window.open(GEMINI_SKILL_URL, '_blank', 'noopener'), 350);
+    }
+    function launchF42CornellGemini() {
+      const ch = CHAPTERS.find(c => c.id === appState.activeChapter) || CHAPTERS[0];
+      const prompt = `${GEMINI_SKILL_HANDLE}\n請按康乃爾筆記法（左欄提問 Cues、右欄因果與公式 Notes、底欄總結 Summary）整理 HKDSE 力學「${ch.titleZh}」，並出 3 題真實 DSE 風格快測題（等我作答後才批改）！`;
+      if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(()=>{});
+      showToast('已複製康乃爾指令！正在開啟 Gemini…');
+      setTimeout(() => window.open(GEMINI_SKILL_URL, '_blank', 'noopener'), 350);
+    }
+
+    function renderActiveSvgLab(chId, labIdx) {
+      const activeId = document.activeElement && document.activeElement.type === 'range' ? document.activeElement.id : null;
+      const goalEl = document.getElementById('f42-lab-goal');
+      if (goalEl) goalEl.textContent = F42_LAB_GOALS[`${chId}_${labIdx}`] || '';
+      renderF42Cornell();
+
+      const host = document.querySelector('[data-lab-host="true"]');
+      if (!host) return;
+
+      if (chId === 'ch1' && labIdx === 0) renderLabCh1VtGraph(host);
+      else if (chId === 'ch1' && labIdx === 1) renderLabCh1Stopping(host);
+      else if (chId === 'ch2' && labIdx === 0) renderLabCh2Fbd(host);
+      else if (chId === 'ch2' && labIdx === 1) renderLabCh2Incline(host);
+      else if (chId === 'ch3' && labIdx === 0) renderLabCh3Lever(host);
+      else if (chId === 'ch3' && labIdx === 1) renderLabCh3Plank(host);
+      else if (chId === 'ch4' && labIdx === 0) renderLabCh4Skater(host);
+      else if (chId === 'ch4' && labIdx === 1) renderLabCh4TwoSlopes(host);
+      else if (chId === 'ch5' && labIdx === 0) renderLabCh5Impulse(host);
+      else if (chId === 'ch5' && labIdx === 1) renderLabCh5Collision(host);
+    }
+
+    // Reusable SVG Arrowhead Markers (auto-oriented, theme-colored)
+    function svgArrowDefs(prefix) {
+      const mk = (id, cls) =>
+        `<marker id="${prefix}-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="${cls}"></path></marker>`;
+      return `<defs>
+        ${mk('primary', 'svg-primary-fill')}
+        ${mk('secondary', 'svg-secondary-fill')}
+        ${mk('green', 'svg-green-fill')}
+        ${mk('error', 'svg-error-fill')}
+        ${mk('purple', 'svg-purple-fill')}
+        ${mk('ink', 'svg-ink')}
+      </defs>`;
+    
+      if (activeId) {
+        const restored = document.getElementById(activeId);
+        if (restored) restored.focus({ preventScroll: true });
+      }
+    }
+
+    // --- Ch 1 Lab A: v-t Graph Analysis ---
+    function ch1VelAt(tSec) {
+      // 0..2s: 0 -> +8 (a=+4); 2..4s: +8 (a=0); 4..6s: +8 -> 0 (a=-4); 6..8s: 0 -> -8 (a=-4)
+      if (tSec <= 2) return 4 * tSec;
+      if (tSec <= 4) return 8;
+      return 8 - 4 * (tSec - 4);
+    }
+    function ch1AccAt(tSec) {
+      if (tSec < 2) return 4.0;
+      if (tSec < 4) return 0.0;
+      return -4.0;
+    }
+    function ch1DispAt(tSec) {
+      let s = 0;
+      if (tSec <= 2) return 0.5 * tSec * (4 * tSec);
+      s += 0.5 * 2 * 8; // 8m
+      if (tSec <= 4) return s + 8 * (tSec - 2);
+      s += 16; // 24m
+      if (tSec <= 6) {
+        const dt = tSec - 4;
+        return s + 0.5 * (8 + ch1VelAt(tSec)) * dt;
+      }
+      s += 8; // 32m forward max at t=6
+      const dtNeg = tSec - 6;
+      return s + 0.5 * dtNeg * ch1VelAt(tSec);
+    }
+    function ch1DistAt(tSec) {
+      if (tSec <= 6) return ch1DispAt(tSec);
+      const dtNeg = tSec - 6;
+      return 32 + Math.abs(0.5 * dtNeg * ch1VelAt(tSec));
+    }
+
+    function renderLabCh1VtGraph(host) {
+      const tVal = appState.simParams.ch1_t;
+      const vVal = ch1VelAt(tVal);
+      const aVal = ch1AccAt(tVal);
+      const disp = ch1DispAt(tVal);
+      const dist = ch1DistAt(tVal);
+
+      // Map t in [0,8] to x in [60, 540], v in [-10, +10] to y in [230, 30] (y0 = 130)
+      const mapX = (ts) => 60 + (ts / 8) * 480;
+      const mapY = (vs) => 130 - (vs / 10) * 100;
+
+      const curX = mapX(tVal);
+      const curY = mapY(vVal);
+
+      // Build positive shaded polygon up to min(tVal, 6)
+      let posPts = `${mapX(0)},130 `;
+      const tPosEnd = Math.min(tVal, 6);
+      if (tPosEnd <= 2) {
+        posPts += `${mapX(tPosEnd)},${mapY(ch1VelAt(tPosEnd))} ${mapX(tPosEnd)},130`;
+      } else if (tPosEnd <= 4) {
+        posPts += `${mapX(2)},${mapY(8)} ${mapX(tPosEnd)},${mapY(8)} ${mapX(tPosEnd)},130`;
+      } else {
+        posPts += `${mapX(2)},${mapY(8)} ${mapX(4)},${mapY(8)} ${mapX(tPosEnd)},${mapY(ch1VelAt(tPosEnd))} ${mapX(tPosEnd)},130`;
+      }
+
+      // Build negative shaded polygon if tVal > 6
+      let negPoly = '';
+      if (tVal > 6) {
+        negPoly = `<polygon points="${mapX(6)},130 ${mapX(tVal)},${mapY(vVal)} ${mapX(tVal)},130" class="svg-error-fill" opacity="0.22"></polygon>`;
+      }
+
+      const dirText = tVal < 6
+        ? tPlain('向前運動 (+v)', 'Moving Forward (+v)')
+        : (Math.abs(tVal - 6) < 0.05 ? tPlain('⚡ 過軸反轉點 (v=0)', '⚡ Reversal Instant (v=0)') : tPlain('已反轉向後 (−v)', 'Reversed Backward (−v)'));
+
+      host.innerHTML = `
+        <div class="svg-canvas-box">
+          <svg viewBox="0 0 600 265" aria-label="Interactive velocity-time graph">
+            <rect x="0" y="0" width="600" height="265" rx="12" class="svg-bg"></rect>
+            <!-- Gridlines -->
+            <line x1="60" y1="50" x2="540" y2="50" class="svg-grid"></line>
+            <line x1="60" y1="90" x2="540" y2="90" class="svg-grid"></line>
+            <line x1="60" y1="170" x2="540" y2="170" class="svg-grid"></line>
+            <line x1="60" y1="210" x2="540" y2="210" class="svg-grid"></line>
+            <!-- Shaded displacement areas -->
+            <polygon points="${posPts}" class="svg-primary-fill" opacity="0.22"></polygon>
+            ${negPoly}
+            <!-- Axes -->
+            <line x1="60" y1="20" x2="60" y2="240" class="svg-axis"></line>
+            <line x1="55" y1="130" x2="555" y2="130" class="svg-axis"></line>
+            <!-- Axis Labels -->
+            <text x="16" y="34" class="svg-ink">v / m s⁻¹</text>
+            <text x="28" y="54" class="svg-muted">+8</text>
+            <text x="36" y="134" class="svg-muted">0</text>
+            <text x="28" y="214" class="svg-muted">−8</text>
+            <text x="546" y="148" class="svg-ink">t / s</text>
+            <text x="176" y="146" class="svg-muted">2</text>
+            <text x="296" y="146" class="svg-muted">4</text>
+            <text x="416" y="146" class="svg-muted">6</text>
+            <text x="536" y="146" class="svg-muted">8</text>
+            <!-- v-t polyline -->
+            <polyline points="${mapX(0)},${mapY(0)} ${mapX(2)},${mapY(8)} ${mapX(4)},${mapY(8)} ${mapX(6)},${mapY(0)} ${mapX(8)},${mapY(-8)}" class="svg-primary"></polyline>
+            <!-- Reversal point marker at t=6 -->
+            <circle cx="${mapX(6)}" cy="130" r="6" class="svg-secondary-fill"></circle>
+            <text x="${mapX(6) - 42}" y="114" class="svg-muted">${tPlain('t=6s 反轉方向', 't=6s Reversal')}</text>
+            <!-- Current time cursor -->
+            <line x1="${curX}" y1="28" x2="${curX}" y2="232" class="svg-secondary" stroke-dasharray="4 4" stroke-width="2"></line>
+            <circle cx="${curX}" cy="${curY}" r="7" class="svg-primary-fill"></circle>
+            <text x="370" y="38" class="svg-ink">${dirText}</text>
+          </svg>
+        </div>
+        <div class="sim-controls">
+          <div class="slider-field">
+            <div class="slider-header">
+              <label for="slider-ch1-t">${tPlain('拖動時刻 t', 'Scrub Time t')}</label>
+              <span>${tVal.toFixed(1)} s</span>
+            </div>
+            <input type="range" id="slider-ch1-t" min="0" max="8" step="0.2" value="${tVal}" oninput="updateCh1Time(this.value)">
+          </div>
+        </div>
+        <div class="sim-readout-grid">
+          <div class="readout-card"><div class="r-label">${tPlain('瞬時速度 v', 'Velocity v')}</div><div class="r-val">${vVal.toFixed(2)} m s<sup>−1</sup></div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('斜率 = 加速度 a', 'Slope = a')}</div><div class="r-val">${aVal.toFixed(2)} m s<sup>−2</sup></div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('淨面積 = 位移 Δs', 'Net Area = Δs')}</div><div class="r-val">${disp.toFixed(1)} m</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('總路程 d', 'Total Distance d')}</div><div class="r-val">${dist.toFixed(1)} m</div></div>
+        </div>
+      `;
+    }
+
+    // --- Ch 1 Lab B: Stopping Distance Simulator ---
+    function renderLabCh1Stopping(host) {
+      const u = appState.simParams.ch1_u;
+      const tr = appState.simParams.ch1_tr;
+      const a = appState.simParams.ch1_a;
+      const sThink = u * tr;
+      const sBrake = (u * u) / (2 * a);
+      const sTotal = sThink + sBrake;
+      const sBrake2x = (4 * u * u) / (2 * a);
+
+      const maxScale = 150;
+      const thinkW = Math.min(440, (sThink / maxScale) * 440);
+      const brakeW = Math.min(440 - thinkW, (sBrake / maxScale) * 440);
+
+      host.innerHTML = `
+        <div class="svg-canvas-box">
+          <svg viewBox="0 0 600 220" aria-label="Stopping distance simulator">
+            <rect x="0" y="0" width="600" height="220" rx="12" class="svg-bg"></rect>
+            <!-- Road -->
+            <rect x="40" y="95" width="520" height="44" rx="8" class="svg-card"></rect>
+            <!-- Thinking Distance Bar -->
+            <rect x="70" y="103" width="${Math.max(4, thinkW)}" height="28" rx="4" class="svg-secondary-fill" opacity="0.85"></rect>
+            <!-- Braking Distance Bar -->
+            <rect x="${70 + Math.max(4, thinkW)}" y="103" width="${Math.max(4, brakeW)}" height="28" rx="4" class="svg-primary-fill" opacity="0.85"></rect>
+            <!-- Car icon -->
+            <rect x="44" y="54" width="52" height="26" rx="7" class="svg-primary-fill"></rect>
+            <circle cx="56" cy="82" r="6" class="svg-ink"></circle>
+            <circle cx="84" cy="82" r="6" class="svg-ink"></circle>
+            <text x="108" y="72" class="svg-ink">u = ${u.toFixed(1)} m s<sup>−1</sup> (${(u * 3.6).toFixed(0)} km h⁻¹)</text>
+            <!-- Legends -->
+            <rect x="70" y="160" width="14" height="14" rx="3" class="svg-secondary-fill"></rect>
+            <text x="90" y="172" class="svg-muted">${tPlain('思考反應距離 s<tspan baseline-shift="sub" font-size="80%">1</tspan> = u·t<tspan baseline-shift="sub" font-size="80%">r</tspan>', 'Thinking s<tspan baseline-shift="sub" font-size="80%">1</tspan> = u·t<tspan baseline-shift="sub" font-size="80%">r</tspan>')} (${sThink.toFixed(1)} m)</text>
+            <rect x="300" y="160" width="14" height="14" rx="3" class="svg-primary-fill"></rect>
+            <text x="320" y="172" class="svg-muted">${tPlain('煞車制動距離 s₂ = u²/(2a)', 'Braking s₂ = u²/(2a)')} (${sBrake.toFixed(1)} m)</text>
+            <text x="70" y="198" class="svg-ink">${tPlain(`若初速加倍 (2u)：制動距離暴增 4 倍 → ${sBrake2x.toFixed(1)} m！`, `Doubling u → 4× braking distance = ${sBrake2x.toFixed(1)} m!`)}</text>
+          </svg>
+        </div>
+        <div class="sim-controls">
+          <div class="slider-field">
+            <div class="slider-header"><label for="slider-ch1-u">${tPlain('初速 u', 'Initial Speed u')}</label><span>${u.toFixed(1)} m s<sup>−1</sup></span></div>
+            <input type="range" id="slider-ch1-u" min="5" max="35" step="1" value="${u}" oninput="updateCh1Stop('u', this.value)">
+          </div>
+          <div class="slider-field">
+            <div class="slider-header"><label for="slider-ch1-tr">${tPlain('反應時間 <i>t</i><sub>r</sub>', 'Reaction <i>t</i><sub>r</sub>')}</label><span>${tr.toFixed(2)} s</span></div>
+            <input type="range" id="slider-ch1-tr" min="0.4" max="1.2" step="0.05" value="${tr}" oninput="updateCh1Stop('tr', this.value)">
+          </div>
+          <div class="slider-field">
+            <div class="slider-header"><label for="slider-ch1-a">${tPlain('煞車減速度 a', 'Braking a')}</label><span>${a.toFixed(1)} m s<sup>−2</sup></span></div>
+            <input type="range" id="slider-ch1-a" min="4" max="10" step="0.5" value="${a}" oninput="updateCh1Stop('a', this.value)">
+          </div>
+        </div>
+        <div class="sim-readout-grid">
+          <div class="readout-card"><div class="r-label">${tPlain('思考反應距離 (∝ <i>u</i>)', 'Thinking (∝ u)')}</div><div class="r-val">${sThink.toFixed(1)} m</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('煞車制動距離 (∝ <i>u</i><sup>2</sup>)', 'Braking (∝ <i>u</i><sup>2</sup>)')}</div><div class="r-val">${sBrake.toFixed(1)} m</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('總停車距離', 'Total Stopping')}</div><div class="r-val">${sTotal.toFixed(1)} m</div></div>
+        </div>
+      `;
+    }
+
+    // --- Ch 2 Lab A: 3 Classic Free-Body Diagrams ---
+    function renderLabCh2Fbd(host) {
+      const mode = appState.simParams.ch2_fbd;
+      const dir = appState.simParams.ch2_inclineDir;
+      const lift = appState.simParams.ch2_liftMode;
+
+      let svgHtml = '';
+      let noteHtml = '';
+
+      if (mode === 0) {
+        const isUp = dir === 'up';
+        svgHtml = `
+          <svg viewBox="0 0 600 260" aria-label="Rough incline free-body diagram">
+            <rect x="0" y="0" width="600" height="260" rx="12" class="svg-bg"></rect>
+            <!-- Slope -->
+            <polygon points="100,220 500,220 500,60" class="svg-card"></polygon>
+            <!-- Block on slope at midpoint (320, 132) rotated -21.8 deg -->
+            <g transform="translate(320,132) rotate(-21.8)">
+              <rect x="-32" y="-40" width="64" height="40" rx="6" class="svg-primary-soft" stroke="var(--primary)" stroke-width="2"></rect>
+              <!-- R perpendicular up -->
+              <line x1="0" y1="-20" x2="0" y2="-95" class="svg-green"></line>
+              <polygon points="0,-102 -5,-90 5,-90" class="svg-green-fill"></polygon>
+              <text x="8" y="-85" class="svg-ink">R (${tPlain('法向反作用力', 'Normal')})</text>
+              <!-- Friction f -->
+              ${isUp
+                ? `<line x1="0" y1="-20" x2="-80" y2="-20" class="svg-secondary"></line><polygon points="-87,-20 -75,-25 -75,-15" class="svg-secondary-fill"></polygon><text x="-135" y="-28" class="svg-ink">f (${tPlain('向下阻礙上滑', 'Down-slope')})</text>`
+                : `<line x1="0" y1="-20" x2="80" y2="-20" class="svg-secondary"></line><polygon points="87,-20 75,-25 75,-15" class="svg-secondary-fill"></polygon><text x="48" y="-30" class="svg-ink">f (${tPlain('向上阻礙下滑', 'Up-slope')})</text>`}
+            </g>
+            <!-- Weight W straight down from (312, 113) -->
+            <line x1="312" y1="113" x2="312" y2="205" class="svg-error"></line>
+            <polygon points="312,212 307,200 317,200" class="svg-error-fill"></polygon>
+            <text x="322" y="198" class="svg-ink">W = mg (${tPlain('豎直向下', 'Vertical')})</text>
+          </svg>
+        `;
+        noteHtml = isUp
+          ? tPlain('上衝粗糙斜面：動摩擦力 f 沿斜面向下，與 mg sinθ 同向，加速減速更明顯！', 'Sliding UP rough slope: friction f points DOWN-slope alongside mg sinθ.')
+          : tPlain('沿粗糙斜面下滑（或靜止）：摩擦力 f 沿斜面向上抗衡下滑趨勢。', 'Sliding DOWN (or at rest): friction f points UP-slope opposing motion.');
+      } else if (mode === 1) {
+        const rLen = lift === 'up' ? 98 : (lift === 'steady' ? 72 : 44);
+        const rLabel = lift === 'up' ? 'R = m(g + a) > mg' : (lift === 'steady' ? 'R = mg' : 'R = m(g − a) < mg');
+        svgHtml = `
+          <svg viewBox="0 0 600 260" aria-label="Lift passenger free-body diagram">
+            <rect x="0" y="0" width="600" height="260" rx="12" class="svg-bg"></rect>
+            <!-- Lift cabin -->
+            <rect x="210" y="25" width="180" height="210" rx="14" class="svg-card"></rect>
+            <!-- Scale & Person -->
+            <rect x="260" y="195" width="80" height="14" rx="3" class="svg-plank"></rect>
+            <circle cx="300" cy="110" r="14" class="svg-primary-soft" stroke="var(--primary)" stroke-width="2"></circle>
+            <rect x="285" y="128" width="30" height="62" rx="8" class="svg-primary-soft" stroke="var(--primary)" stroke-width="2"></rect>
+            <!-- R upward -->
+            <line x1="280" y1="155" x2="280" y2="${155 - rLen}" class="svg-green"></line>
+            <polygon points="280,${148 - rLen} 275,${160 - rLen} 285,${160 - rLen}" class="svg-green-fill"></polygon>
+            <text x="110" y="75" class="svg-ink">${rLabel}</text>
+            <!-- W downward -->
+            <line x1="320" y1="155" x2="320" y2="227" class="svg-error"></line>
+            <polygon points="320,234 315,222 325,222" class="svg-error-fill"></polygon>
+            <text x="345" y="220" class="svg-ink">W = mg</text>
+          </svg>
+        `;
+        noteHtml = lift === 'up'
+          ? tPlain('加速度 a 向上（向上加速或向下減速）：磅秤向上推力 R 必須大於重力 W！', 'Acceleration UPWARD: normal reaction R > mg (heavier feeling).')
+          : (lift === 'steady' ? tPlain('靜止或勻速行駛 (a = 0)：向上 R 與向下 W 平衡相等。', 'At rest or constant speed (a = 0): R = mg.') : tPlain('加速度 a 向下（向下加速或向上減速）：R < mg（感覺變輕）。', 'Acceleration DOWNWARD: R < mg (lighter feeling).'));
+      } else {
+        svgHtml = `
+          <svg viewBox="0 0 600 270" aria-label="Pulley connected system free-body diagram">
+            ${svgArrowDefs('pul')}
+            <rect x="0" y="0" width="600" height="270" rx="12" class="svg-bg"></rect>
+            <!-- Table & Pulley -->
+            <rect x="70" y="128" width="320" height="118" rx="8" class="svg-card"></rect>
+            <circle cx="400" cy="120" r="16" class="svg-plank"></circle>
+            <circle cx="400" cy="120" r="3" class="svg-ink"></circle>
+            <!-- Block A -->
+            <rect x="160" y="82" width="68" height="44" rx="6" class="svg-primary-soft" stroke="var(--primary)" stroke-width="2"></rect>
+            <text x="188" y="109" class="svg-ink">A</text>
+            <!-- String -->
+            <line x1="228" y1="104" x2="400" y2="104" stroke="var(--on-surface)" stroke-width="2"></line>
+            <line x1="416" y1="120" x2="416" y2="174" stroke="var(--on-surface)" stroke-width="2"></line>
+            <!-- Block B -->
+            <rect x="392" y="174" width="48" height="42" rx="6" class="svg-secondary-fill" opacity="0.2" stroke="var(--data-2)" stroke-width="2"></rect>
+            <text x="411" y="200" class="svg-ink">B</text>
+            <!-- Forces on A: R_A (up), W_A (down), T (right), f (left) -->
+            <line x1="194" y1="82" x2="194" y2="34" class="svg-green" marker-end="url(#pul-green)"></line>
+            <text x="204" y="46" class="svg-ink">R<tspan baseline-shift="sub" font-size="80%">A</tspan></text>
+            <line x1="194" y1="126" x2="194" y2="176" class="svg-error" marker-end="url(#pul-error)"></line>
+            <text x="204" y="174" class="svg-ink">W<tspan baseline-shift="sub" font-size="80%">A</tspan></text>
+            <line x1="228" y1="104" x2="300" y2="104" class="svg-primary" marker-end="url(#pul-primary)"></line>
+            <text x="266" y="92" class="svg-ink">T</text>
+            <line x1="160" y1="104" x2="100" y2="104" class="svg-secondary" marker-end="url(#pul-secondary)"></line>
+            <text x="116" y="92" class="svg-ink">f</text>
+            <!-- Forces on B: T (up), W_B (down, longer than T) -->
+            <line x1="416" y1="174" x2="416" y2="136" class="svg-primary" marker-end="url(#pul-primary)"></line>
+            <text x="430" y="152" class="svg-ink">T (&lt; m<tspan baseline-shift="sub" font-size="80%">B</tspan>g)</text>
+            <line x1="416" y1="216" x2="416" y2="262" class="svg-error" marker-end="url(#pul-error)"></line>
+            <text x="430" y="256" class="svg-ink">W<tspan baseline-shift="sub" font-size="80%">B</tspan> = m<tspan baseline-shift="sub" font-size="80%">B</tspan>g</text>
+          </svg>
+        `;
+        noteHtml = tPlain('兩步法精髓：物體 A 水平方向受張力 T 與摩擦力 f、垂直受 R_A 與 W_A；懸垂物 B 下落加速時 W_B > T，因此張力 T 必小於 m_B g！', 'Two-step pulley FBD: A feels T, f, R_A, W_A; hanging B accelerates down so W_B > T (T < m_B g).');
+      }
+
+      host.innerHTML = `
+        <div class="sim-controls" style="border-top:0; padding-top:0;">
+          <div class="segmented" role="group" aria-label="FBD Scenario">
+            <button class="seg-btn ${mode === 0 ? 'active' : ''}" onclick="setCh2Fbd(0)">${tPlain('① 粗糙斜面', '① Rough Slope')}</button>
+            <button class="seg-btn ${mode === 1 ? 'active' : ''}" onclick="setCh2Fbd(1)">${tPlain('② 升降機', '② Lift')}</button>
+            <button class="seg-btn ${mode === 2 ? 'active' : ''}" onclick="setCh2Fbd(2)">${tPlain('③ 滑輪連接體', '③ Pulley System')}</button>
+          </div>
+          ${mode === 0 ? `
+            <div class="segmented">
+              <button class="seg-btn ${dir === 'down' ? 'active' : ''}" onclick="setCh2InclineDir('down')">${tPlain('下滑 / 靜止', 'Down / Rest')}</button>
+              <button class="seg-btn ${dir === 'up' ? 'active' : ''}" onclick="setCh2InclineDir('up')">${tPlain('向上滑衝', 'Sliding Up')}</button>
+            </div>` : ''}
+          ${mode === 1 ? `
+            <div class="segmented">
+              <button class="seg-btn ${lift === 'up' ? 'active' : ''}" onclick="setCh2Lift('up')">${tPlain('a 向上', 'a Upward')}</button>
+              <button class="seg-btn ${lift === 'steady' ? 'active' : ''}" onclick="setCh2Lift('steady')">${tPlain('a = 0', 'a = 0')}</button>
+              <button class="seg-btn ${lift === 'down' ? 'active' : ''}" onclick="setCh2Lift('down')">${tPlain('a 向下', 'a Downward')}</button>
+            </div>` : ''}
+        </div>
+        <div class="svg-canvas-box">${svgHtml}</div>
+        <div class="readout-card" style="text-align:left;">${formatMathHTML(noteHtml)}</div>
+      `;
+    }
+
+    // --- Ch 2 Lab B: Incline Force Resolver ---
+    function renderLabCh2Incline(host) {
+      const theta = appState.simParams.ch2_theta;
+      const mass = appState.simParams.ch2_mass;
+      const g = 9.81;
+      const rad = (theta * Math.PI) / 180;
+      const W = mass * g;
+      const wPar = W * Math.sin(rad);
+      const wPerp = W * Math.cos(rad);
+      const R = wPerp;
+
+      const base = 360;
+      const h = Math.min(185, Math.tan(rad) * base);
+      const x1 = 120, y1 = 225;
+      const x2 = 120 + base, y2 = 225;
+      const x3 = x2, y3 = 225 - h;
+
+      // Exact slope angle in SVG coordinates
+      const actualDeg = (Math.atan2(h, base) * 180) / Math.PI;
+      const actualRad = Math.atan2(h, base);
+      const mx = (x1 + x3) / 2;
+      const my = (y1 + y3) / 2;
+      // Block center in global coordinates (16px perpendicular above slope)
+      const cx = mx - 16 * Math.sin(actualRad);
+      const cy = my - 16 * Math.cos(actualRad);
+      const lenW = 78;
+      const lenR = Math.max(28, lenW * Math.cos(rad));
+      const lenPar = Math.max(24, lenW * Math.sin(rad));
+
+      host.innerHTML = `
+        <div class="svg-canvas-box">
+          <svg viewBox="0 0 600 260" aria-label="Incline force resolver">
+            ${svgArrowDefs('inc')}
+            <rect x="0" y="0" width="600" height="260" rx="12" class="svg-bg"></rect>
+            <polygon points="${x1},${y1} ${x2},${y2} ${x3},${y3}" class="svg-card"></polygon>
+            <text x="${x1 + 36}" y="${y1 - 8}" class="svg-ink">θ = ${theta}°</text>
+            <g transform="translate(${mx.toFixed(1)},${my.toFixed(1)}) rotate(${(-actualDeg).toFixed(1)})">
+              <rect x="-26" y="-32" width="52" height="32" rx="5" class="svg-primary-soft" stroke="var(--primary)" stroke-width="2"></rect>
+              <!-- R perpendicular upward -->
+              <line x1="0" y1="-16" x2="0" y2="${(-16 - lenR).toFixed(1)}" class="svg-green" marker-end="url(#inc-green)"></line>
+              <text x="10" y="${(-16 - lenR + 6).toFixed(1)}" class="svg-ink">R = mg cosθ</text>
+              <!-- mg cosθ dashed perpendicular downward -->
+              <line x1="0" y1="-16" x2="0" y2="${(-16 + lenR).toFixed(1)}" class="svg-primary" stroke-dasharray="4 3" marker-end="url(#inc-primary)"></line>
+              <!-- mg sinθ parallel downward along slope -->
+              <line x1="0" y1="-16" x2="${(-lenPar).toFixed(1)}" y2="-16" class="svg-secondary" marker-end="url(#inc-secondary)"></line>
+              <text x="${(-lenPar - 56).toFixed(1)}" y="-24" class="svg-ink">mg sinθ</text>
+            </g>
+            <!-- Weight mg vertical downward from block center -->
+            <line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(cy + lenW).toFixed(1)}" class="svg-error" marker-end="url(#inc-error)"></line>
+            <text x="${(cx + 10).toFixed(1)}" y="${(cy + lenW - 2).toFixed(1)}" class="svg-ink">mg = ${W.toFixed(1)} N</text>
+          </svg>
+        </div>
+        <div class="sim-controls">
+          <div class="slider-field">
+            <div class="slider-header"><label for="slider-ch2-theta">${tPlain('斜面傾角 θ', 'Incline Angle θ')}</label><span>${theta}°</span></div>
+            <input type="range" id="slider-ch2-theta" min="10" max="55" step="1" value="${theta}" oninput="updateCh2Incline('theta', this.value)">
+          </div>
+          <div class="slider-field">
+            <div class="slider-header"><label for="slider-ch2-mass">${tPlain('物體質量 m', 'Mass m')}</label><span>${mass.toFixed(1)} kg</span></div>
+            <input type="range" id="slider-ch2-mass" min="1" max="10" step="0.5" value="${mass}" oninput="updateCh2Incline('mass', this.value)">
+          </div>
+        </div>
+        <div class="sim-readout-grid">
+          <div class="readout-card"><div class="r-label"><i>mg</i> sin <i>θ</i></div><div class="r-val">${wPar.toFixed(1)} N</div></div>
+          <div class="readout-card"><div class="r-label"><i>mg</i> cos <i>θ</i></div><div class="r-val">${wPerp.toFixed(1)} N</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('法向反作用力 R', 'Normal R')}</div><div class="r-val">${R.toFixed(1)} N</div></div>
+        </div>
+      `;
+    }
+
+    // --- Ch 3 Lab A: Lever Moment & Angle θ ---
+    function renderLabCh3Lever(host) {
+      const theta = appState.simParams.ch3_theta;
+      const F = appState.simParams.ch3_force;
+      const d = 1.50; // 1.50 m rod
+      const rad = (theta * Math.PI) / 180;
+      const dPerp = d * Math.sin(rad);
+      const moment = F * dPerp;
+
+      // Pivot at (130, 120), force applied at (370, 120) -> rod = 240px so everything fits cleanly in 600x270
+      const px = 130, py = 120, ax = 370, ay = 120;
+      const fLen = 58 + (F / 80) * 32; // dynamic arrow length 62..90px
+      const vx = Math.cos(rad), vy = -Math.sin(rad);
+      const fx = ax + fLen * vx;
+      const fy = ay + fLen * vy;
+
+      // Foot of perpendicular from pivot (px, py) onto line of action through (ax, ay)
+      const dot = (px - ax) * vx + (py - ay) * vy;
+      const footX = ax + dot * vx;
+      const footY = ay + dot * vy;
+
+      // Unit vector from foot toward pivot for drawing the 90-deg right-angle box
+      const dxP = px - footX, dyP = py - footY;
+      const lenP = Math.hypot(dxP, dyP) || 1;
+      const uxP = dxP / lenP, uyP = dyP / lenP;
+      const sq = 11;
+      const r1x = footX + sq * vx, r1y = footY + sq * vy;
+      const r2x = r1x + sq * uxP, r2y = r1y + sq * uyP;
+      const r3x = footX + sq * uxP, r3y = footY + sq * uyP;
+
+      // Keep Force label safely inside right edge
+      const lblX = Math.min(445, fx + 10);
+      const lblY = Math.max(24, fy + 4);
+
+      host.innerHTML = `
+        <div class="svg-canvas-box">
+          <svg viewBox="0 0 600 270" aria-label="Lever moment with oblique angle">
+            ${svgArrowDefs('lev')}
+            <rect x="0" y="0" width="600" height="270" rx="12" class="svg-bg"></rect>
+            <!-- Line of action dashed extension -->
+            <line x1="${(footX - 30 * vx).toFixed(1)}" y1="${(footY - 30 * vy).toFixed(1)}" x2="${(fx + 22 * vx).toFixed(1)}" y2="${(fy + 22 * vy).toFixed(1)}" class="svg-grid"></line>
+            <!-- Perpendicular lever arm d_perp -->
+            <line x1="${px}" y1="${py}" x2="${footX.toFixed(1)}" y2="${footY.toFixed(1)}" class="svg-green" stroke-dasharray="5 4"></line>
+            <!-- 90-deg right-angle symbol -->
+            <polyline points="${r1x.toFixed(1)},${r1y.toFixed(1)} ${r2x.toFixed(1)},${r2y.toFixed(1)} ${r3x.toFixed(1)},${r3y.toFixed(1)}" fill="none" stroke="var(--data-3)" stroke-width="1.8"></polyline>
+            <text x="${((px + footX) / 2 - 42).toFixed(1)}" y="${Math.min(254, (py + footY) / 2 + 18).toFixed(1)}" class="svg-ink">d<tspan baseline-shift="sub" font-size="80%">⊥</tspan> = ${dPerp.toFixed(2)} m</text>
+            <!-- Rod -->
+            <rect x="${px}" y="${py - 7}" width="${ax - px}" height="14" rx="5" class="svg-plank"></rect>
+            <!-- Pivot -->
+            <polygon points="${px},${py + 7} ${px - 14},${py + 34} ${px + 14},${py + 34}" class="svg-primary-fill"></polygon>
+            <text x="${px - 28}" y="${py + 28}" class="svg-ink">O</text>
+            <text x="225" y="${py - 14}" class="svg-muted">d = 1.50 m</text>
+            <!-- Angle arc at application point -->
+            <path d="M ${ax + 26} ${ay} A 26 26 0 0 0 ${(ax + 26 * vx).toFixed(1)} ${(ay + 26 * vy).toFixed(1)}" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5"></path>
+            <line x1="${ax}" y1="${ay}" x2="${ax + 36}" y2="${ay}" class="svg-grid"></line>
+            <!-- Force arrow with crisp arrowhead -->
+            <line x1="${ax}" y1="${ay}" x2="${fx.toFixed(1)}" y2="${fy.toFixed(1)}" class="svg-secondary" marker-end="url(#lev-secondary)"></line>
+            <circle cx="${ax}" cy="${ay}" r="4.5" class="svg-secondary-fill"></circle>
+            <text x="${lblX.toFixed(1)}" y="${lblY.toFixed(1)}" class="svg-ink">F = ${F} N (θ = ${theta}°)</text>
+          </svg>
+        </div>
+        <div class="sim-controls">
+          <div class="slider-field">
+            <div class="slider-header"><label for="slider-ch3-theta">${tPlain('拉力夾角 θ', 'Force Angle θ')}</label><span>${theta}°</span></div>
+            <input type="range" id="slider-ch3-theta" min="15" max="90" step="1" value="${theta}" oninput="updateCh3Lever('theta', this.value)">
+          </div>
+          <div class="slider-field">
+            <div class="slider-header"><label for="slider-ch3-f">${tPlain('施力大小 F', 'Force F')}</label><span>${F} N</span></div>
+            <input type="range" id="slider-ch3-f" min="10" max="80" step="2" value="${F}" oninput="updateCh3Lever('force', this.value)">
+          </div>
+        </div>
+        <div class="sim-readout-grid">
+          <div class="readout-card"><div class="r-label">${tPlain('垂直力臂 <i>d</i><sub>⊥</sub> = <i>d</i> sin <i>θ</i>', 'Perp. Arm <i>d</i><sub>⊥</sub>')}</div><div class="r-val">${dPerp.toFixed(2)} m</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('產生力矩 τ (單位 N m)', 'Moment τ (N m)')}</div><div class="r-val">${moment.toFixed(1)} N m</div></div>
+        </div>
+      `;
+    }
+
+    // --- Ch 3 Lab B: Two-Support Plank Tipping Simulator ---
+    function renderLabCh3Plank(host) {
+      // Plank length 4.0 m (x=0..4.0), Weight W_p = 200 N at x=2.0 m
+      // Support X at x=1.0 m, Support Y at x=3.0 m
+      // Person W_person = 600 N at x_p (1.0 .. 3.8 m)
+      // Moment about Y (x=3.0): R_X * 2.0 = W_p*(3.0-2.0) + W_person*(3.0 - x_p) => R_X = [200 + 600*(3.0 - x_p)] / 2
+      // R_X = 0 when x_p = 3.33 m!
+      const xp = appState.simParams.ch3_personX;
+      const wp = 200;
+      const wman = 600;
+      const rawRx = (wp * 1.0 + wman * (3.0 - xp)) / 2.0;
+      const isTipping = rawRx <= 0;
+      const Rx = Math.max(0, rawRx);
+      const Ry = wp + wman - Rx;
+
+      const mapX = (xm) => 80 + (xm / 4.0) * 440;
+      const pxSvg = mapX(xp);
+      const tiltDeg = isTipping ? Math.min(12, (xp - 3.33) * 18) : 0;
+
+      // Dynamic arrow lengths proportional to reaction forces (max ~80px for 800N)
+      const rxLen = Rx > 5 ? Math.max(20, (Rx / 800) * 85) : 0;
+      const ryLen = Math.max(20, (Ry / 800) * 85);
+
+      host.innerHTML = `
+        <div class="svg-canvas-box">
+          <svg viewBox="0 0 600 265" aria-label="Plank tipping threshold simulator">
+            ${svgArrowDefs('plk')}
+            <rect x="0" y="0" width="600" height="265" rx="12" class="svg-bg"></rect>
+            <!-- Supports X (x=1.0) and Y (x=3.0) -->
+            <polygon points="${mapX(1)},168 ${mapX(1) - 14},202 ${mapX(1) + 14},202" class="svg-primary-fill"></polygon>
+            <text x="${mapX(1) - 8}" y="220" class="svg-ink">X</text>
+            <polygon points="${mapX(3)},168 ${mapX(3) - 14},202 ${mapX(3) + 14},202" class="svg-secondary-fill"></polygon>
+            <text x="${mapX(3) - 6}" y="220" class="svg-ink">Y</text>
+
+            <!-- Upward Reaction Force R_X (disappears when Rx = 0) -->
+            ${rxLen > 0 ? `
+              <line x1="${mapX(1)}" y1="154" x2="${mapX(1)}" y2="${(154 - rxLen).toFixed(1)}" class="svg-green" marker-end="url(#plk-green)"></line>
+              <text x="${mapX(1) - 52}" y="${(154 - rxLen + 10).toFixed(1)}" class="svg-ink">R<tspan baseline-shift="sub" font-size="80%">X</tspan>=${Rx.toFixed(0)}N</text>
+            ` : `<text x="${mapX(1) - 34}" y="142" class="svg-ink" fill="var(--error)">R<tspan baseline-shift="sub" font-size="80%">X</tspan>=0</text>`}
+
+            <!-- Upward Reaction Force R_Y -->
+            <line x1="${mapX(3)}" y1="154" x2="${mapX(3)}" y2="${(154 - ryLen).toFixed(1)}" class="svg-green" marker-end="url(#plk-green)"></line>
+            <text x="${mapX(3) + 10}" y="${(154 - ryLen + 10).toFixed(1)}" class="svg-ink">R<tspan baseline-shift="sub" font-size="80%">Y</tspan>=${Ry.toFixed(0)}N</text>
+
+            <!-- Plank pivoting about Y -->
+            <g transform="rotate(${tiltDeg}, ${mapX(3)}, 168)">
+              <rect x="${mapX(0)}" y="154" width="440" height="14" rx="4" class="svg-plank"></rect>
+              <!-- Plank Weight 200 N downward arrow at midpoint (2.0m) -->
+              <line x1="${mapX(2)}" y1="168" x2="${mapX(2)}" y2="216" class="svg-secondary" marker-end="url(#plk-secondary)"></line>
+              <text x="${mapX(2) + 8}" y="212" class="svg-ink">200 N</text>
+              <!-- Person at xp + 600 N downward force arrow -->
+              <circle cx="${pxSvg}" cy="112" r="10" class="svg-primary-fill"></circle>
+              <rect x="${pxSvg - 7}" y="124" width="14" height="28" rx="4" class="svg-primary-fill"></rect>
+              <line x1="${pxSvg}" y1="168" x2="${pxSvg}" y2="236" class="svg-error" marker-end="url(#plk-error)"></line>
+              <text x="${pxSvg - 22}" y="254" class="svg-ink">600 N</text>
+            </g>
+
+            <!-- Tipping warning -->
+            ${isTipping
+              ? `<rect x="165" y="14" width="270" height="32" rx="16" class="svg-error-fill"></rect><text x="192" y="35" fill="var(--on-error)" font-weight="700" font-size="13">⚠ R<tspan baseline-shift="sub" font-size="80%">X</tspan> = 0 N！木板開始繞 Y 傾倒</text>`
+              : `<text x="175" y="32" class="svg-muted">${tPlain('臨界點：x = 3.33 m 時 R<tspan baseline-shift="sub" font-size="80%">X</tspan> 剛好降至 0 N', 'Tipping point: R<tspan baseline-shift="sub" font-size="80%">X</tspan> hits 0 N at x = 3.33 m')}</text>`}
+          </svg>
+        </div>
+        <div class="sim-controls">
+          <div class="slider-field">
+            <div class="slider-header"><label for="slider-ch3-xp">${tPlain('人偶位置 x (支點 X=1.0 m, Y=3.0 m)', 'Person Position x')}</label><span>${xp.toFixed(2)} m</span></div>
+            <input type="range" id="slider-ch3-xp" min="1.0" max="3.8" step="0.05" value="${xp}" oninput="updateCh3Plank(this.value)">
+          </div>
+        </div>
+        <div class="sim-readout-grid">
+          <div class="readout-card"><div class="r-label">${tPlain('支點 X 支持力 <i>R</i><sub>X</sub>', 'Support <i>R</i><sub>X</sub>')}</div><div class="r-val" style="color:${isTipping ? 'var(--error)' : 'var(--on-surface)'}">${Rx.toFixed(0)} N</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('支點 Y 支持力 <i>R</i><sub>Y</sub>', 'Support <i>R</i><sub>Y</sub>')}</div><div class="r-val">${Ry.toFixed(0)} N</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('狀態', 'Status')}</div><div class="r-val">${isTipping ? tPlain('已傾倒', 'Tipping!') : tPlain('平衡', 'Balanced')}</div></div>
+        </div>
+      `;
+    }
+
+    // --- Ch 4 Lab A: Skater Energy Bar Chart ---
+    function renderLabCh4Skater(host) {
+      const rough = appState.simParams.ch4_friction;
+      const pos = appState.simParams.ch4_pos; // 0 (left top) -> 0.5 (bottom) -> 1.0 (right)
+      // Height profile: h(pos) = 4 * (pos - 0.5)^2 in [0, 1]
+      const hNorm = 4 * Math.pow(pos - 0.5, 2);
+      const totalE = 100; // 100 J
+      const internalE = rough ? Math.min(80, pos * 55) : 0;
+      const availME = totalE - internalE;
+      const pe = Math.min(availME, hNorm * 100);
+      const ke = Math.max(0, availME - pe);
+
+      // Skater SVG coords on parabola x in [100, 340], y = 210 - 140 * hNorm
+      const sx = 80 + pos * 240;
+      const sy = 205 - 135 * hNorm;
+
+      const barH = (val) => (val / 100) * 140;
+
+      host.innerHTML = `
+        <div class="svg-canvas-box">
+          <svg viewBox="0 0 600 245" aria-label="Skater track energy bar chart">
+            <rect x="0" y="0" width="600" height="245" rx="12" class="svg-bg"></rect>
+            <!-- U-Track -->
+            <path d="M 80 70 Q 200 340 320 70" class="svg-primary" fill="none"></path>
+            <circle cx="${sx}" cy="${sy - 10}" r="11" class="svg-secondary-fill"></circle>
+            <text x="125" y="230" class="svg-muted">${rough ? tPlain('粗糙軌道：機械能部分轉為內能', 'Rough: ME → Internal Energy') : tPlain('光滑軌道：KE + PE = 總能量不變', 'Smooth: KE + PE = Constant')}</text>
+            <!-- Energy Bars on Right -->
+            <rect x="365" y="30" width="215" height="190" rx="10" class="svg-card"></rect>
+            <line x1="380" y1="190" x2="565" y2="190" class="svg-axis"></line>
+            <!-- KE -->
+            <rect x="390" y="${190 - barH(ke)}" width="28" height="${barH(ke)}" rx="4" class="svg-green-fill"></rect>
+            <text x="394" y="206" class="svg-muted">KE</text>
+            <!-- PE -->
+            <rect x="434" y="${190 - barH(pe)}" width="28" height="${barH(pe)}" rx="4" class="svg-primary-fill"></rect>
+            <text x="439" y="206" class="svg-muted">PE</text>
+            <!-- Internal -->
+            <rect x="478" y="${190 - barH(internalE)}" width="28" height="${barH(internalE)}" rx="4" class="svg-error-fill"></rect>
+            <text x="475" y="206" class="svg-muted">${tPlain('內能', 'Heat')}</text>
+            <!-- Total -->
+            <rect x="522" y="${190 - barH(totalE)}" width="28" height="${barH(totalE)}" rx="4" class="svg-purple-fill"></rect>
+            <text x="522" y="206" class="svg-muted">${tPlain('總能', 'Tot')}</text>
+          </svg>
+        </div>
+        <div class="sim-controls">
+          <div class="segmented" role="group" aria-label="Surface Friction">
+            <button class="seg-btn ${!rough ? 'active' : ''}" onclick="setCh4Friction(false)">${tPlain('光滑無摩擦', 'Smooth')}</button>
+            <button class="seg-btn ${rough ? 'active' : ''}" onclick="setCh4Friction(true)">${tPlain('粗糙有摩擦', 'Rough')}</button>
+          </div>
+          <div class="slider-field">
+            <div class="slider-header"><label for="slider-ch4-pos">${tPlain('滑板手軌道位置', 'Skater Position')}</label><span>${Math.round(pos * 100)}%</span></div>
+            <input type="range" id="slider-ch4-pos" min="0" max="1" step="0.02" value="${pos}" oninput="updateCh4Pos(this.value)">
+          </div>
+        </div>
+        <div class="sim-readout-grid">
+          <div class="readout-card"><div class="r-label">KE</div><div class="r-val">${ke.toFixed(0)} J</div></div>
+          <div class="readout-card"><div class="r-label">PE</div><div class="r-val">${pe.toFixed(0)} J</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('內能 (摩擦生熱)', 'Internal Energy')}</div><div class="r-val">${internalE.toFixed(0)} J</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('總能量 (永遠守恆)', 'Total E (Conserved)')}</div><div class="r-val">${totalE.toFixed(0)} J</div></div>
+        </div>
+      `;
+    }
+
+    // --- Ch 4 Lab B: Two Smooth Slopes Equal Height (WITH LIVE RACE ANIMATION) ---
+    let __slopeAnim = null;
+    function playCh4SlopeRace() {
+      if (__slopeAnim) cancelAnimationFrame(__slopeAnim);
+      const h = appState.simParams.ch4_h, g = 9.81;
+      const vBot = Math.sqrt(2 * g * h);
+      const tSteep = vBot / (g * Math.sin((50 * Math.PI) / 180));
+      const tGentle = vBot / (g * Math.sin((22 * Math.PI) / 180));
+      const t0 = performance.now();
+      function step(now) {
+        const b1 = document.getElementById('ch4-ball-steep');
+        const b2 = document.getElementById('ch4-ball-gentle');
+        if (!b1 || !b2) return;
+        const elapsed = (now - t0) / 1000; // real seconds
+        const f1 = Math.min(1, Math.pow(elapsed / tSteep, 2));   // s = 1/2 a t^2 quadratic acceleration!
+        const f2 = Math.min(1, Math.pow(elapsed / tGentle, 2));
+        b1.setAttribute('cx', (76 + f1 * 114).toFixed(1));
+        b1.setAttribute('cy', (68 + f1 * 116).toFixed(1));
+        b2.setAttribute('cx', (276 + f2 * 264).toFixed(1));
+        b2.setAttribute('cy', (68 + f2 * 116).toFixed(1));
+        if (f1 < 1 || f2 < 1) __slopeAnim = requestAnimationFrame(step);
+      }
+      __slopeAnim = requestAnimationFrame(step);
+    }
+
+    function renderLabCh4TwoSlopes(host) {
+      const h = appState.simParams.ch4_h;
+      const g = 9.81;
+      const vBot = Math.sqrt(2 * g * h);
+      const tSteep = vBot / (g * Math.sin((50 * Math.PI) / 180));
+      const tGentle = vBot / (g * Math.sin((22 * Math.PI) / 180));
+
+      host.innerHTML = `
+        <div class="svg-canvas-box">
+          <svg viewBox="0 0 600 230" aria-label="Two smooth slopes comparison">
+            <rect x="0" y="0" width="600" height="230" rx="12" class="svg-bg"></rect>
+            <line x1="40" y1="65" x2="560" y2="65" class="svg-grid"></line>
+            <text x="265" y="52" class="svg-ink">同高度釋放 h = ${h.toFixed(1)} m</text>
+            <polygon points="70,190 190,190 70,65" class="svg-card"></polygon>
+            <circle id="ch4-ball-steep" cx="76" cy="68" r="10" class="svg-primary-fill"></circle>
+            <text x="70" y="212" class="svg-ink">${tPlain('陡斜坡 (50° · 加速度大、先到底)', 'Steep (50° · Arrives First)')}</text>
+            <polygon points="270,190 540,190 270,65" class="svg-card"></polygon>
+            <circle id="ch4-ball-gentle" cx="276" cy="68" r="10" class="svg-secondary-fill"></circle>
+            <text x="320" y="212" class="svg-ink">${tPlain('緩斜坡 (22° · 路程長、遲到底)', 'Gentle (22° · Arrives Later)')}</text>
+            <text x="195" y="130" class="svg-ink">到底速率相等 v = √(2gh) = ${vBot.toFixed(2)} m s<tspan baseline-shift="super" font-size="80%">−1</tspan></text>
+          </svg>
+        </div>
+        <div class="sim-controls">
+          <button type="button" class="btn btn-primary" onclick="playCh4SlopeRace()">▶ ${tPlain('同時放手滑下比較！', 'Release Both Balls!')}</button>
+          <div class="slider-field">
+            <div class="slider-header"><label for="slider-ch4-h">${tPlain('共同垂直高度 h', 'Equal Height h')}</label><span>${h.toFixed(1)} m</span></div>
+            <input type="range" id="slider-ch4-h" min="1.0" max="5.0" step="0.5" value="${h}" oninput="updateCh4Height(this.value)">
+          </div>
+        </div>
+        <div class="sim-readout-grid">
+          <div class="readout-card"><div class="r-label">${tPlain('兩者底部速率相等 <i>v</i><sub>1</sub> = <i>v</i><sub>2</sub>', 'Equal Bottom Speed')}</div><div class="r-val">${vBot.toFixed(2)} m s<sup>−1</sup></div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('陡坡到底時間 <i>t</i><sub>陡</sub> (50°)', 'Steep Time')}</div><div class="r-val">${tSteep.toFixed(2)} s</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('緩坡到底時間 <i>t</i><sub>緩</sub> (22°)', 'Gentle Time')}</div><div class="r-val">${tGentle.toFixed(2)} s</div></div>
+        </div>
+      `;
+    }
+
+    // --- Ch 5 Lab A: Cushioning Time & Impulse F-t Graph (Smooth Bell Curve) ---
+    function renderLabCh5Impulse(host) {
+      const dtSoft = appState.simParams.ch5_dt; // 0.10 to 0.50 s
+      const dtHard = 0.05;
+      const impulse = 12.0; // 12 N s fixed
+      const fHard = impulse / dtHard; // 240 N avg
+      const fSoft = impulse / dtSoft;
+
+      // Map t in [0, 0.55] -> x in [60, 540], F in [0, 520] -> y in [210, 30]
+      const mapX = (ts) => 60 + (ts / 0.55) * 480;
+      const mapY = (fs) => 210 - Math.min(180, (fs / 520) * 180);
+
+      // For smooth physical impact pulse F(t) = F_peak * sin^2(pi * tau / dt),
+      // exact area = integral_0^dt F(t) dt = (1/2) * F_peak * dt = F_avg * dt = impulse!
+      const buildBellPath = (t0, dt, fPeak) => {
+        const steps = 40;
+        let d = `M ${mapX(t0).toFixed(1)} 210`;
+        for (let i = 1; i <= steps; i++) {
+          const fracT = i / steps;
+          const tCur = t0 + fracT * dt;
+          const fCur = fPeak * Math.pow(Math.sin(Math.PI * fracT), 2);
+          d += ` L ${mapX(tCur).toFixed(1)} ${mapY(fCur).toFixed(1)}`;
+        }
+        return d + ` Z`;
+      };
+
+      const fPeakHard = fHard * 2;
+      const fPeakSoft = fSoft * 2;
+      const hardPath = buildBellPath(0.02, dtHard, fPeakHard);
+      const softPath = buildBellPath(0.02, dtSoft, fPeakSoft);
+      const yAvgSoft = mapY(fSoft);
+
+      host.innerHTML = `
+        <div class="svg-canvas-box">
+          <svg viewBox="0 0 600 245" aria-label="Force-time impulse cushioning graph">
+            ${svgArrowDefs('imp')}
+            <rect x="0" y="0" width="600" height="245" rx="12" class="svg-bg"></rect>
+            <line x1="60" y1="210" x2="60" y2="24" class="svg-axis" marker-end="url(#imp-ink)"></line>
+            <line x1="60" y1="210" x2="555" y2="210" class="svg-axis" marker-end="url(#imp-ink)"></line>
+            <!-- Soft bell curve (underneath) -->
+            <path d="${softPath}" class="svg-primary-fill" opacity="0.22"></path>
+            <path d="${softPath}" class="svg-primary"></path>
+            <!-- Dashed average force reference for cushioned impact -->
+            <line x1="${mapX(0.02).toFixed(1)}" y1="${yAvgSoft.toFixed(1)}" x2="${mapX(0.02 + dtSoft).toFixed(1)}" y2="${yAvgSoft.toFixed(1)}" class="svg-primary" stroke-dasharray="4 4" stroke-width="1.5" opacity="0.7"></line>
+            <!-- Hard bell curve -->
+            <path d="${hardPath}" class="svg-error-fill" opacity="0.26"></path>
+            <path d="${hardPath}" class="svg-error"></path>
+            <text x="16" y="34" class="svg-ink">F / N</text>
+            <text x="530" y="232" class="svg-ink">t / s</text>
+            <text x="135" y="52" class="svg-ink" fill="var(--error)">${tPlain('硬著地：短時高尖峰 (F<tspan baseline-shift="sub" font-size="80%">peak</tspan> = 480 N)', 'Hard: Short High Peak (480 N)')}</text>
+            <text x="235" y="${Math.min(148, Math.max(88, yAvgSoft - 28)).toFixed(1)}" class="svg-ink">${tPlain('軟墊緩衝：平滑鐘形面積 Δp 相同，衝力大降！', 'Cushioned: Smooth Bell, Same Area Δp, Lower F!')}</text>
+          </svg>
+        </div>
+        <div class="sim-controls">
+          <div class="slider-field">
+            <div class="slider-header"><label for="slider-ch5-dt">${tPlain('軟墊緩衝撞擊時間 Δt', 'Cushioned Impact Time Δt')}</label><span>${dtSoft.toFixed(2)} s</span></div>
+            <input type="range" id="slider-ch5-dt" min="0.10" max="0.50" step="0.02" value="${dtSoft}" oninput="updateCh5Dt(this.value)">
+          </div>
+        </div>
+        <div class="sim-readout-grid">
+          <div class="readout-card"><div class="r-label">${tPlain('固定衝量 (面積 Δp)', 'Fixed Impulse Δp')}</div><div class="r-val">${impulse.toFixed(1)} N s</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('硬地平均衝力 (0.05 s)', 'Hard Avg Force')}</div><div class="r-val" style="color:var(--error);">${fHard.toFixed(0)} N</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('軟墊平均衝力', 'Cushioned Avg Force')}</div><div class="r-val" style="color:var(--positive);">${fSoft.toFixed(0)} N</div></div>
+        </div>
+      `;
+    }
+
+    // --- Ch 5 Lab B: 1D Collision Simulator (WITH LIVE COLLISION ANIMATION) ---
+    let __colAnim = null;
+    function playCh5Collision() {
+      if (__colAnim) cancelAnimationFrame(__colAnim);
+      const type = appState.simParams.ch5_collisionType;
+      const m1 = appState.simParams.ch5_m1, u1 = appState.simParams.ch5_u1;
+      const m2 = appState.simParams.ch5_m2, u2 = appState.simParams.ch5_u2;
+      if (u1 <= u2) { showToast('提示：左球初速 u₁ 須大於右球 u₂ 才會追上發生碰撞！'); return; }
+      const pBefore = m1 * u1 + m2 * u2;
+      const v1 = type === 'elastic' ? ((m1 - m2) * u1 + 2 * m2 * u2) / (m1 + m2) : pBefore / (m1 + m2);
+      const v2 = type === 'elastic' ? ((m2 - m1) * u2 + 2 * m1 * u1) / (m1 + m2) : v1;
+
+      let x1 = 110, x2 = 340, collided = false;
+      const scale = 1.6;
+      function frame() {
+        const b1 = document.getElementById('col-live-1');
+        const b2 = document.getElementById('col-live-2');
+        const fl = document.getElementById('col-flash');
+        if (!b1 || !b2) return;
+        if (!collided) {
+          x1 += u1 * scale * 0.45;
+          x2 += u2 * scale * 0.45;
+          if (x1 + 54 >= x2) {
+            collided = true;
+            x1 = x2 - 54;
+            if (fl) { fl.setAttribute('cx', String(x2)); fl.setAttribute('opacity', '1'); }
+          }
+        } else {
+          x1 += v1 * scale * 0.45;
+          x2 += v2 * scale * 0.45;
+          if (fl) fl.setAttribute('opacity', String(Math.max(0, Number(fl.getAttribute('opacity') || 0) - 0.08)));
+        }
+        b1.setAttribute('transform', `translate(${x1.toFixed(1)}, 142)`);
+        b2.setAttribute('transform', `translate(${x2.toFixed(1)}, 142)`);
+        if (x1 > -80 && x2 < 650 && x1 < 620 && x2 > -80) {
+          __colAnim = requestAnimationFrame(frame);
+        }
+      }
+      __colAnim = requestAnimationFrame(frame);
+    }
+
+    function renderLabCh5Collision(host) {
+      const type = appState.simParams.ch5_collisionType;
+      const m1 = appState.simParams.ch5_m1;
+      const u1 = appState.simParams.ch5_u1;
+      const m2 = appState.simParams.ch5_m2;
+      const u2 = appState.simParams.ch5_u2;
+
+      const pBefore = m1 * u1 + m2 * u2;
+      const keBefore = 0.5 * m1 * u1 * u1 + 0.5 * m2 * u2 * u2;
+      let v1, v2;
+      if (type === 'elastic') {
+        v1 = ((m1 - m2) * u1 + 2 * m2 * u2) / (m1 + m2);
+        v2 = ((m2 - m1) * u2 + 2 * m1 * u1) / (m1 + m2);
+      } else {
+        v1 = pBefore / (m1 + m2);
+        v2 = v1;
+      }
+      const pAfter = m1 * v1 + m2 * v2;
+      const keAfter = 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2;
+      const keLoss = Math.max(0, keBefore - keAfter);
+
+      host.innerHTML = `
+        <div class="svg-canvas-box">
+          <svg viewBox="0 0 600 210" aria-label="1D collision simulator">
+            <rect x="0" y="0" width="600" height="210" rx="12" class="svg-bg"></rect>
+            ${svgArrowDefs('col')}
+            <text x="26" y="28" class="svg-ink">${tPlain('碰撞前初態 (向右為正 +)', 'Initial State (Right = +)')}</text>
+            <line x1="26" y1="86" x2="574" y2="86" class="svg-axis"></line>
+            <rect x="110" y="46" width="54" height="38" rx="6" class="svg-primary-soft" stroke="var(--primary)" stroke-width="2"></rect>
+            <text x="120" y="70" class="svg-ink">${m1}kg</text>
+            <text x="110" y="40" class="svg-muted">u₁ = +${u1.toFixed(1)} m/s</text>
+            <rect x="340" y="46" width="54" height="38" rx="6" class="svg-secondary-fill" opacity="0.22" stroke="var(--data-2)" stroke-width="2"></rect>
+            <text x="350" y="70" class="svg-ink">${m2}kg</text>
+            <text x="340" y="40" class="svg-muted">u₂ = ${u2 >= 0 ? '+' : ''}${u2.toFixed(1)} m/s</text>
+
+            <text x="26" y="126" class="svg-ink">${tPlain('動態碰撞軌道（按下方「▶ 播放碰撞」觀看實時撞擊！）', 'Live Collision Track (Press ▶ Play Collision!)')}</text>
+            <line x1="26" y1="182" x2="574" y2="182" class="svg-axis"></line>
+            <g id="col-live-1" transform="translate(110, 142)">
+              <rect x="0" y="0" width="54" height="38" rx="6" class="svg-primary-soft" stroke="var(--primary)" stroke-width="2.5"></rect>
+              <text x="27" y="24" text-anchor="middle" class="svg-ink">v₁=${v1.toFixed(1)}</text>
+            </g>
+            <g id="col-live-2" transform="translate(340, 142)">
+              <rect x="0" y="0" width="54" height="38" rx="6" class="svg-secondary-fill" opacity="0.25" stroke="var(--data-2)" stroke-width="2.5"></rect>
+              <text x="27" y="24" text-anchor="middle" class="svg-ink">v₂=${v2.toFixed(1)}</text>
+            </g>
+            <circle id="col-flash" cx="260" cy="160" r="16" fill="#f59e0b" opacity="0"></circle>
+          </svg>
+        </div>
+        <div class="sim-controls">
+          <button type="button" class="btn btn-primary" onclick="playCh5Collision()">▶ ${tPlain('播放碰撞過程', 'Play Collision')}</button>
+          <div class="segmented" role="group">
+            <button class="seg-btn ${type === 'elastic' ? 'active' : ''}" onclick="setCh5ColType('elastic')">${tPlain('完全彈性 (KE 守恆)', 'Elastic (KE Conserved)')}</button>
+            <button class="seg-btn ${type === 'inelastic' ? 'active' : ''}" onclick="setCh5ColType('inelastic')">${tPlain('完全非彈性黏合', 'Sticking (Max KE Loss)')}</button>
+          </div>
+          <div class="slider-field">
+            <div class="slider-header"><label for="slider-ch5-m1"><i>m</i><sub>1</sub></label><span>${m1} kg</span></div>
+            <input type="range" id="slider-ch5-m1" min="1" max="6" step="1" value="${m1}" oninput="updateCh5Col('m1', this.value)">
+          </div>
+          <div class="slider-field">
+            <div class="slider-header"><label for="slider-ch5-u1"><i>u</i><sub>1</sub></label><span>+${u1.toFixed(1)} m s<sup>−1</sup></span></div>
+            <input type="range" id="slider-ch5-u1" min="1" max="10" step="0.5" value="${u1}" oninput="updateCh5Col('u1', this.value)">
+          </div>
+          <div class="slider-field">
+            <div class="slider-header"><label for="slider-ch5-u2"><i>u</i><sub>2</sub> (負號＝迎面相撞)</label><span>${u2.toFixed(1)} m s<sup>−1</sup></span></div>
+            <input type="range" id="slider-ch5-u2" min="-6" max="4" step="0.5" value="${u2}" oninput="updateCh5Col('u2', this.value)">
+          </div>
+        </div>
+        <div class="sim-readout-grid">
+          <div class="readout-card"><div class="r-label">${tPlain('碰撞前 / 後總動量 (永遠相等!)', 'Total Momentum (Conserved!)')}</div><div class="r-val">${pBefore.toFixed(1)} / ${pAfter.toFixed(1)} N s</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('碰撞前總動能', 'KE Before')}</div><div class="r-val">${keBefore.toFixed(1)} J</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('碰撞後總動能 (損耗)', 'KE After (Loss)')}</div><div class="r-val">${keAfter.toFixed(1)} J (−${keLoss.toFixed(1)} J)</div></div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // Quiz Rendering & Interaction
+    // =========================================================================
+    function computeQuizScore() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach((q) => {
+        if (appState.quizAnswers[q.id] === q.ans) score += 1;
+      });
+      return score;
+    }
+
+    function renderQuizQuestions() {
+      const host = document.getElementById('quiz-questions-host');
+      if (!host) return;
+      host.innerHTML = QUIZ_QUESTIONS.map((q, idx) => {
+        const picked = appState.quizAnswers[q.id];
+        const answered = typeof picked === 'number';
+        const opts = appState.lang === 'en' ? q.optsEn : q.optsZh;
+        return `
+          <div class="quiz-card">
+            <div><strong>Q${idx + 1}.</strong> ${t(q.qZh, q.qEn)}</div>
+            <div class="quiz-options">
+              ${opts.map((optTxt, oIdx) => {
+                let cls = 'quiz-opt-btn';
+                if (answered) {
+                  if (oIdx === q.ans) cls += ' correct';
+                  else if (oIdx === picked) cls += ' wrong';
+                }
+                return `<button class="${cls}" onclick="answerQuiz('${q.id}', ${oIdx})">${formatMathHTML(optTxt)}</button>`;
+              }).join('')}
+            </div>
+            ${answered ? `<div class="quiz-explain">${t(q.expZh, q.expEn)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // Event Handlers (All Declared with Hoisted `function` Syntax)
+    // =========================================================================
+    function selectChapter(chId) {
+      appState.chapter = chId;
+      appState.trapOnly = false;
+      renderAll();
+      saveState();
+    }
+
+    function setLanguage(lang) {
+      appState.lang = lang;
+      renderAll();
+      saveState();
+    }
+
+    function handleSearch(val) {
+      appState.searchQuery = val;
+      updateStaticLabels();
+      if (appState.trapOnly) renderTrapOnlyView();
+      else renderChapterView(appState.chapter);
+    }
+
+    function toggleTrapMode() {
+      appState.trapOnly = !appState.trapOnly;
+      renderAll();
+      saveState();
+    }
+
+    function jumpToChapterFromTrap(chId) {
+      appState.trapOnly = false;
+      appState.chapter = chId;
+      renderAll();
+      saveState();
+    }
+
+    function setCausalStep(chId, idx) {
+      appState.activeStepByChapter[chId] = idx;
+      renderChapterView(chId);
+      saveState();
+    }
+
+    function setActiveLab(chId, idx) {
+      appState.activeLabByChapter[chId] = idx;
+      renderChapterView(chId);
+      saveState();
+    }
+
+    function setActiveTable(chId, idx) {
+      appState.activeTableByChapter[chId] = idx;
+      renderChapterView(chId);
+      saveState();
+    }
+
+    function toggleReviewed(expId) {
+      const idx = appState.reviewedItems.indexOf(expId);
+      if (idx === -1) appState.reviewedItems.push(expId);
+      else appState.reviewedItems.splice(idx, 1);
+      updateStaticLabels();
+      updateProgressUI();
+      renderChapterView(appState.chapter);
+      saveState();
+    }
+
+    // Simulation Handlers
+    function updateCh1Time(val) {
+      appState.simParams.ch1_t = parseFloat(val);
+      renderActiveSvgLab('ch1', 0);
+    }
+    function updateCh1Stop(key, val) {
+      appState.simParams[`ch1_${key}`] = parseFloat(val);
+      renderActiveSvgLab('ch1', 1);
+    }
+    function setCh2Fbd(mode) {
+      appState.simParams.ch2_fbd = mode;
+      renderActiveSvgLab('ch2', 0);
+    }
+    function setCh2InclineDir(dir) {
+      appState.simParams.ch2_inclineDir = dir;
+      renderActiveSvgLab('ch2', 0);
+    }
+    function setCh2Lift(mode) {
+      appState.simParams.ch2_liftMode = mode;
+      renderActiveSvgLab('ch2', 0);
+    }
+    function updateCh2Incline(key, val) {
+      appState.simParams[`ch2_${key}`] = parseFloat(val);
+      renderActiveSvgLab('ch2', 1);
+    }
+    function updateCh3Lever(key, val) {
+      appState.simParams[`ch3_${key}`] = parseFloat(val);
+      renderActiveSvgLab('ch3', 0);
+    }
+    function updateCh3Plank(val) {
+      appState.simParams.ch3_personX = parseFloat(val);
+      renderActiveSvgLab('ch3', 1);
+    }
+    function setCh4Friction(val) {
+      appState.simParams.ch4_friction = val;
+      renderActiveSvgLab('ch4', 0);
+    }
+    function updateCh4Pos(val) {
+      appState.simParams.ch4_pos = parseFloat(val);
+      renderActiveSvgLab('ch4', 0);
+    }
+    function updateCh4Height(val) {
+      appState.simParams.ch4_h = parseFloat(val);
+      renderActiveSvgLab('ch4', 1);
+    }
+    function updateCh5Dt(val) {
+      appState.simParams.ch5_dt = parseFloat(val);
+      renderActiveSvgLab('ch5', 0);
+    }
+    function setCh5ColType(type) {
+      appState.simParams.ch5_collisionType = type;
+      renderActiveSvgLab('ch5', 1);
+    }
+    function updateCh5Col(key, val) {
+      appState.simParams[`ch5_${key}`] = parseFloat(val);
+      renderActiveSvgLab('ch5', 1);
+    }
+
+    // Drawer & Quiz Handlers
+    function openQuizDrawer() {
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawer = document.getElementById('quiz-drawer');
+      const zpd = document.getElementById('zpd-drawer');
+      if (zpd) zpd.classList.remove('open');
+      if (backdrop) backdrop.classList.add('open');
+      if (drawer) drawer.classList.add('open');
+    }
+
+    function openZpdPanel() {
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawer = document.getElementById('zpd-drawer');
+      const quiz = document.getElementById('quiz-drawer');
+      const disp = document.getElementById('zpd-url-display');
+      if (disp) disp.textContent = ZPD_APP_URL;
+      if (quiz) quiz.classList.remove('open');
+      if (backdrop) backdrop.classList.add('open');
+      if (drawer) drawer.classList.add('open');
+    }
+
+    function switchFromZpdToQuiz() {
+      openQuizDrawer();
+    }
+
+    function closeDrawers() {
+      const backdrop = document.getElementById('drawer-backdrop');
+      const quiz = document.getElementById('quiz-drawer');
+      const zpd = document.getElementById('zpd-drawer');
+      if (backdrop) backdrop.classList.remove('open');
+      if (quiz) quiz.classList.remove('open');
+      if (zpd) zpd.classList.remove('open');
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      updateProgressUI();
+      renderQuizQuestions();
+      saveState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = tPlain('再按一次確認重設', 'Click again to confirm');
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = tPlain('重設測驗', 'Reset Quiz');
+      appState.quizAnswers = {};
+      updateProgressUI();
+      renderQuizQuestions();
+      saveState();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('inline-toast');
+      if (el) el.textContent = msg;
+    }
+
+    function downloadSingleHtml() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'F4_Force_Motion_Concept_Hub.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(tPlain('✓ 已觸發單檔 HTML 下載', '✓ HTML file download started'));
+      } catch (e) {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content: '<!DOCTYPE html>\n' + document.documentElement.outerHTML,
+            contentType: 'text/plain',
+            encoding: 'UTF-8',
+            filename: 'F4_Force_Motion_Concept_Hub.html.txt'
+          });
+        }
+        showToast(tPlain('✓ 已匯出溫習檔備份', '✓ Exported backup file'));
+      }
+    }
+
+    // =========================================================================
+    // State Persistence (localStorage + Graceful Fallback)
+    // =========================================================================
+    async function saveState() {
+      const payload = {
+        stateKey: appState.stateKey,
+        chapter: appState.chapter,
+        lang: appState.lang,
+        trapOnly: appState.trapOnly,
+        activeLabByChapter: appState.activeLabByChapter,
+        activeStepByChapter: appState.activeStepByChapter,
+        activeTableByChapter: appState.activeTableByChapter,
+        reviewedItems: appState.reviewedItems,
+        quizAnswers: appState.quizAnswers
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY_ID, JSON.stringify(payload));
+      } catch (err) {
+        // Ignore storage quota or iframe restrictions
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(payload);
+        } catch (err) {}
+      }
+    }
+
+    async function initApp() {
+      let saved = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_ID);
+        if (raw) saved = JSON.parse(raw);
+      } catch (err) {}
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const nbSaved = await window.notebookAppApi.getAppState();
+          if (nbSaved && typeof nbSaved === 'object') saved = nbSaved;
+        } catch (err) {}
+      }
+      if (saved && typeof saved === 'object') {
+        if (saved.chapter && CHAPTERS[saved.chapter]) appState.chapter = saved.chapter;
+        if (saved.lang) appState.lang = saved.lang;
+        if (typeof saved.trapOnly === 'boolean') appState.trapOnly = saved.trapOnly;
+        if (saved.activeLabByChapter) Object.assign(appState.activeLabByChapter, saved.activeLabByChapter);
+        if (saved.activeStepByChapter) Object.assign(appState.activeStepByChapter, saved.activeStepByChapter);
+        if (saved.activeTableByChapter) Object.assign(appState.activeTableByChapter, saved.activeTableByChapter);
+        if (Array.isArray(saved.reviewedItems)) appState.reviewedItems = saved.reviewedItems;
+        if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,3051 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中四物理期考核心概念互動溫習網｜LPLSS F.4 Physics Concept Hub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230055a4'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EΦ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      /* Surfaces */
+      --page-bg: #f5f7fb;
+      --background: #ffffff;
+      --surface-container-low: #f4f6fa;
+      --surface-container: #e8ecf4;
+      --surface-container-high: #dce2ee;
+      /* Ink */
+      --on-surface: #18181b;
+      --on-surface-variant: #52525b;
+      /* Rules */
+      --outline: #d4d8e2;
+      --outline-variant: #e6eaf2;
+      /* Domain Accent - Default Heat (Azure Blue) */
+      --primary: #0066cc;
+      --primary-deep: #004c99;
+      --primary-glow: rgb(0 102 204 / 0.22);
+      --on-primary: #ffffff;
+      --primary-container: #e8f2ff;
+      --on-primary-container: #00478f;
+      --secondary: #c2410c;
+      --tertiary: #18181b;
+      /* Semantic & Traps */
+      --error: #c8102e;
+      --error-bg: #fff1f3;
+      --error-border: #fda4af;
+      --on-error: #ffffff;
+      --positive: #15803d;
+      --positive-bg: #f0fdf4;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --focus: #0066cc;
+      /* Data series */
+      --data-1: #0066cc;
+      --data-2: #c2410c;
+      --data-3: #15803d;
+      --data-4: #6d28d9;
+      --data-context: #9ca3af;
+      /* Typography */
+      --font-headline: 'Noto Sans TC', 'Inter Tight', sans-serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --display-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.2rem);
+      --headline-size: clamp(1.32rem, 1.18rem + 0.45vw, 1.6rem);
+      --subhead-size: clamp(1.08rem, 1rem + 0.3vw, 1.22rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.14vw, 1.02rem);
+      --label-size: 0.8125rem;
+      --formula-size: clamp(1.38rem, 1.25rem + 0.45vw, 1.72rem);
+      /* Shape & Spacing */
+      --rounded: 9999px;
+      --rounded-lg: 1.25rem;
+      --rounded-md: 0.875rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3rem;
+      /* Elevation & Motion */
+      --card-shadow: 0 2px 10px rgb(15 23 42 / 0.045), 0 1px 2px rgb(15 23 42 / 0.03);
+      --card-shadow-hover: 0 10px 28px rgb(15 23 42 / 0.085), 0 2px 6px rgb(15 23 42 / 0.04);
+      --seg-shadow: 0 2px 6px rgb(15 23 42 / 0.09);
+      --badge-overlay: rgb(255 255 255 / 0.24);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+    }
+
+    body[data-domain="wave"] {
+      --page-bg: #f7f5fc;
+      --surface-container-low: #f4f1fa;
+      --surface-container: #eae4f6;
+      --outline-variant: #e8e2f4;
+      --primary: #6d28d9;
+      --primary-deep: #4c1d95;
+      --primary-glow: rgb(109 40 217 / 0.22);
+      --primary-container: #f3e8ff;
+      --on-primary-container: #4c1d95;
+      --focus: #6d28d9;
+      --data-1: #6d28d9;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--page-bg);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Top Header Card */
+    .top-bar {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: center;
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: 4px 14px;
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--on-surface);
+    }
+    .brand-sub {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.93rem;
+    }
+
+    .utility-panel {
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: end;
+    }
+    .utility-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      justify-content: flex-end;
+      width: 100%;
+    }
+    .control-group {
+      display: grid;
+      gap: 4px;
+    }
+    .control-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding-left: 4px;
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: 3px;
+      border-radius: var(--rounded);
+      gap: 2px;
+      min-height: 44px;
+      align-items: center;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0 14px;
+      min-height: 36px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro), color var(--dur-micro), box-shadow var(--dur-micro);
+      white-space: nowrap;
+    }
+    .seg-btn:hover { color: var(--on-surface); }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--background);
+      color: var(--primary);
+      box-shadow: var(--seg-shadow);
+    }
+
+    .search-wrap {
+      flex: 1 1 210px;
+      min-width: 185px;
+    }
+    .search-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 2.5rem 0 1rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      transition: border-color var(--dur-micro), background-color var(--dur-micro), box-shadow var(--dur-micro);
+    }
+    .search-input:focus {
+      outline: none;
+      background: var(--background);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+    .clear-search {
+      position: absolute;
+      right: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .clear-search.visible { display: inline-flex; }
+
+    .btn-pill {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--rounded);
+      border: 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro), color var(--dur-micro);
+    }
+    .btn-zpd {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+      color: var(--on-primary);
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+    .btn-zpd:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px var(--primary-glow);
+    }
+    .btn-trap {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+    .btn-trap:hover {
+      background: #ffe4e8;
+    }
+    .btn-trap[aria-pressed="true"] {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+      box-shadow: 0 4px 12px rgb(200 16 46 / 0.25);
+    }
+    .btn-download {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+    .btn-download:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    /* Chapter Tabs */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .chapter-tab {
+      min-height: 48px;
+      padding: 8px 18px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--card-shadow);
+      transition: background-color var(--dur-short), color var(--dur-short), border-color var(--dur-short), transform var(--dur-micro), box-shadow var(--dur-short);
+    }
+    .chapter-tab:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--card-shadow-hover);
+    }
+    .chapter-tab[aria-selected="true"] {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+      color: var(--on-primary);
+      border-color: transparent;
+      box-shadow: 0 6px 18px var(--primary-glow);
+    }
+    .tab-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: var(--rounded);
+      background: var(--badge-overlay);
+      color: inherit;
+    }
+    .chapter-tab[aria-selected="false"] .tab-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Active Chapter Hero Banner */
+    .chapter-banner {
+      background: linear-gradient(135deg, var(--primary-container) 0%, var(--background) 78%);
+      border: 1px solid var(--outline-variant);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      animation: fadeRise var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .chapter-banner h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .chapter-banner p {
+      margin: 6px 0 0;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      font-size: 0.95rem;
+    }
+    .quick-jumps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .jump-pill {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgb(15 23 42 / 0.04);
+      transition: background-color var(--dur-micro), border-color var(--dur-micro), transform var(--dur-micro);
+    }
+    .jump-pill:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+    .section-head h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      letter-spacing: -0.015em;
+    }
+    .section-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: 5px 14px;
+      border-radius: var(--rounded);
+    }
+
+    /* Bento Grid & Elevated White Cards */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .bento-card {
+      grid-column: span 6;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), opacity var(--dur-short);
+    }
+    .bento-card.wide { grid-column: span 12; }
+    .bento-card:hover {
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .card-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: 2px 10px;
+      border-radius: var(--rounded);
+      margin-bottom: 6px;
+    }
+    .card-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+    .card-body {
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .bi-en {
+      display: block;
+      margin-top: 4px;
+      color: var(--on-surface-variant);
+      font-size: 0.9em;
+    }
+
+    /* Expandable Causal Chain */
+    .causal-toggle {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro), border-color var(--dur-micro);
+    }
+    .causal-toggle:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .causal-steps {
+      display: none;
+      gap: 10px;
+      margin-top: 8px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+    }
+    .causal-steps.open { display: grid; }
+    .step-item {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* DSE Common Trap Box */
+    .trap-box {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-left: 5px solid var(--error);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: grid;
+      gap: 6px;
+    }
+    .trap-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--error);
+    }
+    .trap-text {
+      margin: 0;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    body.trap-mode .bento-card:not(.has-trap) {
+      opacity: 0.22;
+      filter: grayscale(0.5);
+    }
+    body.trap-mode .trap-box {
+      box-shadow: 0 0 0 2px var(--error-border), 0 6px 18px rgb(200 16 46 / 0.12);
+    }
+
+    /* Interactive Diagram Frame */
+    .diagram-frame {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .diag-btn {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro), color var(--dur-micro), border-color var(--dur-micro);
+    }
+    .diag-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .diag-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .diagram-svg-wrap {
+      width: 100%;
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: 8px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .diagram-svg-wrap svg {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      display: block;
+    }
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      padding: 10px 14px;
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      border-radius: 8px;
+    }
+
+    /* Comparison & Experiments Shell */
+    .comp-shell {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .comp-pills, .exp-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .comp-pill {
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro), color var(--dur-micro), border-color var(--dur-micro);
+    }
+    .comp-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .comp-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .comp-table-wrap {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-md);
+      overflow-x: auto;
+    }
+    table.dse-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+    }
+    table.dse-table th {
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--on-primary-container);
+      border-bottom: 2px solid var(--outline-variant);
+      background: var(--primary-container);
+    }
+    table.dse-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.dse-table tbody tr:nth-child(even) td {
+      background: var(--surface-container-low);
+    }
+    table.dse-table tr:last-child td { border-bottom: 0; }
+
+    .exp-detail {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.3rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Formula Section - Native Textbook Math (Zero CDN Dependency) */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .formula-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .formula-name {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.02rem;
+    }
+    .formula-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-md);
+      padding: 14px 12px;
+      overflow-x: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 82px;
+    }
+    .formula-expr {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, 'Noto Sans TC', serif;
+      font-size: clamp(1.22rem, 1.1rem + 0.35vw, 1.52rem);
+      font-weight: 600;
+      color: var(--on-surface);
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.28em;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+    .formula-expr.compact {
+      font-size: clamp(1.06rem, 0.98rem + 0.28vw, 1.32rem);
+    }
+    .formula-expr i {
+      font-style: italic;
+      font-weight: 600;
+    }
+    .formula-expr sub, .formula-expr sup {
+      font-size: 0.68em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      font-style: normal;
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+    .formula-expr sub { bottom: -0.26em; }
+    .formula-expr sup { top: -0.45em; }
+    .m-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.14em;
+      line-height: 1.1;
+    }
+    .m-num {
+      padding: 0 0.25em 0.14em;
+      border-bottom: 1.6px solid currentColor;
+      text-align: center;
+    }
+    .m-den {
+      padding: 0.14em 0.25em 0;
+      text-align: center;
+    }
+    .m-arrow-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 0.25em;
+      line-height: 1;
+    }
+    .m-arrow-top {
+      font-size: 0.72em;
+      font-style: italic;
+      color: var(--primary);
+      margin-bottom: -0.15em;
+    }
+    .m-arrow-line {
+      font-size: 1.15em;
+      color: var(--primary);
+    }
+    .m-note {
+      font-family: var(--font-body);
+      font-size: 0.78em;
+      color: var(--on-surface-variant);
+      margin-left: 0.35em;
+      font-weight: 600;
+    }
+    .symbol-list {
+      display: grid;
+      gap: 4px;
+      font-size: 0.88rem;
+    }
+    .symbol-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .symbol-row:last-child { border-bottom: 0; }
+    .symbol-row sub, .symbol-row sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+    .si-badge {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 3px 9px;
+      border-radius: var(--rounded);
+      white-space: nowrap;
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+
+    /* Bottom ZPD Banner */
+    .zpd-footer-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: 0 8px 24px var(--primary-glow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .zpd-footer-cta h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+    .zpd-footer-cta p {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+    .btn-zpd-white {
+      background: #ffffff;
+      color: var(--primary-deep);
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.14);
+    }
+    .btn-zpd-white:hover {
+      transform: translateY(-2px);
+      background: var(--primary-container);
+    }
+
+    .highlight-mark {
+      background: #fef08a;
+      color: var(--on-surface);
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .empty-state {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+      box-shadow: var(--card-shadow);
+    }
+
+    .footer-note {
+      padding-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 960px) {
+      .top-bar { grid-template-columns: 1fr; }
+      .utility-panel { justify-items: start; }
+      .utility-row { justify-content: flex-start; }
+      .bento-card { grid-column: span 12; }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-md); }
+      .chapter-tab { width: 100%; justify-content: space-between; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .sim-goal-banner {
+      background: #fef3c7;
+      color: #78350f;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin: 6px 0 10px;
+      border-left: 4px solid #d97706;
+      line-height: 1.45;
+    }
+    .sim-slider-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 8px 0;
+      align-items: center;
+    }
+    .sim-slider-item {
+      flex: 1 1 160px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .sim-slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    @keyframes jitterFast {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(4px, -4px); }
+      50% { transform: translate(-4px, 3px); }
+      75% { transform: translate(3px, 4px); }
+    }
+    @keyframes jitterMed {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(2px, -2px); }
+      50% { transform: translate(-2px, 2px); }
+      75% { transform: translate(2px, 2px); }
+    }
+    @keyframes jitterSlow {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(1.2px, -1.2px); }
+    }
+    .mol-fast { animation: jitterFast 0.22s infinite linear; transform-box: fill-box; transform-origin: center; }
+    .mol-med  { animation: jitterMed 0.42s infinite linear; transform-box: fill-box; transform-origin: center; }
+    .mol-slow { animation: jitterSlow 0.85s infinite ease-in-out; transform-box: fill-box; transform-origin: center; }
+
+    /* AI Tutor & Cornell Notes Drawer */
+    .ai-drawer {
+      display: none;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      gap: 14px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+    }
+    .ai-drawer.open { display: grid; }
+    .cornell-sheet { border: 1.5px solid #18181b; border-radius: 12px; overflow: hidden; background: #fff; }
+    .cornell-hdr { background: #f4f5f8; padding: 10px 14px; border-bottom: 1.5px solid #18181b; font-weight: 700; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 0.9rem; }
+    .cornell-body { display: grid; grid-template-columns: minmax(180px, 32%) 1fr; border-bottom: 1.5px solid #18181b; }
+    .cornell-cues { padding: 12px; border-right: 1.5px solid #18181b; background: #fafafa; display: grid; gap: 10px; align-content: start; font-size: 0.88rem; }
+    .cornell-notes { padding: 12px; display: grid; gap: 9px; font-size: 0.9rem; transition: filter 0.18s ease; }
+    .cornell-notes.masked { filter: blur(7px); user-select: none; }
+    .cornell-sum { padding: 11px 14px; background: #e8f1fd; color: #003d7a; font-size: 0.9rem; }
+    .fab-ai-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      background: var(--primary);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    }
+    .ai-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(10px);
+      background: #18181b;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 60;
+    }
+    .ai-toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 760px) {
+      .cornell-body { grid-template-columns: 1fr; }
+      .cornell-cues { border-right: 0; border-bottom: 1.5px solid #18181b; }
+    }
+
+  </style>
+</head>
+<body data-domain="heat">
+  <div class="app-shell">
+    <header class="top-bar">
+      <div>
+        <div class="brand-eyebrow" id="brand-eyebrow">LPLSS 中四物理期考複習｜HKDSE F.4 Physics</div>
+        <h1 class="brand-title" id="main-title">核心概念互動溫習網</h1>
+        <p class="brand-sub" id="main-sub">概念釐清 ➔ 微觀因果 ➔ DSE 易錯陷阱 ➔ ZPD 智能實戰操練</p>
+      </div>
+      <div class="utility-panel">
+        <div class="utility-row">
+          <div class="control-group">
+            <span class="control-label" id="lbl-zpd">實戰診斷</span>
+            <a href="index.html" class="btn-pill" style="text-decoration:none;">🏠 總目錄</a>
+            <a id="btn-zpd-top" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill btn-zpd">⚡ ZPD 實戰操練 ↗</a>
+          </div>
+          <div class="control-group">
+            <span class="control-label" id="lbl-lang">語言顯示</span>
+            <div class="segmented" role="group" aria-label="語言切換">
+              <button type="button" class="seg-btn" id="lang-zh" aria-pressed="true" onclick="setLang('zh')">繁中</button>
+              <button type="button" class="seg-btn" id="lang-en" aria-pressed="false" onclick="setLang('en')">EN</button>
+              <button type="button" class="seg-btn" id="lang-bi" aria-pressed="false" onclick="setLang('bi')">雙語對照</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label" id="lbl-export">離線保存</span>
+            <button type="button" class="btn-pill btn-download" id="btn-download" onclick="downloadOfflineHTML()">⬇ 下載單檔</button>
+          </div>
+          <div class="control-group">
+            <span class="control-label">AI 溫習與筆記</span>
+            <button type="button" class="btn-pill btn-zpd" onclick="toggleAiDrawer()">🤖 物理 AI &amp; 康乃爾</button>
+          </div>
+        </div>
+        <div class="utility-row">
+          <div class="control-group search-wrap">
+            <label class="control-label" for="search-input" id="lbl-search">即時關鍵字搜尋 Keyword Search</label>
+            <div class="search-input-box">
+              <input type="text" id="search-input" class="search-input" placeholder="輸入概念或陷阱，如：平均動能、比熱容量、波節…" oninput="onSearchInput(this.value)">
+              <button type="button" id="clear-search" class="clear-search" aria-label="清除搜尋" onclick="clearSearch()">×</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label" id="lbl-filter">高頻篩選</span>
+            <button type="button" class="btn-pill btn-trap" id="btn-trap-filter" aria-pressed="false" onclick="toggleTrapFilter()">⚠ 只看 DSE 易錯陷阱</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="ai-drawer" id="ai-drawer" aria-label="DSE 物理 AI 助教與康乃爾筆記">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h3 style="margin:0;font-size:1.12rem;">🤖 LPLSS DSE 物理 AI 助教（Gemini Skill）&amp; 康乃爾筆記</h3>
+          <p style="margin:3px 0 0;font-size:0.84rem;color:var(--on-surface-variant);">自動鎖定當前中四課題與 HKDSE 範圍，支援三層鷹架提問及康乃爾遮蓋默寫。</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn-pill btn-zpd" id="f4-tab-tutor" onclick="switchF4AiTab('tutor')">🤖 問 Gemini 助教</button>
+          <button type="button" class="btn-pill btn-download" id="f4-tab-cornell" onclick="switchF4AiTab('cornell')">📝 本課康乃爾筆記</button>
+          <button type="button" class="btn-pill btn-download" onclick="toggleAiDrawer()">收合</button>
+        </div>
+      </div>
+      <div id="f4-pane-tutor" style="display:grid;gap:10px;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:0.84rem;font-weight:600;">
+          <span>教學鷹架層級：</span>
+          <button type="button" class="comp-pill active" id="f4-tier-Support" onclick="setF4Tier('Support')">保底直覺 (Lv 2–3)</button>
+          <button type="button" class="comp-pill" id="f4-tier-Standard" onclick="setF4Tier('Standard')">標準取分 (Lv 4–5)</button>
+          <button type="button" class="comp-pill" id="f4-tier-Elite" onclick="setF4Tier('Elite')">奪星變式 (Lv 5+)</button>
+        </div>
+        <textarea id="f4-ai-q" rows="3" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--outline);font-family:inherit;" placeholder="輸入你對本課唔明嘅物理概念或 DSE 題目（例如：點解超聲波頻率咁高，喺空氣入面聲速都唔會快過普通聲音？）…"></textarea>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.82rem;color:var(--on-surface-variant);">一鍵自動附上「只限 HKDSE 物理範圍＋三步鷹架引導＋HKEAA 中英術語」護欄。</span>
+          <button type="button" class="btn-pill btn-zpd" onclick="launchF4Gemini()">複製專屬提問並開啟 Gemini Skill ↗</button>
+        </div>
+      </div>
+      <div id="f4-pane-cornell" style="display:none;gap:10px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.84rem;color:var(--on-surface-variant);">遮住右欄，看著左欄關鍵提問測試自己能否講出完整微觀因果！</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-pill btn-download" id="f4-mask-btn" onclick="toggleF4CornellMask()">🙈 遮住右欄自我默寫</button>
+            <button type="button" class="btn-pill btn-zpd" onclick="launchF4CornellGemini()">複製去 Gemini 出康乃爾自測題 ↗</button>
+          </div>
+        </div>
+        <div id="f4-cornell-box"></div>
+      </div>
+    </section>
+    <nav class="chapter-nav" id="chapter-nav" aria-label="課題切換"></nav>
+
+    <main id="chapter-content"></main>
+
+    <section class="zpd-footer-cta" aria-label="ZPD 實戰診斷連結">
+      <div>
+        <h4 id="zpd-cta-title">溫完核心概念？立即進入 ZPD 智能診斷系統測試弱點！</h4>
+        <p id="zpd-cta-desc">完成 Quick-5 診斷探針、自動收集同構變式錯題本，及進行中英 LQ 關鍵字操練。</p>
+      </div>
+      <a id="btn-zpd-bottom" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill btn-zpd-white">⚡ 立即前往 ZPD 系統 ↗</a>
+    </section>
+
+    <footer class="footer-note">
+      <span id="footer-source">教材依據：香港中學物理熱學（Heat 1–3）與波動學及聲波（Wave 1–3）筆記與公開試重點整理</span>
+      <span id="footer-hint">支援 iPad 橫豎屏觸控｜繁中／EN／雙語切換｜離線瀏覽</span>
+    </footer>
+  </div>
+
+  <button type="button" class="fab-ai-btn" onclick="openF4AiDrawer()">🤖 問物理 AI / 康乃爾</button>
+  <div class="ai-toast" id="ai-toast"></div>
+
+  <script>
+    /* =====================================================================
+       ★ 請在此貼上你的中四 ZPD Web App 公開部署網址（結尾必須是 /exec）
+    ===================================================================== */
+    const ZPD_APP_URL = 'https://script.google.com/a/macros/lplss.edu.hk/s/AKfycbzFene3N-0Pm5Q86aRm4MiZG8fYp5M6zpUXnPfjueDA5TmAv0GLCrmoGORnZFYe-EK6/exec';
+    /* ★ 請在此貼上你在 gemini.google.com 分享給學生的 Gemini Skill 連結 */
+    const GEMINI_SKILL_URL = 'https://gemini.google.com/app';
+    const GEMINI_SKILL_HANDLE = '@LPLSS物理助教';
+    const LOCAL_STORE_KEY = 'lplss_f4_physics_hub_pro_v1';
+
+    const STATE = {
+      lang: 'zh',
+      activeChapter: 'heat1',
+      trapOnly: false,
+      searchQuery: '',
+      activeCompIndex: 0,
+      activeExpIndex: 0,
+      diagState: {
+        heat1: 'hot_small',
+        heat2: 'stage2',
+        heat3: 'day',
+        wave1: 'right',
+        wave2: 'n2_t0',
+        wave2Live: true,
+        wave3Sub: 'cro',
+        wave3Inst: 'fork',
+        wave3Freq: 2,
+        wave3Amp: 38,
+        wave3Phase: 'in'
+      },
+      tutorTier: 'Support',
+      cornellMasked: false
+    };
+
+    const UI_TEXT = {
+      zh: {
+        eyebrow: `LPLSS 中四物理期考複習｜HKDSE F.4 Physics`,
+        title: `核心概念互動溫習網`,
+        sub: `概念釐清 ➔ 微觀因果 ➔ DSE 易錯陷阱 ➔ ZPD 智能實戰操練`,
+        lblZpd: `實戰診斷`,
+        btnZpdTop: `⚡ ZPD 實戰操練 ↗`,
+        lblLang: `語言顯示`,
+        lblExport: `離線保存`,
+        btnDownload: `⬇ 下載單檔`,
+        lblSearch: `即時關鍵字搜尋`,
+        searchPlaceholder: `輸入概念或陷阱，如：平均動能、波節、比熱容量…`,
+        lblFilter: `高頻篩選`,
+        btnTrap: `⚠ 只看 DSE 易錯陷阱`,
+        sec1: `1. 核心模型與因果脈絡`,
+        sec1Tag: `微觀機制＋紅框陷阱`,
+        sec2: `2. 易混概念對比表`,
+        sec2Tag: `點擊切換對比項目`,
+        sec3: `3. 必考實驗與生活應用拆解`,
+        sec3Tag: `裝置原理與誤差方向`,
+        sec4: `4. 公式、符號與 SI 單位總表`,
+        sec4Tag: `原生數學排版 · 零載入誤差`,
+        jump1: `核心模型`, jump2: `概念對比`, jump3: `實驗與應用`, jump4: `公式單位`,
+        expand: `展開微觀因果步驟`, collapse: `收起微觀因果步驟`,
+        trapTitle: `DSE 易錯陷阱`,
+        emptyTitle: `找不到符合關鍵字的內容`,
+        emptyDesc: `請嘗試更換關鍵字（例如：動能、潛熱、對流、波節），或清除篩選條件。`,
+        emptyBtn: `清除搜尋與篩選`,
+        zpdCtaTitle: `溫完核心概念？立即進入 ZPD 智能診斷系統測試弱點！`,
+        zpdCtaDesc: `完成 Quick-5 診斷探針、自動收集同構變式錯題本，及進行中英 LQ 關鍵字操練。`,
+        btnZpdBottom: `⚡ 立即前往 ZPD 系統 ↗`,
+        footerSource: `教材依據：香港中學物理熱學（Heat 1–3）與波動學及聲波（Wave 1–3）筆記與公開試重點整理`,
+        footerHint: `支援 iPad 橫豎屏觸控｜繁中／EN／雙語切換｜離線瀏覽`
+      },
+      en: {
+        eyebrow: `LPLSS F.4 Physics Exam Revision｜HKDSE`,
+        title: `Interactive Physics Concept Hub`,
+        sub: `Concept clarity ➔ Microscopic models ➔ DSE traps ➔ ZPD Adaptive Practice`,
+        lblZpd: `ZPD Practice`,
+        btnZpdTop: `⚡ ZPD Practice ↗`,
+        lblLang: `Language`,
+        lblExport: `Offline Save`,
+        btnDownload: `⬇ Save HTML`,
+        lblSearch: `Instant Keyword Search`,
+        searchPlaceholder: `Search concepts or traps, e.g. kinetic energy, node, latent…`,
+        lblFilter: `Trap Highlight`,
+        btnTrap: `⚠ DSE Traps Only`,
+        sec1: `1. Core Models & Causal Chains`,
+        sec1Tag: `Microscopic view + DSE traps`,
+        sec2: `2. Confusable Concepts Comparison`,
+        sec2Tag: `Tap pills to switch`,
+        sec3: `3. Key Experiments & Applications`,
+        sec3Tag: `Apparatus & error direction`,
+        sec4: `4. Formulae, Symbols & SI Units`,
+        sec4Tag: `Native Math · Offline-Ready`,
+        jump1: `Models`, jump2: `Compare`, jump3: `Experiments`, jump4: `Formulae`,
+        expand: `Expand microscopic causal steps`, collapse: `Hide microscopic causal steps`,
+        trapTitle: `DSE Common Trap`,
+        emptyTitle: `No matching concepts found`,
+        emptyDesc: `Try another keyword (e.g. kinetic, latent, convection, node) or reset filters.`,
+        emptyBtn: `Reset Search & Filters`,
+        zpdCtaTitle: `Done reviewing concepts? Test yourself in the ZPD Diagnostic App!`,
+        zpdCtaDesc: `Take Quick-5 concept probes, practise isomorphic variants in your Mistake Book, and drill LQ keywords.`,
+        btnZpdBottom: `⚡ Launch ZPD App ↗`,
+        footerSource: `Sources: HKDSE Physics Heat (1–3) & Waves/Sound (1–3) notes and past exam concept highlights`,
+        footerHint: `iPad landscape & portrait touch-ready｜ZH / EN / Bilingual｜Offline ready`
+      },
+      bi: {
+        eyebrow: `LPLSS 中四物理期考複習｜HKDSE F.4 Physics`,
+        title: `核心概念互動溫習網 Concept Hub`,
+        sub: `概念釐清、微觀因果、DSE 易錯陷阱與 ZPD 實戰操練`,
+        lblZpd: `實戰 ZPD`,
+        btnZpdTop: `⚡ ZPD 實戰 Practice ↗`,
+        lblLang: `語言 Language`,
+        lblExport: `離線 Save`,
+        btnDownload: `⬇ 下載 HTML`,
+        lblSearch: `關鍵字搜尋 Search`,
+        searchPlaceholder: `搜尋中英文關鍵字 Search e.g. 動能 / kinetic / node…`,
+        lblFilter: `篩選 Filter`,
+        btnTrap: `⚠ 只看 DSE 陷阱 Traps`,
+        sec1: `1. 核心模型與因果脈絡 Core Models & Causal Chains`,
+        sec1Tag: `微觀機制 Microscopic`,
+        sec2: `2. 易混概念對比表 Concept Comparisons`,
+        sec2Tag: `切換對比 Switch`,
+        sec3: `3. 必考實驗與生活應用 Experiments & Applications`,
+        sec3Tag: `誤差與應用 Error & App`,
+        sec4: `4. 公式、符號與 SI 單位總表 Formulae & SI Units`,
+        sec4Tag: `原生數學排版 Native Math`,
+        jump1: `核心模型`, jump2: `對比表`, jump3: `實驗應用`, jump4: `公式單位`,
+        expand: `展開微觀因果 Expand`, collapse: `收起 Collapse`,
+        trapTitle: `DSE 易錯陷阱 DSE Trap`,
+        emptyTitle: `找不到符合內容 No Matches`,
+        emptyDesc: `請更換關鍵字或重設篩選 Try another keyword or reset.`,
+        emptyBtn: `重設篩選 Reset`,
+        zpdCtaTitle: `溫完核心概念？立即進入 ZPD 智能診斷系統測試！Ready for ZPD Practice?`,
+        zpdCtaDesc: `Quick-5 診斷探針 ＋ 同構變式錯題本 ＋ 雙語 LQ 關鍵字操練`,
+        btnZpdBottom: `⚡ 前往 ZPD 系統 Launch ZPD ↗`,
+        footerSource: `教材依據：香港中學物理 Heat 1–3 與 Wave 1–3（含聲波）｜Sources: HKDSE Physics Heat & Waves`,
+        footerHint: `支援 iPad 觸控｜繁中／EN／雙語切換｜可下載離線單檔`
+      }
+    };
+
+    const CHAPTERS = [
+      {
+        id: 'heat1',
+        domain: 'heat',
+        tabZh: `Heat Ch 1 溫度、熱與比熱容量`,
+        tabEn: `Heat Ch 1 Temp, Heat & Specific Heat Capacity`,
+        descZh: `釐清溫度（平均分子動能）、內能（總動能＋總勢能）與熱（因溫差轉移的能量），掌握功率與比熱容量測量誤差方向。`,
+        descEn: `Distinguish temperature (average KE), internal energy (total KE + PE) and heat (energy in transit), plus specific heat capacity experiments.`,
+        models: [
+          {
+            kickerZh: `微觀粒子模型`, kickerEn: `Molecular Model`,
+            titleZh: `溫度、內能與熱傳遞方向`, titleEn: `Temperature, Internal Energy & Heat Flow`,
+            summaryZh: `溫度量度物體內分子的「平均動能」，而內能是所有分子「無規動能與分子間勢能的總和」（取決於質量、物料、溫度與物態）。熱永遠由高溫物體流向低溫物體，與兩者誰的總內能較大無關。`,
+            summaryEn: `Temperature measures the average molecular kinetic energy, while internal energy is the sum of random KE and intermolecular PE of all molecules (depending on mass, material, T and state). Heat always flows from higher T to lower T, regardless of total internal energy.`,
+            steps: [
+              { zh: `溫度 (T) 只決定於分子的「平均動能」；同溫度的 0.5 kg 水與 0.75 kg 水，平均動能相同。`, en: `Temperature depends only on average molecular KE; 0.5 kg and 0.75 kg water at the same T have equal average KE.` },
+              { zh: `內能 (E) 與分子總數（即質量）成正比：0.75 kg 水比同溫的 0.5 kg 水擁有更多總動能與總勢能。`, en: `Internal energy is proportional to number of molecules (mass): 0.75 kg water has more total KE and total PE than 0.5 kg water at the same T.` },
+              { zh: `0°C 水的內能大於同質量 0°C 冰，因為液態分子間勢能大於固態。`, en: `Water at 0°C has greater internal energy than equal-mass ice at 0°C because liquid intermolecular PE > solid PE.` },
+              { zh: `兩物體接觸達致熱平衡時溫度相等，淨熱交換為零。`, en: `At thermal equilibrium, both bodies reach the same temperature and net heat flow is zero.` }
+            ],
+            trapZh: `切勿說「熱會由內能較多流向內能較少」或「物體含有熱」！熱只是「轉移中的能量」，一杯 100°C 沸水內能遠少於一池 30°C 溫水，但熱仍由沸水流向溫水！`,
+            trapEn: `Never say "heat flows from higher internal energy to lower internal energy" or "a body contains heat"! Heat is energy in transit from higher T to lower T.`,
+            interactiveDiagram: 'heat1'
+          },
+          {
+            kickerZh: `熱容量與溫時圖`, kickerEn: `Heat Capacity & T-t Graph`,
+            titleZh: `加熱與冷卻曲線斜率的物理意義`, titleEn: `Slope of Temperature-Time Graph & Cooling Curve`,
+            summaryZh: `以恆定功率 P 加熱物體時，E = Pt = mcΔT，故溫時圖斜率 ΔT/t = P/(mc) = P/C。同功率與同質量下，比熱容量 c 愈大，升溫愈慢（斜率愈小）。`,
+            summaryEn: `When heated at constant power P, E = Pt = mcΔT, so slope ΔT/t = P/(mc) = P/C. For the same P and m, larger specific heat capacity c gives a smaller slope.`,
+            steps: [
+              { zh: `比熱容量 c 只取決於「物料」與「物態」（例如水 4200 vs 冰 2100 J kg⁻¹ °C⁻¹），與質量、形狀、溫度、容器無關。`, en: `Specific heat capacity c depends ONLY on material and state (water 4200 vs ice 2100 J kg⁻¹ °C⁻¹), independent of mass, shape or container.` },
+              { zh: `熱容量 C = mc 則與質量成正比；若質量加倍，熱容量 C 加倍。`, en: `Heat capacity C = mc is proportional to mass; doubling mass doubles heat capacity C.` },
+              { zh: `關掉電熱器後，因電熱器本身仍較熱，能量繼續傳給液體，溫度會短暫上升至最高點，其後因向周圍空氣散熱而下降至室溫 (R.T.)。`, en: `After switching off the heater, the hot heater continues transferring heat to the liquid so T rises briefly to a maximum before cooling down toward room temperature.` },
+              { zh: `冷卻曲線並非直線，因散熱速率取決於「物體與室溫的溫差」；溫差愈大，散熱愈快。`, en: `The cooling curve is not straight because heat loss rate decreases as the temperature difference with room temperature shrinks.` }
+            ],
+            trapZh: `讀取實驗最終溫度時，不可在關電熱器的一瞬間立即讀數，必須攪拌並等待溫度計上升至「最高讀數」！若兩不同金屬塊相同質量混合，高 c 者溫度變化 ΔT 較小，最終溫度較靠近高 c 者初溫。`,
+            trapEn: `Do NOT read the final temperature immediately after switching off the heater—stir and wait for the maximum temperature! In mixtures, the substance with higher c experiences a smaller ΔT.`
+          }
+        ],
+        comparisons: [
+          {
+            pillZh: `溫度 vs 內能 vs 熱`, pillEn: `Temp vs Internal Energy vs Heat`,
+            headersZh: [`比較項目`, `溫度 Temperature (T/θ)`, `內能 Internal Energy (E/U)`, `熱 Heat (Q)`],
+            headersEn: [`Aspect`, `Temperature (T/θ)`, `Internal Energy (E/U)`, `Heat (Q)`],
+            rows: [
+              [`物理定義`, `量度物體冷熱程度與分子平均動能`, `物體內所有分子的總動能＋總勢能`, `因兩物體存在溫差而轉移的能量過程`],
+              [`決定因素`, `只視乎分子「平均」動能`, `溫度、質量（分子數）、物態與物料`, `兩物體間的溫度差異（高溫→低溫）`],
+              [`是否儲存於物體`, `狀態指標（非能量）`, `是（物體「擁有」內能）`, `否（不可說物體「儲存熱」）`],
+              [`標準 SI 單位`, `K（或 °C）`, `J（焦耳）`, `J（焦耳）`]
+            ],
+            rowsEn: [
+              [`Definition`, `Degree of hotness; average molecular KE`, `Total KE + total intermolecular PE of all molecules`, `Energy transferred due to temperature difference`],
+              [`Depends on`, `Average molecular KE only`, `Temperature, mass, state, material`, `Temperature difference (high T → low T)`],
+              [`Stored in body?`, `State quantity`, `Yes (a body possesses internal energy)`, `No (energy in transit only)`],
+              [`SI Unit`, `K (or °C)`, `J (joule)`, `J (joule)`]
+            ]
+          },
+          {
+            pillZh: `熱容量 C vs 比熱容量 c`, pillEn: `Heat Capacity C vs Specific c`,
+            headersZh: [`比較項目`, `熱容量 Heat Capacity (C)`, `比熱容量 Specific Heat Capacity (c)`],
+            headersEn: [`Aspect`, `Heat Capacity (C)`, `Specific Heat Capacity (c)`],
+            rows: [
+              [`定義`, `將「整個物體」升高 1°C 所需能量`, `將「1 kg 物質」升高 1°C 所需能量`],
+              [`受質量影響嗎？`, `會（C = mc，質量加倍則 C 加倍）`, `不會（只視乎物料與物態）`],
+              [`溫時圖斜率`, `slope = P / C`, `slope = P / (mc)`],
+              [`標準單位`, `J °C⁻¹ 或 J K⁻¹`, `J kg⁻¹ °C⁻¹ 或 J kg⁻¹ K⁻¹`]
+            ],
+            rowsEn: [
+              [`Definition`, `Energy to raise the whole body by 1°C`, `Energy to raise 1 kg of substance by 1°C`],
+              [`Depends on mass?`, `Yes (C = mc; doubling mass doubles C)`, `No (depends on material and state only)`],
+              [`T-t graph slope`, `slope = P / C`, `slope = P / (mc)`],
+              [`SI Unit`, `J °C⁻¹ or J K⁻¹`, `J kg⁻¹ °C⁻¹ or J kg⁻¹ K⁻¹`]
+            ]
+          },
+          {
+            pillZh: `攝氏 vs 開爾文 vs 溫度計`, pillEn: `Celsius vs Kelvin vs Thermometers`,
+            headersZh: [`項目`, `攝氏溫標 (°C) ＆ 開爾文 (K)`, `常用溫度計線性校準`],
+            headersEn: [`Topic`, `Celsius (°C) & Kelvin (K)`, `Linear Thermometer Calibration`],
+            rows: [
+              [`冰點／蒸汽點`, `0°C = 273 K ／ 100°C = 373 K`, `水銀長度 l、電阻 R 隨溫度線性變化`],
+              [`換算與溫差`, `T = θ + 273；溫差 1 K = 1°C (ΔT 相同)`, `θ/100 = (X - X₀)/(X₁₀₀ - X₀)`],
+              [`注意事項`, `計算 ΔT 時切勿誤加 273！`, `金屬電阻隨溫度升而升；熱敏電阻隨溫度升而降`]
+            ],
+            rowsEn: [
+              [`Fixed points`, `0°C = 273 K / 100°C = 373 K`, `Mercury length l or resistance R varies linearly`],
+              [`Conversion`, `T = θ + 273; difference 1 K = 1°C`, `θ/100 = (X - X₀)/(X₁₀₀ - X₀)`],
+              [`Watch out`, `Never add 273 to a temperature change ΔT!`, `Metal R rises with T; thermistor R drops with T`]
+            ]
+          }
+        ],
+        experiments: [
+          {
+            pillZh: `電熱器浸沒法測水／金屬比熱容`, pillEn: `Immersion Heater Method`,
+            titleZh: `電熱器浸沒法（聚苯乙烯杯 ＆ 金屬塊加滴油）`, titleEn: `Immersion Heater (Polystyrene Cup & Metal Block with Oil)`,
+            pointsZh: [
+              `測水用聚苯乙烯杯＋蓋＋攪拌器：聚苯乙烯是良好絕緣體且比熱容極小可忽略；加蓋減少對流與蒸發散熱；攪拌確保水溫均勻。`,
+              `電熱器必須完全浸沒液體中且不觸及杯底，溫度計不可接觸電熱器；關電源後需等待水溫升至最高值才記錄。`,
+              `測金屬塊：在孔洞加入少許油 (oil) 以確保電熱器、溫度計與金屬塊之間有良好熱接觸 (good thermal contact)，外圍包裹隔熱物料。`,
+              `不適用測木塊：木是熱的不良導體，各部分溫度不均勻。`,
+              `誤差方向：因部分熱能散失到周圍空氣與儀器，焦耳計量得的 E 大於物質實際吸收的熱能，故測得的 c = E/(mΔT) 會比真實值「偏高」。`
+            ],
+            pointsEn: [
+              `For water, use a polystyrene cup (good insulator, negligible heat capacity), a lid (cuts heat loss), and a stirrer (uniform temperature).`,
+              `Immerse the heater completely without touching the cup/thermometer; wait for the maximum temperature after switching off.`,
+              `For a metal block, add oil into the holes for good thermal contact and wrap the block with insulating material.`,
+              `Unsuitable for wood because wood is a poor conductor and cannot reach uniform temperature.`,
+              `Error direction: Heat loss to surroundings means measured E supplied > actual energy absorbed, so experimental c = E/(mΔT) is HIGHER than actual.`
+            ]
+          },
+          {
+            pillZh: `沸水轉移混合法誤差`, pillEn: `Method of Mixtures Error`,
+            titleZh: `熱金屬塊轉移至冷水杯（混合法）`, titleEn: `Transferring Hot Metal Block to Cold Water`,
+            pointsZh: [
+              `能量守恆：m_b c_b ΔT_b = m_w c_w ΔT_w（注意兩者溫度變化量 ΔT 一般並不相等）。`,
+              `為何測得 c_b 會偏高？若轉移金屬塊時表面「仍附著熱水」，冷水吸熱更多使 ΔT_w 偏大，令 c_b = (m_w c_w ΔT_w)/(m_b ΔT_b) 偏高。`,
+              `相反地，若轉移途中散熱、膠杯吸熱、或金屬塊尚未完全降溫至水溫，則 ΔT_w 偏小，令測得 c_b 偏低。`
+            ],
+            pointsEn: [
+              `Conservation of energy: m_b c_b ΔT_b = m_w c_w ΔT_w (note ΔT_b and ΔT_w are generally unequal).`,
+              `Why experimental c_b > true value? Hot water still adhered to the metal block adds extra heat to cold water, increasing ΔT_w.`,
+              `Heat loss during transfer, heat absorbed by cup, or incomplete cooling make ΔT_w smaller and c_b lower.`
+            ]
+          },
+          {
+            pillZh: `水的高比熱容量生活應用`, pillEn: `High Specific Heat Capacity of Water`,
+            titleZh: `水的高比熱容量 (c = 4200 J kg⁻¹ °C⁻¹) 應用`, titleEn: `Applications of Water's High c (4200 J kg⁻¹ °C⁻¹)`,
+            pointsZh: [
+              `汽車引擎冷卻劑 (Coolant)：吸收大量熱能而自身溫升較小 (E = mcΔT)。`,
+              `沿海地區氣候溫和：比同緯度內陸地區「夏更涼、冬更暖」，晝夜與四季溫差較小。`,
+              `人體體溫調節：體內含大量體液，外間氣溫劇變時體溫變化緩慢。`,
+              `過橋米線題型：肉切薄片增大接觸面積加快導熱；表面加油層減少熱散失與湯的蒸發；必須先放生肉再放米線以免湯溫大幅下降煮不熟肉。`
+            ],
+            pointsEn: [
+              `Car engine coolant: absorbs large amounts of heat with a small temperature rise.`,
+              `Coastal climate: cooler summers and warmer winters (smaller temperature variation) than inland areas.`,
+              `Human body fluids: damp rapid body temperature changes when ambient temperature shifts sharply.`,
+              `Hot soup noodle problem: thin meat slices increase contact area; oil layer reduces heat loss & evaporation; adding cooked noodles first drops soup T too much.`
+            ]
+          }
+        ],
+        formulae: [
+          {
+            nameZh: `比熱容量與熱能轉移`, nameEn: `Specific Heat Capacity & Energy Transfer`,
+            mathHTML: `<i>E</i> = <i>m</i><i>c</i>Δ<i>T</i>`,
+            fallback: `E = m c ΔT`,
+            symbols: [
+              [`E / Q`, `轉移的熱能 Energy`, `J`],
+              [`m`, `質量 Mass`, `kg`],
+              [`c`, `比熱容量 Specific heat capacity`, `J kg⁻¹ °C⁻¹`],
+              [`ΔT`, `溫度變化 Temp. change (T₂ − T₁)`, `°C / K`]
+            ]
+          },
+          {
+            nameZh: `熱容量關係式`, nameEn: `Heat Capacity Relation`,
+            mathHTML: `<i>E</i> = <i>C</i>Δ<i>T</i> <span class=\"m-note\">(<i>C</i> = <i>m</i><i>c</i>)</span>`,
+            fallback: `E = C ΔT   (C = m c)`,
+            symbols: [
+              [`C`, `熱容量 Heat capacity`, `J °C⁻¹`],
+              [`m`, `物體質量 Mass`, `kg`],
+              [`c`, `比熱容量 Specific heat capacity`, `J kg⁻¹ °C⁻¹`]
+            ]
+          },
+          {
+            nameZh: `功率與電能計量`, nameEn: `Power & Electrical Energy`,
+            mathHTML: `<i>P</i> = <span class=\"m-frac\"><span class=\"m-num\"><i>E</i></span><span class=\"m-den\"><i>t</i></span></span> = <i>V</i><i>I</i>`,
+            fallback: `P = E / t = V I`,
+            symbols: [
+              [`P`, `功率 Power`, `W (J s⁻¹)`],
+              [`t`, `時間 Time`, `s`],
+              [`V / I`, `電壓 Voltage / 電流 Current`, `V / A`],
+              [`1 kWh`, `千瓦時（電能單位）`, `3.6 × 10⁶ J`]
+            ]
+          },
+          {
+            nameZh: `熱平衡混合方程`, nameEn: `Thermal Equilibrium Mixture`,
+            compact: true, mathHTML: `<i>m</i><sub>h</sub><i>c</i><sub>h</sub>Δ<i>T</i><sub>h</sub> = <i>m</i><sub>c</sub><i>c</i><sub>c</sub>Δ<i>T</i><sub>c</sub>`,
+            fallback: `m_h c_h ΔT_h = m_c c_c ΔT_c`,
+            symbols: [
+              [`m_h, c_h`, `高溫物體質量與比熱容`, `kg, J kg⁻¹ °C⁻¹`],
+              [`m_c, c_c`, `低溫物體質量與比熱容`, `kg, J kg⁻¹ °C⁻¹`]
+            ]
+          }
+        ]
+      },
+      {
+        id: 'heat2',
+        domain: 'heat',
+        tabZh: `Heat Ch 2 物態轉變與潛熱`,
+        tabEn: `Heat Ch 2 Change of State & Latent Heat`,
+        descZh: `剖析物態轉變時「溫度不變」的分子勢能機制、沸騰與蒸發之微觀分別、蒸發致冷必寫關鍵字，以及冰熔解對照組設計。`,
+        descEn: `Understand constant-temperature phase changes (molecular PE), boiling vs evaporation, evaporative cooling mechanism, and control setups.`,
+        models: [
+          {
+            kickerZh: `加熱／冷卻曲線模型`, kickerEn: `Heating / Cooling Curve`,
+            titleZh: `升溫段（動能變）vs 平線相變段（勢能變）`, titleEn: `Sloping Stage (KE changes) vs Flat Stage (PE changes)`,
+            summaryZh: `加熱物質時，若溫度上升，表示分子「平均動能」增加而平均勢能不變；若處於熔解或沸騰平線段，溫度保持不變（平均動能不變），吸收的潛熱全用作增加分子「平均勢能」以克服分子間引力。`,
+            summaryEn: `During temperature rise, average molecular KE increases while PE stays unchanged. Along flat melting/boiling plateaus, temperature and average KE remain constant—latent heat increases average molecular PE to overcome intermolecular attraction.`,
+            steps: [
+              { zh: `固→液（熔解 fusion）與液→氣（汽化 vaporization）需「吸收」潛熱，分子距離拉遠，平均勢能增加。`, en: `Fusion (solid→liquid) and vaporization (liquid→gas) absorb latent heat, increasing average intermolecular PE.` },
+              { zh: `氣→液（凝結 condensation）與液→固（凝固 solidification）會「釋放」潛熱至周圍，平均勢能減少，但期間溫度仍保持不變！`, en: `Condensation and solidification release latent heat to surroundings; average PE decreases while temperature stays constant.` },
+              { zh: `比較同溫度的分子平均速率：取決於溫度而非質量或狀態（100°C 蒸汽 > 室溫水 > 0°C 冰）。`, en: `Average molecular speed depends on temperature only (100°C steam > room-temp water > 0°C ice).` }
+            ],
+            trapZh: `冷卻曲線（如液態萘凝固）的平線段 BC 期間，樣本是「固液共存」，並非只有液體，且「持續向周圍環境釋放潛熱」，並不是沒有能量散失！`,
+            trapEn: `Along the flat plateau BC of a cooling curve (e.g. liquid naphthalene solidifying), BOTH solid and liquid coexist, and energy is continuously released to the surroundings!`,
+            interactiveDiagram: 'heat2'
+          },
+          {
+            kickerZh: `微觀致冷機制`, kickerEn: `Cooling by Evaporation`,
+            titleZh: `蒸發致冷的三步標準物理表述`, titleEn: `Microscopic Mechanism of Evaporative Cooling`,
+            summaryZh: `任何溫度下液體表面都有機會發生蒸發。較高能量、運動較快的分子逃逸後，留下來的分子「平均動能」降低，導致剩餘液體溫度下降。`,
+            summaryEn: `Evaporation occurs at the surface at any temperature. When faster, more energetic molecules escape, the remaining molecules have a lower AVERAGE kinetic energy, so liquid temperature drops.`,
+            steps: [
+              { zh: `液體分子以不同速率無規運動，擁有寬廣的動能分佈。`, en: `Liquid molecules move randomly with a wide range of kinetic energies.` },
+              { zh: `表面動能較大的快分子克服分子間引力，逃逸進入空氣（吸收汽化潛熱）。`, en: `Fast-moving energetic molecules near the surface overcome intermolecular forces and escape into the air.` },
+              { zh: `剩餘液體分子的「平均動能」下降，因溫度量度平均動能，故液體溫度下降並從皮膚／周圍吸熱。`, en: `The remaining molecules have a LOWER AVERAGE kinetic energy, so the liquid cools and absorbs heat from skin/surroundings.` },
+              { zh: `加速蒸發 5 因素：提高液溫、增大表面面積、吹風（帶走逸出蒸氣）、降低空氣濕度、沸點較低（更易揮發，如酒精）。`, en: `5 factors increasing evaporation: higher T, larger surface area, airflow/wind, lower humidity, lower boiling point (more volatile, e.g. alcohol).` }
+            ],
+            trapZh: `作答蒸發致冷題時，必須寫出「剩餘分子的『平均』動能下降」——只寫「動能下降」或寫「所有分子變慢」在 DSE 皆會失分！另外，蒸發與沸騰「兩者皆需吸收汽化潛熱」。`,
+            trapEn: `In DSE exams, you MUST write "AVERAGE kinetic energy of remaining molecules decreases"—omitting "average" or saying "all molecules slow down" loses marks! Both boiling and evaporation absorb latent heat of vaporization.`
+          }
+        ],
+        comparisons: [
+          {
+            pillZh: `沸騰 vs 蒸發`, pillEn: `Boiling vs Evaporation`,
+            headersZh: [`比較項目`, `沸騰 Boiling`, `蒸發 Evaporation`],
+            headersEn: [`Aspect`, `Boiling`, `Evaporation`],
+            rows: [
+              [`發生溫度`, `只於固定沸點 (Boiling point) 發生`, `低於沸點的任何溫度 (Any temperature) 皆可發生`],
+              [`發生位置`, `液體「內部及表面」同時發生`, `只於液體「表面」發生`],
+              [`氣泡與加熱`, `會產生大量氣泡；須外部持續加熱`, `沒有氣泡；無須加熱（可自體及周圍吸熱降溫）`],
+              [`潛熱吸放`, `吸收汽化潛熱 l_v`, `同樣吸收汽化潛熱 l_v（微觀速率較緩）`]
+            ],
+            rowsEn: [
+              [`Temperature`, `Occurs at definite boiling point only`, `Occurs at any temperature below b.p.`],
+              [`Location`, `Throughout the liquid`, `At the liquid surface only`],
+              [`Bubbles & Heat`, `Bubbles form; requires external heating`, `No bubbles; no external heating required (cooling effect)`],
+              [`Latent heat`, `Absorbs latent heat of vaporization`, `Also absorbs latent heat of vaporization`]
+            ]
+          },
+          {
+            pillZh: `升溫段 vs 相變平線段`, pillEn: `Temp Rise vs Phase Change`,
+            headersZh: [`微觀指標`, `單純升溫 (無物態轉變)`, `熔解 / 沸騰 (物態轉變中)`, `凝結 / 凝固 (放熱相變)`],
+            headersEn: [`Quantity`, `Heating (Same State)`, `Melting / Boiling`, `Condensation / Freezing`],
+            rows: [
+              [`溫度 T`, `上升`, `保持不變`, `保持不變`],
+              [`分子平均動能 (KE)`, `增加`, `不變`, `不變`],
+              [`分子平均勢能 (PE)`, `不變`, `增加`, `減少`],
+              [`總內能 (E)`, `增加（吸熱）`, `增加（吸潛熱）`, `減少（釋放潛熱）`]
+            ],
+            rowsEn: [
+              [`Temperature T`, `Increases`, `Constant`, `Constant`],
+              [`Avg. Molecular KE`, `Increases`, `Unchanged`, `Unchanged`],
+              [`Avg. Molecular PE`, `Unchanged`, `Increases`, `Decreases`],
+              [`Internal Energy E`, `Increases`, `Increases (absorbs Q)`, `Decreases (releases Q)`]
+            ]
+          },
+          {
+            pillZh: `l_f vs l_v 及蒸汽燙傷`, pillEn: `l_f vs l_v & Steam Burns`,
+            headersZh: [`項目`, `比熔解潛熱 (l_f)`, `比汽化潛熱 (l_v)`],
+            headersEn: [`Item`, `Specific Latent Heat of Fusion (l_f)`, `Specific Latent Heat of Vaporization (l_v)`],
+            rows: [
+              [`定義`, `1 kg 固體於熔點完全熔為液體所需熱能`, `1 kg 液體於沸點完全汽化為氣體所需熱能`],
+              [`水之數值`, `3.34 × 10⁵ J kg⁻¹`, `2.26 × 10⁶ J kg⁻¹（約為 l_f 的 6.8 倍）`],
+              [`生活應用`, `碎冰飲品降溫更快（表面面積大＋吸收 l_f）`, `100°C 蒸汽燙傷比 100°C 沸水更嚴重，因凝結釋放巨大 l_v；蒸煮食物快而均勻`]
+            ],
+            rowsEn: [
+              [`Definition`, `Heat to melt 1 kg solid to liquid at m.p.`, `Heat to vaporize 1 kg liquid to gas at b.p.`],
+              [`Value for water`, `3.34 × 10⁵ J kg⁻¹`, `2.26 × 10⁶ J kg⁻¹ (~6.8× larger than l_f)`],
+              [`Application`, `Crushed ice cools faster (large area + absorbs l_f)`, `100°C steam burns worse than 100°C boiling water (releases huge l_v upon condensation); steaming cooks fast`]
+            ]
+          }
+        ],
+        experiments: [
+          {
+            pillZh: `冰熔解實驗（對照組目的）`, pillEn: `Melting Ice & Control Setup`,
+            titleZh: `測量冰的比熔解潛熱 l_f：為何必須設「對照組」？`, titleEn: `Measuring l_f of Ice: Purpose of Control Setup`,
+            pointsZh: [
+              `實驗組（漏斗 A）：接通電源的浸沒式電熱器放入 0°C 碎冰中；對照組（漏斗 B）：完全相同但「未通電」的電熱器放入等量碎冰中。`,
+              `對照組目的：量度僅從「周圍室溫空氣」吸收熱能而熔化的冰塊質量 m_control，藉此扣除環境吸熱影響（m_net = m_A − m_B）。`,
+              `必須使用正在熔化的 0°C 碎冰：確保電熱器供應的能量只用於改變物態，而非先用作把低於 0°C 的冰升溫至 0°C。`,
+              `誤差推論：若忘記使用對照組（直接用 m_A 計算），因 m_A 偏大，測得的 l_f = E / m 會比真實值「偏低」。`
+            ],
+            pointsEn: [
+              `Experimental funnel A has a powered heater in melting crushed ice; Control funnel B has an unpowered identical heater in crushed ice.`,
+              `Control purpose: Measures ice melted by heat absorbed from room-temperature surroundings (m_net = m_A − m_B).`,
+              `Must use melting crushed ice at 0°C so heater energy causes change of state only (not warming sub-zero ice).`,
+              `Error direction: Without subtracting control mass, measured mass is too large, making experimental l_f = E/m LOWER than actual.`
+            ]
+          },
+          {
+            pillZh: `電子天平測水比汽化潛熱 l_v`, pillEn: `Measuring l_v via Electronic Balance`,
+            titleZh: `電子天平沸騰法測水的比汽化潛熱 l_v 誤差分析`, titleEn: `Measuring l_v of Water: Error Analysis`,
+            pointsZh: [
+              `先將水加熱至沸騰才開始計時並記錄電子天平讀數變化 Δm（由 E = Pt = l_v Δm 計出 l_v）。`,
+              `為何沸騰前天平讀數已輕微下降？因室溫及加熱期間水面持續發生「蒸發」，有高能水分子逃逸入空氣。`,
+              `令測得 l_v「偏高」的原因：熱能散失到周圍空氣，或蒸汽在電熱器較冷部分／杯壁「凝結滴回」燒杯（令 Δm 偏小）。`,
+              `令測得 l_v「偏低」的原因：沸水劇烈翻滾時有液滴「濺出」燒杯（water splashes out），令天平記錄的 Δm 偏大，故 l_v = E/Δm 偏低！`,
+              `若蓋上杯蓋則實驗失敗：水蒸氣無法自由逸出，無法量度實際汽化的質量。`
+            ],
+            pointsEn: [
+              `Wait until water boils steadily before recording Δm on the electronic balance (l_v = Pt / Δm).`,
+              `Mass drops slightly before boiling due to continuous evaporation from the surface.`,
+              `Experimental l_v HIGHER than actual: heat loss to air, or steam condensing on cooler heater parts and dripping back (smaller Δm).`,
+              `Experimental l_v LOWER than actual: boiling water splashes out of the beaker (larger Δm recorded!).`,
+              `Covering the beaker with a lid ruins the experiment because vapour cannot escape.`
+            ]
+          },
+          {
+            pillZh: `生活現象：乙醚結冰與天台灑水`, pillEn: `Ether Freezing & Rooftop Sprinklers`,
+            titleZh: `乙醚吹氣結冰、冷氣眼鏡起霧與天台灑水系統`, titleEn: `Ether Freezing, Misty Glasses & Rooftop Sprinklers`,
+            pointsZh: [
+              `向浸於乙醚的管吹氣：吹氣加速乙醚蒸發，從下方木板與水膜吸收大量汽化潛熱，令水膜冷卻並結冰黏住燒杯！`,
+              `夏天離開冷氣巴士眼鏡起霧再變清：冷鏡片使空氣中水蒸氣「凝結」並釋放潛熱形成小水滴（起霧）；隨後小水滴「蒸發」吸熱消散（變清）。`,
+              `天台灑水降溫系統兩大原因：水擁有高比熱容量（升溫吸熱多）＋ 水擁有高比汽化潛熱（蒸發時從天台吸收大量熱能）。注意：水並「不是」良好導熱體！`
+            ],
+            pointsEn: [
+              `Blowing air through ether accelerates evaporation, absorbing latent heat from the water film beneath the beaker until it freezes.`,
+              `Misty glasses on humid summer days: water vapour condenses on cold lenses (releasing l_v), then droplets evaporate to clear up.`,
+              `Rooftop water sprinklers cool buildings via water's high c AND high l_v upon evaporation (NOT because water is a good conductor!).`
+            ]
+          }
+        ],
+        formulae: [
+          {
+            nameZh: `熔解或凝固潛熱`, nameEn: `Latent Heat of Fusion`,
+            mathHTML: `<i>E</i> = <i>l</i><sub>f</sub>Δ<i>m</i>`,
+            fallback: `E = l_f Δm`,
+            symbols: [
+              [`E`, `熔解吸收或凝固釋放的熱能 Latent heat`, `J`],
+              [`Δm`, `發生狀態轉變的質量 Mass changed`, `kg`],
+              [`l_f`, `比熔解潛熱 Specific latent heat of fusion`, `J kg⁻¹`]
+            ]
+          },
+          {
+            nameZh: `汽化或凝結潛熱`, nameEn: `Latent Heat of Vaporization`,
+            mathHTML: `<i>E</i> = <i>l</i><sub>v</sub>Δ<i>m</i>`,
+            fallback: `E = l_v Δm`,
+            symbols: [
+              [`E`, `汽化吸收或凝結釋放的熱能 Latent heat`, `J`],
+              [`Δm`, `汽化或凝結的質量 Mass vaporized`, `kg`],
+              [`l_v`, `比汽化潛熱 Specific latent heat of vaporization`, `J kg⁻¹`]
+            ]
+          },
+          {
+            nameZh: `連續升溫加沸騰總能量`, nameEn: `Total Heat (Warming + Boiling)`,
+            compact: true, mathHTML: `<i>P</i><i>t</i> = <i>m</i><i>c</i>Δ<i>T</i> + <i>m</i>&#39;<i>l</i><sub>v</sub>`,
+            fallback: `P t = m c ΔT + m' l_v`,
+            symbols: [
+              [`P t`, `電熱器在時間 t 供應總能量`, `J`],
+              [`m c ΔT`, `液體升溫至沸點所需能量`, `J`],
+              [`m' l_v`, `質量 m' 液體汽化所需潛熱`, `J`]
+            ]
+          }
+        ]
+      },
+      {
+        id: 'heat3',
+        domain: 'heat',
+        tabZh: `Heat Ch 3 熱轉移過程`,
+        tabEn: `Heat Ch 3 Heat Transfer Processes`,
+        descZh: `比較傳導、對流、輻射的介質條件與微觀機制，拆解保溫瓶三層防護、日海風與夜陸風對流循環及黑銀表面特性。`,
+        descEn: `Compare conduction, convection and radiation mechanisms, decode vacuum flask structures, land/sea breezes, and surface emission/absorption.`,
+        models: [
+          {
+            kickerZh: `三大傳熱機制`, kickerEn: `Three Transfer Mechanisms`,
+            titleZh: `傳導、對流與輻射的微觀運作原理`, titleEn: `Microscopic Mechanisms: Conduction, Convection & Radiation`,
+            summaryZh: `熱能永遠由高溫區傳向低溫區。傳導依賴粒子碰撞（金屬另有自由電子）；對流僅限流體因密度差形成循環；輻射是紅外線電磁波，唯一無須介質即可穿透真空。`,
+            summaryEn: `Heat flows from high T to low T via three modes: conduction (particle collisions + free electrons in metals), convection (density-driven fluid loops), and radiation (infrared EM waves, the only mode through vacuum).`,
+            steps: [
+              { zh: `傳導 (Conduction)：高溫端分子振動劇烈並碰撞相鄰分子傳能；金屬含大量「自由電子」高速移動碰撞，故導熱遠快於非金屬。導熱能力：固體 > 液體 > 氣體（真空 = 0）。`, en: `Conduction: energetic particles collide with neighbours; metals also use fast-moving free electrons. Conductivity: solid > liquid > gas (none in vacuum).` },
+              { zh: `對流 (Convection)：只發生於流體（液體或氣體）。流體受熱膨脹→體積變大→「密度下降」而上升；上方較冷、密度較大的流體下沉補充，形成對流。`, en: `Convection: fluids only. Heated fluid expands, becomes LESS dense and rises; cooler denser fluid sinks to replace it, forming a convection current.` },
+              { zh: `輻射 (Radiation)：所有暖或熱物體均向外發射紅外輻射 (Infra-red radiation)。不涉分子運動，可穿透真空與透明物料（如空氣、玻璃）。`, en: `Radiation: all warm objects emit infrared radiation (EM waves). Involves no molecular movement and travels through vacuum and transparent media.` }
+            ],
+            trapZh: `常見迷思破解：① 空氣是可以進行微弱「傳導」的（只是不良導體），並非完全不能傳導！② 赤腳踏在瓷磚覺冷而踏在地毯覺暖，兩者溫度其實相同（皆為室溫），純因瓷磚導熱比地毯快，從腳底高速導走熱能！`,
+            trapEn: `Common myths: ① Air CAN conduct heat weakly (poor conductor, not zero conduction). ② Tile floor feels colder than carpet at the same room temperature simply because tile conducts heat away from your foot faster!`,
+            interactiveDiagram: 'heat3'
+          },
+          {
+            kickerZh: `表面特性與溫室效應`, kickerEn: `Surfaces & Greenhouse Effect`,
+            titleZh: `黑啞面 vs 銀亮面 ＆ 車廂／玻璃溫室效應`, titleEn: `Dull Black vs Shiny Silvery Surfaces & Greenhouse Effect`,
+            summaryZh: `黑啞面既是最佳紅外線吸收體，也是最佳發射體；銀亮面則既是差吸收體（善於反射），也是差發射體。玻璃能透射太陽短波輻射，卻阻擋車內發出的長波紅外線，形成溫室效應。`,
+            summaryEn: `Dull black surfaces are both the best absorbers and best emitters of IR radiation; shiny silvery surfaces are poor absorbers (good reflectors) and poor emitters. Glass transmits incoming solar radiation but traps outgoing IR inside.`,
+            steps: [
+              { zh: `同時比較吸熱與放熱：把一白一黑金屬板置於電暖器等距處，一段時間後黑板「吸收更多能量」，同時因溫度較高也「發射更多能量」。`, en: `Black vs white plate near a radiant heater: the black plate absorbs MORE energy and also emits MORE energy.` },
+              { zh: `保溫用途（想減慢輻射）：外包閃亮鋁箔或內壁鍍銀（減低輻射發射率）。`, en: `Keeping heat in: shiny aluminium foil or silvery walls (poor emitter reduces radiation loss).` },
+              { zh: `散熱用途（想加快輻射）：汽車散熱器 (radiator) 塗黑、冰箱背面黑色散熱鰭片。`, en: `Releasing heat fast: car radiators and fridge cooling fins are painted black (good emitter).` }
+            ],
+            trapZh: `小心「銀色鋁箔包熱馬鈴薯」題：鋁箔能減少熱散失是因為「閃亮表面是差輻射發射體（減少輻射）」；它並不能減少「傳導」（鋁本身是良導體），也不阻擋外圍空氣「對流」！另外電腦銀色鋁散熱片靠「傳導＋鰭片增大表面積」散熱，並非靠銀色加強輻射！`,
+            trapEn: `Shiny aluminium foil around a hot potato reduces RADIATION loss (shiny surface is a poor emitter), NOT conduction (Al is a good conductor)! Likewise, silver Al heat sinks rely on conduction & large fin surface area, not radiation.`
+          }
+        ],
+        comparisons: [
+          {
+            pillZh: `傳導 vs 對流 vs 輻射`, pillEn: `Conduction vs Convection vs Radiation`,
+            headersZh: [`比較項目`, `傳導 Conduction`, `對流 Convection`, `輻射 Radiation`],
+            headersEn: [`Aspect`, `Conduction`, `Convection`, `Radiation`],
+            rows: [
+              [`所需介質`, `固體最佳（液/氣較差）`, `僅限流體（液體與氣體）`, `不需任何介質`],
+              [`能否在真空進行？`, `不能 No`, `不能 No`, `可以 Yes（紅外電磁波）`],
+              [`微觀傳熱機制`, `分子振動碰撞＋金屬自由電子`, `受熱膨脹密度下降上升；冷流體下沉`, `直接發射與吸收紅外線電磁波`],
+              [`主要應用實例`, `金屬鍋底、木製鍋柄、羽毛/纖維鎖住空氣隔熱`, `冷氣機裝於高處、暖氣機裝於低處、海陸風`, `太陽暖化地球、太陽能板塗黑、保溫瓶鍍銀`]
+            ],
+            rowsEn: [
+              [`Medium`, `Best in solids (metals > non-metals > liquid > gas)`, `Fluids only (liquids & gases)`, `No medium required`],
+              [`Through vacuum?`, `No`, `No`, `Yes (infrared EM waves)`],
+              [`Mechanism`, `Particle collisions + free electrons in metals`, `Density difference: warm rises, cool sinks`, `Emission & absorption of IR radiation`],
+              [`Examples`, `Metal pans, wooden handles, trapped air in fur/fibre`, `AC high up, heater low down, sea/land breezes`, `Sunlight heating Earth, black solar panels, silvery flasks`]
+            ]
+          },
+          {
+            pillZh: `黑啞面 vs 銀亮面`, pillEn: `Dull Black vs Shiny Silvery`,
+            headersZh: [`表面性質`, `黑啞面 Dull Black`, `銀亮／白色面 Shiny / White`],
+            headersEn: [`Property`, `Dull Black`, `Shiny Silvery / White`],
+            rows: [
+              [`吸收紅外線能力`, `極佳（Good absorber）`, `極差／善反射（Poor absorber / good reflector）`],
+              [`發射紅外線能力`, `極佳（Good emitter）`, `極差（Poor emitter）`],
+              [`典型應用`, `太陽能集熱銅管、太陽灶煮食鍋 Q、汽車黑色散熱器`, `夏日穿淺色衫、太陽灶反光板 P、太空人金色/銀色隔熱層`]
+            ],
+            rowsEn: [
+              [`IR Absorption`, `Good absorber`, `Poor absorber (good reflector)`],
+              [`IR Emission`, `Good emitter`, `Poor emitter`],
+              [`Applications`, `Black solar pipes, cooking pot, car radiator`, `White summer clothes, solar cooker reflector, vacuum flask walls`]
+            ]
+          }
+        ],
+        experiments: [
+          {
+            pillZh: `保溫瓶結構拆解`, pillEn: `Vacuum Flask Breakdown`,
+            titleZh: `雙層玻璃保溫瓶 (Vacuum Flask) 各部件防熱機制`, titleEn: `How Each Part of a Vacuum Flask Prevents Heat Transfer`,
+            pointsZh: [
+              `雙層玻璃之間的「真空 (Vacuum)」：由於沒有物質粒子，完全阻擋「傳導與對流」；但真空「不能」阻擋輻射！`,
+              `玻璃內外壁 P 與 Q「鍍銀 (Silvery surfaces)」：銀亮表面是輻射的差發射體與差吸收體，大幅減少「輻射」散熱（或吸熱保持冷飲低溫）。`,
+              `軟木塞／塑膠塞 (Cork / Plastic stopper)：軟木與塑膠是熱的不良導體，減少「傳導」；密封瓶口防止熱空氣上升及蒸氣逸出，減少「對流與蒸發」。`,
+              `雙層玻璃本身亦是不良導體，且外部塑膠支架減少與外殼接觸導熱。`
+            ],
+            pointsEn: [
+              `Vacuum between double glass walls: eliminates particles, stopping CONDUCTION and CONVECTION (does NOT stop radiation!).`,
+              `Silvery surfaces P and Q: poor emitter and poor absorber, reducing RADIATION heat transfer.`,
+              `Cork / plastic stopper: poor conductor reduces CONDUCTION, and seals the mouth to stop CONVECTION and evaporation.`
+            ]
+          },
+          {
+            pillZh: `日海風與夜陸風成因`, pillEn: `Sea Breeze & Land Breeze`,
+            titleZh: `日間海風 (Sea Breeze) 與夜間陸風 (Land Breeze) 完整因果`, titleEn: `Daytime Sea Breeze vs Nighttime Land Breeze`,
+            pointsZh: [
+              `核心前設：海水的比熱容量遠大於陸地（泥沙岩石），故相同日照／散熱下海水溫度變化較慢。`,
+              `日間（海風）：陸地升溫快，比海面更熱→陸地上方空氣受熱膨脹、密度下降而上升→海面較冷空氣流向陸地補充（海風由海吹向陸地）。`,
+              `夜間（陸風）：陸地散熱降溫快，海水較暖→海面上方暖空氣上升→陸地較冷空氣流向海面補充（陸風由陸地吹向海面）。`,
+              `生活延伸：冷氣機裝在天花板附近（冷空氣密度大下沉）；電暖爐放於地面附近（暖空氣密度小上升）；冰箱冰格位於頂部。`
+            ],
+            pointsEn: [
+              `Core premise: Sea water has a much higher specific heat capacity than land, so land heats up and cools down faster.`,
+              `Daytime (Sea breeze): Land is hotter than sea → warm air over land expands, becomes less dense and rises → cooler air moves from sea to land.`,
+              `Nighttime (Land breeze): Land cools faster, so sea is warmer → warm air over sea rises → cooler air moves from land to sea.`,
+              `Extensions: Air-conditioner mounted high (cool dense air sinks); room heater placed low (warm air rises).`
+            ]
+          },
+          {
+            pillZh: `太陽能灶／火柴與火焰`, pillEn: `Solar Cooker & Match Near Flame`,
+            titleZh: `太陽灶、太陽能熱水器與本生燈旁火柴實驗`, titleEn: `Solar Cooker, Solar Heater & Match Near Bunsen Flame`,
+            pointsZh: [
+              `太陽灶設計：反光板 P 須閃亮反射陽光；鍋 Q 塗黑增強輻射吸收；外殼 R 應為絕緣體（非金屬！）減慢散熱；玻璃蓋減少空氣對流散熱。`,
+              `太陽能熱水器水管：選用「塗黑的銅管」（銅為良導體把熱傳進水中，黑色表面高效吸收輻射）。`,
+              `本生燈火焰「側旁」的火柴不易點燃：因熱空氣上升（對流向上），而側旁只靠空氣傳導，空氣是熱的不良導體！`,
+              `火焰烤試管底但頂部冰塊不熔（鐵絲網壓底）：水是不良導體，底部加熱難以向下傳導（對流只向上不向下）。`
+            ],
+            pointsEn: [
+              `Solar cooker: shiny reflector P, black pot Q, insulating case R (NOT metal!), glass cover to trap air and cut convection.`,
+              `Solar water heater pipe: copper painted black (copper conducts heat quickly to water; black absorbs radiation).`,
+              `Match beside a Bunsen flame does not ignite because convection carries heat upwards and air is a poor conductor of heat.`
+            ]
+          }
+        ],
+        formulae: [
+          {
+            nameZh: `熱平衡方向原則（無公式但必考）`, nameEn: `Direction of Net Heat Flow`,
+            mathHTML: `<i>T</i><sub>high</sub><span class=\"m-arrow-wrap\"><span class=\"m-arrow-top\">Q</span><span class=\"m-arrow-line\">──▶</span></span><i>T</i><sub>low</sub>`,
+            fallback: `T_high  —(Q)→  T_low`,
+            symbols: [
+              [`Q`, `傳遞的熱能（只受溫差決定）`, `J`],
+              [`Conduction`, `接觸介質傳熱（固>液>氣）`, `—`],
+              [`Convection`, `流體密度差循環（ρ 降上升）`, `—`],
+              [`Radiation`, `紅外線 EM 波（可穿真空）`, `—`]
+            ]
+          },
+          {
+            nameZh: `密度變化與浮沉（對流核心）`, nameEn: `Density & Convection Trigger`,
+            compact: true, mathHTML: `<i>ρ</i> = <span class=\"m-frac\"><span class=\"m-num\"><i>m</i></span><span class=\"m-den\"><i>V</i></span></span> <span class=\"m-note\">(<i>T</i>↑ ⇒ <i>V</i>↑ ⇒ <i>ρ</i>↓)</span>`,
+            fallback: `ρ = m / V   (T↑ ⇒ V↑ ⇒ ρ↓)`,
+            symbols: [
+              [`ρ`, `流體密度 Density`, `kg m⁻³`],
+              [`V`, `受熱膨脹後的體積 Volume`, `m³`]
+            ]
+          }
+        ]
+      },
+      {
+        id: 'wave1',
+        domain: 'wave',
+        tabZh: `Wave Ch 1 波的本質`,
+        tabEn: `Wave Ch 1 Nature of Waves`,
+        descZh: `掌握波動只傳能量不傳物質之本質、橫波與縱波判別、位移-距離 (s–x) 與位移-時間 (s–t) 兩大線圖判讀，以及縱波密部疏部斜率法則。`,
+        descEn: `Master wave energy transfer without matter transport, transverse vs longitudinal waves, reading s–x vs s–t graphs, and C/R slope rules.`,
+        models: [
+          {
+            kickerZh: `波動本質與橫行波`, kickerEn: `Wave Propagation`,
+            titleZh: `從 s–x 圖判定粒子瞬時運動方向與能量`, titleEn: `Reading s–x Graphs & Instantaneous Particle Motion`,
+            summaryZh: `波傳播能量而不傳播物質：介質粒子只在各自平衡位置附近作來回振動。要從位移—距離 (s–x) 圖判斷粒子此刻向上或向下移動，只需把波形「沿波的傳播方向微微前移」即可！`,
+            summaryEn: `Waves transfer energy without transferring matter: particles oscillate about equilibrium positions. To find a particle's instantaneous velocity from an s–x graph, shift the waveform slightly forward in the travel direction.`,
+            steps: [
+              { zh: `波峰 (Crest) 與波谷 (Trough) 位於極端位置：粒子「瞬間靜止」(v = 0, KE = 0)，但加速度與勢能最大。`, en: `Crests and troughs are extreme positions: particles are momentarily at rest (v = 0, KE = 0) with maximum acceleration and PE.` },
+              { zh: `平衡位置 (Equilibrium)：粒子速度與動能最大 (KE max)，加速度與勢能為零。`, en: `Equilibrium position: particles move fastest (maximum KE), with zero acceleration and zero PE.` },
+              { zh: `相鄰兩波峰（或相鄰同相點）距離為一個波長 λ；粒子完成 1/4 週期振動，波形亦向前傳播 1/4 λ。`, en: `Distance between adjacent crests is 1 wavelength λ; in T/4, a particle completes 1/4 cycle and the wave advances λ/4.` },
+              { zh: `同相 (In phase)：相距 nλ 的粒子振動步調完全一致；反相 (Antiphase)：相距 (n + 1/2)λ 的粒子振動方向永遠相反。`, en: `In phase: separated by nλ; Antiphase: separated by (n + 1/2)λ.` }
+            ],
+            trapZh: `兩大經典錯誤：① 誤以為粒子會隨波前進（例如說水波粒子 P 會向右移動到 S）——粒子只會「上下或前後」原地振動！② 誤以為頻率 f 決定波速——波速 v 只取決於介質性質（如弦線張力），並非 f 愈大走愈快！`,
+            trapEn: `Two classic traps: ① Particles NEVER travel forward with the wave—they only oscillate about their equilibrium positions! ② Increasing frequency f in the same medium does NOT change wave speed v; it decreases λ instead!`,
+            interactiveDiagram: 'wave1'
+          },
+          {
+            kickerZh: `縱波圖樣判讀`, kickerEn: `Longitudinal Wave Mapping`,
+            titleZh: `縱波 s–x 圖：如何極速鎖定密部 (C) 與疏部 (R)？`, titleEn: `Spotting Compressions (C) & Rarefactions (R) on s–x Graph`,
+            summaryZh: `取向右位移為正 (+)、向左為負 (−)。密部中心 (C) 與疏部中心 (R) 的粒子皆處於「平衡位置」（位移 s = 0，速度最大！），而位於 C 與 R 正中間的粒子才處於極端位置（瞬間靜止）。`,
+            summaryEn: `Taking rightward displacement as positive (+): particles at centres of compression (C) and rarefaction (R) are at equilibrium (s = 0, max speed!), while the particle midway between C and R is at extreme displacement (momentarily at rest).`,
+            steps: [
+              { zh: `密部中心 (C)：左側粒子向右移 (+)、右側粒子向左移 (−) 擠向中心 → 在 s–x 圖上是「負斜率穿過橫軸 (s = 0)」的位置！`, en: `Compression (C): left particles shift right (+) and right particles shift left (−) → ZERO displacement with NEGATIVE slope on s–x graph!` },
+              { zh: `疏部中心 (R)：左側粒子向左移 (−)、右側粒子向右移 (+) 遠離中心 → 在 s–x 圖上是「正斜率穿過橫軸 (s = 0)」的位置！`, en: `Rarefaction (R): left particles shift left (−) and right particles shift right (+) → ZERO displacement with POSITIVE slope on s–x graph!` },
+              { zh: `極端靜止點：發生在 C 與 R 的正中間，其位移值等於波的振幅 A（粒子此刻瞬間靜止）。`, en: `Momentarily at rest: occurs halfway between adjacent C and R, where displacement equals amplitude A.` }
+            ],
+            trapZh: `DSE 超高頻陷阱：「疏部中心粒子距離平衡位置最遠」是「錯」的！疏部與密部中心的粒子都在平衡位置（位移 = 0，速率最大），只是與「鄰近粒子」的間距最大或最小！`,
+            trapEn: `High-frequency DSE trap: "Particles at the centre of rarefaction have maximum displacement from equilibrium" is FALSE! At both C and R centres, displacement from equilibrium is ZERO and speed is maximum!`
+          }
+        ],
+        comparisons: [
+          {
+            pillZh: `橫波 vs 縱波`, pillEn: `Transverse vs Longitudinal`,
+            headersZh: [`比較項目`, `橫波 Transverse Wave`, `縱波 Longitudinal Wave`],
+            headersEn: [`Aspect`, `Transverse Wave`, `Longitudinal Wave`],
+            rows: [
+              [`粒子振動 vs 傳播方向`, `垂直 Perpendicular (⊥)`, `平行 Parallel (∥)`],
+              [`波形特徵`, `波峰 Crest ＆ 波谷 Trough`, `密部 Compression (C) ＆ 疏部 Rarefaction (R)`],
+              [`靜止與極速點`, `波峰/波谷瞬間靜止；平衡線速度最大`, `C 與 R 正中點瞬間靜止；C 與 R 中心速度最大`],
+              [`典型例子`, `弦波、水波、所有電磁波（光、微波、X光）`, `聲波 Sound wave、超聲波 Ultrasound、前後推拉長彈簧`]
+            ],
+            rowsEn: [
+              [`Vibration vs Travel`, `Perpendicular (⊥)`, `Parallel (∥)`],
+              [`Wave features`, `Crests & Troughs`, `Compressions (C) & Rarefactions (R)`],
+              [`Rest vs Max speed`, `Rest at crest/trough; max speed at equilibrium`, `Rest midway between C & R; max speed at C & R`],
+              [`Examples`, `String waves, water waves, all EM waves (light)`, `Sound waves, ultrasound, push-pull slinky spring`]
+            ]
+          },
+          {
+            pillZh: `s–x 圖 vs s–t 圖`, pillEn: `s–x Graph vs s–t Graph`,
+            headersZh: [`比較項目`, `位移—距離圖 (s–x graph)`, `位移—時間圖 (s–t graph)`],
+            headersEn: [`Aspect`, `Displacement–Distance (s–x)`, `Displacement–Time (s–t)`],
+            rows: [
+              [`橫軸物理量`, `位置 Distance x`, `時間 Time t`],
+              [`物理意義`, `單一瞬間整列波的「定格快照」Snapshot`, `單一粒子隨時間變化的「振動歷史」History`],
+              [`可直接讀取`, `振幅 A、波長 λ`, `振幅 A、週期 T（由此計出 f = 1/T）`],
+              [`求粒子下刻方向`, `把波形沿傳播方向微微前移判讀`, `直接看曲線緊接下一刻 t + Δt 的走向`]
+            ],
+            rowsEn: [
+              [`Horizontal axis`, `Position / Distance x`, `Time t`],
+              [`Physical meaning`, `Snapshot of the whole wave at one instant`, `Oscillation history of one specific particle`],
+              [`Read directly`, `Amplitude A, Wavelength λ`, `Amplitude A, Period T (hence f = 1/T)`],
+              [`Next motion`, `Shift curve slightly in travel direction`, `Check slope/trend immediately after instant t`]
+            ]
+          }
+        ],
+        experiments: [
+          {
+            pillZh: `拉緊彈簧／弦線測波速`, pillEn: `Speed on Stretched String`,
+            titleZh: `長彈簧單脈衝實驗與影響弦波速因素`, titleEn: `Pulse Speed on Long Spring & Factors Affecting String Wave Speed`,
+            pointsZh: [
+              `將長彈簧拉緊至量得長度 L，一端固定，另一端橫向抖動產生單一脈衝 (pulse)，用秒錶量度脈衝往返或單程時間 t，波速 v = d/t。`,
+              `影響拉緊弦線波速的因素：只有「弦線張力 (Tension)」與「單位長度質量」會改變波速 v；張力愈大，波速 v 愈快！`,
+              `若振動器頻率不變而「增加弦線張力」：波速 v 上升、頻率 f 不變（由振動器決定）、故波長 λ = v/f 隨之增加。`,
+              `注意：波在空氣與彈簧中損耗能量只會令「振幅 A」逐漸減小，波速 v 與頻率 f 不變。`
+            ],
+            pointsEn: [
+              `Stretch a spring to measured length L, fix one end, send a single pulse and time travel t to find v = d/t.`,
+              `Speed on a taut string depends ONLY on tension and mass per unit length: higher tension → higher speed v.`,
+              `Increasing string tension at constant vibrator frequency f increases v, so wavelength λ = v/f increases too.`,
+              `Energy damping reduces amplitude A only; wave speed and frequency stay unchanged.`
+            ]
+          },
+          {
+            pillZh: `雙圖聯立求波速與跨波段題型`, pillEn: `Combining s–x and s–t Graphs`,
+            titleZh: `從兩圖結合計算 v = fλ 與多週期可能性`, titleEn: `Combining s–x & s–t Graphs and Multi-Cycle Ambiguity`,
+            pointsZh: [
+              `先由 s–x 圖讀出波長 λ，再由 s–t 圖讀出週期 T（注意兩圖若分別為 x 與 t，波速 v = λ / T = fλ）。`,
+              `若題目只給出兩個不同時刻（如 t = 0 與 t = 0.05 s）的波形位移 Δx，要留意波可能已前進 Δx + nλ，故可能存在多個對應頻率！`,
+              `電磁波（光、無線電波、微波、紅外線、紫外線、X射線、伽瑪射線）均為橫波且在真空中以相同光速 c = 3 × 10⁸ m s⁻¹ 傳播，無須介質。`
+            ],
+            pointsEn: [
+              `Read λ from the s–x snapshot and T from the s–t particle graph, then compute v = λ/T = fλ.`,
+              `When given snapshots separated by Δt, the wave may have travelled Δx + nλ, giving multiple possible frequencies.`,
+              `All EM waves (radio, microwave, IR, visible, UV, X-ray, gamma) are transverse and travel through vacuum at c = 3 × 10⁸ m s⁻¹.`
+            ]
+          }
+        ],
+        formulae: [
+          {
+            nameZh: `波動基本方程`, nameEn: `Wave Equation`,
+            mathHTML: `<i>v</i> = <i>f</i><i>λ</i> = <span class=\"m-frac\"><span class=\"m-num\"><i>λ</i></span><span class=\"m-den\"><i>T</i></span></span>`,
+            fallback: `v = f λ = λ / T`,
+            symbols: [
+              [`v`, `波速 Wave speed`, `m s⁻¹`],
+              [`f`, `頻率 Frequency`, `Hz (s⁻¹)`],
+              [`λ`, `波長 Wavelength`, `m`],
+              [`T`, `週期 Period`, `s`]
+            ]
+          },
+          {
+            nameZh: `頻率與週期關係`, nameEn: `Frequency & Period`,
+            mathHTML: `<i>f</i> = <span class=\"m-frac\"><span class=\"m-num\">1</span><span class=\"m-den\"><i>T</i></span></span>`,
+            fallback: `f = 1 / T`,
+            symbols: [
+              [`f`, `每秒完整振動次數`, `Hz`],
+              [`T`, `完成一次完整振動所需時間`, `s`]
+            ]
+          }
+        ]
+      },
+      {
+        id: 'wave2',
+        domain: 'wave',
+        tabZh: `Wave Ch 2 波動現象與駐波`,
+        tabEn: `Wave Ch 2 Wave Phenomena & Stationary Waves`,
+        descZh: `掌握水波槽反射、折射（深淺水波長與速率變化）、衍射、干涉（程差判據），以及弦上駐波波節／波腹、諧波倍頻與空氣聲波異同。`,
+        descEn: `Master ripple tank reflection, refraction, diffraction, interference (path difference), stationary wave nodes/antinodes, harmonics and sound vs string waves.`,
+        models: [
+          {
+            kickerZh: `駐波形成與諧波`, kickerEn: `Stationary Wave & Harmonics`,
+            titleZh: `波節 (N)、波腹 (A) 形成原理與弦平瞬間能量`, titleEn: `Nodes (N), Antinodes (A) & Energy When String Is Flat`,
+            summaryZh: `駐波由兩列「振幅、頻率與速率相同但方向相反」的行波（如入射波＋固定端反射波）疊加而成。波節並不是「沒有波到達」，而是兩列反向波持續經過並永遠互相相消干涉！`,
+            summaryEn: `A stationary wave forms when two travelling waves of equal amplitude, frequency and speed travel in opposite directions and superpose. A node is NOT a point without waves—the two waves pass through continuously and cancel destructively.`,
+            steps: [
+              { zh: `波節 (Node, N)：位移永遠為 0、永遠靜止；波腹 (Antinode, A)：最大振動振幅為「2A」（A 為每列行波各自的振幅！）。`, en: `Node (N): permanently zero displacement; Antinode (A): maximum amplitude 2A (where A is the amplitude of EACH travelling wave).` },
+              { zh: `幾何距離：1 個完整波環 (loop) = 相鄰兩波節距離 = 相鄰兩波腹距離 = λ/2；相鄰 N 與 A 距離 = λ/4。`, en: `Geometry: 1 loop = distance between adjacent nodes = adjacent antinodes = λ/2; N to adjacent A = λ/4.` },
+              { zh: `同一波環內所有粒子「同相」(in phase) 振動（同時達極點、同時過平衡線），但振幅各不相同；相鄰兩環粒子「反相」(antiphase)。`, en: `All particles within the same loop vibrate IN PHASE (with different amplitudes); particles in adjacent loops are in ANTIPHASE.` },
+              { zh: `弦線全平瞬間 (t = T/4, 3T/4)：兩列反向波恰好處處相消令整條弦呈直線（勢能與位移為零），但所有非波節粒子正以「最大速度」通過平衡位置 → 總能量為 100% 動能，並非零！`, en: `When string is momentarily flat (t = T/4, 3T/4): displacement is zero everywhere, but non-node particles move at MAXIMUM speed → 100% kinetic energy (NOT zero!).` }
+            ],
+            trapZh: `兩大超致命陷阱：① 兩端固定弦線原本形成 2 個環，若保持張力不變而「將振動頻率加倍 (f → 2f)」，因波速 v 不變令 λ 減半，環數變為 4 個——位於 L/4 處原本振幅最大的「波腹」會瞬間變成靜止的「波節」！② 記住題目給波腹峰對頂最大位移為 2 mm，每列行波的振幅只有 1 mm！`,
+            trapEn: `Fatal DSE traps: ① Doubling vibrator frequency at constant tension halves λ and doubles loop count (e.g. 2→4 loops), turning the original antinode at L/4 into a stationary NODE! ② If antinode amplitude is 2 mm, each constituent travelling wave has amplitude 1 mm!`,
+            interactiveDiagram: 'wave2'
+          },
+          {
+            kickerZh: `折射與干涉程差`, kickerEn: `Refraction & Path Difference`,
+            titleZh: `深淺水折射法則 ＆ 雙波源程差 (Δ) 干涉條件`, titleEn: `Refraction in Water & Two-Source Path Difference`,
+            summaryZh: `波在任何介質折射或衍射時，「頻率 f 由波源決定，永遠不變」。水波從深水進入淺水時，波速 v 變慢且波長 λ 變短，波線向法線偏折。干涉則視乎兩相干波源的程差 Δ = |S₁P − S₂P|。`,
+            summaryEn: `During refraction or diffraction, frequency f (set by the source) NEVER changes. Entering shallow water reduces wave speed v and wavelength λ, bending rays toward the normal. Interference depends on path difference Δ = |S₁P − S₂P|.`,
+            steps: [
+              { zh: `折射定量關係：sin θ₁ / sin θ₂ = v₁ / v₂ = λ₁ / λ₂。水波於深水區速度較快、波長較長 (v_deep > v_shallow)。`, en: `Refraction: sin θ₁ / sin θ₂ = v₁ / v₂ = λ₁ / λ₂. Water waves travel faster with longer λ in deep water.` },
+              { zh: `若兩波源「同相」振動：程差 Δ = nλ（0, λ, 2λ…）為相長干涉（波峰遇波峰／波谷遇波谷）；Δ = (n + 1/2)λ（0.5λ, 1.5λ…）為相消干涉（波峰遇波谷）。`, en: `For IN-PHASE coherent sources: Δ = nλ gives constructive interference; Δ = (n + 1/2)λ gives destructive interference.` },
+              { zh: `注意：若兩波源本身「反相」振動，上述條件剛好對調！減少兩波源距離 a，會令干涉條紋（腹線／節線）向中央線向外擴散（距離變寬）。`, en: `If sources are in ANTIPHASE, constructive and destructive conditions swap! Reducing source separation spreads nodal/antinodal lines farther apart.` }
+            ],
+            trapZh: `計算雙波源程差後，切勿直接套用 Δ = nλ 而不看題目是否說明兩波源「同相」；亦要檢查點 P 是否在兩波源實線／虛線交點（實線＝波峰，虛線＝波谷，實虛相交必為相消！）。`,
+            trapEn: `Always verify whether the two sources vibrate IN PHASE before applying Δ = nλ! On wavefront diagrams, solid line (crest) meeting dashed line (trough) is always destructive.`
+          }
+        ],
+        comparisons: [
+          {
+            pillZh: `行波 vs 駐波`, pillEn: `Travelling vs Stationary Wave`,
+            headersZh: [`比較項目`, `行波 Travelling Wave`, `駐波 Stationary Wave`],
+            headersEn: [`Aspect`, `Travelling Wave`, `Stationary Wave`],
+            rows: [
+              [`能量傳遞`, `沿傳播方向向前傳遞能量`, `沒有淨能量傳遞（能量困於波節之間來回轉換）`],
+              [`各點振幅`, `所有粒子振幅相同（均為 A）`, `隨位置改變：波節為 0、波腹最大為 2A`],
+              [`相位關係`, `一個波長內相鄰粒子相位連續變化`, `同一環內全部「同相」；相鄰兩環「反相」`],
+              [`同時性`, `各粒子不同時到達極端位置`, `所有非波節粒子同時達極點、同時過平衡位置`]
+            ],
+            rowsEn: [
+              [`Energy transfer`, `Transfers energy forward`, `No net energy transfer (trapped between nodes)`],
+              [`Amplitude`, `Same amplitude A for all particles`, `Varies by position: 0 at nodes, 2A at antinodes`],
+              [`Phase`, `Varies continuously across one λ`, `In phase within one loop; antiphase across adjacent loops`],
+              [`Timing`, `Particles reach extremes at different times`, `All non-node particles reach extremes simultaneously`]
+            ]
+          },
+          {
+            pillZh: `弦上橫波 vs 空氣中聲波`, pillEn: `String Wave vs Sound Wave in Air`,
+            headersZh: [`比較項目`, `吉他／振動弦上的波`, `鄰近空氣產生的聲波`],
+            headersEn: [`Property`, `Wave on Plucked String`, `Sound Wave in Air`],
+            rows: [
+              [`振動本質`, `橫波（Transverse）`, `縱波（Longitudinal）`],
+              [`傳播類型`, `駐波（Stationary wave）`, `行波（Travelling wave）`],
+              [`相同點（必記）`, `皆為機械波（須介質）；兩者「頻率 f 完全相同」`, `皆為機械波（須介質）；兩者「頻率 f 完全相同」`],
+              [`不同點`, `波速、波長、振幅均與空氣聲波不同`, `一般聲速約 340 m s⁻¹（固 > 液 > 氣）`]
+            ],
+            rowsEn: [
+              [`Wave type`, `Transverse`, `Longitudinal`],
+              [`Nature`, `Stationary wave`, `Travelling wave`],
+              [`Similarities`, `Both mechanical waves; SAME frequency f`, `Both mechanical waves; SAME frequency f`],
+              [`Differences`, `Different speed, wavelength & amplitude`, `Speed in air ~340 m s⁻¹ (solid > liquid > gas)`]
+            ]
+          },
+          {
+            pillZh: `波節 (N) vs 波腹 (A)`, pillEn: `Node (N) vs Antinode (A)`,
+            headersZh: [`項目`, `波節 Node (N)`, `波腹 Antinode (A)`],
+            headersEn: [`Item`, `Node (N)`, `Antinode (A)`],
+            rows: [
+              [`振幅與位移`, `永遠為 0（始終靜止）`, `最大振幅 2A（在 +2A 與 −2A 間振動）`],
+              [`成因`, `兩列反向波持續到達並永遠相消干涉`, `兩列反向波持續到達並永遠相長干涉`],
+              [`相鄰間距`, `N 到 N = λ/2；固定端點必為 N`, `A 到 A = λ/2；N 到相鄰 A = λ/4`]
+            ],
+            rowsEn: [
+              [`Amplitude`, `Always 0 (permanently at rest)`, `Maximum 2A (oscillates between +2A and −2A)`],
+              [`Cause`, `Continuous destructive interference of two waves`, `Continuous constructive interference of two waves`],
+              [`Spacing`, `N to N = λ/2; fixed ends are always nodes`, `A to A = λ/2; N to adjacent A = λ/4`]
+            ]
+          }
+        ],
+        experiments: [
+          {
+            pillZh: `水波槽實驗與四大現象`, pillEn: `Ripple Tank & 4 Phenomena`,
+            titleZh: `水波槽裝置細節與四大波動現象總結`, titleEn: `Ripple Tank Setup & Summary of 4 Wave Phenomena`,
+            pointsZh: [
+              `槽邊四周放置海綿／棉花 (spongy plastic / cotton wool)：吸收水波防止槽邊「反射」產生雜波干擾實驗觀察！`,
+              `反射 (Reflection)：入射角 = 反射角；波速 v、頻率 f、波長 λ 全部不變。`,
+              `折射 (Refraction)：進入淺水區時波速 v 減小、波長 λ 變短、頻率 f 不變；斜向入射時向法線偏折（若垂直入射則不偏折但 λ 仍變短）。`,
+              `衍射 (Diffraction)：波繞過障礙物或狹縫彎曲散開。狹縫寬度愈接近或小於波長 λ，衍射愈明顯；過程只改變傳播形狀，波速 v、頻率 f、波長 λ 皆不變！`,
+              `干涉 (Interference)：需要「相干波源」(Coherent sources：頻率相同且相位差恆定)，藉程差判斷相長（大波幅）與相消（平靜節線）。`
+            ],
+            pointsEn: [
+              `Spongy plastic / cotton wool along tank edges absorbs waves to prevent unwanted reflection.`,
+              `Reflection: angle i = angle r; speed v, frequency f and wavelength λ remain unchanged.`,
+              `Refraction: entering shallow water decreases v and λ while f stays constant; wave bends toward normal.`,
+              `Diffraction: bending around obstacles/gaps (most prominent when gap width ≈ λ); v, f and λ remain unchanged.`,
+              `Interference: requires coherent sources (same f, constant phase difference).`
+            ]
+          },
+          {
+            pillZh: `兩端固定弦線諧波計算`, pillEn: `Harmonics on Fixed String`,
+            titleZh: `固定弦線駐波諧波：L = n(λ/2) ＆ 連續諧頻關係`, titleEn: `Harmonics on String Fixed at Both Ends: L = n(λ/2)`,
+            pointsZh: [
+              `基頻 (Fundamental, n = 1)：L = λ₁/2 → 1 個波環，頻率 f₁ = v / (2L)。`,
+              `第 n 諧波 (n-th harmonic)：L = n(λₙ/2) → n 個波環，頻率 fₙ = n f₁。`,
+              `快速推算技巧：任意兩個相鄰諧波頻率之差 Δf = fₙ₊₁ − fₙ 就等於基頻 f₁！（例如某弦線於 150 Hz 與 200 Hz 均形成駐波且中間無其他駐波，則 f₁ = 50 Hz，對應第 3 與第 4 諧波）。`
+            ],
+            pointsEn: [
+              `Fundamental (n = 1): L = λ₁/2 (1 loop), frequency f₁ = v/(2L).`,
+              `n-th harmonic: L = n(λₙ/2) (n loops), frequency fₙ = n f₁.`,
+              `Quick trick: the difference between any two consecutive harmonic frequencies equals f₁! (e.g. consecutive harmonics at 150 Hz and 200 Hz → f₁ = 50 Hz, n = 3 & 4).`
+            ]
+          }
+        ],
+        formulae: [
+          {
+            nameZh: `水波／一般波折射定律`, nameEn: `Wave Refraction Law`,
+            compact: true, mathHTML: `<span class=\"m-frac\"><span class=\"m-num\">sin <i>θ</i><sub>1</sub></span><span class=\"m-den\">sin <i>θ</i><sub>2</sub></span></span> = <span class=\"m-frac\"><span class=\"m-num\"><i>v</i><sub>1</sub></span><span class=\"m-den\"><i>v</i><sub>2</sub></span></span> = <span class=\"m-frac\"><span class=\"m-num\"><i>λ</i><sub>1</sub></span><span class=\"m-den\"><i>λ</i><sub>2</sub></span></span>`,
+            fallback: `sin θ₁ / sin θ₂ = v₁ / v₂ = λ₁ / λ₂`,
+            symbols: [
+              [`θ₁, θ₂`, `入射角與折射角（量度至法線或波陣面與界面夾角）`, `°`],
+              [`v₁, v₂`, `兩區波速（深水 > 淺水）`, `m s⁻¹`],
+              [`λ₁, λ₂`, `兩區波長（深水 > 淺水；f 恆不變）`, `m`]
+            ]
+          },
+          {
+            nameZh: `相干干涉程差條件（同相波源）`, nameEn: `Interference Path Difference (In-phase)`,
+            mathHTML: `Δ = |<i>S</i><sub>1</sub><i>P</i> − <i>S</i><sub>2</sub><i>P</i>|`,
+            fallback: `Δ = |S₁P − S₂P|`,
+            symbols: [
+              [`Δ = n λ`, `相長干涉 Constructive (n = 0, 1, 2…)`, `m`],
+              [`Δ = (n + 1/2) λ`, `相消干涉 Destructive (n = 0, 1, 2…)`, `m`]
+            ]
+          },
+          {
+            nameZh: `兩端固定弦線駐波諧波`, nameEn: `Fixed-End String Harmonics`,
+            compact: true, mathHTML: `<i>L</i> = <i>n</i><span class=\"m-frac\"><span class=\"m-num\"><i>λ</i><sub>n</sub></span><span class=\"m-den\">2</span></span> , &nbsp;<i>f</i><sub>n</sub> = <i>n</i><i>f</i><sub>1</sub>`,
+            fallback: `L = n (λ_n / 2),   f_n = n f₁`,
+            symbols: [
+              [`L`, `兩固定端距離（弦長）`, `m`],
+              [`n`, `波環數目 Number of loops (1, 2, 3…)`, `無單位`],
+              [`f₁`, `基頻 Fundamental frequency = v/(2L)`, `Hz`]
+            ]
+          }
+        ]
+      }      ,
+      {
+        id: 'wave3',
+        domain: 'wave',
+        tabZh: `Wave Ch 3 聲波與超聲波 Sound`,
+        tabEn: `Wave Ch 3 Sound & Ultrasound`,
+        descZh: `掌握聲波作為機械縱波（密部與疏部）的微觀本質、CRO 示波器樂音三要素（音調、響度、音品）、超聲波特性及雙揚聲器干涉與回聲計算。`,
+        descEn: `Master sound as a longitudinal wave (compressions & rarefactions), CRO musical note traces (pitch, loudness, quality), ultrasound, and acoustic interference.`,
+        models: [
+          {
+            kickerZh: `縱波本質與超聲波`, kickerEn: `Longitudinal Wave & Ultrasound`,
+            titleZh: `密部疏部傳播、介質聲速與超聲波應用`, titleEn: `Compressions, Rarefactions, Speed of Sound & Ultrasound`,
+            summaryZh: `聲波是機械縱波（空氣分子沿波傳播方向前後振動，形成高壓密部 C 與低壓疏部 R），必須依靠物質介質傳播（不能在真空傳播）。人耳聽頻範圍為 20 Hz – 20 000 Hz（20 kHz），頻率高於 20 kHz 稱為超聲波。`,
+            summaryEn: `Sound is a mechanical longitudinal wave (molecules oscillate parallel to wave travel, forming compressions C and rarefactions R) requiring a medium (cannot travel in vacuum). Human audible range is 20 Hz – 20 kHz; above 20 kHz is ultrasound.`,
+            steps: [
+              { zh: `相鄰兩個密部中心（或相鄰兩疏部中心）距離 = 1 個波長 λ；密部中心與疏部中心的粒子該瞬間位移皆為零，密部氣壓最高、疏部氣壓最低。`, en: `Distance between adjacent compression centres (or rarefaction centres) = 1 wavelength λ; particles right at C and R centres are momentarily at zero displacement.` },
+              { zh: `聲速只取決於介質種類與溫度（一般固體 > 液體 > 氣體；室溫空氣約 340 m s⁻¹），在同一空氣中與頻率及振幅完全無關！`, en: `Speed of sound depends ONLY on medium and temperature (solid > liquid > gas; ~340 m s⁻¹ in room air), independent of frequency or amplitude.` },
+              { zh: `超聲波（f > 20 kHz）在空氣中速率與可聽聲音完全相同（2012 DSE Q23）！因頻率極高令波長 λ = v/f 極短，故繞射極弱、方向性集中，適合聲納測距、探測路軌裂紋、擊碎腎石及產前胎兒掃描（2016 DSE Q23）。`, en: `Ultrasound (f > 20 kHz) travels at the EXACT SAME speed in air as audible sound (2012 DSE Q23)! Short λ gives minimal diffraction and high directionality for sonar, flaw detection, breaking kidney stones, and prenatal scans.` },
+              { zh: `聲波同樣會發生反射（回聲）、折射（冷暖空氣層彎折）、繞射（隔門聽聲，低音長波長繞射更明顯）、雙揚聲器干涉與管內駐波（2014 DSE Q19）。`, en: `Sound undergoes reflection (echoes), refraction, diffraction (low-pitched long-λ bends around doorways better), interference, and stationary waves.` }
+            ],
+            trapZh: `【2012 Q23・2014 Q18・2016 Q23 真題陷阱】① 切勿誤以為「超聲波頻率高所以在空氣中聲速較快」或「超聲波可消毒食水（那是紫外線 UV）」！② 若兩揚聲器接成「反相 (Anti-phase)」，等距中垂線（Δ = 0）與整數波長處（Δ = nλ）會顛倒變成「相消干涉（最細聲）」！`,
+            trapEn: `[2012 Q23 / 2014 Q18 / 2016 Q23 Traps] (1) Ultrasound has the SAME speed in air as audible sound, and does NOT sterilize drinking water (UV does)! (2) If two loudspeakers vibrate in ANTI-PHASE, path differences Δ = 0, λ, 2λ become DESTRUCTIVE interference!`,
+            interactiveDiagram: 'wave3'
+          },
+          {
+            kickerZh: `CRO 示波器與分貝`, kickerEn: `CRO Traces & dB Noise`,
+            titleZh: `樂音三要素（音調・響度・音品）與回聲移動陷阱`, titleEn: `Pitch, Loudness, Quality on CRO & Moving-Source Echoes`,
+            summaryZh: `傳聲器把氣壓變化轉為電壓波形顯示於 CRO 示波器上：基頻 f 決定「音調 (Pitch)」，振幅 A 決定「響度 (Loudness)」，泛音組合而成的波形形狀決定「音品 (Quality)」；聲強級以分貝 (dB) 表達噪音水平。`,
+            summaryEn: `A microphone converts sound pressure into CRO voltage traces: fundamental frequency f sets Pitch, amplitude A sets Loudness, and overtone waveform shape sets Quality (timbre); noise level is measured in decibels (dB).`,
+            steps: [
+              { zh: `相同 CRO 時基與 Y 增益下：波峰愈密（週期 T 愈短）➔ 頻率 f = 1/T 愈高（高音）；波峰愈高 ➔ 振幅愈大（大聲，但聲速不變！）。`, en: `Under identical CRO time-base and Y-gain: closer peaks (shorter T) ➔ higher frequency f (higher pitch); taller peaks ➔ larger amplitude (louder, same wave speed!).` },
+              { zh: `只有音叉 (Tuning fork) 產生純淨正弦波；鋼琴與小提琴奏同一音符時，週期與振幅可相同（同音調、同響度），但波形鋸齒細節不同 ➔ 音品不同（2012 DSE Q22、2017 Q18）。`, en: `Only a tuning fork produces a pure sine wave; piano and violin playing the same note share the same fundamental period (pitch) and amplitude (loudness) but differ in waveform (quality).` },
+              { zh: `日常聲強級基準（2018 DSE Q21）：聽閾 0 dB、圖書館 ~30 dB、一般談話 ~50–60 dB（絕非 80 dB！）、繁忙街道 ~80–90 dB、搖滾音樂會 ~110 dB、飛機起飛 ~130 dB。`, en: `Typical sound intensity levels (2018 DSE Q21): threshold 0 dB, library ~30 dB, normal conversation ~50–60 dB (NOT 80 dB!), busy traffic ~80–90 dB, rock concert ~110 dB, jet takeoff ~130 dB.` },
+              { zh: `移動回聲計算（2014 Q17、2015 Q19）：發聲體或反射物移動時，聲音來回總距離 = 去程 + 回程 = v_sound × t，必須把物體在時間 t 內走過的距離一併加／減！`, en: `Moving echo problems (2014 Q17, 2015 Q19): total distance travelled by sound = outgoing + return = v_sound × t; always include the distance moved by the balloon/car during time t!` }
+            ],
+            trapZh: `【2015 DSE Q19 & 2018 Q21 真題陷阱】① 氣球以 20 m s⁻¹ 勻速上升，在高度 H 發聲並於 5 s 後收到地面回聲（聲速 340 m s⁻¹）：切勿直代 2H = 340×5！5 s 內氣球已再升 100 m，故 H + (H + 100) = 1700 ➔ H = 800 m！② 80 dB 是嘈吵交通而非一般談話（約 60 dB）！`,
+            trapEn: `[2015 Q19 & 2018 Q21 Traps] (1) Balloon rising at 20 m s⁻¹ receives ground echo 5 s after emitting at height H: sound travels H down + (H + 100) up = 340×5 = 1700 m ➔ H = 800 m (NOT 850 m)! (2) Normal conversation is ~50–60 dB, NOT 80 dB!`
+          }
+        ],
+        comparisons: [
+          {
+            pillZh: `聲波 vs 光波（電磁波）`, pillEn: `Sound Wave vs Light (EM Wave)`,
+            headersZh: [`比較項目`, `聲波／超聲波 Sound & Ultrasound`, `光波／電磁波 Light & EM Waves`],
+            headersEn: [`Aspect`, `Sound / Ultrasound`, `Light / EM Waves`],
+            rows: [
+              [`波的種類`, `機械縱波（粒子振動平行傳播方向）`, `電磁橫波（電場磁場振動垂直傳播方向）`],
+              [`能否在真空傳播`, `不能（必須依靠物質介質粒子傳遞）`, `能（真空光速 c = 3.00 × 10⁸ m s⁻¹）`],
+              [`空氣中速率`, `約 340 m s⁻¹（遠慢於光速，故先見閃電後聞雷聲）`, `約 3.00 × 10⁸ m s⁻¹`],
+              [`跨介質速率規律`, `固體 > 液體 > 氣體（入水加快、偏離法線）`, `真空/空氣最快，入水或玻璃減慢（偏向法線）`]
+            ],
+            rowsEn: [
+              [`Wave nature`, `Mechanical longitudinal wave`, `Electromagnetic transverse wave`],
+              [`Vacuum travel?`, `NO (requires material medium)`, `YES (c = 3.00 × 10⁸ m s⁻¹ in vacuum)`],
+              [`Speed in air`, `~340 m s⁻¹ (much slower than light)`, `~3.00 × 10⁸ m s⁻¹`],
+              [`Medium speed trend`, `Solid > Liquid > Gas (faster in water)`, `Fastest in vacuum/air; slower in water/glass`]
+            ]
+          },
+          {
+            pillZh: `樂音三要素與 CRO 波形判讀`, pillEn: `Musical Notes & CRO Traces`,
+            headersZh: [`樂音主觀特徵`, `對應物理量`, `CRO 示波器圖形變化（時基與增益固定）`],
+            headersEn: [`Subjective Feature`, `Physical Quantity`, `CRO Trace Feature (Fixed settings)`],
+            rows: [
+              [`音調 Pitch（高低音）`, `基頻 Fundamental frequency f`, `波峰疏密（週期 T 愈短，頻率 f = 1/T 愈高）`],
+              [`響度 Loudness（大小聲）`, `振幅 Amplitude A（及聲強）`, `波形上下高度（垂直格數愈高，響度愈大）`],
+              [`音品 Quality / Timbre`, `泛音組合 Overtones`, `波形形狀（音叉＝純正弦波；樂器＝複合週期波）`]
+            ],
+            rowsEn: [
+              [`Pitch`, `Fundamental frequency f`, `Horizontal spacing (shorter period T = higher f)`],
+              [`Loudness`, `Amplitude A (intensity)`, `Vertical peak height on screen`],
+              [`Quality (Timbre)`, `Overtones / harmonics`, `Waveform shape (tuning fork = pure sine wave)`]
+            ]
+          }
+        ],
+        experiments: [
+          {
+            pillZh: `雙傳聲器＋計時器測空氣聲速`, pillEn: `Two-Microphone Speed of Sound Lab`,
+            titleZh: `直接時差法量度室內空氣聲速 v = d / t`, titleEn: `Measuring Speed of Sound with Two Microphones & Timer`,
+            pointsZh: [
+              `將兩個傳聲器 A、B 相距已知距離 d（約 1–2 m）直線排列，連接電子計時器（或雙通道 CRO）；在 A 前方敲擊小鎚發出短促清脆聲脈衝（不可在 A、B 中間敲擊！）。`,
+              `聲脈衝先觸發傳聲器 A「啟動」計時、到達傳聲器 B「停止」計時，得出時間差 t，由 v = d / t 計算聲速。`,
+              `為何不用人手按秒錶測室內短距離？因聲速約 340 m s⁻¹，1 m 僅需 0.003 s，人手反應時間誤差（~0.2 s）遠大於真實傳播時間！改在戶外回聲法則需大距離（> 50 m）並交換位置取平均以抵消風速影響。`
+            ],
+            pointsEn: [
+              `Place microphones A and B a measured distance d (~1–2 m) apart in line with a sharp tap made in front of A (never between A and B!).`,
+              `Pulse reaching A starts the digital timer and reaching B stops it, giving v = d / t accurately.`,
+              `Human reaction time (~0.2 s) is far too large for short indoor distances (~3 ms per metre); outdoor echo methods swap positions and average to cancel wind effects.`
+            ]
+          },
+          {
+            pillZh: `雙揚聲器聲波干涉實驗`, pillEn: `Two-Loudspeaker Interference Lab`,
+            titleZh: `同一訊號產生器驅動雙揚聲器測相長／相消干涉`, titleEn: `Acoustic Interference with Two Coherent Loudspeakers`,
+            pointsZh: [
+              `必須把兩個揚聲器 S₁、S₂ 接到「同一個訊號產生器」，確保兩聲源頻率完全相同且相位差恆定（相干波源 Coherent sources）。`,
+              `手持連接 CRO 的傳聲器沿平行直線緩慢橫移，會交替偵測到響亮（相長）與微弱（相消）位置。`,
+              `為何相消點通常不會完全靜音（振幅不為零）？① 室內牆壁、桌面與地面反射聲波進入傳聲器；② 傳聲器離兩揚聲器距離不同導致兩列波振幅不完全相等。在空曠戶外或吸音室進行可令相消更明顯。`
+            ],
+            pointsEn: [
+              `Connect both loudspeakers to the SAME signal generator to guarantee identical frequency and constant phase relationship (coherent sources).`,
+              `Moving a microphone + CRO across the front reveals alternating loud (constructive) and quiet (destructive) fringes.`,
+              `Minima are not completely silent due to (1) sound reflections from walls/floor and (2) unequal amplitudes from unequal distances to S₁ and S₂.`
+            ]
+          }
+        ],
+        formulae: [
+          {
+            nameZh: `波速通用方程與聽頻波長`, nameEn: `Wave Speed & Acoustic Wavelength`,
+            compact: false, mathHTML: `<i>v</i> = <i>f</i><i>λ</i> , &nbsp;<i>f</i> = <span class="m-frac"><span class="m-num">1</span><span class="m-den"><i>T</i></span></span>`,
+            fallback: `v = f λ,   f = 1 / T`,
+            symbols: [
+              [`v`, `聲波在該介質速率（室溫空氣 ≈ 340 m s⁻¹）`, `m s⁻¹`],
+              [`f`, `頻率（人耳聽頻 20 Hz – 20 000 Hz）`, `Hz`],
+              [`T`, `CRO 一個完整波形的週期 = 格數 × 時基`, `s`]
+            ]
+          },
+          {
+            nameZh: `脈衝回聲測距（靜止反射面）`, nameEn: `Pulse-Echo Distance (Stationary)`,
+            compact: false, mathHTML: `<i>d</i> = <span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span><i>v</i><i>t</i>`,
+            fallback: `d = (1/2) v t`,
+            symbols: [
+              [`d`, `聲源／聲納至靜止反射面的單程距離`, `m`],
+              [`t`, `發射脈衝至接收回聲的往返總時間（若物體移動須畫圖列總路程！）`, `s`]
+            ]
+          },
+          {
+            nameZh: `雙揚聲器程差（同相 vs 反相！）`, nameEn: `Acoustic Path Difference (In-phase vs Anti-phase)`,
+            compact: true, mathHTML: `Δ = |<i>S</i><sub>1</sub><i>P</i> − <i>S</i><sub>2</sub><i>P</i>|`,
+            fallback: `Δ = |S₁P - S₂P|`,
+            symbols: [
+              [`同相 In-phase`, `Δ = nλ 相長（大聲）；(n+½)λ 相消（細聲）`, `m`],
+              [`反相 Anti-phase`, `Δ = nλ 相消（細聲！）；(n+½)λ 相長（大聲！）`, `m`]
+            ]
+          }
+        ]
+      }
+    ];
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function t(zh, en) {
+      if (STATE.lang === 'zh') return escapeHTML(zh);
+      if (STATE.lang === 'en') return escapeHTML(en);
+      return `${escapeHTML(zh)}<span class="bi-en">${escapeHTML(en)}</span>`;
+    }
+
+    function tInline(zh, en) {
+      if (STATE.lang === 'zh') return escapeHTML(zh);
+      if (STATE.lang === 'en') return escapeHTML(en);
+      return `${escapeHTML(zh)} / ${escapeHTML(en)}`;
+    }
+
+    function highlightText(html) {
+      const q = STATE.searchQuery.trim();
+      if (!q) return html;
+      const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${safe})(?![^<]*>)`, 'gi');
+      return html.replace(regex, `<mark class="highlight-mark">$1</mark>`);
+    }
+
+    function extractValuesText(obj) {
+      if (!obj) return '';
+      if (typeof obj === 'string') return obj;
+      if (Array.isArray(obj)) return obj.map(extractValuesText).join(' ');
+      if (typeof obj === 'object') return Object.values(obj).map(extractValuesText).join(' ');
+      return '';
+    }
+    function matchesQuery(obj, q) {
+      if (!q) return true;
+      return extractValuesText(obj).toLowerCase().includes(q.toLowerCase());
+    }
+
+    function countMatchesInChapter(ch, q) {
+      if (!q && !STATE.trapOnly) return 0;
+      let count = 0;
+      ch.models.forEach(m => {
+        const okQ = !q || matchesQuery(m, q);
+        const okT = !STATE.trapOnly || Boolean(m.trapZh);
+        if (okQ && okT) count++;
+      });
+      if (!STATE.trapOnly && q) {
+        ch.comparisons.forEach(c => { if (matchesQuery(c, q)) count++; });
+        ch.experiments.forEach(e => { if (matchesQuery(e, q)) count++; });
+        ch.formulae.forEach(f => { if (matchesQuery(f, q)) count++; });
+      }
+      return count;
+    }
+
+    function renderDiagramSVG(chId) {
+      const mode = STATE.diagState[chId];
+      if (chId === 'heat1') {
+        const isSmallHot = mode === 'hot_small';
+        const tA = isSmallHot ? '100°C' : '50°C';
+        const tB = isSmallHot ? '30°C' : '50°C';
+        const clsA = isSmallHot ? 'mol-fast' : 'mol-med';
+        const clsB = isSmallHot ? 'mol-slow' : 'mol-med';
+        const cupDots = [[55,148],[85,152],[122,147],[156,151]].map(([x,y]) =>
+          `<circle class="${clsA}" cx="${x}" cy="${y}" r="5" fill="${isSmallHot ? '#dc2626' : '#0284c7'}"/>`
+        ).join('');
+        const poolDots = [
+          [428,150],[455,162],[482,149],[510,164],[538,150],[566,162],[592,151],
+          [440,171],[470,173],[500,172],[530,173],[560,171],[585,172]
+        ].map(([x,y]) =>
+          `<circle class="${clsB}" cx="${x}" cy="${y}" r="4.5" fill="${isSmallHot ? '#0284c7' : '#0284c7'}"/>`
+        ).join('');
+        return `
+          <div class="diagram-frame">
+            <div class="sim-goal-banner">🎯 ${tInline('觀察任務：比較兩容器內粒子「振動劇烈程度（＝平均動能／溫度）」與「粒子總數（＝總內能）」，驗證熱流只看溫度高低！', 'Goal: Compare particle vibration vigour (avg KE / Temp) vs total particle count (Internal Energy) to see why heat flows strictly from high T to low T!')}</div>
+            <div class="diagram-toolbar">
+              <strong style="font-size:0.9rem">${tInline('微觀動態模型：熱流方向取決於溫差，而非總內能大小', 'Live Micro Model: Heat flow depends on ΔT, not total U')}</strong>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button type="button" class="diag-btn ${isSmallHot ? 'active' : ''}" onclick="setDiag('heat1','hot_small')">${tInline('100°C 小杯 vs 30°C 泳池', '100°C Cup vs 30°C Pool')}</button>
+                <button type="button" class="diag-btn ${!isSmallHot ? 'active' : ''}" onclick="setDiag('heat1','eq')">${tInline('50°C 小杯 vs 50°C 大桶', '50°C Small vs 50°C Big')}</button>
+              </div>
+            </div>
+            <div class="diagram-svg-wrap">
+              <svg viewBox="0 0 640 205" aria-hidden="true">
+                <rect x="24" y="28" width="170" height="148" rx="18" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+                <text x="109" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">A：少質量小杯 (4 粒示範)</text>
+                <text x="109" y="92" text-anchor="middle" font-size="26" font-weight="700" fill="var(--primary)">${tA}</text>
+                <text x="109" y="122" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">總內能：少｜單粒動能：${isSmallHot ? '極高!' : '中等'}</text>
+                ${cupDots}
+
+                <rect x="406" y="16" width="210" height="172" rx="18" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+                <text x="511" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">B：大容量水體 (海量分子)</text>
+                <text x="511" y="84" text-anchor="middle" font-size="26" font-weight="700" fill="var(--on-surface)">${tB}</text>
+                <text x="511" y="114" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">總內能：極大｜單粒動能：${isSmallHot ? '較低' : '相等'}</text>
+                ${poolDots}
+
+                ${isSmallHot ? `
+                  <line x1="214" y1="100" x2="380" y2="100" stroke="var(--error)" stroke-width="5" stroke-linecap="round"/>
+                  <polygon points="396,100 374,88 374,112" fill="var(--error)"/>
+                  <text x="300" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="var(--error)">淨熱流 Q (A → B)</text>
+                  <text x="300" y="126" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">劇烈分子碰撞傳能予慢分子</text>
+                ` : `
+                  <line x1="214" y1="100" x2="386" y2="100" stroke="var(--positive)" stroke-width="3" stroke-dasharray="6 6"/>
+                  <text x="300" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="var(--positive)">無淨熱流 (ΔT = 0)</text>
+                  <text x="300" y="126" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">兩邊平均分子動能相等＝熱平衡</text>
+                `}
+              </svg>
+            </div>
+            <p class="diagram-caption">${isSmallHot
+              ? tInline('100°C 小杯雖粒子少（總內能小），但每粒分子振動極劇烈（平均動能高），接觸時必然把能量傳給 30°C 泳池！', 'The 100°C cup has higher average molecular KE (faster jitter), so heat flows from cup to pool despite smaller total internal energy.')
+              : tInline('兩者同為 50°C 時，分子平均振動劇烈程度相同（平均動能相等），即使大桶總內能較大，亦無淨熱流。', 'At equal 50°C, average molecular KE is identical so net heat transfer is zero.')
+            }</p>
+          </div>`;
+      }
+
+      if (chId === 'heat2') {
+        const stages = {
+          stage1: { label: '① 固態升溫 Solid warming', T: '上升 ↑', KE: '增加 ↑', PE: '不變 —', E: '增加 ↑', dotX: 85, dotY: 145 },
+          stage2: { label: '② 熔解平線 Melting (0°C)', T: '不變 —', KE: '不變 —', PE: '增加 ↑ (拆散晶格)', E: '增加 ↑', dotX: 195, dotY: 120 },
+          stage3: { label: '③ 液態升溫 Liquid warming', T: '上升 ↑', KE: '增加 ↑', PE: '不變 —', E: '增加 ↑', dotX: 300, dotY: 85 },
+          stage4: { label: '④ 沸騰平線 Boiling (100°C)', T: '不變 —', KE: '不變 —', PE: '大幅增加 ↑ (克服引力)', E: '增加 ↑', dotX: 430, dotY: 50 },
+          stage5: { label: '⑤ 蒸汽升溫 Steam warming', T: '上升 ↑', KE: '增加 ↑', PE: '不變 —', E: '增加 ↑', dotX: 545, dotY: 26 }
+        };
+        const cur = stages[mode] || stages.stage2;
+        return `
+          <div class="diagram-frame">
+            <div class="sim-goal-banner">🎯 ${tInline('觀察任務：依次點擊 ① 至 ⑤ 階段，對比「斜線升溫段（改動能 KE）」與「水平相變段（T 不變、只改分子勢能 PE）」！', 'Goal: Click stages 1–5 to contrast sloped warming segments (KE rises) against flat phase-change plateaus (constant T, PE rises)!')}</div>
+            <div class="diagram-toolbar">
+              <strong style="font-size:0.9rem">${tInline('互動加熱曲線：點擊階段查看 T、KE、PE 變化', 'Interactive Heating Curve: Click stages')}</strong>
+              <div style="display:flex;gap:4px;flex-wrap:wrap">
+                <button type="button" class="diag-btn ${mode==='stage1'?'active':''}" onclick="setDiag('heat2','stage1')">① 固體</button>
+                <button type="button" class="diag-btn ${mode==='stage2'?'active':''}" onclick="setDiag('heat2','stage2')">② 熔解</button>
+                <button type="button" class="diag-btn ${mode==='stage3'?'active':''}" onclick="setDiag('heat2','stage3')">③ 液體</button>
+                <button type="button" class="diag-btn ${mode==='stage4'?'active':''}" onclick="setDiag('heat2','stage4')">④ 沸騰</button>
+                <button type="button" class="diag-btn ${mode==='stage5'?'active':''}" onclick="setDiag('heat2','stage5')">⑤ 氣體</button>
+              </div>
+            </div>
+            <div class="diagram-svg-wrap">
+              <svg viewBox="0 0 640 205" aria-hidden="true">
+                <line x1="45" y1="15" x2="45" y2="175" stroke="var(--on-surface-variant)" stroke-width="2"/>
+                <line x1="45" y1="175" x2="585" y2="175" stroke="var(--on-surface-variant)" stroke-width="2"/>
+                <text x="16" y="25" font-size="13" font-weight="700" fill="var(--on-surface)">T/°C</text>
+                <text x="565" y="195" font-size="13" font-weight="700" fill="var(--on-surface)">Time t</text>
+                <polyline points="45,170 130,120 260,120 340,50 510,50 570,18" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="20" y="124" font-size="12" fill="var(--on-surface-variant)">0°</text>
+                <text x="12" y="54" font-size="12" fill="var(--on-surface-variant)">100°</text>
+                <circle cx="${cur.dotX}" cy="${cur.dotY}" r="9" fill="var(--error)"/>
+                <rect x="335" y="96" width="290" height="92" rx="12" fill="var(--surface-container-low)"/>
+                <text x="350" y="120" font-size="13.5" font-weight="700" fill="var(--primary)">${cur.label}</text>
+                <text x="350" y="144" font-size="12.5" font-weight="600" fill="var(--on-surface)">溫度 T：${cur.T} ｜ 平均動能 KE：${cur.KE}</text>
+                <text x="350" y="168" font-size="12.5" font-weight="600" fill="var(--on-surface)">勢能 PE：${cur.PE} ｜ 總內能 E：${cur.E}</text>
+              </svg>
+            </div>
+            <p class="diagram-caption">${tInline('白話因果句：持續加熱下總內能 E 一定上升；斜線段升溫增平均動能 KE，水平段相變溫度不變、吸收的潛熱全轉為分子間勢能 PE。', 'Continuous heating always raises total internal energy E: sloped lines raise KE (and T), flat plateaus raise intermolecular PE only.')}</p>
+          </div>`;
+      }
+
+      if (chId === 'heat3') {
+        const isDay = mode === 'day';
+        const loopPath = isDay
+          ? 'M 470 116 L 470 44 L 170 44 L 170 116 Z'
+          : 'M 170 116 L 170 44 L 470 44 L 470 116 Z';
+        return `
+          <div class="diagram-frame">
+            <div class="sim-goal-banner">🎯 ${tInline('觀察任務：切換日間與夜間，追蹤循環氣流粒子如何因「水比熱容 c 遠大於陸地 ➔ 陸地日熱夜冷」而反轉風向！', 'Goal: Toggle Day vs Night and trace the moving air parcels driven by water having a much larger specific heat capacity c than land!')}</div>
+            <div class="diagram-toolbar">
+              <strong style="font-size:0.9rem">${tInline('動態對流循環：日間海風 vs 夜間陸風', 'Live Convection Loop: Sea Breeze vs Land Breeze')}</strong>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="diag-btn ${isDay?'active':''}" onclick="setDiag('heat3','day')">☀ ${tInline('日間海風', 'Day: Sea Breeze')}</button>
+                <button type="button" class="diag-btn ${!isDay?'active':''}" onclick="setDiag('heat3','night')">🌙 ${tInline('夜間陸風', 'Night: Land Breeze')}</button>
+              </div>
+            </div>
+            <div class="diagram-svg-wrap">
+              <svg viewBox="0 0 640 200" aria-hidden="true">
+                <path id="conv-loop" d="${loopPath}" fill="none" stroke="var(--outline)" stroke-width="2" stroke-dasharray="6 5"/>
+                <circle r="6" fill="var(--error)"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#conv-loop"/></animateMotion></circle>
+                <circle r="6" fill="var(--primary)"><animateMotion dur="3.6s" begin="1.8s" repeatCount="indefinite"><mpath href="#conv-loop"/></animateMotion></circle>
+                <rect x="20" y="140" width="300" height="45" rx="8" fill="var(--primary-container)"/>
+                <text x="170" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-primary-container)">海洋 Sea (${isDay ? 'c 大升溫慢 · 較涼' : 'c 大散熱慢 · 較暖'})</text>
+                <rect x="320" y="130" width="300" height="55" rx="8" fill="var(--warning-bg)"/>
+                <text x="470" y="164" text-anchor="middle" font-size="14" font-weight="700" fill="var(--warning)">陸地 Land (${isDay ? 'c 小升溫快 · 較熱' : 'c 小散熱快 · 較冷'})</text>
+                ${isDay ? `
+                  <text x="320" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary)">地面海風 Sea Breeze (海 → 陸) →</text>
+                  <text x="470" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">↑ 陸地暖空氣膨脹密度減小上升</text>
+                ` : `
+                  <text x="320" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary)">← 地面陸風 Land Breeze (陸 → 海)</text>
+                  <text x="170" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">↑ 海面暖空氣膨脹密度減小上升</text>
+                `}
+              </svg>
+            </div>
+            <p class="diagram-caption">${isDay
+              ? tInline('日間：陸地比熱容小升溫快，熱空氣膨脹密度下降而上升，海面較涼空氣流向陸地填補，形成海風。', 'Daytime: Land heats faster (lower c); warm air expands and rises over land while cooler sea air flows inland.')
+              : tInline('夜間：海水比熱容大保持較暖，海面暖空氣上升，陸地冷空氣吹向大海，形成陸風。', 'Nighttime: Sea stays warmer (higher c); warm air rises over sea and cooler land air blows seaward.')
+            }</p>
+          </div>`;
+      }
+
+      if (chId === 'wave1') {
+        const isRight = mode === 'right';
+        return `
+          <div class="diagram-frame">
+            <div class="sim-goal-banner">🎯 ${tInline('觀察任務：切換波向右或向左傳播，對照虛線（下一瞬間波形）如何立即決定 Q、R 粒子的上下運動方向（橫波粒子永不隨波水平前進）！', 'Goal: Switch wave travel direction and look at the dashed next-instant curve above/below Q and R to find their vertical velocity immediately!')}</div>
+            <div class="diagram-toolbar">
+              <strong style="font-size:0.9rem">${tInline('互動波形移位法：判別橫波粒子下一刻上下運動方向', 'Wave-Shift Method: Particle Vertical Motion')}</strong>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="diag-btn ${isRight?'active':''}" onclick="setDiag('wave1','right')">${tInline('波向右傳 →', 'Travels Right →')}</button>
+                <button type="button" class="diag-btn ${!isRight?'active':''}" onclick="setDiag('wave1','left')">${tInline('← 波向左傳', '← Travels Left')}</button>
+              </div>
+            </div>
+            <div class="diagram-svg-wrap">
+              <svg viewBox="0 0 640 190" aria-hidden="true">
+                <line x1="30" y1="95" x2="610" y2="95" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <path d="M 40 95 Q 110 15, 180 95 T 320 95 T 460 95 T 600 95" fill="none" stroke="var(--primary)" stroke-width="4"/>
+                <path d="${isRight ? 'M 62 95 Q 132 15, 202 95 T 342 95 T 482 95 T 622 95' : 'M 18 95 Q 88 15, 158 95 T 298 95 T 438 95 T 578 95'}" fill="none" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="6 5"/>
+                <circle cx="110" cy="55" r="7" fill="var(--error)"/>
+                <text x="110" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--error)">P (波峰瞬時速率 = 0)</text>
+                <circle cx="180" cy="95" r="7" fill="var(--primary)"/>
+                <line x1="180" y1="95" x2="180" y2="${isRight ? 48 : 142}" stroke="var(--positive)" stroke-width="4"/>
+                <polygon points="${isRight ? '180,38 173,52 187,52' : '180,152 173,138 187,138'}" fill="var(--positive)"/>
+                <text x="215" y="${isRight ? 54 : 146}" font-size="13" font-weight="700" fill="var(--positive)">Q：${isRight ? '虛線在上方 ➔ 向上 ↑' : '虛線在下方 ➔ 向下 ↓'}</text>
+                <circle cx="320" cy="95" r="7" fill="var(--primary)"/>
+                <line x1="320" y1="95" x2="320" y2="${isRight ? 142 : 48}" stroke="var(--secondary)" stroke-width="4"/>
+                <polygon points="${isRight ? '320,152 313,138 327,138' : '320,38 313,52 327,52'}" fill="var(--secondary)"/>
+                <text x="355" y="${isRight ? 146 : 54}" font-size="13" font-weight="700" fill="var(--secondary)">R：${isRight ? '虛線在下方 ➔ 向下 ↓' : '虛線在上方 ➔ 向上 ↑'}</text>
+                <text x="320" y="180" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">藍實線：現在波形 t = 0 ｜ 紅虛線：向傳播方向微移後的下一刻波形</text>
+              </svg>
+            </div>
+            <p class="diagram-caption">${tInline('白話秒殺法：把整條波形順著傳播方向輕推少許畫出紅虛線；粒子所在直線的紅虛線在上方即向上動，在下方即向下動！', 'Rule: Shift the wave slightly in the travel direction (red dashed curve); if the dashed curve sits above the particle, it moves UP next!')}</p>
+          </div>`;
+      }
+
+      if (chId === 'wave2') {
+        const isN2 = mode.startsWith('n2');
+        const isFlat = mode.endsWith('flat');
+        const live = STATE.diagState.wave2Live && !isFlat;
+        return `
+          <div class="diagram-frame">
+            <div class="sim-goal-banner">🎯 ${tInline('觀察任務：觀察動態駐波中「波節 N 永遠靜止、同一波環內粒子同上同落」，並切換 2f₀ 觀察 L/4 點如何由波腹變波節！', 'Goal: Watch nodes N stay motionless while particles within each loop oscillate together, and switch to 2f₀ to see L/4 turn into a stationary node!')}</div>
+            <div class="diagram-toolbar">
+              <strong style="font-size:0.9rem">${tInline('動態駐波模擬器：倍頻諧波與 t = T/4 拉平瞬間', 'Live Stationary Wave Simulator: Harmonics & Flat Instant')}</strong>
+              <div style="display:flex;gap:4px;flex-wrap:wrap">
+                <button type="button" class="diag-btn ${mode==='n2_t0'?'active':''}" onclick="setDiag('wave2','n2_t0')">f₀ (2 環動態)</button>
+                <button type="button" class="diag-btn ${mode==='n4_t0'?'active':''}" onclick="setDiag('wave2','n4_t0')">2f₀ (4 環動態)</button>
+                <button type="button" class="diag-btn ${mode==='n2_flat'?'active':''}" onclick="setDiag('wave2','n2_flat')">定格 t = T/4 (拉平最大動能)</button>
+              </div>
+            </div>
+            <div class="diagram-svg-wrap">
+              <svg viewBox="0 0 640 190" aria-hidden="true" id="f4-wave2-svg" data-loops="${isN2 ? 2 : 4}" data-flat="${isFlat ? '1' : '0'}" data-live="${live ? '1' : '0'}">
+                <line x1="40" y1="30" x2="40" y2="160" stroke="var(--on-surface)" stroke-width="5"/>
+                <line x1="600" y1="30" x2="600" y2="160" stroke="var(--on-surface)" stroke-width="5"/>
+                <line x1="40" y1="95" x2="600" y2="95" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <path id="w2-env-b" d="M 40 95 L 600 95" fill="none" stroke="var(--data-context)" stroke-width="1.8" stroke-dasharray="5 5"/>
+                <path id="w2-str" d="M 40 95 L 600 95" fill="none" stroke="var(--primary)" stroke-width="4"/>
+                <circle id="w2-pt-q" cx="180" cy="95" r="7" fill="var(--error)"/>
+                <text x="180" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="var(--error)">L/4 位置：${isN2 ? '波腹 A (最大振幅)' : '變為波節 N (永久靜止!)'}</text>
+                <circle cx="320" cy="95" r="6" fill="var(--on-surface)"/>
+                <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">中心點 L/2：波節 N</text>
+                ${isFlat ? `<text x="455" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--positive)">弦線拉平瞬時：PE = 0，動能 KE 達 100% 極大值！</text>` : ''}
+              </svg>
+            </div>
+            <p class="diagram-caption">${isFlat
+              ? tInline('t = T/4 拉平瞬間：整條弦位移為零 (PE=0)，但所有非波節粒子正以最大速率穿過平衡位置 (100% KE)！', 'At t = T/4 when flat: displacement is zero, yet non-node particles cross equilibrium at maximum speed (100% KE)!')
+              : (isN2
+                ? tInline('頻率 f₀ 形成 2 個波環 (L = λ)：相鄰兩波節內所有粒子同相振動，相鄰波環則反相（一上一下）。', 'At f₀ (2 loops, L = λ): particles within the same loop vibrate in phase; adjacent loops vibrate in anti-phase.')
+                : tInline('頻率倍增至 2f₀（弦張力與波速不變）：波長減半成 4 個波環，原本 L/4 的波腹變為永久靜止的波節 N！', 'At 2f₀ with unchanged tension/speed: λ halves to 4 loops, turning L/4 into a stationary node N!'))
+            }</p>
+          </div>`;
+      }
+
+      if (chId === 'wave3') {
+        const sub = STATE.diagState.wave3Sub || 'cro';
+        const inst = STATE.diagState.wave3Inst || 'fork';
+        const freq = Number(STATE.diagState.wave3Freq || 2);
+        const amp = Number(STATE.diagState.wave3Amp || 38);
+        const phase = STATE.diagState.wave3Phase || 'in';
+
+        if (sub === 'cro') {
+          return `
+            <div class="diagram-frame">
+              <div class="sim-goal-banner">🎯 ${tInline('觀察任務：拉動頻率與振幅滑桿觀察 CRO 波形疏密（音調）與高低（響度），再切換「音叉 vs 小提琴 vs 鋼琴」理解為何同音調同響度仍能分辨樂器（音品）！', 'Goal: Adjust frequency (pitch) & amplitude (loudness) on the CRO screen, then switch Tuning Fork vs Violin vs Piano to see how waveform shape encodes Quality (2012 Q22 / 2017 Q18)!')}</div>
+              <div class="diagram-toolbar">
+                <strong style="font-size:0.9rem">${tInline('互動 CRO 示波器 & 雙揚聲器聲波干涉實驗台', 'Interactive CRO Musical Traces & Speaker Interference')}</strong>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button type="button" class="diag-btn active" onclick="setDiagKey('wave3Sub','cro')">📺 CRO 樂音三要素</button>
+                  <button type="button" class="diag-btn" onclick="setDiagKey('wave3Sub','spk')">🔊 同相 vs 反相雙揚聲器</button>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;">
+                <button type="button" class="diag-btn ${inst==='fork'?'active':''}" onclick="setDiagKey('wave3Inst','fork')">${tInline('音叉 (純正弦波)', 'Tuning Fork (Sine)')}</button>
+                <button type="button" class="diag-btn ${inst==='violin'?'active':''}" onclick="setDiagKey('wave3Inst','violin')">${tInline('小提琴 (含泛音)', 'Violin (Overtones)')}</button>
+                <button type="button" class="diag-btn ${inst==='piano'?'active':''}" onclick="setDiagKey('wave3Inst','piano')">${tInline('鋼琴 (複合波形)', 'Piano (Complex)')}</button>
+              </div>
+              <div class="sim-slider-row">
+                <div class="sim-slider-item">
+                  <label style="display:flex;justify-content:space-between;"><span>${tInline('頻率 f（決定音調 Pitch）', 'Frequency f (Pitch)')}</span><span id="w3-f-lbl">${freq * 220} Hz</span></label>
+                  <input type="range" min="1" max="4" step="0.5" value="${freq}" oninput="updateWave3Cro('wave3Freq', this.value)">
+                </div>
+                <div class="sim-slider-item">
+                  <label style="display:flex;justify-content:space-between;"><span>${tInline('振幅 A（決定響度 Loudness）', 'Amplitude A (Loudness)')}</span><span id="w3-a-lbl">${Math.round(amp / 55 * 100)}%</span></label>
+                  <input type="range" min="14" max="55" step="1" value="${amp}" oninput="updateWave3Cro('wave3Amp', this.value)">
+                </div>
+              </div>
+              <div class="diagram-svg-wrap">
+                <svg viewBox="0 0 640 190" aria-hidden="true" style="background:#0f172a;border-radius:12px;">
+                  ${[1,2,3,4,5,6,7].map(i => `<line x1="${i*80}" y1="10" x2="${i*80}" y2="180" stroke="#1e293b" stroke-width="1"/>`).join('')}
+                  ${[1,2,3].map(j => `<line x1="15" y1="${j*47.5}" x2="625" y2="${j*47.5}" stroke="#1e293b" stroke-width="1"/>`).join('')}
+                  <line x1="15" y1="95" x2="625" y2="95" stroke="#334155" stroke-width="1.5"/>
+                  <path id="w3-cro-path" d="" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <p class="diagram-caption" id="w3-cro-cap"></p>
+            </div>`;
+        } else {
+          const isIn = phase === 'in';
+          return `
+            <div class="diagram-frame">
+              <div class="sim-goal-banner">🎯 ${tInline('觀察任務（2014 DSE Q18 真題）：切換「同相」與「反相」雙揚聲器，留意等距中點 O (Δ=0) 及程差 Δ=2λ 的 P 點為何在反相時變成相消（最細聲）！', 'Goal (2014 DSE Q18): Toggle In-Phase vs Anti-Phase loudspeakers and observe how O (Δ=0) and P (Δ=2λ) flip from Loud (constructive) to Quiet (destructive)!')}</div>
+              <div class="diagram-toolbar">
+                <strong style="font-size:0.9rem">${tInline('雙揚聲器聲波干涉實驗（波長 λ = 10 cm）', 'Two-Loudspeaker Interference (λ = 10 cm)')}</strong>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button type="button" class="diag-btn" onclick="setDiagKey('wave3Sub','cro')">📺 CRO 樂音三要素</button>
+                  <button type="button" class="diag-btn active" onclick="setDiagKey('wave3Sub','spk')">🔊 同相 vs 反相雙揚聲器</button>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;">
+                <button type="button" class="diag-btn ${isIn?'active':''}" onclick="setDiagKey('wave3Phase','in')">${tInline('同相發聲 In-Phase (2016 Q21)', 'In-Phase Speakers')}</button>
+                <button type="button" class="diag-btn ${!isIn?'active':''}" onclick="setDiagKey('wave3Phase','anti')">${tInline('反相發聲 Anti-Phase (2014 Q18 真題!)', 'Anti-Phase Speakers (2014 Q18)')}</button>
+              </div>
+              <div class="diagram-svg-wrap">
+                <svg viewBox="0 0 640 195" aria-hidden="true">
+                  <rect x="14" y="34" width="84" height="36" rx="6" fill="var(--on-surface)"/>
+                  <text x="56" y="57" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">S₁ (${isIn ? '同相' : '反相'})</text>
+                  <rect x="14" y="124" width="84" height="36" rx="6" fill="var(--on-surface)"/>
+                  <text x="56" y="147" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">S₂ (${isIn ? '同相' : '反相'})</text>
+
+                  <!-- Midpoint O: equidistant (Δ = 0) -->
+                  <line x1="98" y1="52" x2="292" y2="97" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 4"/>
+                  <line x1="98" y1="142" x2="292" y2="97" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 4"/>
+                  <circle cx="292" cy="97" r="7.5" fill="${isIn ? 'var(--positive)' : 'var(--error)'}"/>
+                  <text x="308" y="102" font-size="12.5" font-weight="700" fill="${isIn ? 'var(--positive)' : 'var(--error)'}">中點 O (Δ = 0 λ) ➔ ${isIn ? '相長干涉（最大聲）' : '相消干涉（最細聲！）'}</text>
+
+                  <!-- Point P: S1P = 2.8m, S2P = 3.0m -> Δ = 0.2m = 20cm = 2λ -->
+                  <line x1="98" y1="52" x2="292" y2="36" stroke="var(--secondary)" stroke-width="1.8"/>
+                  <line x1="98" y1="142" x2="292" y2="36" stroke="var(--secondary)" stroke-width="1.8"/>
+                  <circle cx="292" cy="36" r="7.5" fill="${isIn ? 'var(--positive)' : 'var(--error)'}"/>
+                  <text x="308" y="41" font-size="12.5" font-weight="700" fill="${isIn ? 'var(--positive)' : 'var(--error)'}">點 P (Δ = 20 cm = 2 λ) ➔ ${isIn ? '相長干涉（最大聲）' : '相消干涉（最細聲！）'}</text>
+
+                  <!-- Half-wavelength point Q: Δ = 0.5 λ -->
+                  <line x1="98" y1="52" x2="292" y2="158" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 3"/>
+                  <line x1="98" y1="142" x2="292" y2="158" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 3"/>
+                  <circle cx="292" cy="158" r="7.5" fill="${!isIn ? 'var(--positive)' : 'var(--error)'}"/>
+                  <text x="308" y="163" font-size="12.5" font-weight="700" fill="${!isIn ? 'var(--positive)' : 'var(--error)'}">點 Q (Δ = 5 cm = 0.5 λ) ➔ ${!isIn ? '反相變相長（最大聲！）' : '相消干涉（最細聲）'}</text>
+                </svg>
+              </div>
+              <p class="diagram-caption">${isIn
+                ? tInline('同相聲源：程差 Δ = 0, 1λ, 2λ 為相長（大聲）；Δ = 0.5λ, 1.5λ 為相消（細聲）。', 'In-phase speakers: Δ = nλ gives constructive (loud); Δ = (n+½)λ gives destructive (quiet).')
+                : tInline('2014 DSE Q18 反相陷阱：兩揚聲器一推一拉相反振動，令 Δ = 0（等距點 O）及 Δ = 2λ（點 P）兩波永遠一密一疏抵消，全部變成相消干涉！', '2014 DSE Q18 Anti-phase trap: One speaker pushes while the other pulls, turning Δ = 0 and Δ = 2λ into DESTRUCTIVE interference!')
+              }</p>
+            </div>`;
+        }
+      }
+      return '';
+    }
+
+    function paintWave3Cro() {
+      const pathEl = document.getElementById('w3-cro-path');
+      if (!pathEl) return;
+      const inst = STATE.diagState.wave3Inst || 'fork';
+      const freq = Number(STATE.diagState.wave3Freq || 2);
+      const amp = Number(STATE.diagState.wave3Amp || 38);
+      const fLbl = document.getElementById('w3-f-lbl');
+      const aLbl = document.getElementById('w3-a-lbl');
+      if (fLbl) fLbl.textContent = `${Math.round(freq * 220)} Hz`;
+      if (aLbl) aLbl.textContent = `${Math.round(amp / 55 * 100)}%`;
+
+      let d = '';
+      for (let i = 0; i <= 240; i++) {
+        const u = i / 240;
+        const x = 20 + u * 600;
+        const ph = 2 * Math.PI * freq * 2 * u;
+        let yNorm = Math.sin(ph);
+        if (inst === 'violin') {
+          yNorm = 0.76 * Math.sin(ph) + 0.28 * Math.sin(2 * ph + 0.4) + 0.16 * Math.sin(3 * ph);
+        } else if (inst === 'piano') {
+          yNorm = 0.82 * Math.sin(ph) + 0.24 * Math.cos(3 * ph) - 0.12 * Math.sin(4 * ph);
+        }
+        const y = 95 - amp * yNorm;
+        d += `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)} `;
+      }
+      pathEl.setAttribute('d', d);
+      const cap = document.getElementById('w3-cro-cap');
+      if (cap) {
+        const nameMap = { fork: '音叉（純單一頻率正弦波）', violin: '小提琴（基頻＋豐富高次泛音）', piano: '鋼琴（複合泛音波形）' };
+        cap.textContent = `當前顯示：${nameMap[inst]}｜基頻 ${Math.round(freq * 220)} Hz（決定音調）、振幅 ${Math.round(amp / 55 * 100)}%（決定響度）；不論怎樣調校，空氣中聲速恆為 ~340 m s⁻¹！`;
+      }
+    }
+
+    function setDiagKey(key, val) {
+      STATE.diagState[key] = val;
+      renderAll();
+    }
+    function updateWave3Cro(key, val) {
+      STATE.diagState[key] = Number(val);
+      paintWave3Cro();
+    }
+
+    // Live animation loop for Wave Ch 2 stationary wave
+    (function startWave2Ticker() {
+      let t0 = performance.now();
+      function frame(now) {
+        const svg = document.getElementById('f4-wave2-svg');
+        if (svg) {
+          const loops = Number(svg.getAttribute('data-loops') || 2);
+          const isFlat = svg.getAttribute('data-flat') === '1';
+          const phase = isFlat ? 0 : Math.cos(((now - t0) / 520));
+          const envAmp = 48;
+          const curAmp = isFlat ? 0 : envAmp * phase;
+          let pStr = 'M 40 95', pEnv = 'M 40 95';
+          for (let i = 0; i <= 72; i++) {
+            const u = i / 72;
+            const x = 40 + u * 560;
+            const s = Math.sin(loops * Math.PI * u);
+            pStr += ` L ${x.toFixed(1)} ${(95 - curAmp * s).toFixed(1)}`;
+            pEnv += ` L ${x.toFixed(1)} ${(95 + envAmp * s).toFixed(1)}`;
+          }
+          const strEl = document.getElementById('w2-str');
+          const envEl = document.getElementById('w2-env-b');
+          const ptQ = document.getElementById('w2-pt-q');
+          if (strEl) strEl.setAttribute('d', pStr);
+          if (envEl) envEl.setAttribute('d', pEnv);
+          if (ptQ) ptQ.setAttribute('cy', (95 - curAmp * Math.sin(loops * Math.PI * 0.25)).toFixed(1));
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    // AI Tutor & Cornell Notes helpers for F4_1
+    function showF4Toast(msg) {
+      const el = document.getElementById('ai-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('visible');
+      clearTimeout(window.__f4T);
+      window.__f4T = setTimeout(() => el.classList.remove('visible'), 2500);
+    }
+    function toggleAiDrawer() {
+      const dr = document.getElementById('ai-drawer');
+      if (dr) { dr.classList.toggle('open'); renderF4Cornell(); }
+    }
+    function openF4AiDrawer() {
+      const dr = document.getElementById('ai-drawer');
+      if (dr) { dr.classList.add('open'); renderF4Cornell(); dr.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+    function switchF4AiTab(tab) {
+      document.getElementById('f4-pane-tutor').style.display = tab === 'tutor' ? 'grid' : 'none';
+      document.getElementById('f4-pane-cornell').style.display = tab === 'cornell' ? 'grid' : 'none';
+      document.getElementById('f4-tab-tutor').className = 'btn-pill ' + (tab === 'tutor' ? 'btn-zpd' : 'btn-download');
+      document.getElementById('f4-tab-cornell').className = 'btn-pill ' + (tab === 'cornell' ? 'btn-zpd' : 'btn-download');
+      renderF4Cornell();
+    }
+    function setF4Tier(tier) {
+      STATE.tutorTier = tier;
+      ['Support', 'Standard', 'Elite'].forEach(k => {
+        const b = document.getElementById('f4-tier-' + k);
+        if (b) b.classList.toggle('active', k === tier);
+      });
+    }
+    function toggleF4CornellMask() {
+      STATE.cornellMasked = !STATE.cornellMasked;
+      const p = document.getElementById('f4-cornell-notes');
+      const b = document.getElementById('f4-mask-btn');
+      if (p) p.classList.toggle('masked', STATE.cornellMasked);
+      if (b) b.textContent = STATE.cornellMasked ? '👁 顯示右欄核對答案' : '🙈 遮住右欄自我默寫';
+    }
+    function renderF4Cornell() {
+      const box = document.getElementById('f4-cornell-box');
+      if (!box) return;
+      const ch = CHAPTERS.find(c => c.id === STATE.activeChapter) || CHAPTERS[0];
+      const cues = ch.models.map(m => `<div><strong>❓ 關鍵提問：</strong>${escapeHTML(m.titleZh)} 的微觀成因與 DSE 陷阱是什麼？</div>`).concat(
+        ch.formulae.map(f => `<div><strong>📌 公式線索：</strong>${escapeHTML(f.nameZh)} (${escapeHTML(f.fallback)})</div>`)
+      ).join('');
+      const notes = ch.models.map(m => `
+        <div><strong>• ${escapeHTML(m.titleZh)}：</strong>${escapeHTML(m.summaryZh)}</div>
+        ${m.trapZh ? `<div style="background:#fef2f2;color:#b91c1c;padding:6px 9px;border-radius:8px;"><strong>⚠ DSE 防坑：</strong>${escapeHTML(m.trapZh)}</div>` : ''}
+      `).join('');
+      box.innerHTML = `
+        <div class="cornell-sheet">
+          <div class="cornell-hdr"><span>LPLSS 中四物理康乃爾筆記｜${escapeHTML(ch.tabZh)}</span><span>Zimmerman 自主學習默寫表</span></div>
+          <div class="cornell-body">
+            <div class="cornell-cues">${cues}</div>
+            <div class="cornell-notes ${STATE.cornellMasked ? 'masked' : ''}" id="f4-cornell-notes">${notes}</div>
+          </div>
+          <div class="cornell-sum"><strong>📝 單元核心總結 (Summary)：</strong>${escapeHTML(ch.descZh)}</div>
+        </div>
+      `;
+    }
+    function launchF4Gemini() {
+      const ch = CHAPTERS.find(c => c.id === STATE.activeChapter) || CHAPTERS[0];
+      const q = (document.getElementById('f4-ai-q').value || '').trim() || `請用三步鷹架幫我釐清「${ch.tabZh}」最常考的 DSE 概念陷阱並出一題 MC 考我！`;
+      const prompt = `${GEMINI_SKILL_HANDLE}\n【LPLSS HKDSE 物理導師｜嚴格限制於 HKDSE 物理課程範圍】\n當前課題：中四物理上學期 — ${ch.tabZh}\n教學模式：${STATE.tutorTier} Mode\n學生提問：${q}\n（請先引導物理直覺與圖像，使用香港考評局中英對照術語，勿直接只給答案。）`;
+      if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(() => {});
+      showF4Toast('已複製專屬提問！正在開啟 Gemini Skill…');
+      setTimeout(() => window.open(GEMINI_SKILL_URL, '_blank', 'noopener'), 350);
+    }
+    function launchF4CornellGemini() {
+      const ch = CHAPTERS.find(c => c.id === STATE.activeChapter) || CHAPTERS[0];
+      const prompt = `${GEMINI_SKILL_HANDLE}\n請按康乃爾筆記法（左欄提問 Cues、右欄微觀因果與公式 Notes、底欄總結 Summary）整理 HKDSE 物理「${ch.tabZh}」，最後出 3 題真實 DSE 風格快測題（等我作答後才批改）！`;
+      if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(() => {});
+      showF4Toast('已複製康乃爾筆記指令！正在開啟 Gemini…');
+      setTimeout(() => window.open(GEMINI_SKILL_URL, '_blank', 'noopener'), 350);
+    }
+
+    function setLang(lang) {
+      STATE.lang = lang;
+      ['zh', 'en', 'bi'].forEach(l => {
+        const btn = document.getElementById(`lang-${l}`);
+        if (btn) btn.setAttribute('aria-pressed', String(l === lang));
+      });
+      renderAll();
+      saveAppState();
+    }
+
+    function selectChapter(id) {
+      STATE.activeChapter = id;
+      STATE.activeCompIndex = 0;
+      STATE.activeExpIndex = 0;
+      renderAll();
+      saveAppState();
+    }
+
+    function onSearchInput(val) {
+      STATE.searchQuery = val;
+      const clearBtn = document.getElementById('clear-search');
+      if (clearBtn) clearBtn.classList.toggle('visible', val.trim().length > 0);
+      renderAll();
+    }
+
+    function clearSearch() {
+      STATE.searchQuery = '';
+      STATE.trapOnly = false;
+      const inp = document.getElementById('search-input');
+      if (inp) inp.value = '';
+      const clearBtn = document.getElementById('clear-search');
+      if (clearBtn) clearBtn.classList.remove('visible');
+      const trapBtn = document.getElementById('btn-trap-filter');
+      if (trapBtn) trapBtn.setAttribute('aria-pressed', 'false');
+      document.body.classList.remove('trap-mode');
+      renderAll();
+      saveAppState();
+    }
+
+    function toggleTrapFilter() {
+      STATE.trapOnly = !STATE.trapOnly;
+      const btn = document.getElementById('btn-trap-filter');
+      if (btn) btn.setAttribute('aria-pressed', String(STATE.trapOnly));
+      document.body.classList.toggle('trap-mode', STATE.trapOnly);
+      renderAll();
+      saveAppState();
+    }
+
+    function toggleCausal(idx) {
+      const box = document.getElementById(`causal-${idx}`);
+      const btn = document.getElementById(`causal-btn-${idx}`);
+      if (!box || !btn) return;
+      const open = box.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      const ui = UI_TEXT[STATE.lang];
+      const lbl = btn.querySelector('span');
+      const arrow = btn.querySelector('em');
+      if (lbl) lbl.textContent = open ? ui.collapse : ui.expand;
+      if (arrow) arrow.textContent = open ? '▲' : '▼';
+    }
+
+    function setCompIndex(idx) {
+      STATE.activeCompIndex = idx;
+      renderAll();
+    }
+
+    function setExpIndex(idx) {
+      STATE.activeExpIndex = idx;
+      renderAll();
+    }
+
+    function setDiag(chId, val) {
+      STATE.diagState[chId] = val;
+      renderAll();
+    }
+
+    function jumpToSection(secId) {
+      const el = document.getElementById(secId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function formatSymHTML(str) {
+      return escapeHTML(str).replace(/_([a-zA-Z0-9]+)/g, '<sub>$1</sub>');
+    }
+
+    function renderAll() {
+      const ui = UI_TEXT[STATE.lang];
+      const ch = CHAPTERS.find(c => c.id === STATE.activeChapter) || CHAPTERS[0];
+      document.body.setAttribute('data-domain', ch.domain);
+
+      const setTxt = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      setTxt('brand-eyebrow', ui.eyebrow);
+      setTxt('main-title', ui.title);
+      setTxt('main-sub', ui.sub);
+      setTxt('lbl-zpd', ui.lblZpd);
+      setTxt('btn-zpd-top', ui.btnZpdTop);
+      setTxt('lbl-lang', ui.lblLang);
+      setTxt('lbl-export', ui.lblExport);
+      setTxt('btn-download', ui.btnDownload);
+      setTxt('lbl-search', ui.lblSearch);
+      setTxt('lbl-filter', ui.lblFilter);
+      setTxt('btn-trap-filter', ui.btnTrap);
+      setTxt('zpd-cta-title', ui.zpdCtaTitle);
+      setTxt('zpd-cta-desc', ui.zpdCtaDesc);
+      setTxt('btn-zpd-bottom', ui.btnZpdBottom);
+      setTxt('footer-source', ui.footerSource);
+      setTxt('footer-hint', ui.footerHint);
+
+      const zpdTop = document.getElementById('btn-zpd-top');
+      const zpdBottom = document.getElementById('btn-zpd-bottom');
+      if (zpdTop) zpdTop.href = ZPD_APP_URL;
+      if (zpdBottom) zpdBottom.href = ZPD_APP_URL;
+
+      const searchInp = document.getElementById('search-input');
+      if (searchInp) searchInp.placeholder = ui.searchPlaceholder;
+
+      const nav = document.getElementById('chapter-nav');
+      if (nav) {
+        nav.innerHTML = CHAPTERS.map(item => {
+          const active = item.id === ch.id;
+          const cnt = countMatchesInChapter(item, STATE.searchQuery.trim());
+          const badge = (STATE.searchQuery.trim() || STATE.trapOnly) ? `<span class="tab-badge">${cnt}</span>` : '';
+          return `<button type="button" class="chapter-tab" aria-selected="${active}" onclick="selectChapter('${item.id}')"><span>${tInline(item.tabZh, item.tabEn)}</span>${badge}</button>`;
+        }).join('');
+      }
+
+      const main = document.getElementById('chapter-content');
+      if (!main) return;
+
+      const q = STATE.searchQuery.trim();
+      const filteredModels = ch.models.filter(m => (!q || matchesQuery(m, q)) && (!STATE.trapOnly || Boolean(m.trapZh)));
+      const filteredComps = STATE.trapOnly ? [] : ch.comparisons.filter(c => !q || matchesQuery(c, q));
+      const filteredExps = STATE.trapOnly ? [] : ch.experiments.filter(e => !q || matchesQuery(e, q));
+      const filteredForms = STATE.trapOnly ? [] : ch.formulae.filter(f => !q || matchesQuery(f, q));
+
+      const totalFound = filteredModels.length + filteredComps.length + filteredExps.length + filteredForms.length;
+
+      let html = `
+        <section class="chapter-banner">
+          <div>
+            <h2>${tInline(ch.tabZh, ch.tabEn)}</h2>
+            <p>${t(ch.descZh, ch.descEn)}</p>
+          </div>
+          <div class="quick-jumps">
+            <button type="button" class="jump-pill" onclick="jumpToSection('sec-models')">${ui.jump1}</button>
+            <button type="button" class="jump-pill" onclick="jumpToSection('sec-compare')">${ui.jump2}</button>
+            <button type="button" class="jump-pill" onclick="jumpToSection('sec-exp')">${ui.jump3}</button>
+            <button type="button" class="jump-pill" onclick="jumpToSection('sec-formula')">${ui.jump4}</button>
+          </div>
+        </section>`;
+
+      if (totalFound === 0) {
+        html += `
+          <div class="empty-state">
+            <h3 style="margin:0;font-size:1.35rem">${ui.emptyTitle}</h3>
+            <p style="margin:0;color:var(--on-surface-variant)">${ui.emptyDesc}</p>
+            <button type="button" class="btn-pill btn-zpd" onclick="clearSearch()">${ui.emptyBtn}</button>
+          </div>`;
+        main.innerHTML = html;
+        return;
+      }
+
+      if (filteredModels.length > 0) {
+        html += `<section class="section-block" id="sec-models">
+          <div class="section-head">
+            <h3>${ui.sec1}</h3>
+            <span class="section-tag">${ui.sec1Tag}</span>
+          </div>
+          <div class="bento-grid">`;
+        filteredModels.forEach((m, idx) => {
+          const isWide = Boolean(m.interactiveDiagram);
+          const startOpen = idx === 0;
+          const stepsHTML = m.steps.map((st, sIdx) => `
+            <div class="step-item">
+              <span class="step-num">${sIdx + 1}</span>
+              <div>${highlightText(t(st.zh, st.en))}</div>
+            </div>`).join('');
+          html += `
+            <article class="bento-card ${isWide ? 'wide' : ''} ${m.trapZh ? 'has-trap' : ''}">
+              <div>
+                <div class="card-kicker">${tInline(m.kickerZh, m.kickerEn)}</div>
+                <h4 class="card-title">${highlightText(t(m.titleZh, m.titleEn))}</h4>
+              </div>
+              <p class="card-body">${highlightText(t(m.summaryZh, m.summaryEn))}</p>
+              ${m.interactiveDiagram ? renderDiagramSVG(m.interactiveDiagram) : ''}
+              <div>
+                <button type="button" class="causal-toggle" id="causal-btn-${idx}" aria-expanded="${startOpen}" onclick="toggleCausal(${idx})">
+                  <span>${startOpen ? ui.collapse : ui.expand}</span><em style="font-style:normal">${startOpen ? '▲' : '▼'}</em>
+                </button>
+                <div class="causal-steps ${startOpen ? 'open' : ''}" id="causal-${idx}">${stepsHTML}</div>
+              </div>
+              ${m.trapZh ? `
+                <div class="trap-box">
+                  <span class="trap-badge">⚠ ${ui.trapTitle}</span>
+                  <p class="trap-text">${highlightText(t(m.trapZh, m.trapEn))}</p>
+                </div>` : ''}
+            </article>`;
+        });
+        html += `</div></section>`;
+      }
+
+      if (filteredComps.length > 0) {
+        const safeIdx = STATE.activeCompIndex < filteredComps.length ? STATE.activeCompIndex : 0;
+        const comp = filteredComps[safeIdx];
+        const headers = STATE.lang === 'en' ? comp.headersEn : comp.headersZh;
+        const rows = STATE.lang === 'en' ? comp.rowsEn : comp.rows;
+        html += `<section class="section-block" id="sec-compare">
+          <div class="section-head">
+            <h3>${ui.sec2}</h3>
+            <span class="section-tag">${ui.sec2Tag}</span>
+          </div>
+          <div class="comp-shell">
+            <div class="comp-pills">
+              ${filteredComps.map((c, i) => `<button type="button" class="comp-pill ${i === safeIdx ? 'active' : ''}" onclick="setCompIndex(${i})">${tInline(c.pillZh, c.pillEn)}</button>`).join('')}
+            </div>
+            <div class="comp-table-wrap">
+              <table class="dse-table">
+                <thead><tr>${headers.map((h, hi) => `<th>${STATE.lang === 'bi' && comp.headersEn[hi] ? `${escapeHTML(h)}<br><small style="font-weight:500">${escapeHTML(comp.headersEn[hi])}</small>` : escapeHTML(h)}</th>`).join('')}</tr></thead>
+                <tbody>
+                  ${rows.map((r, ri) => `<tr>${r.map((cell, ci) => `<td>${highlightText(STATE.lang === 'bi' && comp.rowsEn[ri] ? `${escapeHTML(cell)}<span class="bi-en">${escapeHTML(comp.rowsEn[ri][ci])}</span>` : escapeHTML(cell))}</td>`).join('')}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>`;
+      }
+
+      if (filteredExps.length > 0) {
+        const safeExpIdx = STATE.activeExpIndex < filteredExps.length ? STATE.activeExpIndex : 0;
+        const exp = filteredExps[safeExpIdx];
+        const pts = STATE.lang === 'en' ? exp.pointsEn : exp.pointsZh;
+        html += `<section class="section-block" id="sec-exp">
+          <div class="section-head">
+            <h3>${ui.sec3}</h3>
+            <span class="section-tag">${ui.sec3Tag}</span>
+          </div>
+          <div class="comp-shell">
+            <div class="exp-tabs">
+              ${filteredExps.map((e, i) => `<button type="button" class="comp-pill ${i === safeExpIdx ? 'active' : ''}" onclick="setExpIndex(${i})">${tInline(e.pillZh, e.pillEn)}</button>`).join('')}
+            </div>
+            <div class="exp-detail">
+              <h4 class="card-title">${highlightText(t(exp.titleZh, exp.titleEn))}</h4>
+              <ul class="bullet-list">
+                ${pts.map((p, pi) => `<li>${highlightText(STATE.lang === 'bi' && exp.pointsEn[pi] ? `${escapeHTML(p)}<span class="bi-en">${escapeHTML(exp.pointsEn[pi])}</span>` : escapeHTML(p))}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </section>`;
+      }
+
+      if (filteredForms.length > 0) {
+        html += `<section class="section-block" id="sec-formula">
+          <div class="section-head">
+            <h3>${ui.sec4}</h3>
+            <span class="section-tag">${ui.sec4Tag}</span>
+          </div>
+          <div class="formula-grid">
+            ${filteredForms.map(f => `
+              <div class="formula-card">
+                <div class="formula-name">${highlightText(t(f.nameZh, f.nameEn))}</div>
+                <div class="formula-box">
+                  <div class="formula-expr ${f.compact ? 'compact' : ''}" role="math" aria-label="${escapeHTML(f.fallback)}">${f.mathHTML || escapeHTML(f.fallback)}</div>
+                </div>
+                <div class="symbol-list">
+                  ${f.symbols.map(s => `
+                    <div class="symbol-row">
+                      <span><strong>${formatSymHTML(s[0])}</strong>：${highlightText(escapeHTML(s[1]))}</span>
+                      <span class="si-badge">${escapeHTML(s[2])}</span>
+                    </div>`).join('')}
+                </div>
+              </div>`).join('')}
+          </div>
+        </section>`;
+      }
+
+      main.innerHTML = html;
+      paintWave3Cro();
+      renderF4Cornell();
+    }
+
+    function downloadOfflineHTML() {
+      const content = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'LPLSS_F4_Physics_Concept_Hub.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function saveAppState() {
+      const payload = {
+        lang: STATE.lang,
+        activeChapter: STATE.activeChapter,
+        trapOnly: STATE.trapOnly
+      };
+      try { localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify(payload)); } catch (e) {}
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try { await window.notebookAppApi.setAppState(payload); } catch (e) {}
+      }
+    }
+
+    async function initApp() {
+      let saved = null;
+      try {
+        const raw = localStorage.getItem(LOCAL_STORE_KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch (e) {}
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const nbSaved = await window.notebookAppApi.getAppState();
+          if (nbSaved) saved = nbSaved;
+        } catch (e) {}
+      }
+      if (saved) {
+        if (saved.lang && ['zh', 'en', 'bi'].includes(saved.lang)) STATE.lang = saved.lang;
+        if (saved.activeChapter && CHAPTERS.some(c => c.id === saved.activeChapter)) STATE.activeChapter = saved.activeChapter;
+        if (typeof saved.trapOnly === 'boolean') STATE.trapOnly = saved.trapOnly;
+      }
+      ['zh', 'en', 'bi'].forEach(l => {
+        const btn = document.getElementById(`lang-${l}`);
+        if (btn) btn.setAttribute('aria-pressed', String(l === STATE.lang));
+      });
+      const trapBtn = document.getElementById('btn-trap-filter');
+      if (trapBtn) trapBtn.setAttribute('aria-pressed', String(STATE.trapOnly));
+      document.body.classList.toggle('trap-mode', STATE.trapOnly);
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

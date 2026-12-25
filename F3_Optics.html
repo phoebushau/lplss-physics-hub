@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中三物理（DSE 必修幾何光學）核心概念互動溫習網｜LPLSS Optics Concept Hub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230055a4'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EΦ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fbfbfd;
+      --surface-low: #f4f5f8;
+      --surface-mid: #e8eaef;
+      --surface-high: #dadde5;
+      --card: #ffffff;
+      --ink: #18181b;
+      --ink-muted: #52525b;
+      --line: #d4d4d8;
+      --line-soft: #e4e4e7;
+
+      /* Optics Domain Accents */
+      --ch1-accent: #0f766e;
+      --ch1-soft: #e6f6f4;
+      --ch1-ink: #115e59;
+
+      --ch2-accent: #0369a1;
+      --ch2-soft: #e0f2fe;
+      --ch2-ink: #075985;
+
+      --ch3-accent: #6d28d9;
+      --ch3-soft: #ede9fe;
+      --ch3-ink: #5b21b6;
+
+      --accent: var(--ch1-accent);
+      --accent-soft: var(--ch1-soft);
+      --accent-ink: var(--ch1-ink);
+
+      --trap-bg: #fef2f2;
+      --trap-soft: #fee2e2;
+      --trap-ink: #b91c1c;
+      --trap-accent: #dc2626;
+      --ok: #15803d;
+      --ok-soft: #e8f7ed;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+
+      --font-sans: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --text-h2: clamp(1.2rem, 1.08rem + 0.45vw, 1.45rem);
+      --text-body: 0.96rem;
+      --text-sm: 0.84rem;
+
+      --radius-lg: 1.15rem;
+      --radius-md: 0.8rem;
+      --radius-pill: 9999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    .theme-ch1 { --accent: var(--ch1-accent); --accent-soft: var(--ch1-soft); --accent-ink: var(--ch1-ink); }
+    .theme-ch2 { --accent: var(--ch2-accent); --accent-soft: var(--ch2-soft); --accent-ink: var(--ch2-ink); }
+    .theme-ch3 { --accent: var(--ch3-accent); --accent-soft: var(--ch3-soft); --accent-ink: var(--ch3-ink); }
+
+    .page-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 5rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    /* Compact Direct Workspace Masthead (gemini-frontend-design: no wasted tall hero) */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      padding: 0.5rem 0.25rem 0.75rem;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .masthead-title h1 {
+      margin: 0;
+      font-size: clamp(1.55rem, 1.3rem + 1.1vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .masthead-title p {
+      margin: 0.35rem 0 0;
+      color: var(--ink-muted);
+      max-width: 64ch;
+    }
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 42px;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 140ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { filter: brightness(0.93); }
+    .btn-zpd { background: var(--ink); color: #ffffff; }
+    .btn-zpd:hover { background: #27272a; }
+    .btn-surface { background: var(--surface-low); color: var(--ink); border-color: var(--line); }
+    .btn-surface:hover { background: var(--surface-mid); }
+    .btn-ai { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent); }
+    .btn-trap[aria-pressed="true"] { background: var(--trap-accent); color: #ffffff; border-color: var(--trap-accent); }
+
+    .progress-stat {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 0.4rem 0.85rem;
+      background: var(--surface-low);
+      border-radius: var(--radius-pill);
+    }
+
+    /* Control Deck */
+    .control-deck {
+      background: var(--surface-low);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.15rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+    .topic-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .topic-tab {
+      min-height: 42px;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-soft);
+      background: var(--card);
+      color: var(--ink-muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+    .topic-tab:hover { color: var(--ink); border-color: var(--line); }
+    .topic-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .toolbar-grid {
+      display: grid;
+      grid-template-columns: auto minmax(220px, 1fr) auto;
+      gap: 0.85rem;
+      align-items: center;
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-mid);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+    }
+    .seg-btn {
+      min-height: 36px;
+      padding: 0 0.85rem;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+    .seg-btn.active { background: var(--card); color: var(--ink); }
+
+    .search-box { position: relative; display: flex; align-items: center; }
+    .search-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 0.45rem 2.3rem 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: var(--text-sm);
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--surface-mid);
+      color: var(--ink);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .search-clear.visible { display: inline-flex; }
+    .search-hits-bar {
+      display: none;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+    .search-hits-bar.visible { display: flex; }
+
+    /* Content Sections */
+    .topic-intro {
+      padding: 1.15rem 1.35rem;
+      background: var(--card);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-lg);
+      display: grid;
+      gap: 0.65rem;
+    }
+    .topic-intro h2 {
+      margin: 0;
+      font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.65rem);
+      letter-spacing: -0.02em;
+    }
+    .topic-intro p { margin: 0; color: var(--ink-muted); max-width: 68ch; }
+    .hook-callout {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+    }
+    .hook-callout strong { display: block; font-size: var(--text-sm); margin-bottom: 0.15rem; }
+
+    .section-wrap { display: grid; gap: 0.85rem; margin-top: 0.5rem; }
+    .section-wrap > h2 {
+      margin: 0;
+      font-size: var(--text-h2);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 1rem;
+      align-items: start;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: 1rem;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+    }
+    .panel h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .causal-list { display: grid; gap: 0.5rem; }
+    .causal-item {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      padding: 0.65rem 0.8rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-low);
+      border: 1px solid transparent;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+    .causal-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Purposeful Simulation Workbench */
+    .sim-goal-banner {
+      background: var(--warn-soft);
+      color: #78350f;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      border-left: 4px solid var(--warn);
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.8rem;
+      align-items: center;
+    }
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      flex: 1 1 180px;
+    }
+    .slider-group label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .slider-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .svg-canvas {
+      background: var(--surface-low);
+      border-radius: var(--radius-md);
+      padding: 0.6rem;
+      border: 1px solid var(--line-soft);
+    }
+    .svg-canvas svg { width: 100%; height: auto; display: block; }
+    .sim-readout {
+      margin-top: 0.7rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-low);
+      font-size: var(--text-sm);
+    }
+
+    /* Traps */
+    .trap-card {
+      background: var(--trap-bg);
+      border: 1px solid #fecaca;
+      border-radius: var(--radius-lg);
+      padding: 1.1rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .trap-card h3 {
+      margin: 0;
+      color: var(--trap-ink);
+      font-size: 1rem;
+    }
+    .trap-wrong {
+      background: var(--card);
+      padding: 0.6rem 0.8rem;
+      border-radius: var(--radius-md);
+      color: var(--trap-ink);
+    }
+    .trap-right {
+      background: var(--ok-soft);
+      padding: 0.6rem 0.8rem;
+      border-radius: var(--radius-md);
+      color: var(--ok);
+      font-weight: 500;
+    }
+
+    body.trap-filter-on .non-trap-item { opacity: 0.2; filter: grayscale(0.8); }
+    .search-hidden { display: none !important; }
+    .search-match { box-shadow: 0 0 0 2px var(--accent); }
+
+    /* Tables & Formulas */
+    .table-wrap { overflow-x: auto; }
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-body);
+    }
+    table.clean-table th {
+      text-align: left;
+      padding: 0.75rem 0.65rem;
+      border-bottom: 2px solid var(--line);
+      color: var(--ink-muted);
+      font-size: var(--text-sm);
+      white-space: nowrap;
+    }
+    table.clean-table td {
+      padding: 0.75rem 0.65rem;
+      border-bottom: 1px solid var(--line-soft);
+      vertical-align: top;
+    }
+    table.clean-table tr:last-child td { border-bottom: 0; }
+    .row-head { font-weight: 600; min-width: 135px; }
+
+    .eq-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25em;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.14rem;
+      font-weight: 600;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-md);
+      white-space: nowrap;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      font-size: 0.88em;
+      line-height: 1.1;
+      margin: 0 0.12em;
+    }
+    .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 4px 2px; }
+    .frac .den { padding: 2px 4px 0; }
+
+    .en-sub { display: block; font-size: var(--text-sm); color: var(--ink-muted); font-weight: 400; margin-top: 2px; }
+    .en-inline { font-size: var(--text-sm); color: var(--ink-muted); font-weight: 500; }
+
+    .check-btn {
+      margin-top: 0.75rem;
+      min-height: 38px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--surface-low);
+      color: var(--ink-muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .check-btn.checked { background: var(--ok-soft); color: var(--ok); border-color: #86efac; }
+
+    /* Drawers: Past Paper Quiz & Gemini / Cornell Assistant */
+    .drawer {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      gap: 1rem;
+    }
+    .drawer.open { display: grid; }
+    .drawer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      min-height: 40px;
+      padding: 0.45rem 0.8rem;
+      margin-top: 0.35rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-soft);
+      background: var(--surface-low);
+      cursor: pointer;
+    }
+    .quiz-opt.correct { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); font-weight: 600; }
+    .quiz-opt.wrong { background: var(--trap-soft); color: var(--trap-ink); border-color: var(--trap-accent); }
+
+    /* Cornell Note Sheet */
+    .cornell-sheet {
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .cornell-header {
+      background: var(--surface-low);
+      padding: 0.75rem 1rem;
+      border-bottom: 1.5px solid var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-weight: 700;
+    }
+    .cornell-grid {
+      display: grid;
+      grid-template-columns: minmax(180px, 32%) 1fr;
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .cornell-cues {
+      padding: 0.9rem;
+      border-right: 1.5px solid var(--ink);
+      background: #fafafa;
+      display: grid;
+      gap: 0.7rem;
+      align-content: start;
+    }
+    .cornell-notes {
+      padding: 0.9rem;
+      display: grid;
+      gap: 0.65rem;
+      transition: filter 180ms var(--ease-out);
+    }
+    .cornell-notes.masked { filter: blur(7px); user-select: none; }
+    .cornell-summary {
+      padding: 0.85rem 1rem;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    /* Floating AI / Cornell Trigger */
+    .fab-ai {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 40;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.25rem;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--radius-pill);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+      z-index: 60;
+    }
+    .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 880px) {
+      .two-col, .toolbar-grid, .cornell-grid { grid-template-columns: 1fr; }
+      .cornell-cues { border-right: 0; border-bottom: 1.5px solid var(--ink); }
+    }
+    @media print {
+      .control-deck, .masthead-actions, .fab-ai { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="theme-ch1" id="app-body">
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-title">
+        <h1 id="hero-title">中三物理（DSE 必修幾何光學）核心概念互動溫習網</h1>
+        <p id="hero-lede">涵蓋 Book 3A 光的反射與平面鏡、斯涅爾折射定律與全內反射、凸透鏡與凹透鏡作圖及公式（對齊真題與康乃爾筆記）。</p>
+      </div>
+      <div class="masthead-actions">
+        <span class="progress-stat" id="progress-stat">已掌握重點：0 / 9</span>
+        <a href="index.html" class="btn btn-secondary" style="text-decoration:none;">🏠 總目錄</a>
+        <a id="zpd-top-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-zpd">⚡ ZPD 實戰操練 ↗</a>
+        <button type="button" class="btn btn-primary" onclick="toggleDrawer('quiz-drawer')" id="quiz-btn">DSE 真題快測 (5 題)</button>
+        <button type="button" class="btn btn-ai" onclick="toggleDrawer('ai-drawer')" id="ai-top-btn">🤖 物理 AI 助教 &amp; 康乃爾筆記</button>
+        <button type="button" class="btn btn-surface" onclick="downloadSingleHtml()" id="dl-btn">⬇ 下載單檔</button>
+      </div>
+    </header>
+
+    <!-- Gemini Skill Tutor + Cornell Notes Drawer -->
+    <section class="drawer" id="ai-drawer" aria-label="DSE 物理 AI 助教與康乃爾筆記">
+      <div class="drawer-top">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem;" id="ai-drawer-title">🤖 LPLSS DSE 物理 AI 助教（Gemini Skill）&amp; 康乃爾筆記生成器</h2>
+          <p style="margin:0.2rem 0 0;color:var(--ink-muted);font-size:var(--text-sm);" id="ai-drawer-sub">自動鎖定當前光學課題與 HKDSE 課程範圍，支援三層鷹架提問及即時康乃爾自我默寫。</p>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="tab-btn-tutor" onclick="switchAiTab('tutor')">🤖 問 Gemini 物理助教</button>
+          <button type="button" class="btn btn-surface" id="tab-btn-cornell" onclick="switchAiTab('cornell')">📝 本課康乃爾筆記</button>
+          <button type="button" class="btn btn-surface" onclick="toggleDrawer('ai-drawer')">收合</button>
+        </div>
+      </div>
+
+      <div id="ai-pane-tutor" style="display:grid;gap:0.75rem;">
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+          <span style="font-size:var(--text-sm);font-weight:600;color:var(--ink-muted);">學習鷹架模式：</span>
+          <div class="segmented" role="group" aria-label="學習鷹架模式">
+            <button type="button" class="seg-btn active" id="tier-support" onclick="setTutorTier('Support')">保底直覺 (Lv 2–3)</button>
+            <button type="button" class="seg-btn" id="tier-standard" onclick="setTutorTier('Standard')">標準取分 (Lv 4–5)</button>
+            <button type="button" class="seg-btn" id="tier-elite" onclick="setTutorTier('Elite')">奪星變式 (Lv 5+)</button>
+          </div>
+        </div>
+        <div id="preset-q-bar" style="display:flex;flex-wrap:wrap;gap:0.45rem;"></div>
+        <textarea id="ai-question-input" rows="3" style="width:100%;padding:0.7rem;border-radius:var(--radius-md);border:1px solid var(--line);" placeholder="輸入你對本課唔明嘅概念或 DSE 題目（例如：點解遮住半塊凸透鏡，個像唔會少咗一半？）…"></textarea>
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+          <span style="font-size:var(--text-sm);color:var(--ink-muted);">系統會自動加入「只限 HKDSE 物理範圍＋蘇格拉底三步引導＋中英術語對照」護欄提示詞。</span>
+          <button type="button" class="btn btn-primary" onclick="launchGeminiTutor()">複製專屬提問並開啟 Gemini Skill ↗</button>
+        </div>
+      </div>
+
+      <div id="ai-pane-cornell" style="display:none;gap:0.75rem;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem;align-items:center;">
+          <span style="font-size:var(--text-sm);color:var(--ink-muted);">康乃爾三欄結構（Zimmerman 自主學習法）：可遮住右欄用左欄問題自我默寫！</span>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-surface" onclick="toggleCornellMask()" id="mask-cornell-btn">🙈 遮住右欄自我默寫</button>
+            <button type="button" class="btn btn-primary" onclick="copyCornellPrompt()">複製去 Gemini 出延伸自測題 ↗</button>
+          </div>
+        </div>
+        <div id="cornell-container"></div>
+      </div>
+    </section>
+
+    <!-- DSE Past Paper Quick Quiz Drawer -->
+    <section class="drawer" id="quiz-drawer" aria-label="DSE 歷屆真題快測">
+      <div class="drawer-top">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem;">歷屆 HKDSE 光學真題概念快測（附干擾項拆解）</h2>
+          <p style="margin:0.2rem 0 0;color:var(--ink-muted);font-size:var(--text-sm);">取材自 HKDSE 2013、2015、2016、2017 Paper 1A 真實考點。</p>
+        </div>
+        <button type="button" class="btn btn-surface" onclick="toggleDrawer('quiz-drawer')">收合</button>
+      </div>
+      <div class="cards-grid" id="quiz-grid"></div>
+    </section>
+
+    <!-- Controls Deck -->
+    <nav class="control-deck" aria-label="課題切換與搜尋">
+      <div class="topic-tabs" role="tablist">
+        <button type="button" role="tab" class="topic-tab active" data-topic="opt1" onclick="selectTopic('opt1')" id="tab-opt1">Optics Ch 1：光的反射與平面鏡</button>
+        <button type="button" role="tab" class="topic-tab" data-topic="opt2" onclick="selectTopic('opt2')" id="tab-opt2">Optics Ch 2：折射、視深與全內反射</button>
+        <button type="button" role="tab" class="topic-tab" data-topic="opt3" onclick="selectTopic('opt3')" id="tab-opt3">Optics Ch 3：凸透鏡與凹透鏡成像</button>
+      </div>
+
+      <div class="toolbar-grid">
+        <div class="segmented" role="group" aria-label="語言切換">
+          <button type="button" class="seg-btn active" id="lang-zh" onclick="setLang('zh')">繁中</button>
+          <button type="button" class="seg-btn" id="lang-en" onclick="setLang('en')">EN</button>
+          <button type="button" class="seg-btn" id="lang-bi" onclick="setLang('bi')">雙語對照</button>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="search-input" class="search-input" placeholder="搜尋概念或陷阱：視深、臨界角、光纖、1/v、遮住透鏡…" oninput="onSearch(this.value)">
+          <button type="button" id="search-clear" class="search-clear" onclick="clearSearch()" aria-label="清除搜尋">×</button>
+        </div>
+
+        <button type="button" class="btn btn-surface btn-trap" id="trap-btn" aria-pressed="false" onclick="toggleTrapOnly()">⚠ 只看 DSE 易錯陷阱</button>
+      </div>
+      <div class="search-hits-bar" id="search-hits-bar"></div>
+    </nav>
+
+    <main id="stage" aria-live="polite"></main>
+  </div>
+
+  <button type="button" class="btn btn-primary fab-ai" onclick="openAiDrawer()" aria-label="開啟物理 AI 助教與康乃爾筆記">🤖 問物理 AI / 康乃爾</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ★ 設定區：貼上學校 ZPD 網址及你在 gemini.google.com 分享給學生的 Gemini Skill 連結 */
+    const ZPD_APP_URL = 'https://script.google.com/a/macros/lplss.edu.hk/s/AKfycbzFene3N-0Pm5Q86aRm4MiZG8fYp5M6zpUXnPfjueDA5TmAv0GLCrmoGORnZFYe-EK6/exec';
+    const GEMINI_SKILL_URL = 'https://gemini.google.com/app';
+    const GEMINI_SKILL_HANDLE = '@LPLSS物理助教';
+    const STORE_KEY = 'lplss_f3_optics_hub_v2';
+
+    const state = {
+      topic: 'opt1',
+      lang: 'zh',
+      trapOnly: false,
+      query: '',
+      compIdx: { opt1: 0, opt2: 0, opt3: 0 },
+      causalIdx: 0,
+      checked: [],
+      quizAns: {},
+      aiTab: 'tutor',
+      tutorTier: 'Support',
+      cornellMasked: false,
+      sim: {
+        // opt1: plane mirror
+        objDist: 110,
+        mirrorHalfMode: false,
+        // opt2: Snell & TIR
+        dir: 'dense_to_air', // 'air_to_dense' | 'dense_to_air' | 'depth'
+        nMed: 1.50,
+        incDeg: 35,
+        // opt3: Lens ray tracer
+        lensType: 'convex', // 'convex' | 'concave'
+        uVal: 180,          // focal length f = 80 px
+        halfCovered: false
+      }
+    };
+
+    const TOPICS = {
+      opt1: {
+        theme: 'theme-ch1',
+        tabZh: 'Optics Ch 1：光的反射與平面鏡',
+        tabEn: 'Optics Ch 1: Reflection & Plane Mirrors',
+        titleZh: '光的反射定律與平面鏡成像 (Book 3A Ch 1)',
+        titleEn: 'Laws of Reflection & Plane Mirror Images',
+        descZh: '釐清入射角與法線的定義、平面鏡虛像五大性質、漫反射本質及全身鏡最小長度與物距無關的幾何證明。',
+        descEn: 'Master angle measurement from the normal, 5 properties of plane mirror virtual images, diffuse reflection, and minimum full-body mirror height.',
+        hookZh: '入射角與反射角永遠量度「光線與法線」的夾角（切勿用鏡面夾角！）；平面鏡必成「正立、等大、虛像、橫向倒置、物距等於像距且連線垂直鏡面」。',
+        hookEn: 'Always measure angles from the NORMAL (never from the mirror surface!). Plane mirrors always form virtual, erect, same-size, laterally inverted images at equal distance behind the mirror.',
+        presetQs: [
+          '點解人行離平面鏡越遠，覺得自己個像細咗，但物理上話像嘅大小永遠不變？',
+          '點解想照到全身，塊平面鏡最少只需要身高嘅一半，而且同企幾遠無關？',
+          '粗糙牆壁發生漫反射時，仲有冇遵守反射定律 i = r？'
+        ],
+        causal: [
+          {
+            zh: '發光體或不發光物體表面向四周射出光線，遇到平滑鏡面時發生規則反射，嚴格遵守反射角等於入射角（r = i）。',
+            en: 'Light rays from an object strike a smooth mirror and undergo regular reflection obeying r = i (measured from the normal).'
+          },
+          {
+            zh: '反射光束呈發散狀進入觀察者眼睛；人腦預設光沿直線傳播，將進入眼睛的反射光線向鏡後反向延長（作圖必須畫虛線！）。',
+            en: 'Diverging reflected rays enter the eye; the brain traces them backward in straight dashed lines behind the mirror.'
+          },
+          {
+            zh: '反向延長線在鏡後交會成虛像 I：由全等三角形幾何可證物距等於像距（u = v）、像高與物高完全相等（m = 1），且物像連線必垂直鏡面。',
+            en: 'By congruent triangles, the virtual image I sits at u = v behind the mirror with equal height (m = 1) and OI perpendicular to the mirror.'
+          },
+          {
+            zh: '因為不是真實光線會聚而成，把白紙光屏放在鏡後像的位置上完全不能承接影像（虛像定義），且左右與鏡面對稱形成「橫向倒置」。',
+            en: 'Because no real rays converge behind the mirror, the image cannot be captured on a screen (virtual) and is laterally inverted.'
+          }
+        ],
+        traps: [
+          {
+            titleZh: '把「光線與鏡面夾角」誤當成入射角 i',
+            titleEn: 'Mistaking the glancing angle with the mirror for angle of incidence i',
+            wrongZh: '❌ 「光線與平面鏡成 30° 入射，所以入射角 i = 30°，反射角 r = 30°。」',
+            wrongEn: '❌ "Ray makes 30° with mirror, so i = 30° and r = 30°."',
+            rightZh: '✅ 法線垂直於鏡面（90°）！入射角 i = 90° − 30° = 60°，反射角亦為 60°；入射線與反射線夾角 = 120°，光線偏轉角 = 180° − 120° = 60°。',
+            rightEn: '✅ Measure from the normal! i = 90° − 30° = 60°, r = 60°; angle between rays = 120° and deviation = 60°.'
+          },
+          {
+            titleZh: '誤以為人退後遠離平面鏡，鏡中虛像會變小或所需全身鏡變短',
+            titleEn: 'Thinking backing away shrinks the virtual image or changes minimum full-body mirror length',
+            wrongZh: '❌ 「人離鏡愈遠像看起來愈小，所以退後兩步就能在更短的鏡子裡看到全身。」',
+            wrongEn: '❌ "Stepping back makes the image smaller, so a shorter mirror can show the full body."',
+            rightZh: '✅ 平面鏡虛像大小永遠等於實物身高！退後只是視角變小；由相似三角形中位線定理，照見全身所需最小鏡長恆為身高一半（H / 2），與人離鏡距離完全無關！',
+            rightEn: '✅ Image height always equals object height H! By similar triangles, minimum mirror length for a full-body view is always H/2, independent of distance!'
+          },
+          {
+            titleZh: '誤以為粗糙表面的「漫反射」不遵守反射定律',
+            titleEn: 'Thinking diffuse reflection on rough surfaces violates the Law of Reflection',
+            wrongZh: '❌ 「紙張表面粗糙向四方八面散射光線，因此不遵守 i = r。」',
+            wrongEn: '❌ "Rough paper scatters light everywhere, so it does not obey i = r."',
+            rightZh: '✅ 粗糙表面由無數微細不同傾角的平面組成，每一條微觀光線在接觸點依然 100% 遵守反射定律 i = r，只是各處法線方向不同才令平行光向各方散開！',
+            rightEn: '✅ Every individual ray obeys i = r locally; parallel rays scatter only because surface micro-normals point in different directions.'
+          }
+        ],
+        comparisons: [
+          {
+            labelZh: '實像 (Real Image) vs 虛像 (Virtual Image)',
+            labelEn: 'Real Image vs Virtual Image',
+            headersZh: ['比較項目', '實像 (Real Image)', '虛像 (Virtual Image)'],
+            headersEn: ['Feature', 'Real Image', 'Virtual Image'],
+            rows: [
+              [{ zh: '形成光學機制', en: 'Formation' }, { zh: '真實光線實際會聚相交而成', en: 'Actual convergence of real light rays' }, { zh: '發散光線的反向延長虛線相交而成', en: 'Apparent intersection of backward extensions' }],
+              [{ zh: '能否用光屏承接', en: 'Screen Capture' }, { zh: '可以顯示於光屏／底片／視網膜上', en: 'Can be projected onto a screen' }, { zh: '不能在光屏上承接（只能用眼／相機透過光學元件觀看）', en: 'Cannot be captured on a screen' }],
+              [{ zh: '單鏡正倒立規律', en: 'Orientation (Single mirror/lens)' }, { zh: '必為倒立 (Inverted)', en: 'Always inverted' }, { zh: '必為正立 (Erect)', en: 'Always erect' }],
+              [{ zh: '典型例子', en: 'Examples' }, { zh: '投影機銀幕像、相機感光元件像（凸透鏡 u > f）', en: 'Projector & camera images (convex lens u > f)' }, { zh: '平面鏡像、放大鏡像（凸透鏡 u < f）、凹透鏡像', en: 'Plane mirror, magnifying glass, all concave lens images' }]
+            ]
+          },
+          {
+            labelZh: '規則反射 vs 漫反射',
+            labelEn: 'Regular vs Diffuse Reflection',
+            headersZh: ['比較項目', '規則反射 (Regular Reflection)', '漫反射 (Diffuse Reflection)'],
+            headersEn: ['Aspect', 'Regular Reflection', 'Diffuse Reflection'],
+            rows: [
+              [{ zh: '反射表面', en: 'Surface' }, { zh: '光滑平整（平面鏡、平靜水面）', en: 'Smooth (mirror, calm water)' }, { zh: '凹凸粗糙（書頁紙張、牆壁、衣服）', en: 'Rough (paper, walls, clothing)' }],
+              [{ zh: '平行光入射結果', en: 'Parallel Beam Output' }, { zh: '反射光保持平行射向單一方向', en: 'Reflected rays stay parallel' }, { zh: '各點法線方向不同，反射光向四面八方散開', en: 'Local normals vary, rays scatter widely' }],
+              [{ zh: '是否遵守 i = r', en: 'Obeys i = r?' }, { zh: '嚴格遵守', en: 'Strictly obeys i = r' }, { zh: '每一條光線同樣嚴格遵守！', en: 'Every single ray STILL strictly obeys i = r!' }]
+            ]
+          }
+        ],
+        apps: [
+          {
+            id: 'opt1-a1',
+            titleZh: '平面鏡作圖四步標準得分法（Paper 1B 必考）',
+            titleEn: '4-Step Plane Mirror Ray Diagram Protocol',
+            pointsZh: [
+              '第一步（先定像點）：由物點 O 向鏡面作垂直虛線並等距延長至鏡後，標出虛像 I（切記先定像、後畫線，最準確！）。',
+              '第二步（連像至眼）：用直尺連接虛像 I 與眼睛上下邊緣：鏡後部分必須畫「虛線」，鏡前進入眼睛部分畫「實線」並補上指向眼睛的箭咀！',
+              '第三步（補入射線）：由真實物點 O 畫實線連至鏡面反射點，補上指向鏡面的光線箭咀（切勿把箭咀畫成由眼睛射出！）。'
+            ],
+            pointsEn: [
+              'Step 1 (Locate Image First): Drop a perpendicular from O to the mirror and mark I at equal distance behind.',
+              'Step 2 (Connect I to Eye): Dashed lines behind mirror, solid lines with arrows entering the eye in front.',
+              'Step 3 (Incident Rays): Connect O to reflection points with solid rays pointing from O to mirror (never out of the eye!).'
+            ]
+          },
+          {
+            id: 'opt1-a2',
+            titleZh: '潛望鏡 (Periscope)：雙平面鏡 vs 全反射稜鏡',
+            titleEn: 'Periscope: Two Plane Mirrors vs Total Reflecting Prisms',
+            pointsZh: [
+              '兩塊平行且與水平成 45° 的平面鏡經過兩次橫向倒置後，最終觀察者看到「正立且左右正常（不倒置）」的虛像。',
+              '高級潛望鏡改用兩塊 45°–90°–45° 玻璃稜鏡取代鍍銀平面鏡：因玻璃厚鏡前後表面多次反射會產生模糊重影（Ghost images），全內反射則 100% 反射且無鍍銀剝落問題。'
+            ],
+            pointsEn: [
+              'Two parallel 45° mirrors invert laterally twice, producing an upright, non-reversed virtual image.',
+              '45°-90°-45° prisms avoid multiple-surface ghost images of thick silvered mirrors and reflect ~100% of light.'
+            ]
+          },
+          {
+            id: 'opt1-a3',
+            titleZh: '救護車 AMBULANCE 反字與視力檢查室借鏡省空間',
+            titleEn: 'AMBULANCE Lateral Inversion & Optometrist Room Trick',
+            pointsZh: [
+              '救護車車頭印上左右反轉字樣，前車司機從倒後鏡（平面鏡橫向倒置）觀看時便能瞬間讀出正常正向字母。',
+              '視力檢查室深僅 3 m：視力表掛在病人頭頂後方牆上，病人在前方 3 m 平面鏡中觀看視力表虛像，視距 = 鏡前 3 m + 鏡後像距 3 m = 6 m 標準測試距離！'
+            ],
+            pointsEn: [
+              'Reversed lettering on ambulances reads normally after lateral inversion in a driver\'s rear-view mirror.',
+              'In a 3 m room, viewing a chart behind you via a mirror 3 m ahead gives total viewing distance = 3 + 3 = 6 m!'
+            ]
+          }
+        ],
+        formulas: [
+          { nameZh: '反射定律', nameEn: 'Law of Reflection', html: `<span class="eq-line"><i>i</i> = <i>r</i></span>`, defZh: 'i：入射線與法線夾角；r：反射線與法線夾角', defEn: 'Angles measured strictly from normal', unit: '° (度)' },
+          { nameZh: '平面鏡物像距與放大率', nameEn: 'Plane Mirror Distance & Magnification', html: `<span class="eq-line"><i>u</i> = |<i>v</i>| , &nbsp; <i>m</i> = <span class="frac"><span class="num"><i>h</i><sub>i</sub></span><span class="den"><i>h</i><sub>o</sub></span></span> = 1</span>`, defZh: '物距等於像距，像高恆等於物高', defEn: 'Image distance equals object distance; same size', unit: 'm (無量綱 m=1)' },
+          { nameZh: '照見全身最小平面鏡高度', nameEn: 'Minimum Full-Body Mirror Height', html: `<span class="eq-line"><i>L</i><sub>min</sub> = <span class="frac"><span class="num"><i>H</i></span><span class="den">2</span></span></span>`, defZh: 'H 為人的身高（與人離鏡距離 d 完全無關）', defEn: 'Half of person height H, independent of distance', unit: 'm' }
+        ]
+      },
+
+      opt2: {
+        theme: 'theme-ch2',
+        tabZh: 'Optics Ch 2：折射、視深與全內反射',
+        tabEn: 'Optics Ch 2: Refraction & TIR',
+        titleZh: '光的折射、視深與全內反射 (Book 3A Ch 2)',
+        titleEn: 'Refraction of Light, Apparent Depth & Total Internal Reflection',
+        descZh: '貫通折射率與光速關係 n = c/v、斯涅爾定律 n₁ sin θ₁ = n₂ sin θ₂、視深變淺機制及全內反射兩大必要條件與光纖應用。',
+        descEn: 'Connect refractive index n = c/v, Snell\'s Law, apparent depth, and the two mandatory conditions for Total Internal Reflection & optical fibres.',
+        hookZh: '跨介質折射「頻率 f 永不變，光密減速波長短、光線偏向法線」；全內反射兩大鐵律缺一不可：① 光密射向光疏（n₁ > n₂），② 入射角大於臨界角（i > c，sin c = 1/n）！',
+        hookEn: 'Across media, frequency f NEVER changes; denser medium slows speed & shortens λ, bending toward normal. TIR requires BOTH: (1) denser → less dense, and (2) i > c (sin c = 1/n)!',
+        presetQs: [
+          '點解光由空氣射入水，無論入射角幾大都永遠唔會發生全內反射？',
+          '【2016 DSE Q17】平行玻璃片隔開水同空氣，點解擦面出射入空氣嘅臨界角同玻璃折射率無關？',
+          '點解光纖內層纖芯 (Core) 嘅折射率一定要大過外層包層 (Cladding)？'
+        ],
+        causal: [
+          {
+            zh: '光由真空／空氣進入透明介質（如水或玻璃）時，傳播速率由 c 減慢至 v = c / n；折射率 n 愈大（光密介質），光速愈慢。',
+            en: 'Entering a medium of refractive index n slows light from c to v = c/n; higher n (optically denser) means slower light speed.'
+          },
+          {
+            zh: '光波頻率 f 只由光源決定而恆定不變；由 v = fλ 可知，光速減慢時波長 λ 按相同比例縮短（λ_med = λ_0 / n），波陣面斜向入水時便偏向法線彎折。',
+            en: 'Frequency f stays constant; by v = fλ, slower speed shortens wavelength λ proportionally, causing oblique wavefronts to bend toward the normal.'
+          },
+          {
+            zh: '反之當光由「光密介質射向光疏介質」（如玻璃射向空氣）時，光速加快、光線偏離法線（折射角 θ_air > 入射角 θ_med），同時伴隨微弱部分內反射。',
+            en: 'Going from denser to less dense medium speeds light up and bends it AWAY from the normal (θ_air > θ_med) alongside weak partial internal reflection.'
+          },
+          {
+            zh: '當入射角增大至折射角剛好達到 90°（擦界面出射）時，該入射角稱為臨界角 c（sin c = 1/n）；一旦 i > c，折射線完全消失，100% 光能發生全內反射！',
+            en: 'At the critical angle c (sin c = 1/n), the refracted ray grazes the boundary at 90°. Once i > c, refraction vanishes completely and 100% Total Internal Reflection occurs!'
+          }
+        ],
+        traps: [
+          {
+            titleZh: '誤以為光由空氣射入水／玻璃只要角度夠大就會全內反射',
+            titleEn: 'Thinking light from air into water/glass can undergo TIR at large angles',
+            wrongZh: '❌ 「當空氣入射角大於 42° 射向玻璃（c = 42°）時，光線會在玻璃表面全內反射。」',
+            wrongEn: '❌ "Light in air hitting glass at 50° (> 42°) undergoes Total Internal Reflection."',
+            rightZh: '✅ 絕對錯！空氣射入玻璃屬「光疏射向光密」，光線偏向法線（折射角永遠小於 42° < 90°），無論入射角多大都絕不可能發生全內反射！',
+            rightEn: '✅ False! Air → glass bends TOWARD the normal (r < 42° always). TIR ONLY happens from optically denser to less dense media!'
+          },
+          {
+            titleZh: '【2016 DSE Q17 真題陷阱】平行多層介質以為臨界角受中間玻璃影響',
+            titleEn: '[2016 DSE Q17] Thinking an intermediate parallel glass slab alters the water-to-air grazing angle',
+            wrongZh: '❌ 「水與空氣之間隔了一塊平行玻璃片，光擦玻璃–空氣面出射的入射角取決於玻璃折射率。」',
+            wrongEn: '❌ "With a parallel glass plate between water and air, the grazing angle depends on glass refractive index."',
+            rightZh: '✅ 因界面平行，連續用斯涅爾定律：n_水 sin θ = n_玻 sin θ_玻 = n_空 sin 90° = 1，中間 n_玻 完全約去！sin θ = 1 / 1.33 → θ = 48.8°，與無玻璃時完全一樣！',
+            rightEn: '✅ By parallel boundaries, n_water sin θ = n_glass sin θ_g = 1·sin 90° = 1. n_glass cancels out completely (θ = 48.8°)!'
+          },
+          {
+            titleZh: '光纖纖芯 (Core) 與包層 (Cladding) 折射率高低顛倒',
+            titleEn: 'Reversing refractive indices of optical fibre Core vs Cladding',
+            wrongZh: '❌ 「外層包層折射率必須比內層纖芯大，才能把光擋在裡面。」',
+            wrongEn: '❌ "Cladding must have higher refractive index than core to trap light."',
+            rightZh: '✅ 全內反射必須由光密射向光疏！因此內層纖芯折射率必須大於外層包層（n_core > n_cladding），且彎曲不可過急以免入射角跌破臨界角漏光。',
+            rightEn: '✅ TIR requires denser → less dense, so n_core MUST be greater than n_cladding; sharp bends reduce i below c and cause leakage.'
+          }
+        ],
+        comparisons: [
+          {
+            labelZh: '光跨介質折射時各物理量變與不變',
+            labelEn: 'Quantities Changing vs Unchanged During Refraction',
+            headersZh: ['物理量', '空氣進入玻璃 (光疏 → 光密)', '玻璃進入空氣 (光密 → 光疏)'],
+            headersEn: ['Quantity', 'Air → Glass (Less → Denser)', 'Glass → Air (Denser → Less)'],
+            rows: [
+              [{ zh: '頻率 f 及顏色', en: 'Frequency f & Colour' }, { zh: '完全不變（只取決於光源）', en: 'UNCHANGED (set by source)' }, { zh: '完全不變', en: 'UNCHANGED' }],
+              [{ zh: '光速 v (= c/n)', en: 'Wave Speed v' }, { zh: '減慢 (v < c)', en: 'Decreases' }, { zh: '加快 (回到 c)', en: 'Increases' }],
+              [{ zh: '波長 λ (= v/f)', en: 'Wavelength λ' }, { zh: '按比例縮短 (λ = λ₀/n)', en: 'Shortens proportionally' }, { zh: '按比例增長', en: 'Lengthens proportionally' }],
+              [{ zh: '偏折方向（斜射）', en: 'Bending Direction' }, { zh: '偏向法線 (r < i)，永無全內反射', en: 'Toward normal (r < i), never TIR' }, { zh: '偏離法線 (r > i)；當 i > c 時發生全內反射', en: 'Away from normal; TIR when i > c' }]
+            ]
+          },
+          {
+            labelZh: '鑽石閃耀 vs 海市蜃樓 vs 光纖內窺鏡',
+            labelEn: 'Diamond Sparkle vs Mirage vs Optical Fibre',
+            headersZh: ['現象／裝置', '折射率分佈', '核心物理機制'],
+            headersEn: ['Application', 'Refractive Index Profile', 'Core Physics Mechanism'],
+            rows: [
+              [{ zh: '鑽石璀璨閃爍', en: 'Sparkling Diamond' }, { zh: 'n ≈ 2.42 極高 → 臨界角 c ≈ 24.4° 極小', en: 'Very high n ≈ 2.42 → tiny c ≈ 24.4°' }, { zh: '進入鑽石的光極易大於 24.4° 在底面多次全內反射，從頂面集中射出並伴隨色散', en: 'Rays easily exceed 24.4°, undergoing multiple TIRs and dispersion out the top' }],
+              [{ zh: '炎夏海市蜃樓 (Mirage)', en: 'Hot-Road Mirage' }, { zh: '貼近熱地面空氣稀薄 n 較小；上層冷空氣 n 較大', en: 'Cool upper air (higher n) → hot ground air (lower n)' }, { zh: '天空／遠物下行光線由光密冷空氣漸次偏離法線，近地面超過臨界角向上全內反射入眼，形成地面倒影', en: 'Downward rays bend away from normal and undergo upward TIR near hot ground' }],
+              [{ zh: '光纖通訊／內窺鏡', en: 'Optical Fibre / Endoscope' }, { zh: '內芯 n_core > 外包層 n_cladding', en: 'n_core > n_cladding' }, { zh: '光脈衝在纖芯內壁連續全內反射高速低損耗傳輸（內窺鏡需「相干光纖束」傳像）', en: 'Repeated TIR guides light along curved fibre bundles with minimal loss' }]
+            ]
+          }
+        ],
+        apps: [
+          {
+            id: 'opt2-a1',
+            titleZh: '視深現象：岸上看魚 vs 水中魚看岸上人',
+            titleEn: 'Apparent Depth: Viewing Underwater vs From Underwater',
+            pointsZh: [
+              '岸上看水底硬幣：水底發出的光出水面時「偏離法線」，人眼反向延長見到較淺的虛像（n = 實深 / 視深 → 視深 = 實深 / n，池底看來變淺！）。',
+              '水中魚看岸上人：空氣光線入水「偏向法線」，魚眼反向延長會覺得岸上的人比實際位置「更高、更遠」！'
+            ],
+            pointsEn: [
+              'Looking into water: rays bend away from normal leaving water, making the bottom look shallower (Apparent depth = Real depth / n).',
+              'Fish looking up into air: rays bend toward normal entering water, making people ashore appear taller/farther away!'
+            ]
+          },
+          {
+            id: 'opt2-a2',
+            titleZh: '白光色散規律：三稜鏡「紫偏大、紅偏小」（與光柵相反！）',
+            titleEn: 'Prism Dispersion: Violet Bends Most, Red Least',
+            pointsZh: [
+              '玻璃對不同顏色光有微細折射率差異：紫光波長短，在玻璃中減速更多、折射率較大（n_紫 > n_紅），故穿過三稜鏡時「紫光偏折最大、紅光偏折最小」！',
+              '同時因 sin c = 1/n，紫光在玻璃中的臨界角亦比紅光略小（c_紫 < c_紅）。切記：三稜鏡色散次序與中五「衍射光柵（紅偏大）」剛好相反！'
+            ],
+            pointsEn: [
+              'In glass, n_violet > n_red: violet slows down more, bends MORE through a prism, and has a slightly smaller critical angle c.',
+              'Exam contrast: Prism bends violet more; diffraction grating bends red more (d sin θ = nλ)!'
+            ]
+          },
+          {
+            id: 'opt2-a3',
+            titleZh: '半圓形玻璃磚測折射率與臨界角實驗要點',
+            titleEn: 'Semi-Circular Glass Block Lab Precautions',
+            pointsZh: [
+              '將窄光束對準半圓磚的「圓心 O」射入：若從弧面射入，光線沿半徑垂直界面（i = 0°）不偏折直達直邊圓心，即可直接在直邊測試玻璃射向空氣的折射與臨界角！',
+              '使用窄光束並取多組 sin i 與 sin r 繪圖求斜率，可顯著減小單次量角器讀數誤差。'
+            ],
+            pointsEn: [
+              'Aim the ray directly at the centre O of the semi-circular block: entering along a radius hits the curved face at 0° without bending.',
+              'Plot sin i against sin r over multiple angles to find n accurately from the best-fit slope.'
+            ]
+          }
+        ],
+        formulas: [
+          { nameZh: '絕對折射率與光速／波長', nameEn: 'Refractive Index & Speed', html: `<span class="eq-line"><i>n</i> = <span class="frac"><span class="num"><i>c</i></span><span class="den"><i>v</i></span></span> = <span class="frac"><span class="num"><i>λ</i><sub>0</sub></span><span class="den"><i>λ</i></span></span></span>`, defZh: 'c = 3.00×10⁸ m s⁻¹；介質內 f 不變，v 與 λ 同步除 n', defEn: 'f stays constant; speed & wavelength divide by n', unit: '無量綱 (n ≥ 1)' },
+          { nameZh: '斯涅爾折射定律', nameEn: 'Snell\'s Law', html: `<span class="eq-line"><i>n</i><sub>1</sub> sin <i>θ</i><sub>1</sub> = <i>n</i><sub>2</sub> sin <i>θ</i><sub>2</sub></span>`, defZh: 'θ₁、θ₂ 必須是兩介質中光線與「法線」的夾角', defEn: 'Angles always measured from the normal', unit: '無量綱' },
+          { nameZh: '臨界角公式（射向空氣）', nameEn: 'Critical Angle (to Air)', html: `<span class="eq-line">sin <i>c</i> = <span class="frac"><span class="num">1</span><span class="den"><i>n</i></span></span> &nbsp; (一般介質：<span class="frac"><span class="num"><i>n</i><sub>2</sub></span><span class="den"><i>n</i><sub>1</sub></span></span>)</span>`, defZh: '僅適用於 n₁ > n₂；當 i > c 時發生全內反射', defEn: 'Valid only when n₁ > n₂; TIR occurs for i > c', unit: '° (度)' },
+          { nameZh: '近軸視深公式', nameEn: 'Apparent Depth', html: `<span class="eq-line"><i>n</i> = <span class="frac"><span class="num">真實深度 Real depth</span><span class="den">視深 Apparent depth</span></span></span>`, defZh: '由空氣近乎垂直向下觀察水／玻璃底物體', defEn: 'Viewing nearly normally from air into medium n', unit: 'm / cm' }
+        ]
+      },
+
+      opt3: {
+        theme: 'theme-ch3',
+        tabZh: 'Optics Ch 3：凸透鏡與凹透鏡成像',
+        tabEn: 'Optics Ch 3: Convex & Concave Lenses',
+        titleZh: '凸透鏡與凹透鏡作圖、成像規律與透鏡公式 (Book 3A Ch 3)',
+        titleEn: 'Convex & Concave Lenses, Ray Construction & Lens Formula',
+        descZh: '掌握三條標準作圖光線、凸透鏡五區段實虛縮放切換、凹透鏡唯一成像性質、實正虛負透鏡公式及 1/v 對 1/u 直線圖分析。',
+        descEn: 'Master the 3 construction rules, convex lens regimes across F and 2F, concave lens uniqueness, real-is-positive lens formula, and 1/v vs 1/u graphs.',
+        hookZh: '凸透鏡「一倍焦距 F 分虛實、二倍焦距 2F 分大小」；凹透鏡無論物放何處永遠「正立、縮小、虛像（落在鏡與 F 之間）」；代 1/f = 1/u + 1/v 緊記「實正虛負」！',
+        hookEn: 'Convex lens: F separates real/virtual, 2F separates magnified/diminished. Concave lens: ALWAYS virtual, erect & diminished (inside F). Real-is-positive for 1/f = 1/u + 1/v!',
+        presetQs: [
+          '點解用黑卡紙遮住凸透鏡上半部，光屏上個實像唔會少咗上半截，只係變暗咗？',
+          '【2015 DSE Q16】畫 1/v 對 1/u 直線圖時，如果換塊焦距長啲嘅凸透鏡，條線斜率同截距會點變？',
+          '【2017 DSE Q19】點樣用「實正虛負」法則避免代凹透鏡同虛像公式時計錯正負號？'
+        ],
+        causal: [
+          {
+            zh: '平行於主軸的光線穿過薄凸透鏡後折射會聚於實焦點 F（穿過凹透鏡則向外發散，反向延長線通過同側虛焦點 F）；通過光心 C 的光線方向完全不偏折！',
+            en: 'Rays parallel to the principal axis refract through F (convex) or diverge from virtual F (concave); rays through optical centre C pass undeviated!'
+          },
+          {
+            zh: '凸透鏡當物距 u > f 時，折射光線在鏡另一側真實相交成「倒立實像」：u > 2f 縮小（相機）、u = 2f 等大、f < u < 2f 放大（投影機）；物愈推近 F，實像愈退遠且愈大。',
+            en: 'For convex lens with u > f, rays converge to an inverted REAL image: diminished if u > 2F, equal at 2F, magnified if F < u < 2F.'
+          },
+          {
+            zh: '當物體推入凸透鏡焦點內（u < f，放大鏡）時，折射光線仍呈發散，人眼從鏡另一側反向延長，在物體同側更遠處（|v| > u）看到「正立、放大、虛像」。',
+            en: 'Inside F (u < f, magnifying glass), exiting rays still diverge; tracing backward forms an erect, magnified VIRTUAL image on the same side (|v| > u).'
+          },
+          {
+            zh: '凹透鏡對任何位置的實物都使光線更發散，反向延長線必然落在同側「光心 C 與焦點 F 之間（|v| < |f|）」，因此永遠只成「正立、縮小、虛像（m < 1）」！',
+            en: 'A concave lens always diverges rays further, so backward extensions always meet between C and F: ALWAYS erect, diminished, and virtual (m < 1).'
+          }
+        ],
+        traps: [
+          {
+            titleZh: '誤以為遮住透鏡上半部會令光屏上的像「少了一半」',
+            titleEn: 'Thinking covering the top half of a lens cuts off half the image',
+            wrongZh: '❌ 「用黑卡遮住凸透鏡上半部，物體頭頂的光過不去，所以像會失去上半截。」',
+            wrongEn: '❌ "Blocking the upper half of a convex lens removes the upper half of the image."',
+            rightZh: '✅ 物體每一點都是向四面八方發射光錐的！物體頂端與底部射向透鏡「下半部」的光線依然會折射會聚成「100% 完整的像」，只是通過光能減半令整個像變暗（Dimmer）！',
+            rightEn: '✅ Every point on the object sends rays across the ENTIRE lens face! The uncovered lower half still forms a COMPLETE image, just dimmer (less light flux).'
+          },
+          {
+            titleZh: '【2015 DSE Q16 真題陷阱】換長焦距透鏡時畫錯 1/v 對 1/u 圖斜率與平移方向',
+            titleEn: '[2015 DSE Q16] Wrong slope or shift direction on 1/v vs 1/u graph for longer focal length',
+            wrongZh: '❌ 「改用焦距 f 較大的凸透鏡，1/v 對 1/u 直線會向外移或斜率改變。」',
+            wrongEn: '❌ "Using a longer focal length f shifts the 1/v vs 1/u line outward or changes its slope."',
+            rightZh: '✅ 由 1/v = −(1/u) + 1/f，斜率永遠固定為 −1（與 f 無關）！當焦距 f 較長時，兩軸截距 1/f 變小，因此整條直線保持斜率 −1 平行「向原點內移」！',
+            rightEn: '✅ Since 1/v = −(1/u) + 1/f, gradient is ALWAYS −1! Larger f means smaller intercept 1/f, shifting the line parallel INWARD toward the origin.'
+          },
+          {
+            titleZh: '誤以為凹透鏡在 u < f 時也能成放大虛像，或代公式漏負號',
+            titleEn: 'Thinking a concave lens can magnify when u < f, or dropping minus signs in 1/f = 1/u + 1/v',
+            wrongZh: '❌ 「凹透鏡把物體放進焦點內也能放大；代公式時 f 和虛像 v 全代正數。」',
+            wrongEn: '❌ "Concave lens magnifies inside F; plug positive f and v into lens equation."',
+            rightZh: '✅ 只有凸透鏡（u < f）才能成放大虛像；凹透鏡永遠縮小（m < 1）！用「實正虛負」代 1/f = 1/u + 1/v 時，凹透鏡 f 必代負數，所有虛像 v 必代負數！',
+            rightEn: '✅ Concave lenses NEVER magnify (always m < 1). Under Real-is-Positive, concave f is NEGATIVE and every virtual image distance v is NEGATIVE!'
+          }
+        ],
+        comparisons: [
+          {
+            labelZh: '凸透鏡五區段 vs 凹透鏡成像全總表',
+            labelEn: 'Complete Convex & Concave Lens Image Matrix',
+            headersZh: ['透鏡與物距 u', '像的性質（正倒・大小・實虛）', '像的位置 v', '日常／光學儀器應用'],
+            headersEn: ['Lens & Object u', 'Image Nature', 'Image Position v', 'Application'],
+            rows: [
+              [{ zh: '凸透鏡：u > 2f', en: 'Convex: u > 2f' }, { zh: '倒立、縮小、實像', en: 'Inverted, diminished, REAL' }, { zh: '異側 f < v < 2f', en: 'Opposite side, f < v < 2f' }, { zh: '照相機、人眼眼球晶狀體', en: 'Camera, human eye' }],
+              [{ zh: '凸透鏡：u = 2f', en: 'Convex: u = 2f' }, { zh: '倒立、等大 (m=1)、實像', en: 'Inverted, same size, REAL' }, { zh: '異側 v = 2f', en: 'Opposite side, v = 2f' }, { zh: '等倍影印機／測焦距對稱點', en: 'Photocopier (1:1)' }],
+              [{ zh: '凸透鏡：f < u < 2f', en: 'Convex: f < u < 2f' }, { zh: '倒立、放大、實像', en: 'Inverted, magnified, REAL' }, { zh: '異側 v > 2f', en: 'Opposite side, v > 2f' }, { zh: '投影機 (Projector)、幻燈機', en: 'Projector' }],
+              [{ zh: '凸透鏡：u = f', en: 'Convex: u = f' }, { zh: '折射光平行，不成像（像在無窮遠）', en: 'Parallel rays (image at ∞)' }, { zh: 'v → ∞', en: 'At infinity' }, { zh: '探射燈產生平行光束／平行光管', en: 'Searchlight collimator' }],
+              [{ zh: '凸透鏡：u < f', en: 'Convex: u < f' }, { zh: '正立、放大、虛像', en: 'Erect, magnified, VIRTUAL' }, { zh: '同側且更遠 (|v| > u)', en: 'Same side, |v| > u' }, { zh: '放大鏡 (Magnifying glass)', en: 'Magnifying glass' }],
+              [{ zh: '凹透鏡：任何物距 u', en: 'Concave: ANY u > 0' }, { zh: '永遠正立、縮小、虛像', en: 'ALWAYS erect, diminished, VIRTUAL' }, { zh: '同側鏡與 F 之間 (|v| < |f|)', en: 'Same side, inside F' }, { zh: '近視眼鏡、大門防盜貓眼', en: 'Short-sightedness glasses, peephole' }]
+            ]
+          },
+          {
+            labelZh: '非特殊光線作圖秘技（焦平面法 Focal Plane Method）',
+            labelEn: 'Arbitrary Oblique Ray Construction (Focal Plane Trick)',
+            headersZh: ['透鏡種類', '已知條件：任意斜射光線', 'DSE 作圖兩步秒殺法'],
+            headersEn: ['Lens Type', 'Given Arbitrary Ray', '2-Step Focal Plane Rule'],
+            rows: [
+              [{ zh: '凸透鏡 (會聚)', en: 'Convex Lens' }, { zh: '不平行主軸、也不過光心 C 的任意斜射光線', en: 'Oblique ray missing C and F' }, { zh: '① 過光心 C 畫一條與該入射線「平行」的輔助虛線（此線不偏折）；② 在鏡後焦點 F 畫垂直焦平面，兩線交點 P 即為該平行光束的會聚點，折射線必通過 P！', en: '1. Draw parallel auxiliary ray through C; 2. Meet it at the back focal plane (vertical line at F)—refracted ray passes through that intersection!' }],
+              [{ zh: '凹透鏡 (發散)', en: 'Concave Lens' }, { zh: '任意方向入射光線', en: 'Arbitrary incident ray' }, { zh: '① 過光心 C 畫平行輔助虛線；② 與「入射側虛焦點 F」上的焦平面交於點 Q，折射線在鏡後向外發散，其反向延長虛線必通過 Q！', en: '1. Draw parallel auxiliary ray through C; 2. Intersect the FRONT focal plane at Q—refracted ray diverges as if coming from Q!' }]
+            ]
+          }
+        ],
+        apps: [
+          {
+            id: 'opt3-a1',
+            titleZh: '實驗室快速估測凸透鏡焦距 f 兩大方法',
+            titleEn: '2 Standard Lab Methods to Measure Convex Focal Length f',
+            pointsZh: [
+              '方法一（遠物成像法）：將凸透鏡對準窗外極遠處景物（u → ∞，入射光近似平行），前後移動半透明光屏直至出現最清晰倒立縮小實像，鏡至光屏距離即等於焦距 f。',
+              '方法二（平面鏡自準直法）：凸透鏡後緊貼平面鏡，移動透鏡前帶十字線的照明物屏，直至清晰的倒立等大實像剛好與物屏並排重合，此時物至透鏡距離即精確等於 f！'
+            ],
+            pointsEn: [
+              'Distant-object method: Focus a distant building (u ≈ ∞) sharply onto a screen; lens-to-screen distance ≈ f.',
+              'Plane-mirror autocollimation: Place a plane mirror behind the lens; adjust illuminated object until sharp inverted image forms right beside it—distance = f!'
+            ]
+          },
+          {
+            id: 'opt3-a2',
+            titleZh: '光路可逆性與共軛位置（2013 DSE Q22 核心技巧）',
+            titleEn: 'Optical Reversibility & Conjugate Positions (2013 DSE Q22)',
+            pointsZh: [
+              '若物體放在離鏡 20 cm 處，光屏在 60 cm 處成清晰放大實像（m = 60/20 = 3）；保持物與屏總距 80 cm 不變，把透鏡移至離物 60 cm 處，必可在屏上再成清晰縮小實像（v = 20 cm, m = 1/3）！',
+              '兩個清晰成像位置的放大率乘積恆等於 1（m₁ × m₂ = 1）。'
+            ],
+            pointsEn: [
+              'If u = 20 cm gives a sharp real image at v = 60 cm (m = 3), swapping to u = 60 cm gives a sharp diminished real image at v = 20 cm (m = 1/3)!',
+              'By reversibility of light, m₁ × m₂ = 1.'
+            ]
+          },
+          {
+            id: 'opt3-a3',
+            titleZh: '放大鏡（凸透鏡 u < f）如何調校令虛像進一步放大？',
+            titleEn: 'How to Move a Magnifying Glass for Larger Virtual Image',
+            pointsZh: [
+              '使用放大鏡看郵票時 u < f，由 1/v = 1/f − 1/u（實正虛負下 v 為負）得放大率 m = |v|/u = f / (f − u)。',
+              '只要在仍未越過焦點 F 的前提下（保持 u < f），將放大鏡「稍微遠離郵票」（令 u 增大並迫近 f），分母 (f − u) 變小，虛像及放大率 m 便會顯著變大！'
+            ],
+            pointsEn: [
+              'For a magnifying glass (u < f), m = |v|/u = f / (f − u).',
+              'Moving the lens slightly FARTHER from the stamp (increasing u closer to f while staying < f) makes the virtual image larger!'
+            ]
+          }
+        ],
+        formulas: [
+          { nameZh: '薄透鏡公式（實正虛負）', nameEn: 'Thin Lens Formula (Real-is-Positive)', html: `<span class="eq-line"><span class="frac"><span class="num">1</span><span class="den"><i>f</i></span></span> = <span class="frac"><span class="num">1</span><span class="den"><i>u</i></span></span> + <span class="frac"><span class="num">1</span><span class="den"><i>v</i></span></span></span>`, defZh: '凸透鏡 f > 0，凹透鏡 f < 0；實像 v > 0，虛像 v < 0', defEn: 'Convex f > 0, concave f < 0; real v > 0, virtual v < 0', unit: 'm⁻¹ 或 cm⁻¹' },
+          { nameZh: '線性放大率公式', nameEn: 'Linear Magnification', html: `<span class="eq-line"><i>m</i> = <span class="frac"><span class="num"><i>h</i><sub>i</sub></span><span class="den"><i>h</i><sub>o</sub></span></span> = <span class="frac"><span class="num">|<i>v</i>|</span><span class="den"><i>u</i></span></span></span>`, defZh: 'h_i：像高；h_o：物高（m > 1 放大，m < 1 縮小）', defEn: 'Ratio of image height to object height', unit: '無量綱' },
+          { nameZh: '1/v 對 1/u 線性圖方程', nameEn: 'Linearized Graph Equation', html: `<span class="eq-line"><span class="frac"><span class="num">1</span><span class="den"><i>v</i></span></span> = −<span class="frac"><span class="num">1</span><span class="den"><i>u</i></span></span> + <span class="frac"><span class="num">1</span><span class="den"><i>f</i></span></span></span>`, defZh: '斜率恆等於 −1；兩座標軸截距均等於 1 / f', defEn: 'Gradient = −1 always; both intercepts = 1/f', unit: 'cm⁻¹ / m⁻¹' }
+        ]
+      }
+    };
+
+    const PAST_PAPER_QUIZ = [
+      {
+        id: 'oq1',
+        qZh: '【取材自 HKDSE 2013/1A/Q20】光線從透明介質 X 射向空氣，入射線與界面成 40° 角。若空氣中的折射線與介質 X 內的反射線夾角為 70°，介質 X 的折射率約為多少？',
+        qEn: '[HKDSE 2013/1A/Q20] A ray in medium X hits air making 40° with the boundary. If the angle between the reflected ray in X and refracted ray in air is 70°, find refractive index n of X.',
+        opts: ['A. 1.13（折射角 60°，入射角 50°）', 'B. 1.33', 'C. 1.50', 'D. 0.88'],
+        ans: 0,
+        expZh: '先轉法線角！與界面夾 40° → 入射角 i = 50°、反射角 = 50°（與界面夾 40°）。折射線與反射線夾 70° → 折射線與空氣側界面夾 70°−40° = 30° → 折射角 r = 90°−30° = 60°。由 n sin 50° = 1·sin 60° 得 n = sin 60° / sin 50° ≈ 1.13！（干擾項 D 是倒轉了 sin 50°/sin 60°，折射率絕不會小於 1！）',
+        expEn: 'Convert to normal angles first: i = 50°, reflected ray makes 40° with boundary, so refracted ray makes 30° with boundary → r = 60°. n = sin 60° / sin 50° ≈ 1.13 (n cannot be < 1).'
+      },
+      {
+        id: 'oq2',
+        qZh: '【HKDSE 2016/1A/Q17】一塊兩面平行的玻璃片將水（n = 1.33）和空氣分隔。光線以入射角 θ 從水射入玻璃片，最終沿玻璃–空氣界面擦面出射（折射角 90°）。θ 為多少？',
+        qEn: '[HKDSE 2016/1A/Q17] A parallel glass slab separates water (n = 1.33) and air. Light from water hits glass at θ and emerges grazing the glass-air boundary (90°). Find θ.',
+        opts: ['A. 41.8°', 'B. 48.8°', 'C. 53.1°', 'D. 取決於玻璃片的折射率'],
+        ans: 1,
+        expZh: '連續應用斯涅爾定律：1.33 sin θ = n_g sin θ_g = 1 × sin 90° = 1，中間平行玻璃的 n_g 完全抵消！故 θ = sin⁻¹(1/1.33) = 48.8°。（干擾項 D 是最多考生誤選的陷阱！）',
+        expEn: 'By parallel boundaries: 1.33 sin θ = n_g sin θ_g = 1·sin 90° = 1 → θ = sin⁻¹(1/1.33) = 48.8°, completely independent of n_g!'
+      },
+      {
+        id: 'oq3',
+        qZh: '【HKDSE 2013/1A/Q22】薄凸透鏡主軸上 X 點光源（OX = 20 cm）射出光線穿過透鏡後會聚於主軸 Y 點，且 OY > 20 cm。下列哪些正確？ (1) 焦距 f < 20 cm  (2) 點光源移離透鏡時 OY 增加  (3) 物體放於 Y 會在 X 成縮小實像',
+        qEn: '[HKDSE 2013/1A/Q22] Point source at X (OX = 20 cm) converges at Y on the other side of a convex lens with OY > 20 cm. Which are correct? (1) f < 20 cm (2) Moving X away increases OY (3) Object at Y forms diminished image at X',
+        opts: ['A. 只有 (1)', 'B. 只有 (2)', 'C. 只有 (1) 和 (3)', 'D. (1)、(2) 和 (3)'],
+        ans: 2,
+        expZh: '成實像故 u = 20 cm > f → (1) 正確；物移遠時實像會移近焦點（OY 減小）→ (2) 錯；依光路可逆性，物放 Y (u\' > 20) 必成像於 X (v\' = 20 < u\')，放大率 m\' = v\'/u\' < 1 為縮小實像 → (3) 正確！',
+        expEn: 'Real image implies u = 20 > f (1 true); increasing u decreases v (2 false); by optical reversibility, object at Y images at X with m = OX/OY < 1 (3 true).'
+      },
+      {
+        id: 'oq4',
+        qZh: '【HKDSE 2015/1A/Q16】學生用凸透鏡測實像並繪出 1/v 對 1/u 的直線圖。若改用一塊「焦距較長」的凸透鏡重複實驗，新直線會有何變化？',
+        qEn: '[HKDSE 2015/1A/Q16] Plotting 1/v against 1/u for real images of a convex lens: if replaced by a convex lens of LONGER focal length, how does the line change?',
+        opts: ['A. 斜率變平緩，截距不變', 'B. 保持斜率 −1 平行向原點內移（兩截距均減小）', 'C. 保持斜率 −1 平行向外移（兩截距均增大）', 'D. 變成通過原點的直線'],
+        ans: 1,
+        expZh: '由 1/v = −(1/u) + 1/f，斜率恆為 −1；焦距 f 變長 → 兩軸截距 1/f 變小 → 直線保持平行向原點內移！',
+        expEn: '1/v = −(1/u) + 1/f has fixed slope −1 and intercepts 1/f. Larger f reduces 1/f, shifting the line parallel inward.'
+      },
+      {
+        id: 'oq5',
+        qZh: '【HKDSE 2017/1A/Q19 變式】物體放於凹透鏡前 30 cm 處，在離鏡 15 cm 處成虛像。若改用相同焦距大小的凸透鏡，物距保持 30 cm 不變，新像的性質與像距為何？',
+        qEn: '[HKDSE 2017/1A/Q19 Variant] An object 30 cm in front of a concave lens forms an image 15 cm from the lens. Replaced by a convex lens of the same focal length magnitude at u = 30 cm, what is the new image?',
+        opts: ['A. 實像，像距 15 cm', 'B. 虛像，像距 30 cm', 'C. 實像，像距 ∞（平行光不成像）', 'D. 實像，像距 30 cm'],
+        ans: 2,
+        expZh: '先由凹透鏡求 |f|：實正虛負下 u = +30, v = −15（凹透鏡必為虛像！），1/f = 1/30 + (−1/15) = −1/30 → f = −30 cm（焦距大小 30 cm）。換成 f = +30 cm 凸透鏡且 u = 30 cm = f，物體恰在焦點上，出射光平行（v → ∞）！（若原題 v = −20 cm 則 f = −60 cm，換 +60 cm 凸透鏡得 v = −60 cm 虛像。）',
+        expEn: 'Concave virtual image means v = −15 cm: 1/f = 1/30 − 1/15 = −1/30 → |f| = 30 cm. With convex f = +30 cm and u = 30 cm = f, rays emerge parallel!'
+      }
+    ];
+
+    // =========================================================================
+    // LANGUAGE HELPERS
+    // =========================================================================
+    function t(zh, en) {
+      if (state.lang === 'en') return en;
+      if (state.lang === 'bi') return `${zh}<span class="en-sub">${en}</span>`;
+      return zh;
+    }
+    function tInline(zh, en) {
+      if (state.lang === 'en') return en;
+      if (state.lang === 'bi') return `${zh} <span class="en-inline">(${en})</span>`;
+      return zh;
+    }
+    function tPlain(zh, en) {
+      if (state.lang === 'en') return en;
+      if (state.lang === 'bi') return `${zh} / ${en}`;
+      return zh;
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('visible');
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.remove('visible'), 2500);
+    }
+
+    // =========================================================================
+    // PURPOSEFUL, SMOOTHLY-UPDATED SIMULATORS (NO FULL-PAGE RE-RENDER ON SLIDER)
+    // =========================================================================
+    function buildSimShell(key) {
+      const s = state.sim;
+      if (key === 'opt1') {
+        return `
+          <div class="panel non-trap-item">
+            <h3>${t('互動光線台：平面鏡成像與「半身高全身鏡」驗證', 'Interactive Ray Bench: Plane Mirror & Half-Height Full-Body Proof')}</h3>
+            <div class="sim-goal-banner">
+              🎯 ${tPlain('觀察任務：拖動「人離鏡距離」，留意虛像大小與「照見全身所需最小鏡長（綠段）」有否隨距離改變！', 'Goal: Drag distance u and verify that both image height and required green mirror segment (H/2) stay completely unchanged!')}
+            </div>
+            <div class="sim-controls">
+              <div class="slider-group">
+                <label for="sl-opt1-u"><span>${tPlain('人離平面鏡物距 u', 'Object distance u')}</span><span id="lbl-opt1-u">${(s.objDist / 50).toFixed(1)} m</span></label>
+                <input type="range" id="sl-opt1-u" min="55" max="175" step="5" value="${s.objDist}" oninput="updateOpt1Sim(this.value)">
+              </div>
+              <button type="button" class="btn ${s.mirrorHalfMode ? 'btn-primary' : 'btn-surface'}" id="btn-opt1-half" onclick="toggleOpt1Half()">
+                ${tPlain('只留 H/2 最小全身鏡測試', 'Test Minimum H/2 Mirror Only')}
+              </button>
+            </div>
+            <div class="svg-canvas" id="sim-svg-box"></div>
+            <div class="sim-readout" id="sim-readout-box"></div>
+          </div>
+        `;
+      }
+      if (key === 'opt2') {
+        return `
+          <div class="panel non-trap-item">
+            <h3>${t('互動雷射台：斯涅爾折射、臨界角與全內反射 / 視深', 'Interactive Laser Bench: Snell\'s Law, Critical Angle & TIR')}</h3>
+            <div class="sim-goal-banner">
+              🎯 ${tPlain('觀察任務：比較「空氣射入介質（永無全內反射）」與「介質射向空氣」，慢慢推高入射角 θ₁ 越過臨界角 c，觀察折射線何時變成 100% 全內反射！', 'Goal: Compare Air→Medium (never TIR) vs Medium→Air, and drag θ₁ past critical angle c to see refraction snap into 100% TIR!')}
+            </div>
+            <div class="sim-controls">
+              <div class="segmented" role="group">
+                <button type="button" class="seg-btn ${s.dir === 'dense_to_air' ? 'active' : ''}" onclick="setOpt2Mode('dense_to_air')">${tPlain('光密 → 空氣 (可 TIR)', 'Denser → Air (TIR)')}</button>
+                <button type="button" class="seg-btn ${s.dir === 'air_to_dense' ? 'active' : ''}" onclick="setOpt2Mode('air_to_dense')">${tPlain('空氣 → 光密', 'Air → Denser')}</button>
+                <button type="button" class="seg-btn ${s.dir === 'depth' ? 'active' : ''}" onclick="setOpt2Mode('depth')">${tPlain('視深變淺圖解', 'Apparent Depth')}</button>
+              </div>
+              <div class="segmented" role="group">
+                <button type="button" class="seg-btn ${s.nMed === 1.33 ? 'active' : ''}" onclick="setOpt2N(1.33)">${tPlain('水 1.33', 'Water 1.33')}</button>
+                <button type="button" class="seg-btn ${s.nMed === 1.50 ? 'active' : ''}" onclick="setOpt2N(1.50)">${tPlain('玻璃 1.50', 'Glass 1.50')}</button>
+                <button type="button" class="seg-btn ${s.nMed === 2.42 ? 'active' : ''}" onclick="setOpt2N(2.42)">${tPlain('鑽石 2.42', 'Diamond 2.42')}</button>
+              </div>
+            </div>
+            ${s.dir !== 'depth' ? `
+              <div class="sim-controls">
+                <div class="slider-group">
+                  <label for="sl-opt2-ang"><span>${tPlain('入射角 θ₁（與法線夾角！）', 'Incident angle θ₁ (from normal)')}</span><span id="lbl-opt2-ang">${s.incDeg}°</span></label>
+                  <input type="range" id="sl-opt2-ang" min="0" max="82" step="1" value="${s.incDeg}" oninput="updateOpt2Ang(this.value)">
+                </div>
+              </div>
+            ` : ''}
+            <div class="svg-canvas" id="sim-svg-box"></div>
+            <div class="sim-readout" id="sim-readout-box"></div>
+          </div>
+        `;
+      }
+      return `
+        <div class="panel non-trap-item">
+          <h3>${t('互動光學台：三條特殊光線追蹤與遮半鏡測試', 'Interactive Optical Bench: 3-Ray Tracer & Half-Covered Lens Test')}</h3>
+          <div class="sim-goal-banner">
+            🎯 ${tPlain('觀察任務：拖動物距 u 跨過 2F 與 F 觀察實虛像切換；再按「遮住上半塊透鏡」，驗證像為何依然完整只是變暗！', 'Goal: Drag object u across 2F and F to watch real/virtual transitions, then toggle Half-Cover Card to verify the image stays complete but dimmer!')}
+          </div>
+          <div class="sim-controls">
+            <div class="segmented" role="group">
+              <button type="button" class="seg-btn ${s.lensType === 'convex' ? 'active' : ''}" onclick="setOpt3Lens('convex')">${tPlain('凸透鏡 (+f)', 'Convex (+f)')}</button>
+              <button type="button" class="seg-btn ${s.lensType === 'concave' ? 'active' : ''}" onclick="setOpt3Lens('concave')">${tPlain('凹透鏡 (−f)', 'Concave (−f)')}</button>
+            </div>
+            <button type="button" class="btn ${s.halfCovered ? 'btn-primary' : 'btn-surface'}" onclick="toggleOpt3Cover()">
+              ${tPlain('黑卡遮住上半塊透鏡', 'Block Top Half of Lens')}
+            </button>
+          </div>
+          <div class="sim-controls">
+            <div class="slider-group">
+              <label for="sl-opt3-u"><span>${tPlain('物距 u（焦距 f = 10 cm）', 'Object distance u (f = 10 cm)')}</span><span id="lbl-opt3-u">${(s.uVal / 8).toFixed(1)} cm</span></label>
+              <input type="range" id="sl-opt3-u" min="36" max="220" step="4" value="${s.uVal}" oninput="updateOpt3U(this.value)">
+            </div>
+          </div>
+          <div class="svg-canvas" id="sim-svg-box"></div>
+          <div class="sim-readout" id="sim-readout-box"></div>
+        </div>
+      `;
+    }
+
+    function paintSimCanvas() {
+      const box = document.getElementById('sim-svg-box');
+      const read = document.getElementById('sim-readout-box');
+      if (!box || !read) return;
+      const s = state.sim;
+
+      if (state.topic === 'opt1') {
+        const mx = 260;
+        const u = Number(s.objDist);
+        const ox = mx - u;
+        const ix = mx + u;
+        const headY = 54, eyeY = 64, footY = 174;
+        const hitTopY = (headY + eyeY) / 2;   // 59
+        const hitBotY = (footY + eyeY) / 2;   // 119 -> span = 60 px = exactly half of 120 px height!
+        const lbl = document.getElementById('lbl-opt1-u');
+        if (lbl) lbl.textContent = `${(u / 50).toFixed(2)} m`;
+
+        box.innerHTML = `
+          <svg viewBox="0 0 520 205" role="img" aria-label="平面鏡光線圖">
+            <line x1="20" y1="${footY}" x2="500" y2="${footY}" stroke="#a1a1aa" stroke-width="1.5"/>
+            ${!s.mirrorHalfMode ? `<line x1="${mx}" y1="24" x2="${mx}" y2="182" stroke="#94a3b8" stroke-width="4" stroke-dasharray="3 3"/>` : ''}
+            <!-- Required H/2 mirror active zone -->
+            <line x1="${mx}" y1="${hitTopY}" x2="${mx}" y2="${hitBotY}" stroke="#0f766e" stroke-width="6"/>
+            <text x="${mx}" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Mirror (有效區 = H/2)</text>
+
+            <!-- Real Object Person/Arrow (Height 120px = 1.60m) -->
+            <line x1="${ox}" y1="${footY}" x2="${ox}" y2="${headY}" stroke="#18181b" stroke-width="4"/>
+            <circle cx="${ox}" cy="${eyeY}" r="4" fill="#0369a1"/>
+            <text x="${ox}" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#18181b">實物 O (u=${(u/50).toFixed(1)}m)</text>
+
+            <!-- Virtual Image (Equal distance behind mirror, dashed) -->
+            <line x1="${ix}" y1="${footY}" x2="${ix}" y2="${headY}" stroke="#0f766e" stroke-width="4" stroke-dasharray="5 4"/>
+            <text x="${ix}" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">虛像 I (v=${(u/50).toFixed(1)}m)</text>
+
+            <!-- Top ray: Head -> mirror -> Eye + dashed extension from I_head -->
+            <line x1="${ix}" y1="${headY}" x2="${mx}" y2="${hitTopY}" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4 4"/>
+            <line x1="${ox}" y1="${headY}" x2="${mx}" y2="${hitTopY}" stroke="#0284c7" stroke-width="2"/>
+            <line x1="${mx}" y1="${hitTopY}" x2="${ox}" y2="${eyeY}" stroke="#0284c7" stroke-width="2.2"/>
+
+            <!-- Bottom ray: Foot -> mirror -> Eye + dashed extension from I_foot -->
+            <line x1="${ix}" y1="${footY}" x2="${mx}" y2="${hitBotY}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 4"/>
+            <line x1="${ox}" y1="${footY}" x2="${mx}" y2="${hitBotY}" stroke="#d97706" stroke-width="2"/>
+            <line x1="${mx}" y1="${hitBotY}" x2="${ox}" y2="${eyeY}" stroke="#d97706" stroke-width="2.2"/>
+          </svg>
+        `;
+        read.innerHTML = tPlain(
+          `身高 H = 1.60 m，不論你站在 u = ${(u/50).toFixed(2)} m 任何位置：鏡後虛像高度恆為 1.60 m（v = ${(u/50).toFixed(2)} m），且頭頂與腳尖反射入眼所需的綠色鏡段長度恆為 0.80 m (= H / 2)！`,
+          `For person height H = 1.60 m at u = ${(u/50).toFixed(2)} m: virtual image stays 1.60 m tall at v = ${(u/50).toFixed(2)} m behind, and the green mirror segment needed is ALWAYS 0.80 m (= H/2)!`
+        );
+        return;
+      }
+
+      if (state.topic === 'opt2') {
+        const n = Number(s.nMed);
+        const critDeg = Math.asin(1 / n) * 180 / Math.PI;
+        if (s.dir === 'depth') {
+          const realD = 120;
+          const appD = realD / n;
+          const waterY = 62;
+          const coinY = waterY + realD;
+          const imgY = waterY + appD;
+          box.innerHTML = `
+            <svg viewBox="0 0 520 205" role="img" aria-label="視深光線圖">
+              <rect x="20" y="${waterY}" width="480" height="132" rx="6" fill="#e0f2fe"/>
+              <line x1="20" y1="${waterY}" x2="500" y2="${waterY}" stroke="#0284c7" stroke-width="2"/>
+              <text x="485" y="${waterY + 18}" text-anchor="end" font-size="11" font-weight="700" fill="#0369a1">n = ${n.toFixed(2)}</text>
+              <!-- Real coin -->
+              <ellipse cx="220" cy="${coinY}" rx="14" ry="5" fill="#d97706"/>
+              <text x="200" y="${coinY + 4}" text-anchor="end" font-size="11" font-weight="700" fill="#92400e">真實位置 (實深 2.00 m)</text>
+              <!-- Virtual image coin -->
+              <ellipse cx="220" cy="${imgY.toFixed(1)}" rx="14" ry="5" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+              <text x="200" y="${imgY.toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">虛像 I (視深 ${(2/n).toFixed(2)} m)</text>
+              <!-- Rays bending away from normal -->
+              <line x1="220" y1="${coinY}" x2="250" y2="${waterY}" stroke="#0284c7" stroke-width="2.2"/>
+              <line x1="250" y1="${waterY}" x2="295" y2="18" stroke="#0284c7" stroke-width="2.2"/>
+              <line x1="250" y1="${waterY}" x2="220" y2="${imgY.toFixed(1)}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <line x1="220" y1="${coinY}" x2="220" y2="18" stroke="#0284c7" stroke-width="2"/>
+              <text x="302" y="22" font-size="11" font-weight="700" fill="#18181b">👁 觀察者眼睛</text>
+            </svg>
+          `;
+          read.innerHTML = tPlain(
+            `介質折射率 n = ${n.toFixed(2)}：真實水深 2.00 m，光線出界面時偏離法線，人眼反向延長看到視深 = 2.00 / ${n.toFixed(2)} = ${(2/n).toFixed(2)} m（比實際更淺！）。`,
+            `Medium n = ${n.toFixed(2)}: Real depth 2.00 m appears elevated to Apparent depth = 2.00 / ${n.toFixed(2)} = ${(2/n).toFixed(2)} m.`
+          );
+          return;
+        }
+
+        const th1 = Number(s.incDeg);
+        const lbl = document.getElementById('lbl-opt2-ang');
+        if (lbl) lbl.textContent = `${th1}°`;
+        const rad1 = th1 * Math.PI / 180;
+        const cx = 260, cy = 104, R = 86;
+        const isDenseTop = false; // Keep Air on top, Medium (n) on bottom for intuitive water/glass tank!
+        let incX, incY, refX, refY, refrX, refrY, isTIR = false, th2Deg = 0;
+
+        if (s.dir === 'air_to_dense') {
+          // Ray comes from top-left in Air -> hits (cx, cy) -> bends toward normal in bottom Medium
+          incX = cx - R * Math.sin(rad1);
+          incY = cy - R * Math.cos(rad1);
+          refX = cx + R * Math.sin(rad1);
+          refY = cy - R * Math.cos(rad1);
+          const sin2 = Math.sin(rad1) / n;
+          const rad2 = Math.asin(sin2);
+          th2Deg = rad2 * 180 / Math.PI;
+          refrX = cx + R * Math.sin(rad2);
+          refrY = cy + R * Math.cos(rad2);
+        } else {
+          // Ray comes from bottom-left in Denser Medium -> hits (cx, cy) -> goes to top Air (or TIR back down-right!)
+          incX = cx - R * Math.sin(rad1);
+          incY = cy + R * Math.cos(rad1);
+          refX = cx + R * Math.sin(rad1);
+          refY = cy + R * Math.cos(rad1);
+          const sin2 = n * Math.sin(rad1);
+          if (sin2 > 1.0001) {
+            isTIR = true;
+          } else {
+            const rad2 = Math.asin(Math.min(1, sin2));
+            th2Deg = rad2 * 180 / Math.PI;
+            refrX = cx + R * Math.sin(rad2);
+            refrY = cy - R * Math.cos(rad2);
+          }
+        }
+
+        box.innerHTML = `
+          <svg viewBox="0 0 520 208" role="img" aria-label="斯涅爾定律與全內反射模擬">
+            <!-- Top: Air (n=1.00), Bottom: Medium (n) -->
+            <rect x="16" y="12" width="488" height="92" rx="4" fill="#ffffff"/>
+            <rect x="16" y="104" width="488" height="92" rx="4" fill="#e0f2fe"/>
+            <line x1="16" y1="104" x2="504" y2="104" stroke="#0284c7" stroke-width="2"/>
+            <!-- Normal -->
+            <line x1="${cx}" y1="16" x2="${cx}" y2="192" stroke="#71717a" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="28" y="32" font-size="11" font-weight="700" fill="#52525b">空氣 Air (n = 1.00)</text>
+            <text x="28" y="184" font-size="11" font-weight="700" fill="#0369a1">介質 Medium (n = ${n.toFixed(2)}, 臨界角 c = ${critDeg.toFixed(1)}°)</text>
+
+            <!-- Incident Ray -->
+            <line x1="${incX.toFixed(1)}" y1="${incY.toFixed(1)}" x2="${cx}" y2="${cy}" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- Reflected Ray (weak partial reflection, or 100% strong TIR!) -->
+            <line x1="${cx}" y1="${cy}" x2="${refX.toFixed(1)}" y2="${refY.toFixed(1)}" stroke="#dc2626" stroke-width="${isTIR ? '3.4' : '1.4'}" stroke-opacity="${isTIR ? '1' : '0.42'}" stroke-linecap="round"/>
+            ${!isTIR ? `<line x1="${cx}" y1="${cy}" x2="${refrX.toFixed(1)}" y2="${refrY.toFixed(1)}" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round"/>` : ''}
+
+            <circle cx="${cx}" cy="${cy}" r="3.5" fill="#18181b"/>
+            <text x="492" y="32" text-anchor="end" font-size="12" font-weight="700" fill="${isTIR ? '#b91c1c' : '#0369a1'}">
+              ${isTIR ? '🔥 100% 全內反射 (TIR)！折射線消失' : `折射角 θ₂ = ${th2Deg.toFixed(1)}°`}
+            </text>
+          </svg>
+        `;
+
+        if (s.dir === 'air_to_dense') {
+          read.innerHTML = tPlain(
+            `空氣 → 介質 (n=${n.toFixed(2)})：光疏入光密偏向法線（θ₁=${th1}° → θ₂=${th2Deg.toFixed(1)}° < ${critDeg.toFixed(1)}°），無論 θ₁ 多大都永遠有折射線，絕不會發生全內反射！`,
+            `Air → Medium (n=${n.toFixed(2)}): Bends toward normal (θ₁=${th1}° → θ₂=${th2Deg.toFixed(1)}°). Never undergoes TIR at any angle!`
+          );
+        } else if (isTIR) {
+          read.innerHTML = tPlain(
+            `已滿足全內反射兩大條件：① 光密 (n=${n.toFixed(2)}) 射向空氣，② 入射角 θ₁ = ${th1}° > 臨界角 c = ${critDeg.toFixed(1)}°！折射線完全消失，100% 光能以反射角 ${th1}° 全內反射！`,
+            `Both TIR conditions met: Denser (n=${n.toFixed(2)}) → Air AND θ₁ = ${th1}° > c = ${critDeg.toFixed(1)}°! 100% Total Internal Reflection at ${th1}°.`
+          );
+        } else {
+          read.innerHTML = tPlain(
+            `光密 (n=${n.toFixed(2)}) → 空氣：偏離法線（θ₁=${th1}° < c=${critDeg.toFixed(1)}° → 折射角 θ₂=${th2Deg.toFixed(1)}°），同時伴隨微弱部分內反射。試將滑桿推過 ${critDeg.toFixed(1)}°！`,
+            `Denser → Air: Bends away from normal (θ₁=${th1}° < c=${critDeg.toFixed(1)}° → θ₂=${th2Deg.toFixed(1)}°) with weak partial internal reflection.`
+          );
+        }
+        return;
+      }
+
+      // opt3: Interactive Convex & Concave Lens 3-Ray Tracer (f = 80 px => 10.0 cm)
+      const cx = 260, cy = 108, fPx = 80;
+      const uPx = Number(s.uVal);
+      const uCm = uPx / 8;
+      const fCm = s.lensType === 'convex' ? 10 : -10;
+      const lbl = document.getElementById('lbl-opt3-u');
+      if (lbl) lbl.textContent = `${uCm.toFixed(1)} cm`;
+
+      const ho = 44; // object height upward
+      const ox = cx - uPx;
+      const oy = cy - ho;
+      const fSign = s.lensType === 'convex' ? fPx : -fPx;
+      const atFocus = s.lensType === 'convex' && Math.abs(uPx - fPx) < 3;
+      let vPx = atFocus ? 9999 : (uPx * fSign) / (uPx - fSign); // positive = right side (real), negative = left side (virtual)
+      let mSigned = atFocus ? 0 : -vPx / uPx; // negative = inverted, positive = erect
+      let ix = cx + vPx;
+      let iy = cy - ho * mSigned;
+
+      // Clamp extreme off-canvas rendering cleanly while preserving exact ray slopes
+      const rayOpacity = s.halfCovered ? '0.48' : '0.95';
+      const imgStrokeWidth = s.halfCovered ? '2.6' : '4';
+
+      // Ray 1: Parallel to axis -> hits lens at (cx, oy) -> passes through F_right (convex: cx+fPx, cy) or diverges from F_left (concave: cx-fPx, cy)
+      const r1Slope = s.lensType === 'convex' ? (cy - oy) / fPx : (oy - cy) / fPx;
+      const r1EndX = 505;
+      const r1EndY = oy + r1Slope * (r1EndX - cx);
+
+      // Ray 2: Undeviated straight through Optical Centre (cx, cy)
+      const r2Slope = (cy - oy) / (cx - ox);
+      const r2EndX = 505;
+      const r2EndY = cy + r2Slope * (r2EndX - cx);
+
+      const isReal = vPx > 0 && !atFocus;
+      const vCm = vPx / 8;
+      const mag = Math.abs(vPx / uPx);
+
+      box.innerHTML = `
+        <svg viewBox="0 0 520 216" role="img" aria-label="薄透鏡三光線追蹤圖">
+          <!-- Principal Axis -->
+          <line x1="12" y1="${cy}" x2="508" y2="${cy}" stroke="#71717a" stroke-width="1.4"/>
+          <!-- F and 2F markers -->
+          ${[-2, -1, 1, 2].map(k => {
+            const x = cx + k * fPx;
+            const label = Math.abs(k) === 1 ? 'F' : '2F';
+            return `<circle cx="${x}" cy="${cy}" r="3" fill="#52525b"/><text x="${x}" y="${cy + 16}" text-anchor="middle" font-size="10" font-weight="700" fill="#52525b">${label}</text>`;
+          }).join('')}
+
+          <!-- Thin Lens Symbol -->
+          <line x1="${cx}" y1="22" x2="${cx}" y2="194" stroke="#6d28d9" stroke-width="3"/>
+          ${s.lensType === 'convex'
+            ? `<polyline points="${cx-7},30 ${cx},20 ${cx+7},30" fill="none" stroke="#6d28d9" stroke-width="2.5"/>
+               <polyline points="${cx-7},186 ${cx},196 ${cx+7},186" fill="none" stroke="#6d28d9" stroke-width="2.5"/>`
+            : `<polyline points="${cx-7},20 ${cx},30 ${cx+7},20" fill="none" stroke="#6d28d9" stroke-width="2.5"/>
+               <polyline points="${cx-7},196 ${cx},186 ${cx+7},196" fill="none" stroke="#6d28d9" stroke-width="2.5"/>`
+          }
+
+          <!-- Optional Half-Cover Opaque Black Card (blocks top half y: 20..108) -->
+          ${s.halfCovered ? `
+            <rect x="${cx - 10}" y="18" width="20" height="${cy - 18}" rx="2" fill="#18181b"/>
+            <text x="${cx + 16}" y="34" font-size="10" font-weight="700" fill="#18181b">黑卡遮上半鏡（下半鏡光線仍成完整像！）</text>
+          ` : ''}
+
+          <!-- Object Arrow O -->
+          <line x1="${ox}" y1="${cy}" x2="${ox}" y2="${oy}" stroke="#18181b" stroke-width="3.6"/>
+          <polygon points="${ox},${oy-5} ${ox-5},${oy+5} ${ox+5},${oy+5}" fill="#18181b"/>
+          <text x="${ox}" y="${oy - 9}" text-anchor="middle" font-size="11" font-weight="700" fill="#18181b">物 O</text>
+
+          <!-- Ray 1 (Top parallel ray — blocked if halfCovered!) -->
+          ${!s.halfCovered ? `
+            <line x1="${ox}" y1="${oy}" x2="${cx}" y2="${oy}" stroke="#0284c7" stroke-width="2"/>
+            <line x1="${cx}" y1="${oy}" x2="${r1EndX}" y2="${r1EndY.toFixed(1)}" stroke="#0284c7" stroke-width="2"/>
+            ${!isReal && !atFocus ? `<line x1="${cx}" y1="${oy}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>` : ''}
+          ` : `
+            <line x1="${ox}" y1="${oy}" x2="${cx - 10}" y2="${oy}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3 3"/>
+          `}
+
+          <!-- Ray 2 (Optical centre ray — ALWAYS passes unhindered!) -->
+          <line x1="${ox}" y1="${oy}" x2="${r2EndX}" y2="${r2EndY.toFixed(1)}" stroke="#d97706" stroke-width="2"/>
+          ${!isReal && !atFocus ? `<line x1="${cx}" y1="${cy}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>` : ''}
+
+          <!-- Extra Lower-Half Cone Ray (hits lens at cy + 36 so students SEE how the uncovered bottom half still forms the tip!) -->
+          ${!atFocus ? `
+            <line x1="${ox}" y1="${oy}" x2="${cx}" y2="${cy + 34}" stroke="#16a34a" stroke-width="1.8" stroke-opacity="${rayOpacity}"/>
+            ${isReal
+              ? `<line x1="${cx}" y1="${cy + 34}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" stroke="#16a34a" stroke-width="1.8" stroke-opacity="${rayOpacity}"/>`
+              : `<line x1="${cx}" y1="${cy + 34}" x2="505" y2="${(cy + 34 + ((cy + 34 - iy) / (cx - ix)) * (505 - cx)).toFixed(1)}" stroke="#16a34a" stroke-width="1.8"/>
+                 <line x1="${cx}" y1="${cy + 34}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4 3"/>`
+            }
+          ` : ''}
+
+          <!-- Image Arrow I -->
+          ${!atFocus && ix > 8 && ix < 512 ? `
+            <line x1="${ix.toFixed(1)}" y1="${cy}" x2="${ix.toFixed(1)}" y2="${Math.max(14, Math.min(202, iy)).toFixed(1)}"
+                  stroke="${isReal ? '#dc2626' : '#6d28d9'}" stroke-width="${imgStrokeWidth}"
+                  stroke-opacity="${s.halfCovered ? '0.52' : '1'}" ${!isReal ? 'stroke-dasharray="5 3"' : ''}/>
+            <text x="${ix.toFixed(1)}" y="${iy > cy ? Math.min(211, iy + 14).toFixed(1) : Math.max(14, iy - 7).toFixed(1)}"
+                  text-anchor="middle" font-size="11" font-weight="700" fill="${isReal ? '#b91c1c' : '#5b21b6'}">
+              ${isReal ? '實像 I' : '虛像 I'}
+            </text>
+          ` : ''}
+        </svg>
+      `;
+
+      if (atFocus) {
+        read.innerHTML = tPlain(
+          `物距 u = 10.0 cm = f（恰在凸透鏡焦點上）：折射光束完全平行射出（v → ∞），在有限距離內不成像（探射燈原理）。`,
+          `u = 10.0 cm = f: Refracted rays emerge parallel (v → ∞); no image formed at finite distance.`
+        );
+      } else {
+        const natureZh = `${isReal ? '倒立、' : '正立、'}${Math.abs(mag - 1) < 0.04 ? '等大' : mag > 1 ? '放大' : '縮小'}、${isReal ? '實像（可投射光屏）' : '虛像（物像同側，不可上屏）'}`;
+        const natureEn = `${isReal ? 'Inverted' : 'Erect'}, ${Math.abs(mag - 1) < 0.04 ? 'same-size' : mag > 1 ? 'magnified' : 'diminished'}, ${isReal ? 'REAL' : 'VIRTUAL'} image`;
+        const coverNoteZh = s.halfCovered ? '【遮半鏡啟用：上方藍光線被擋，但通過光心與下半鏡的橙、綠光線依然交會成完整像，只是亮度變暗！】' : '';
+        const coverNoteEn = s.halfCovered ? ' [Top half blocked: orange & green rays through lower lens STILL form the complete image, just dimmer!]' : '';
+        read.innerHTML = tPlain(
+          `透鏡公式計算（f = ${fCm > 0 ? '+10.0' : '−10.0'} cm, u = +${uCm.toFixed(1)} cm）：v = ${vCm > 0 ? '+' : ''}${vCm.toFixed(1)} cm，放大率 m = ${mag.toFixed(2)} → ${natureZh}。${coverNoteZh}`,
+          `Formula (f = ${fCm} cm, u = +${uCm.toFixed(1)} cm): v = ${vCm > 0 ? '+' : ''}${vCm.toFixed(1)} cm, m = ${mag.toFixed(2)} → ${natureEn}.${coverNoteEn}`
+        );
+      }
+    }
+
+    // Targeted Sim Control Handlers (Zero Page Flicker!)
+    function updateOpt1Sim(val) { state.sim.objDist = Number(val); paintSimCanvas(); }
+    function toggleOpt1Half() { state.sim.mirrorHalfMode = !state.sim.mirrorHalfMode; renderStage(); }
+    function setOpt2Mode(dir) { state.sim.dir = dir; renderStage(); }
+    function setOpt2N(n) { state.sim.nMed = Number(n); renderStage(); }
+    function updateOpt2Ang(val) { state.sim.incDeg = Number(val); paintSimCanvas(); }
+    function setOpt3Lens(lt) { state.sim.lensType = lt; renderStage(); }
+    function toggleOpt3Cover() { state.sim.halfCovered = !state.sim.halfCovered; renderStage(); }
+    function updateOpt3U(val) { state.sim.uVal = Number(val); paintSimCanvas(); }
+
+    // =========================================================================
+    // MAIN STAGE & SEARCH RENDERER
+    // =========================================================================
+    function textMatches(str, q) {
+      if (!q) return true;
+      return String(str || '').toLowerCase().includes(q);
+    }
+
+    function renderStage() {
+      const key = state.topic;
+      const d = TOPICS[key];
+      const body = document.getElementById('app-body');
+      body.className = d.theme + (state.trapOnly ? ' trap-filter-on' : '');
+
+      document.querySelectorAll('.topic-tab').forEach(btn => {
+        const k = btn.getAttribute('data-topic');
+        btn.classList.toggle('active', k === key);
+        btn.textContent = tPlain(TOPICS[k].tabZh, TOPICS[k].tabEn);
+      });
+
+      const q = state.query.trim().toLowerCase();
+
+      const causalHtml = d.causal.map((st, i) => `
+        <button type="button" class="causal-item ${state.causalIdx === i ? 'active' : ''}" onclick="setCausal(${i})">
+          <span class="step-num">${i + 1}</span>
+          <span>${t(st.zh, st.en)}</span>
+        </button>
+      `).join('');
+
+      const trapsHtml = d.traps.map(tr => {
+        const hit = textMatches(tr.titleZh + tr.titleEn + tr.wrongZh + tr.rightZh + tr.rightEn, q);
+        return `
+          <article class="trap-card ${q && !hit ? 'search-hidden' : ''} ${q && hit ? 'search-match' : ''}">
+            <h3>⚠ ${t(tr.titleZh, tr.titleEn)}</h3>
+            <div class="trap-wrong">${t(tr.wrongZh, tr.wrongEn)}</div>
+            <div class="trap-right">${t(tr.rightZh, tr.rightEn)}</div>
+          </article>
+        `;
+      }).join('');
+
+      const cIdx = state.compIdx[key] || 0;
+      const comp = d.comparisons[cIdx];
+      const compTabs = d.comparisons.map((c, i) => `
+        <button type="button" class="seg-btn ${i === cIdx ? 'active' : ''}" onclick="setComp(${i})">${tPlain(c.labelZh, c.labelEn)}</button>
+      `).join('');
+      const compHead = comp.headersZh.map((h, i) => `<th>${t(h, comp.headersEn[i])}</th>`).join('');
+      const compRows = comp.rows.map(row => {
+        const rowStr = row.map(c => c.zh + c.en).join(' ');
+        const hit = textMatches(rowStr, q);
+        return `<tr class="${q && !hit ? 'search-hidden' : ''}">${row.map((c, i) => `<td class="${i === 0 ? 'row-head' : ''}">${t(c.zh, c.en)}</td>`).join('')}</tr>`;
+      }).join('');
+
+      const appsHtml = d.apps.map(ap => {
+        const done = state.checked.includes(ap.id);
+        const hit = textMatches(ap.titleZh + ap.titleEn + ap.pointsZh.join(' ') + ap.pointsEn.join(' '), q);
+        const pts = ap.pointsZh.map((p, i) => `<li>${t(p, ap.pointsEn[i])}</li>`).join('');
+        return `
+          <article class="panel non-trap-item ${q && !hit ? 'search-hidden' : ''} ${q && hit ? 'search-match' : ''}">
+            <h3>${t(ap.titleZh, ap.titleEn)}</h3>
+            <ul style="margin:0;padding-left:1.2rem;display:grid;gap:0.35rem;">${pts}</ul>
+            <button type="button" class="check-btn ${done ? 'checked' : ''}" onclick="toggleCheck('${ap.id}')">
+              ${done ? '✓ 已掌握此重點' : '○ 標記為已溫習'}
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      const formRows = d.formulas.map(f => {
+        const hit = textMatches(f.nameZh + f.nameEn + f.defZh + f.defEn + f.unit, q);
+        return `
+          <tr class="${q && !hit ? 'search-hidden' : ''}">
+            <td class="row-head">${t(f.nameZh, f.nameEn)}</td>
+            <td>${f.html}</td>
+            <td>${t(f.defZh, f.defEn)}</td>
+            <td><strong>${f.unit}</strong></td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('stage').innerHTML = `
+        <section class="topic-intro non-trap-item">
+          <h2>${t(d.titleZh, d.titleEn)}</h2>
+          <p>${t(d.descZh, d.descEn)}</p>
+          <div class="hook-callout">
+            <strong>💡 ${tPlain('白話因果口訣（可直接用於 Paper 1B 解釋題）', 'Plain-Language Scoring Rule')}</strong>
+            ${t(d.hookZh, d.hookEn)}
+          </div>
+        </section>
+
+        <section class="section-wrap">
+          <h2>1. ${tInline('核心模型與互動光學實驗台', 'Core Mechanism & Interactive Optical Bench')}</h2>
+          <div class="two-col">
+            <div class="panel non-trap-item">
+              <h3>${tPlain('逐步物理因果鏈', 'Step-by-Step Physical Mechanism')}</h3>
+              <div class="causal-list">${causalHtml}</div>
+            </div>
+            ${buildSimShell(key)}
+          </div>
+          <div class="cards-grid">${trapsHtml}</div>
+        </section>
+
+        <section class="section-wrap non-trap-item">
+          <h2>2. ${tInline('易混概念互動對比表', 'Confusable Concepts Comparison')}</h2>
+          <div class="panel">
+            <div class="segmented" style="margin-bottom:0.85rem;flex-wrap:wrap;">${compTabs}</div>
+            <div class="table-wrap">
+              <table class="clean-table">
+                <thead><tr>${compHead}</tr></thead>
+                <tbody>${compRows}</tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-wrap">
+          <h2>3. ${tInline('必考作圖、實驗步驟與日常應用', 'Ray Diagrams, Experiments & Applications')}</h2>
+          <div class="cards-grid">${appsHtml}</div>
+        </section>
+
+        <section class="section-wrap non-trap-item">
+          <h2>4. ${tInline('HKDSE 光學公式與符號約定總表', 'HKDSE Optics Formulas & Sign Conventions')}</h2>
+          <div class="panel table-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>${tPlain('公式名稱', 'Formula')}</th>
+                  <th>${tPlain('表達式', 'Expression')}</th>
+                  <th>${tPlain('物理意義與符號法則', 'Meaning & Sign Convention')}</th>
+                  <th>${tPlain('單位', 'Unit')}</th>
+                </tr>
+              </thead>
+              <tbody>${formRows}</tbody>
+            </table>
+          </div>
+        </section>
+      `;
+
+      paintSimCanvas();
+      updateSearchSummaryBar();
+      updateProgress();
+      renderAiHelpers();
+    }
+
+    function updateSearchSummaryBar() {
+      const bar = document.getElementById('search-hits-bar');
+      const q = state.query.trim().toLowerCase();
+      if (!q) { bar.classList.remove('visible'); bar.innerHTML = ''; return; }
+      const matched = Object.keys(TOPICS).filter(k => {
+        const d = TOPICS[k];
+        const plainBlob = [
+          d.titleZh, d.titleEn, d.hookZh, d.hookEn,
+          ...d.causal.map(x => x.zh + x.en),
+          ...d.traps.map(x => x.titleZh + x.titleEn + x.wrongZh + x.rightZh),
+          ...d.apps.map(x => x.titleZh + x.pointsZh.join(' ')),
+          ...d.formulas.map(x => x.nameZh + x.defZh)
+        ].join(' ').toLowerCase();
+        return plainBlob.includes(q);
+      });
+      bar.classList.add('visible');
+      if (!matched.length) {
+        bar.textContent = `找不到「${state.query}」，請試試其他光學關鍵詞。`;
+      } else {
+        bar.innerHTML = `<span>搜尋命中課題：</span>` + matched.map(k =>
+          `<button type="button" class="btn ${k === state.topic ? 'btn-primary' : 'btn-surface'}" style="min-height:32px;padding:0.2rem 0.75rem;" onclick="selectTopic('${k}')">${TOPICS[k].tabZh}</button>`
+        ).join('');
+      }
+    }
+
+    // =========================================================================
+    // GEMINI SKILL TUTOR & CORNELL NOTE GENERATOR
+    // =========================================================================
+    function renderAiHelpers() {
+      const d = TOPICS[state.topic];
+      const qBar = document.getElementById('preset-q-bar');
+      if (qBar) {
+        qBar.innerHTML = d.presetQs.map(q =>
+          `<button type="button" class="btn btn-surface" style="min-height:34px;padding:0.25rem 0.7rem;" onclick="fillPresetQ(${JSON.stringify(q).replace(/"/g, '&quot;')})">💬 ${q}</button>`
+        ).join('');
+      }
+
+      const cBox = document.getElementById('cornell-container');
+      if (cBox) {
+        const cuesHtml = [
+          ...d.traps.map(tr => `<div><strong>❓ 思考防坑：</strong>${tr.titleZh}</div>`),
+          ...d.formulas.map(f => `<div><strong>📌 公式記憶：</strong>${f.nameZh} 的符號與適用條件是什麼？</div>`)
+        ].join('');
+        const notesHtml = [
+          ...d.causal.map((c, i) => `<div><strong>${i + 1}.</strong> ${c.zh}</div>`),
+          ...d.traps.map(tr => `<div style="color:var(--trap-ink);background:var(--trap-bg);padding:0.4rem 0.6rem;border-radius:6px;"><strong>⚠ DSE 保命：</strong>${tr.rightZh}</div>`)
+        ].join('');
+        cBox.innerHTML = `
+          <div class="cornell-sheet">
+            <div class="cornell-header">
+              <span>LPLSS HKDSE 物理康乃爾筆記｜${d.titleZh}</span>
+              <span>Zimmerman SDL 自主默寫表</span>
+            </div>
+            <div class="cornell-grid">
+              <div class="cornell-cues">${cuesHtml}</div>
+              <div class="cornell-notes ${state.cornellMasked ? 'masked' : ''}" id="cornell-notes-pane">${notesHtml}</div>
+            </div>
+            <div class="cornell-summary">
+              <strong>📝 單元總結 (Summary)：</strong>${d.hookZh}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function switchAiTab(tab) {
+      state.aiTab = tab;
+      document.getElementById('ai-pane-tutor').style.display = tab === 'tutor' ? 'grid' : 'none';
+      document.getElementById('ai-pane-cornell').style.display = tab === 'cornell' ? 'grid' : 'none';
+      document.getElementById('tab-btn-tutor').className = `btn ${tab === 'tutor' ? 'btn-primary' : 'btn-surface'}`;
+      document.getElementById('tab-btn-cornell').className = `btn ${tab === 'cornell' ? 'btn-primary' : 'btn-surface'}`;
+    }
+
+    function setTutorTier(tier) {
+      state.tutorTier = tier;
+      ['Support', 'Standard', 'Elite'].forEach(tKey => {
+        const el = document.getElementById('tier-' + tKey.toLowerCase());
+        if (el) el.classList.toggle('active', tKey === tier);
+      });
+    }
+
+    function fillPresetQ(qStr) {
+      const box = document.getElementById('ai-question-input');
+      if (box) { box.value = qStr; box.focus(); }
+    }
+
+    function toggleCornellMask() {
+      state.cornellMasked = !state.cornellMasked;
+      const pane = document.getElementById('cornell-notes-pane');
+      const btn = document.getElementById('mask-cornell-btn');
+      if (pane) pane.classList.toggle('masked', state.cornellMasked);
+      if (btn) btn.textContent = state.cornellMasked ? '👁 顯示右欄核對答案' : '🙈 遮住右欄自我默寫';
+    }
+
+    function launchGeminiTutor() {
+      const d = TOPICS[state.topic];
+      const qInput = (document.getElementById('ai-question-input').value || '').trim() || d.presetQs[0];
+      const tierDesc = state.tutorTier === 'Support'
+        ? 'Support Mode (目標 Lv 2–3：請先用生活光學直覺與光線圖方向引導，再用三步鷹架：1.物理直覺無數學 → 2.選公式轉單位 → 3.代數檢查)'
+        : state.tutorTier === 'Standard'
+          ? 'Standard Mode (目標 Lv 4–5：請列出 HKEAA 關鍵得分字眼、中英術語對照及常犯陷阱)'
+          : 'Elite Mode (目標 Lv 5*/5**：請深入分析 M/A 評分準則、線圖斜率截距物理意義及一題跨參數變式追問)';
+      const prompt = `${GEMINI_SKILL_HANDLE}\n【LPLSS HKDSE 物理導師模式｜嚴格只限 HKDSE 物理課程範圍】\n當前溫習課題：中三／DSE 必修幾何光學 — ${d.titleZh}\n學習模式：${tierDesc}\n學生問題：${qInput}\n（請先分析光線圖／物理情境，勿直接只給最終答案，並以香港考評局 HKEAA 符號及實正虛負約定作答。）`;
+      if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(() => {});
+      showToast('已複製 DSE 物理專屬提問！正在開啟 Gemini 請貼上發送…');
+      setTimeout(() => window.open(GEMINI_SKILL_URL, '_blank', 'noopener'), 350);
+    }
+
+    function copyCornellPrompt() {
+      const d = TOPICS[state.topic];
+      const prompt = `${GEMINI_SKILL_HANDLE}\n請根據 HKDSE 物理科「${d.titleZh}」為我生成一份康乃爾溫習筆記（左欄關鍵提問 Cues、右欄因果鏈與公式 Notes、底欄 3 句總結 Summary），並在最後出 3 題真實 DSE 風格快測題考我（先不要給答案，等我回答後才批改）！`;
+      if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(() => {});
+      showToast('已複製康乃爾自測指令！正在開啟 Gemini…');
+      setTimeout(() => window.open(GEMINI_SKILL_URL, '_blank', 'noopener'), 350);
+    }
+
+    function openAiDrawer() {
+      const dr = document.getElementById('ai-drawer');
+      if (!dr.classList.contains('open')) dr.classList.add('open');
+      dr.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleDrawer(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+
+    function renderQuiz() {
+      const grid = document.getElementById('quiz-grid');
+      if (!grid) return;
+      grid.innerHTML = PAST_PAPER_QUIZ.map((q, idx) => {
+        const chosen = state.quizAns[q.id];
+        const answered = typeof chosen === 'number';
+        return `
+          <div class="panel">
+            <div style="font-weight:700;margin-bottom:0.4rem;">Q${idx + 1}. ${t(q.qZh, q.qEn)}</div>
+            ${q.opts.map((opt, oi) => {
+              let cls = '';
+              if (answered) {
+                if (oi === q.ans) cls = 'correct';
+                else if (oi === chosen) cls = 'wrong';
+              }
+              return `<button type="button" class="quiz-opt ${cls}" onclick="pickQuiz('${q.id}', ${oi})">${opt}</button>`;
+            }).join('')}
+            ${answered ? `<div style="margin-top:0.55rem;font-size:var(--text-sm);color:var(--ink-muted);">${t(q.expZh, q.expEn)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pickQuiz(qid, oi) { state.quizAns[qid] = oi; renderQuiz(); saveState(); }
+    function selectTopic(k) { state.topic = k; state.causalIdx = 0; renderStage(); saveState(); }
+    function setCausal(i) { state.causalIdx = i; renderStage(); }
+    function setComp(i) { state.compIdx[state.topic] = i; renderStage(); saveState(); }
+    function setLang(l) {
+      state.lang = l;
+      ['zh', 'en', 'bi'].forEach(x => document.getElementById('lang-' + x).classList.toggle('active', x === l));
+      renderStage();
+      renderQuiz();
+      saveState();
+    }
+    function onSearch(v) {
+      state.query = v || '';
+      document.getElementById('search-clear').classList.toggle('visible', state.query.trim().length > 0);
+      renderStage();
+    }
+    function clearSearch() {
+      state.query = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('search-clear').classList.remove('visible');
+      renderStage();
+    }
+    function toggleTrapOnly() {
+      state.trapOnly = !state.trapOnly;
+      document.getElementById('trap-btn').setAttribute('aria-pressed', String(state.trapOnly));
+      document.body.classList.toggle('trap-filter-on', state.trapOnly);
+      saveState();
+    }
+    function toggleCheck(id) {
+      const i = state.checked.indexOf(id);
+      if (i === -1) state.checked.push(id); else state.checked.splice(i, 1);
+      renderStage();
+      saveState();
+    }
+    function updateProgress() {
+      const total = Object.values(TOPICS).reduce((acc, tObj) => acc + tObj.apps.length, 0);
+      document.getElementById('progress-stat').textContent = `已掌握重點：${state.checked.length} / ${total}`;
+    }
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          topic: state.topic, lang: state.lang, checked: state.checked, quizAns: state.quizAns
+        }));
+      } catch (e) {}
+    }
+    function downloadSingleHtml() {
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'F3_Optics.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載 F3_Optics.html 離線溫習檔！');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const s = JSON.parse(raw);
+          if (s.topic && TOPICS[s.topic]) state.topic = s.topic;
+          if (s.lang) state.lang = s.lang;
+          if (Array.isArray(s.checked)) state.checked = s.checked;
+          if (s.quizAns) state.quizAns = s.quizAns;
+        }
+      } catch (e) {}
+      document.getElementById('zpd-top-link').href = ZPD_APP_URL;
+      ['zh', 'en', 'bi'].forEach(x => document.getElementById('lang-' + x).classList.toggle('active', x === state.lang));
+      renderStage();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

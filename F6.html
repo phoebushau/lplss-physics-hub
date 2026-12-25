@@ -1,0 +1,3859 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="showroom">
+  <title>中六物理期考核心概念互動溫習網｜F.6 Physics Concept Hub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230055a4'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EΦ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Showroom Base Surfaces */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+      --surface-card-white: #ffffff;
+
+      /* Ink */
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #6e6e73;
+
+      /* Rules */
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      /* Showroom Accents & Topic Themes */
+      --primary: #006bd6;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --tertiary: #1d1d1f;
+      --error: #d70015;
+      --on-error: #ffffff;
+
+      /* Topic-specific Theme Tokens (User Requested) */
+      --nuclear-accent: #0055a4;
+      --nuclear-soft: #e6f0fa;
+      --nuclear-ink: #003d7a;
+
+      --e3-accent: #12805c;
+      --e3-soft: #e6f5ef;
+      --e3-ink: #0b533b;
+
+      --e4-accent: #6d3fa0;
+      --e4-soft: #f2ebfa;
+      --e4-ink: #4b2873;
+
+      /* Active Theme Defaults (Nuclear Deep Sea Blue) */
+      --accent: var(--nuclear-accent);
+      --accent-soft: var(--nuclear-soft);
+      --accent-ink: var(--nuclear-ink);
+
+      /* Trap / Misconception Semantic Tokens */
+      --trap-bg: #fef2f2;
+      --trap-soft: #fee2e2;
+      --trap-ink: #b91c1c;
+      --trap-accent: #dc2626;
+
+      /* Data Series */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #248a3d;
+      --data-4: #8944ab;
+      --data-context: #aeaeb2;
+
+      /* Semantic Tokens */
+      --positive: #15803d;
+      --positive-soft: #e8f7ed;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --focus: var(--accent);
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans TC', monospace;
+
+      /* Type Scale (Dashboard) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Shape & Effects */
+      --rounded: 9999px;
+      --rounded-lg: 1.25rem;
+      --rounded-md: 0.875rem;
+      --rounded-full: 9999px;
+      --headline-tracking: -0.025em;
+      --figure-tracking: -0.03em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --chevron: " \203A";
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+      --space-3xl: 5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Topic Theme Scopes */
+    .theme-nuclear {
+      --accent: var(--nuclear-accent);
+      --accent-soft: var(--nuclear-soft);
+      --accent-ink: var(--nuclear-ink);
+    }
+    .theme-e3 {
+      --accent: var(--e3-accent);
+      --accent-soft: var(--e3-soft);
+      --accent-ink: var(--e3-ink);
+    }
+    .theme-e4 {
+      --accent: var(--e4-accent);
+      --accent-soft: var(--e4-soft);
+      --accent-ink: var(--e4-ink);
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus Ring */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Hero Header (Showroom Centered Stack) */
+    .hero-header {
+      text-align: center;
+      padding-block: var(--space-xl) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .eyebrow-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .hero-header h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: 0;
+      font-size: var(--subhead-size);
+    }
+    .hero-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      min-height: 44px;
+    }
+    .progress-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Buttons (Showroom Pills) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { filter: brightness(0.92); }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+    .btn-trap {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-trap:hover { background: var(--surface-container); }
+    .btn-trap[aria-pressed="true"] {
+      background: var(--trap-accent);
+      color: var(--on-error);
+    }
+
+    /* Control Deck (Tabs + Language + Search + Trap Filter) */
+    .control-deck {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .topic-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .topic-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-card-white);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .topic-tab:hover {
+      color: var(--on-surface);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .topic-tab .tab-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: var(--rounded-full);
+      flex-shrink: 0;
+    }
+    .topic-tab[data-theme="nuclear"] .tab-dot { background: var(--nuclear-accent); }
+    .topic-tab[data-theme="e3"] .tab-dot { background: var(--e3-accent); }
+    .topic-tab[data-theme="e4"] .tab-dot { background: var(--e4-accent); }
+    .topic-tab.active {
+      background: var(--accent);
+      color: var(--on-primary);
+    }
+    .topic-tab.active .tab-dot { background: var(--on-primary); }
+
+    .toolbar-row {
+      display: grid;
+      grid-template-columns: auto minmax(220px, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .segmented-track {
+      display: inline-flex;
+      background: var(--surface-container);
+      padding: 3px;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      align-items: center;
+    }
+    .seg-btn {
+      min-height: 38px;
+      padding: 0 var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn.active {
+      background: var(--surface-card-white);
+      color: var(--on-surface);
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) 2.5rem var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-card-white);
+      color: var(--on-surface);
+      font-size: 0.92rem;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.visible { display: inline-flex; }
+
+    .search-summary-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .search-summary-bar.visible { display: flex; }
+    .jump-chip {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Bilingual Helper */
+    .en-sub {
+      display: block;
+      font-size: 0.86em;
+      color: var(--on-surface-variant);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    .en-inline {
+      font-size: 0.88em;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Topic Banner Header */
+    .topic-hero-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+    .topic-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--on-primary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+    .topic-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .topic-subtitle {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 64ch;
+    }
+    .topic-kpi-strip {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .kpi-mini {
+      background: var(--surface-card-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md) var(--space-lg);
+      text-align: center;
+      min-width: 120px;
+    }
+    .kpi-mini .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: var(--figure-tracking);
+    }
+    .kpi-mini .kpi-lbl {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-inline: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .section-desc {
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* Bento Grid Layouts */
+    .bento-two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-md);
+    }
+    .bento-three-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .bento-two-even {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Borderless Showroom Tiles */
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .tile-white {
+      background: var(--surface-card-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+    .tile h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    /* Intuition & Causal Steps */
+    .intuition-box {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .intuition-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .causal-list {
+      display: grid;
+      gap: var(--space-sm);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .causal-step {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--surface-card-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      border: 0;
+      text-align: left;
+      width: 100%;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .causal-step:hover { box-shadow: var(--tile-shadow-hover); }
+    .causal-step.active {
+      background: var(--accent-soft);
+    }
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background: var(--accent);
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Interactive SVG Simulation Tile */
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      align-items: end;
+    }
+    .sim-pill {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-card-white);
+      color: var(--on-surface-variant);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sim-pill.active {
+      background: var(--accent);
+      color: var(--on-primary);
+    }
+    .slider-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 170px;
+      flex: 1;
+    }
+    .slider-field label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+    }
+    .slider-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      min-height: 28px;
+      cursor: pointer;
+    }
+    .svg-stage {
+      background: var(--surface-card-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      overflow: hidden;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .sim-readout {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-card-white);
+      border-radius: var(--rounded-md);
+      font-size: 0.88rem;
+      color: var(--on-surface);
+    }
+
+    /* DSE Trap Cards */
+    .trap-card {
+      background: var(--trap-bg);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .trap-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--trap-soft);
+      color: var(--trap-ink);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+    .trap-title {
+      font-weight: 700;
+      color: var(--trap-ink);
+      margin: 0 0 var(--space-sm);
+      font-size: 1rem;
+    }
+    .trap-pair {
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.92rem;
+    }
+    .trap-wrong {
+      background: var(--surface-card-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--trap-ink);
+    }
+    .trap-right {
+      background: var(--positive-soft);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--positive);
+      font-weight: 500;
+    }
+
+    /* Trap Filter Mode & Search Dimming */
+    body.trap-filter-on .non-trap-item {
+      opacity: 0.22;
+      filter: grayscale(0.7);
+    }
+    body.trap-filter-on .trap-card {
+      box-shadow: 0 0 0 3px var(--trap-accent);
+    }
+    .search-dimmed {
+      display: none !important;
+    }
+    .search-hit {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    /* Comparison Table */
+    .compare-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--surface-card-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+    }
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+    table.clean-table th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: 1px solid var(--outline);
+      white-space: nowrap;
+    }
+    table.clean-table td {
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.clean-table tr:last-child td { border-bottom: 0; }
+    .row-key {
+      font-weight: 600;
+      color: var(--on-surface);
+      min-width: 130px;
+    }
+
+    /* Experiment & Application Cards with Checklist */
+    .app-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .app-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-xs);
+    }
+    .app-points {
+      margin: var(--space-sm) 0 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-card-white);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+    .check-btn.checked {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    /* ZPD Action Button & Bottom CTA Banner */
+    .btn-zpd {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-ink) 100%);
+      color: var(--on-primary);
+      box-shadow: 0 4px 14px rgb(0 0 0 / 0.14);
+    }
+    .btn-zpd:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 8px 22px rgb(0 0 0 / 0.18);
+    }
+    .zpd-cta-banner {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-ink) 100%);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+    }
+    .zpd-cta-banner h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-primary);
+    }
+    .zpd-cta-banner p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+    .btn-zpd-white {
+      background: #ffffff;
+      color: var(--accent-ink);
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.14);
+    }
+    .btn-zpd-white:hover {
+      transform: translateY(-2px);
+      background: var(--accent-soft);
+    }
+
+    /* Pure Native HTML/CSS Math Typography (Textbook Serif, Zero CDN Dependency) */
+    .eq-scroll {
+      overflow-x: auto;
+      padding-block: 4px;
+    }
+    .eq-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.24em;
+      white-space: nowrap;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, 'Noto Sans TC', serif;
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      padding: 8px 14px;
+      border-radius: var(--rounded-md);
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+    .eq-line i {
+      font-style: italic;
+      font-weight: 600;
+    }
+    .eq-line sub, .eq-line sup,
+    .const-chip sub, .const-chip sup,
+    .unit-pill sub, .unit-pill sup,
+    .clean-table sub, .clean-table sup,
+    .tile sub, .tile sup,
+    .trap-card sub, .trap-card sup,
+    .app-card sub, .app-card sup,
+    .quiz-item sub, .quiz-item sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      font-style: normal;
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+    .eq-line sub, .const-chip sub, .unit-pill sub, .clean-table sub, .tile sub, .trap-card sub, .app-card sub, .quiz-item sub { bottom: -0.24em; }
+    .eq-line sup, .const-chip sup, .unit-pill sup, .clean-table sup, .tile sup, .trap-card sup, .app-card sup, .quiz-item sup { top: -0.42em; }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin-inline: 0.14em;
+      font-size: 0.9em;
+      line-height: 1.12;
+    }
+    .frac .num {
+      border-bottom: 1.6px solid currentColor;
+      padding: 0 5px 2px;
+      text-align: center;
+    }
+    .frac .den {
+      padding: 2px 5px 0;
+      text-align: center;
+    }
+    .nuclide {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      vertical-align: middle;
+    }
+    .nuclide .az {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      font-size: 0.66em;
+      line-height: 1.0;
+      font-family: var(--font-body);
+      font-weight: 700;
+    }
+    .unit-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+
+    /* HKDSE Constants Bar */
+    .constants-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .const-chip {
+      background: var(--surface-card-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1 1 200px;
+    }
+    .const-chip strong {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.88rem;
+    }
+
+    /* Practice Link & Quick Self-Check Drawer */
+    .practice-drawer {
+      display: none;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      gap: var(--space-lg);
+    }
+    .practice-drawer.open { display: grid; }
+    .drawer-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .link-placeholder-box {
+      background: var(--surface-card-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.92rem;
+    }
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-item {
+      background: var(--surface-card-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opts {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-md);
+      border: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .quiz-opt-btn.correct {
+      background: var(--positive-soft);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.wrong {
+      background: var(--trap-soft);
+      color: var(--trap-ink);
+    }
+    .quiz-feedback {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      display: none;
+    }
+    .quiz-feedback.visible { display: block; }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      background: var(--tertiary);
+      color: var(--background);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+      z-index: 50;
+    }
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .hub-footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding-block: var(--space-xl) var(--space-lg);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .bento-two-col { grid-template-columns: 1fr; }
+      .toolbar-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .tile, .topic-hero-tile, .control-deck {
+        padding: var(--space-md);
+      }
+      .link-placeholder-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Observation Goal Banner */
+    .sim-goal-banner {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      border-left: 3.5px solid var(--accent);
+      border-radius: var(--rounded-md);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      margin-bottom: var(--space-md);
+    }
+
+    /* Gemini AI Tutor & Cornell Note Drawer */
+    .ai-cornell-drawer {
+      display: none;
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      gap: var(--space-md);
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.06);
+    }
+    .ai-cornell-drawer.open { display: grid; }
+    .ai-chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .ai-q-chip {
+      border: 1px solid var(--outline);
+      background: var(--surface-card-white);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: 0.38rem 0.85rem;
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .ai-q-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .cornell-sheet { border: 1.5px solid #18181b; border-radius: 12px; overflow: hidden; background: #ffffff; }
+    .cornell-hdr {
+      background: #f4f5f8;
+      padding: 10px 14px;
+      border-bottom: 1.5px solid #18181b;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cornell-body { display: grid; grid-template-columns: minmax(190px, 33%) 1fr; border-bottom: 1.5px solid #18181b; }
+    .cornell-cues {
+      padding: 12px;
+      border-right: 1.5px solid #18181b;
+      background: #fafafa;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: #1e293b;
+    }
+    .cornell-notes {
+      padding: 12px;
+      display: grid;
+      gap: 9px;
+      font-size: 0.89rem;
+      line-height: 1.55;
+      transition: filter 0.18s ease;
+    }
+    .cornell-notes.masked { filter: blur(7px); user-select: none; }
+    .cornell-sum { padding: 11px 14px; background: var(--accent-soft); color: var(--accent-ink); font-size: 0.89rem; line-height: 1.5; }
+    .tutor-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.7rem 1.15rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-ink));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgb(0 0 0 / 0.22);
+    }
+    .tutor-fab:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    @media (max-width: 700px) {
+      .cornell-body { grid-template-columns: 1fr; }
+      .cornell-cues { border-right: 0; border-bottom: 1.5px solid #18181b; }
+    }
+
+  </style>
+</head>
+<body class="theme-nuclear" id="app-body">
+  <div class="page-grid">
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <span class="eyebrow-chip" id="hero-eyebrow">HKDSE F.6 Physics · 中六物理期考備戰中心</span>
+      <h1 id="hero-title">中六物理期考核心概念互動溫習網</h1>
+      <p class="hero-lede" id="hero-lede">涵蓋核物理 Ch 1–3 及選修 E3、E4 必考物理模型、易混對比、實驗防護拆解與原生公式總表，支援中英切換與 DSE 易錯陷阱掃雷。</p>
+      <div class="hero-actions-row">
+        <div class="progress-pill" aria-live="polite">
+          <span class="progress-dot" aria-hidden="true"></span>
+          <span id="progress-label">核心檢核進度：0 / 15</span>
+        </div>
+        <a href="index.html" class="btn btn-secondary" style="text-decoration:none;">🏠 總目錄</a>
+        <a id="zpd-top-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-zpd">
+          <span id="zpd-top-label">⚡ ZPD 實戰操練 ↗</span>
+        </a>
+        <button type="button" class="btn btn-primary" id="practice-toggle-btn" onclick="togglePracticeDrawer()">
+          <span id="practice-btn-label">歷屆重點快測 (5 題)</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="download-html-btn" onclick="downloadSingleHtml()">
+          <span id="download-btn-label">下載單檔 HTML 離線溫習</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="ai-cornell-toggle-btn" onclick="toggleF6AiDrawer()" style="background:#1d1d1f;color:#fff;">
+          <span>🤖 AI 助教 &amp; 康乃爾筆記</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Practice Link Placeholder & Quick Check Drawer -->
+    <section class="practice-drawer" id="practice-drawer" aria-label="實戰操練與外鏈設定">
+      <div class="drawer-header">
+        <div>
+          <h2 class="section-title" id="drawer-title">實戰操練題庫（預留外鏈區）與 DSE 核心快測</h2>
+          <p class="section-desc" id="drawer-desc">可在此記錄學校／自備實戰操練網址備忘（不直接跳離本頁），並即時完成 5 題歷屆重點概念快測。</p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="togglePracticeDrawer()" id="drawer-close-btn">收合面板</button>
+      </div>
+
+      <div class="link-placeholder-box">
+        <div class="control-group">
+          <label for="practice-note-input" class="control-label" id="practice-note-label">預留實戰操練外鏈備忘（例如：校本 E-Class 物理期考題庫 / Google Form 測驗名稱或路徑）</label>
+          <input type="text" id="practice-note-input" class="text-input" placeholder="輸入實戰操練題庫備忘名稱或校本路徑…" oninput="savePracticeNote(this.value)">
+        </div>
+        <button type="button" class="btn btn-primary" onclick="copyPracticeNote()" id="copy-note-btn">複製備忘文字</button>
+      </div>
+
+      <div class="quiz-grid" id="quick-quiz-grid"></div>
+    </section>
+
+
+    <!-- Gemini AI Tutor & Cornell Note Drawer -->
+    <section class="ai-cornell-drawer" id="f6-ai-drawer" aria-label="DSE 物理 AI 助教與康乃爾筆記">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="sim-pill active" id="f6-tab-tutor" onclick="switchF6AiTab('tutor')">🤖 問 Gemini 物理助教（鎖定 HKDSE 核物理 + E3/E4）</button>
+          <button type="button" class="sim-pill" id="f6-tab-cornell" onclick="switchF6AiTab('cornell')">📝 本課康乃爾筆記（Zimmerman 遮罩默寫）</button>
+        </div>
+        <button type="button" class="sim-pill" onclick="toggleF6AiDrawer()">收合 ✕</button>
+      </div>
+
+      <div id="f6-pane-tutor" style="display:grid;gap:10px;">
+        <div style="font-size:0.86rem;color:var(--on-surface-variant);">
+          選取目標等級並點選本課歷屆 DSE 高頻問題或自行輸入；系統會自動附帶<strong>「嚴格鎖定 HKDSE Book 5 核物理及選修 E3/E4、三步漸進提示、HKEAA M/A 評分關鍵字」</strong>指令，一鍵打開免費 Gemini Skill 助教：
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+          <span style="font-size:0.82rem;font-weight:600;">輔導階層：</span>
+          <button type="button" class="sim-pill" id="f6-tier-support" onclick="setF6Tier('support')">保底 Support (Lv 2–3)</button>
+          <button type="button" class="sim-pill active" id="f6-tier-standard" onclick="setF6Tier('standard')">標準 Standard (Lv 4–5)</button>
+          <button type="button" class="sim-pill" id="f6-tier-elite" onclick="setF6Tier('elite')">奪星 Elite (5* / 5**)</button>
+        </div>
+        <div class="ai-chip-row" id="f6-quick-chips"></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;">
+          <input type="text" id="f6-ai-input" class="text-input" style="background:#fff;" placeholder="輸入你在本課遇到的 DSE 物理問題（例如：點解慢化劑同控制棒功能唔可以調轉？）…">
+          <button type="button" class="btn btn-primary" onclick="launchF6GeminiTutor()">複製提示詞並打開 Gemini ↗</button>
+        </div>
+      </div>
+
+      <div id="f6-pane-cornell" style="display:none;gap:10px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.85rem;color:var(--on-surface-variant);">先按「🙈 遮住右欄自我默寫」，看著左欄提問回想因果鏈與 DSE 陷阱，再揭開核對！</span>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="sim-pill" id="f6-mask-btn" onclick="toggleF6CornellMask()">🙈 遮住右欄自我默寫</button>
+            <button type="button" class="btn btn-primary" onclick="launchF6CornellGemini()">複製去 Gemini 出康乃爾自測題 ↗</button>
+          </div>
+        </div>
+        <div id="f6-cornell-box"></div>
+      </div>
+    </section>
+
+    <!-- Global Controls Deck -->
+    <nav class="control-deck" aria-label="課題切換與搜尋工具列">
+      <div class="topic-tabs" role="tablist" id="topic-tabs">
+        <button type="button" role="tab" class="topic-tab active" data-topic="ch1" data-theme="nuclear" onclick="selectTopic('ch1')" id="tab-ch1">
+          <span class="tab-dot" aria-hidden="true"></span>
+          <span class="tab-text">課題 1：核物理 Ch 1 輻射現象</span>
+        </button>
+        <button type="button" role="tab" class="topic-tab" data-topic="ch2" data-theme="nuclear" onclick="selectTopic('ch2')" id="tab-ch2">
+          <span class="tab-dot" aria-hidden="true"></span>
+          <span class="tab-text">課題 2：核物理 Ch 2 衰變與半衰期</span>
+        </button>
+        <button type="button" role="tab" class="topic-tab" data-topic="ch3" data-theme="nuclear" onclick="selectTopic('ch3')" id="tab-ch3">
+          <span class="tab-dot" aria-hidden="true"></span>
+          <span class="tab-text">課題 3：核物理 Ch 3 結合能與核能</span>
+        </button>
+        <button type="button" role="tab" class="topic-tab" data-topic="e3" data-theme="e3" onclick="selectTopic('e3')" id="tab-e3">
+          <span class="tab-dot" aria-hidden="true"></span>
+          <span class="tab-text">課題 4：選修 E3 能量與能源</span>
+        </button>
+        <button type="button" role="tab" class="topic-tab" data-topic="e4" data-theme="e4" onclick="selectTopic('e4')" id="tab-e4">
+          <span class="tab-dot" aria-hidden="true"></span>
+          <span class="tab-text">課題 5：選修 E4 醫學物理學</span>
+        </button>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="control-group">
+          <span class="control-label" id="lang-control-label">語言模式 Language</span>
+          <div class="segmented-track" role="group" aria-label="語言切換">
+            <button type="button" class="seg-btn active" id="lang-zh" onclick="setLanguage('zh')">繁中</button>
+            <button type="button" class="seg-btn" id="lang-en" onclick="setLanguage('en')">EN</button>
+            <button type="button" class="seg-btn" id="lang-bilingual" onclick="setLanguage('bilingual')">雙語對照</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="search-input" class="control-label" id="search-label">即時關鍵字搜尋（支援中英專有名詞）</label>
+          <div class="search-wrap">
+            <input type="text" id="search-input" class="search-input" placeholder="搜尋：半衰期、COP、聲阻抗、Tc-99m、moderator…" oninput="handleSearch(this.value)">
+            <button type="button" id="search-clear-btn" class="search-clear" aria-label="清除搜尋" onclick="clearSearch()">×</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label" id="trap-control-label">考前掃雷篩選</span>
+          <button type="button" class="btn btn-trap" id="trap-filter-btn" aria-pressed="false" onclick="toggleTrapFilter()">
+            <span id="trap-btn-text">只看 DSE 易錯陷阱</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-summary-bar" id="search-summary-bar" aria-live="polite"></div>
+    </nav>
+
+    <!-- Dynamic Topic Bento Stage -->
+    <main id="topic-stage" aria-live="polite"></main>
+
+    <!-- Bottom ZPD Diagnostic CTA Banner -->
+    <section class="zpd-cta-banner non-trap-item" aria-label="ZPD 智能診斷系統">
+      <div>
+        <h3 id="zpd-cta-title">溫完中六核心概念？立即進入 ZPD 智能診斷系統實戰！</h3>
+        <p id="zpd-cta-desc">完成 Quick-5 診斷探針、自動建立同構變式錯題本，及進行 Paper 1B / Paper 2 LQ 關鍵字操練。</p>
+      </div>
+      <a id="zpd-bottom-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-zpd-white">
+        <span id="zpd-bottom-label">⚡ 立即前往 ZPD 系統 ↗</span>
+      </a>
+    </section>
+
+    <footer class="hub-footer" id="hub-footer">
+      依據 HKDSE 物理科課程及歷屆評估重點整理（Nuclear Physics Ch 1–3 · Elective E3 Energy and Use of Energy · Elective E4 Medical Physics）· 單檔離線安全版
+    </footer>
+  </div>
+
+  <button type="button" class="tutor-fab" onclick="openF6AiDrawer()">🤖 問 Gemini 助教 / 康乃爾筆記</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+    // =========================================================================
+    // 1. STATE & CONSTANTS
+    // =========================================================================
+    /* ★ 請在此貼上你的中六 ZPD Web App 公開部署網址（結尾必須是 /exec） */
+    const ZPD_APP_URL = 'https://script.google.com/a/macros/lplss.edu.hk/s/AKfycbysAd3PczwlB0TSpNIbT4dg7tfSgxCTGpWyr6UCc5bbYd3ZXXtMXYTmcE_1zbspj0Q8/exec';
+    /* ★ 建立免費 Gemini App Skill 後，可把分享連結貼於此處（預設直達 Gemini Web App） */
+    const GEMINI_SKILL_URL = 'https://gemini.google.com/app';
+    const LOCAL_STORE_KEY = 'lplss_f6_physics_concept_hub_v2';
+
+    const appState = {
+      activeTopic: 'ch1',
+      lang: 'zh',
+      trapOnly: false,
+      searchQuery: '',
+      compareIdx: { ch1: 0, ch2: 0, ch3: 0, e3: 0, e4: 0 },
+      activeCausalStep: 0,
+      checkedItems: [],
+      practiceNote: '',
+      quizAnswers: {},
+      simState: {
+        ch1Ray: 'alpha',
+        ch1Barrier: 'paper',
+        ch2HalfLife: 4,
+        ch2Background: 20,
+        ch3RodDepth: 45,
+        ch3SelectedPart: 'moderator',
+        ch1Field: 'off',
+        e3Mode: 'lamp',
+        e3LampType: 'incandescent',
+        e3Cop: 3.0,
+        e3WindSpeed: 8,
+        e4Mode: 'ultrasound',
+        e4GelOn: true,
+        e4DepthCm: 6.0,
+        e4BoneThickness: 4.4
+      }
+    };
+
+    const UI_STRINGS = {
+      eyebrow: {
+        zh: `HKDSE F.6 Physics · 中六物理期考備戰中心`,
+        en: `HKDSE F.6 Physics · Final Exam Concept Hub`
+      },
+      heroTitle: {
+        zh: `中六物理期考核心概念互動溫習網`,
+        en: `F.6 Physics Core Concepts Interactive Hub`
+      },
+      heroLede: {
+        zh: `涵蓋核物理 Ch 1–3 及選修 E3、E4 必考物理模型、易混對比、實驗防護拆解與原生公式總表，支援中英切換與 DSE 易錯陷阱掃雷。`,
+        en: `Interactive Bento study hub for HKDSE Nuclear Physics (Ch 1–3) & Electives (E3, E4): causal models, interactive SVG schematics, confusable matrices, lab safety & native formulas.`
+      },
+      zpdTopBtn: {
+        zh: `⚡ ZPD 實戰操練 ↗`,
+        en: `⚡ ZPD Practice App ↗`
+      },
+      zpdCtaTitle: {
+        zh: `溫完中六核心概念？立即進入 ZPD 智能診斷系統實戰！`,
+        en: `Done reviewing F.6 concepts? Test yourself in the ZPD Diagnostic App!`
+      },
+      zpdCtaDesc: {
+        zh: `完成 Quick-5 診斷探針、自動建立同構變式錯題本，及進行 Paper 1B / Paper 2 LQ 關鍵字操練。`,
+        en: `Take Quick-5 concept probes, practise isomorphic variants in your Mistake Book, and drill Paper 1B / Paper 2 LQ keywords.`
+      },
+      zpdBottomBtn: {
+        zh: `⚡ 立即前往 ZPD 系統 ↗`,
+        en: `⚡ Launch ZPD App ↗`
+      },
+      practiceBtn: {
+        zh: `歷屆重點快測 (5 題)`,
+        en: `5-Q Quick Check`
+      },
+      downloadBtn: {
+        zh: `下載單檔 HTML 離線溫習`,
+        en: `Download Single-File HTML`
+      },
+      langLabel: {
+        zh: `語言模式`,
+        en: `Language Mode`
+      },
+      searchLabel: {
+        zh: `即時關鍵字搜尋（支援中英專有名詞）`,
+        en: `Live Keyword Search (ZH / EN terms)`
+      },
+      searchPlaceholder: {
+        zh: `搜尋：半衰期、COP、聲阻抗、Tc-99m、慢化劑…`,
+        en: `Search: half-life, COP, impedance, Tc-99m, moderator…`
+      },
+      trapLabel: {
+        zh: `考前掃雷篩選`,
+        en: `Exam Trap Filter`
+      },
+      trapBtn: {
+        zh: `只看 DSE 易錯陷阱`,
+        en: `DSE Traps Only`
+      },
+      drawerTitle: {
+        zh: `實戰操練題庫（預留外鏈區）與 DSE 核心快測`,
+        en: `Practice Question Bank (Reserved Link) & DSE Quick Check`
+      },
+      drawerDesc: {
+        zh: `可在此記錄學校／自備實戰操練網址備忘（不直接跳離本頁），並即時完成 5 題歷屆重點概念快測。`,
+        en: `Save your school LMS or practice drill reference note locally and test yourself with 5 HKDSE concept checkpoints.`
+      },
+      drawerClose: {
+        zh: `收合面板`,
+        en: `Close Drawer`
+      },
+      practiceNoteLabel: {
+        zh: `預留實戰操練外鏈備忘（例如：校本 E-Class 物理期考題庫 / Google Form 測驗路徑）`,
+        en: `Reserved Practice Drill Reference Note (e.g., School LMS / Question Bank path)`
+      },
+      copyNoteBtn: {
+        zh: `複製備忘文字`,
+        en: `Copy Note`
+      },
+      sec1: { zh: `核心模型與因果脈絡`, en: `Core Models & Causal Chains` },
+      sec2: { zh: `易混概念互動對比表`, en: `Confusable Concepts Matrix` },
+      sec3: { zh: `必考實驗、裝置與生活／醫療應用拆解`, en: `Key Experiments, Apparatus & Applications` },
+      sec4: { zh: `公式、符號定義與 SI 單位總表`, en: `HKDSE Formulas, Symbols & SI Units` },
+      intuitionTag: { zh: `一句話物理直覺`, en: `One-Line Physics Intuition` },
+      causalHeading: { zh: `逐步微觀因果鏈（點選切換重點）`, en: `Step-by-Step Microscopic Mechanism` },
+      trapBadge: { zh: `DSE 易錯陷阱`, en: `DSE Exam Trap` },
+      checkedText: { zh: `已掌握此應用重點`, en: `Mastered` },
+      uncheckedText: { zh: `標記為已溫習`, en: `Mark Reviewed` },
+      downloaded: { zh: `已準備單檔 HTML 下載！`, en: `Single HTML file ready for download!` },
+      copied: { zh: `已複製實戰操練備忘文字`, en: `Copied practice note to clipboard` }
+    };
+
+    const TOPIC_META = {
+      ch1: {
+        theme: `theme-nuclear`,
+        tabZh: `課題 1：核物理 Ch 1 輻射現象`,
+        tabEn: `Topic 1: Nuclear Ch 1 Radiation`,
+        badgeZh: `核物理 Nuclear Physics · Ch 1 · 深海藍主題`,
+        badgeEn: `Nuclear Physics · Ch 1 · Deep Sea Blue`,
+        titleZh: `輻射與放射現象`,
+        titleEn: `Radiation and Radioactivity`,
+        subZh: `掌握 α、β⁻、γ 三類電離輻射的微觀本質、穿透力與電離力相反關係、電磁場偏轉規律及輻射安全防護。`,
+        subEn: `Master the nature of α, β⁻ and γ radiations, inverse ionizing vs. penetrating power, field deflections, detectors and radiation safety.`,
+        kpis: [
+          { val: `α > β > γ`, lblZh: `電離能力排序`, lblEn: `Ionizing Power` },
+          { val: `γ > β > α`, lblZh: `穿透能力排序`, lblEn: `Penetrating Power` },
+          { val: `3 類`, lblZh: `標準實驗探測器`, lblEn: `Lab Detectors` }
+        ]
+      },
+      ch2: {
+        theme: `theme-nuclear`,
+        tabZh: `課題 2：核物理 Ch 2 衰變與半衰期`,
+        tabEn: `Topic 2: Nuclear Ch 2 Decay & Half-Life`,
+        badgeZh: `核物理 Nuclear Physics · Ch 2 · 深海藍主題`,
+        badgeEn: `Nuclear Physics · Ch 2 · Deep Sea Blue`,
+        titleZh: `放射性衰變與半衰期`,
+        titleEn: `Radioactive Decay and Half-Life`,
+        subZh: `理解衰變的隨機與自發本質、核反應方程配平、對數直線求衰變常數 k 及必須扣除背景輻射 B 的實驗規則。`,
+        subEn: `Understand random and spontaneous decay, balancing nuclear equations, log-linear graphs for decay constant k, and background subtraction.`,
+        kpis: [
+          { val: `A = kN`, lblZh: `放射強度定律`, lblEn: `Activity Law` },
+          { val: `ln 2 / k`, lblZh: `半衰期定義`, lblEn: `Half-Life` },
+          { val: `-k`, lblZh: `ln N–t 圖斜率`, lblEn: `ln N–t Slope` }
+        ]
+      },
+      ch3: {
+        theme: `theme-nuclear`,
+        tabZh: `課題 3：核物理 Ch 3 結合能與核能`,
+        tabEn: `Topic 3: Nuclear Ch 3 Binding Energy & Power`,
+        badgeZh: `核物理 Nuclear Physics · Ch 3 · 深海藍主題`,
+        badgeEn: `Nuclear Physics · Ch 3 · Deep Sea Blue`,
+        titleZh: `結合能與核能發電反應堆`,
+        titleEn: `Binding Energy & Nuclear Fission Reactors`,
+        subZh: `從質量虧損 Δm 與 E = Δmc² 出發，比較核裂變與核聚變條件、每核子結合能穩定度及核反應堆核心組件功能。`,
+        subEn: `From mass defect Δm and E = Δmc², compare fission vs. fusion, binding energy per nucleon stability, and fission reactor core components.`,
+        kpis: [
+          { val: `931 MeV`, lblZh: `1 u 對應能量`, lblEn: `Energy per 1 u` },
+          { val: `~200 MeV`, lblZh: `單次 U-235 裂變`, lblEn: `U-235 Fission` },
+          { val: `Fe-56`, lblZh: `最高每核子結合能`, lblEn: `Peak BE/Nucleon` }
+        ]
+      },
+      e3: {
+        theme: `theme-e3`,
+        tabZh: `課題 4：選修 E3 能量與能源`,
+        tabEn: `Topic 4: Elective E3 Energy & Use`,
+        badgeZh: `選修 E3 Energy & Use of Energy · 翠綠主題`,
+        badgeEn: `Elective E3 · Energy & Use of Energy · Emerald`,
+        titleZh: `能量和能源的使用`,
+        titleEn: `Energy and Use of Energy`,
+        subZh: `貫通家居用電最終能源效益、照明照度餘弦定律、建築 U 值與 OTTV、冷氣機 COP 熱泵原理及電動車／風力／太陽能換算。`,
+        subEn: `Unify final vs. end-to-end efficiency, illuminance cosine law, building U-value & OTTV, air-con COP heat pump, EVs, wind cubic law & solar constant.`,
+        kpis: [
+          { val: `COP > 1`, lblZh: `冷氣熱泵搬運特性`, lblEn: `AC Heat Pump` },
+          { val: `P ∝ v³`, lblZh: `風機功率立方律`, lblEn: `Wind Cubic Law` },
+          { val: `1366 W m⁻²`, lblZh: `大氣層頂太陽常數`, lblEn: `Solar Constant` }
+        ]
+      },
+      e4: {
+        theme: `theme-e4`,
+        tabZh: `課題 5：選修 E4 醫學物理學`,
+        tabEn: `Topic 5: Elective E4 Medical Physics`,
+        badgeZh: `選修 E4 Medical Physics · 優雅紫主題`,
+        badgeEn: `Elective E4 · Medical Physics · Purple`,
+        titleZh: `醫學物理學`,
+        titleEn: `Medical Physics`,
+        subZh: `掌握視力與聽覺放大機制、非電離超聲波聲阻抗與光纖內窺鏡、以及電離式 X 光衰減、CT 與 Tc-99m 核素功能成像。`,
+        subEn: `Master vision & ear amplification, non-ionizing ultrasound impedance & endoscopes, and ionizing X-ray attenuation, CT & Tc-99m functional imaging.`,
+        kpis: [
+          { val: `Z = ρc`, lblZh: `聲阻抗定義`, lblEn: `Acoustic Impedance` },
+          { val: `I = I₀e⁻ᵘˣ`, lblZh: `X 光指數衰減`, lblEn: `X-ray Attenuation` },
+          { val: `6 hr`, lblZh: `Tc-99m 物理半衰期`, lblEn: `Tc-99m Physical t½` }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. CURRICULUM DATA (GROUNDED IN SOURCES & HKDSE SYLLABUS)
+    // =========================================================================
+    const TOPICS_DATA = {
+      ch1: {
+        intuition: {
+          zh: `電離能力與穿透能力永遠成反比：電荷愈大、質量愈重、速度愈慢的粒子（如 α 粒子），沿途碰撞奪去電子機會愈多，能量極快耗盡，因此射程最短！`,
+          en: `Ionizing power and penetrating power are always inversely related: heavier, doubly charged, slower particles (α) collide frequently with atoms, lose energy rapidly, and stop within a few centimetres of air.`
+        },
+        causalSteps: [
+          {
+            zh: `不穩定原子核自發放出 α 粒子（氦核）、β⁻ 粒子（高速電子）或 γ 射線（高能光子）。`,
+            en: `An unstable nucleus spontaneously emits α (helium nucleus), β⁻ (fast electron), or γ (high-energy photon).`
+          },
+          {
+            zh: `α 粒子帶 +2e 電荷且質量龐大，經過介質時對周圍原子產生強烈靜電引力，頻繁將外層電子拉離原子（極強電離）。`,
+            en: `With +2e charge and large mass, α strongly attracts orbital electrons along its path, causing dense ionization.`
+          },
+          {
+            zh: `每次電離消耗約 30 eV 動能，α 迅速減速停下，僅能穿透數厘米空氣或一張薄紙；γ 不帶電且無靜質量，極少發生碰撞故可穿透數厘米鉛塊。`,
+            en: `Frequent ionization rapidly drains α's kinetic energy (stopped by paper), whereas neutral γ rarely interacts and penetrates thick lead.`
+          },
+          {
+            zh: `進入電場或磁場時，帶正電的 α 與帶負電的 β⁻ 向相反方向偏轉；β⁻ 荷質比 (q/m) 極大，故偏轉角度遠大於 α，γ 則完全不偏轉。`,
+            en: `In electric/magnetic fields, α (+2e) and β⁻ (-e) deflect in opposite directions; β⁻ has a much higher charge-to-mass ratio so it curves sharply, while γ travels straight.`
+          }
+        ],
+        traps: [
+          {
+            titleZh: `誤以為電場／磁場中 α 粒子偏轉比 β⁻ 粒子大`,
+            titleEn: `Thinking α deflects more than β⁻ in E/B fields`,
+            wrongZh: `❌ 「α 電荷是 +2e 比 β⁻ 的 -e 大一倍，所以 α 偏轉較大。」`,
+            wrongEn: `❌ "α has twice the charge (+2e), so it deflects more."`,
+            rightZh: `✅ α 質量約為電子的 7300 倍，慣性極大！荷質比 |q/m| 是 β⁻ 遠大於 α，因此 β⁻ 粒子偏轉明顯大得多。`,
+            rightEn: `✅ α is ~7300× heavier than β⁻. Deflection depends on charge-to-mass ratio |q/m|, so β⁻ bends much more sharply.`
+          },
+          {
+            titleZh: `忘記用左手定則時 β⁻ 電子電流方向須反轉`,
+            titleEn: `Forgetting to reverse current direction for β⁻ in Fleming's Left-Hand Rule`,
+            wrongZh: `❌ 直接把 β⁻ 飛行方向當作中指電流方向來判斷磁力方向。`,
+            wrongEn: `❌ Pointing the middle finger in the direction of β⁻ motion.`,
+            rightZh: `✅ 傳統電流方向是正電荷移動方向：α 與運動同向，β⁻（負電）必須把中指指向「運動反方向」！`,
+            rightEn: `✅ Conventional current follows positive charge flow: reverse the middle finger for negatively charged β⁻.`
+          }
+        ],
+        comparisons: [
+          {
+            id: `rad-types`,
+            labelZh: `α / β⁻ / γ 射線性質全對比`,
+            labelEn: `α vs β⁻ vs γ Properties`,
+            headersZh: [`比較項目`, `α 粒子 (Alpha)`, `β⁻ 粒子 (Beta)`, `γ 射線 (Gamma)`],
+            headersEn: [`Property`, `α Particle`, `β⁻ Particle`, `γ Ray`],
+            rows: [
+              [
+                { zh: `本質與符號`, en: `Nature & Symbol` },
+                { zh: `氦原子核 ⁴₂He（2質子+2中子）`, en: `Helium nucleus ⁴₂He` },
+                { zh: `高速電子 ⁰₋₁e（源自核內中子轉化）`, en: `Fast electron ⁰₋₁e from nucleus` },
+                { zh: `高頻電磁波光子`, en: `High-frequency EM wave photon` }
+              ],
+              [
+                { zh: `電荷與相對質量`, en: `Charge & Mass` },
+                { zh: `+2e ；約 4 u`, en: `+2e ; ~4 u` },
+                { zh: `-1e ；約 1/1840 u`, en: `-1e ; ~1/1840 u` },
+                { zh: `0（不帶電）；0 靜質量`, en: `0 (neutral) ; 0 rest mass` }
+              ],
+              [
+                { zh: `電離能力`, en: `Ionizing Power` },
+                { zh: `最強（每秒產生極密集離子對）`, en: `Strongest (dense ion pairs)` },
+                { zh: `中等`, en: `Moderate` },
+                { zh: `最弱`, en: `Weakest` }
+              ],
+              [
+                { zh: `穿透力與阻擋物`, en: `Penetration & Absorber` },
+                { zh: `最弱（數 cm 空氣／一張紙）`, en: `Weakest (few cm air / paper)` },
+                { zh: `中等（數 mm 鋁片）`, en: `Moderate (few mm aluminium)` },
+                { zh: `最強（數 cm 鉛塊或厚混凝土衰減）`, en: `Strongest (thick lead/concrete attenuates)` }
+              ],
+              [
+                { zh: `電磁場偏轉`, en: `Field Deflection` },
+                { zh: `輕微偏轉（向負極板）`, en: `Slight deflection (to negative plate)` },
+                { zh: `劇烈偏轉（向正極板）`, en: `Large deflection (to positive plate)` },
+                { zh: `完全不偏轉`, en: `Undeflected` }
+              ]
+            ]
+          },
+          {
+            id: `detectors`,
+            labelZh: `三大輻射探測器對比`,
+            labelEn: `Radiation Detectors Comparison`,
+            headersZh: [`比較項目`, `蓋革-米勒計數器 (GM Counter)`, `擴散雲室 (Cloud Chamber)`, `火花計數器 (Spark Counter)`],
+            headersEn: [`Feature`, `GM Counter`, `Cloud Chamber`, `Spark Counter`],
+            rows: [
+              [
+                { zh: `可偵測輻射`, en: `Detects` },
+                { zh: `α（須薄雲母窗）、β、γ`, en: `α (thin mica window), β, γ` },
+                { zh: `α、β、γ 粒子軌跡`, en: `α, β, γ ionization tracks` },
+                { zh: `α（極佳；須極強電離）`, en: `α mainly (requires strong ionization)` }
+              ],
+              [
+                { zh: `顯示特徵`, en: `Signature Output` },
+                { zh: `電子脈衝計數率（counts/s 或 Bq）`, en: `Digital pulse count rate (s⁻¹ or Bq)` },
+                { zh: `α 粗直短軌跡；β 細曲長軌跡；γ 斷續短線`, en: `α: thick straight; β: thin wavy; γ: short faint` },
+                { zh: `高壓金屬網與金屬板間產生清晰電火花及啪聲`, en: `Visible electric sparks & audible clicks` }
+              ],
+              [
+                { zh: `主要限制與誤差`, en: `Limitation / Error` },
+                { zh: `無法分辨輻射種類；有死時間 (Dead time) 漏計高計數率`, en: `Cannot identify type; dead time misses high counts` },
+                { zh: `過飽和酒精蒸汽須乾冰冷卻；不能直接讀放射強度`, en: `Needs dry ice cooling; cannot measure activity directly` },
+                { zh: `電離不足的 β、γ 完全無法觸發火花`, en: `Weakly ionizing β and γ cannot trigger sparks` }
+              ]
+            ]
+          }
+        ],
+        apps: [
+          {
+            id: `ch1-app-1`,
+            tagZh: `實驗與背景誤差`,
+            tagEn: `Lab & Background Error`,
+            titleZh: `GM 管測射程與背景輻射扣除`,
+            titleEn: `Range Measurement & Background Subtraction`,
+            pointsZh: [
+              `進行任何計數率實驗前，必須先移走放射源，量度數分鐘背景輻射平均計數率 B（源自宇宙射線、岩石土壤及空氣中的氡氣 Radon）。`,
+              `量度 α 射程時 GM 管雲母窗極薄易碎，且放射源與探測窗距離需控制在數厘米內。`,
+              `量度數次重複計數並取平均值，以減低放射性衰變隨機波動帶來的統計誤差。`
+            ],
+            pointsEn: [
+              `Always measure average background count rate B without the source (cosmic rays, rocks, radon gas) and subtract it.`,
+              `Handle the fragile thin mica window of the GM tube carefully when testing α particles.`,
+              `Repeat readings over a longer time interval and average to reduce random statistical fluctuations.`
+            ]
+          },
+          {
+            id: `ch1-app-2`,
+            tagZh: `工業應用`,
+            tagEn: `Industrial Application`,
+            titleZh: `煙霧探測器 (α) 與厚度控制儀 (β/γ)`,
+            titleEn: `Smoke Detector (α) & Thickness Gauge (β/γ)`,
+            pointsZh: [
+              `家用煙霧探測器使用極短射程的 α 源（如 Am-241）電離室中空氣形成穩定微小電流；煙霧進入吸收 α 粒子令電流下降而觸發警報，α 不會射出塑膠外殼外。`,
+              `造紙／鋁箔生產線採用 β 源穿透材料，探測器讀數過低代表太厚，自動收緊滾輪壓力；鋼板厚材則需 γ 源。`
+            ],
+            pointsEn: [
+              `Smoke detectors use α (Am-241) to ionize air inside a chamber; smoke absorbs α, dropping current to trigger the alarm safely inside the casing.`,
+              `Paper/foil mills use β thickness gauges; thicker sheets absorb more β, lowering detector counts and triggering roller adjustment.`
+            ]
+          },
+          {
+            id: `ch1-app-3`,
+            tagZh: `實驗室安全防護`,
+            tagEn: `Lab Safety Precautions`,
+            titleZh: `中學放射實驗五大標準防護守則`,
+            titleEn: `5 Key Radiation Safety Rules`,
+            pointsZh: [
+              `距離：永遠使用長鉗子（Forceps）夾取放射源，切勿徒手接觸，遠離身體與眼睛。`,
+              `屏蔽與時間：不用時立刻鎖回鉛襯木盒，盡量縮短暴露時間，並佩戴輻射劑量計（Film badge / TLD）。`,
+              `禁止飲食：防止放射性物質經口腔進入體內造成長期內照射。`
+            ],
+            pointsEn: [
+              `Distance: Always handle sources with long forceps/tweezers, pointing away from eyes and body.`,
+              `Shielding & Time: Return sources to lead-lined containers immediately; minimize exposure duration; wear film badges.`,
+              `No eating/drinking in the lab to avoid accidental internal ingestion.`
+            ]
+          }
+        ],
+        formulas: [
+          {
+            nameZh: `淨計數率（扣除背景）`,
+            nameEn: `Corrected Count Rate`,
+            html: `<span class="eq-line"><i>C</i><sub>net</sub> = <i>C</i><sub>total</sub> − <i>B</i></span>`,
+            defZh: `C<sub>net</sub>：淨計數率；C<sub>total</sub>：總讀數；B：背景計數率`,
+            defEn: `Corrected count rate = total reading minus background`,
+            unit: `s⁻¹ (或 min⁻¹)`
+          },
+          {
+            nameZh: `α 粒子核符號`,
+            nameEn: `Alpha Particle Symbol`,
+            html: `<span class="eq-line"><span class="nuclide"><span class="az"><span>4</span><span>2</span></span>He</span></span>`,
+            defZh: `質量數 A = 4，原子序數 Z = 2（帶 +2e 電荷）`,
+            defEn: `Mass number A = 4, atomic number Z = 2 (+2e)`,
+            unit: `無量綱 (核數)`
+          },
+          {
+            nameZh: `β⁻ 粒子核符號`,
+            nameEn: `Beta-minus Symbol`,
+            html: `<span class="eq-line"><span class="nuclide"><span class="az"><span>0</span><span>−1</span></span>e</span></span>`,
+            defZh: `質量數 A = 0，原子序數 Z = −1（高速電子）`,
+            defEn: `Mass number A = 0, atomic number Z = -1 (fast electron)`,
+            unit: `無量綱 (核數)`
+          }
+        ],
+        constants: [
+          { sym: `e = 1.60 × 10⁻¹⁹ C`, descZh: `基本電荷量`, descEn: `Elementary charge` },
+          { sym: `m_e = 9.11 × 10⁻³¹ kg`, descZh: `電子靜質量`, descEn: `Electron rest mass` }
+        ]
+      },
+
+      ch2: {
+        intuition: {
+          zh: `放射性衰變是「隨機」且「自發」的量子過程，完全無視溫度、壓強或化學反應；每經過一個半衰期 t₁/₂，未衰變核數 N 與放射強度 A 必定同時減半。`,
+          en: `Radioactive decay is random and spontaneous—immune to temperature, pressure, or chemical bonding. Every half-life t₁/₂ cuts both undecayed nuclei N and activity A strictly by half.`
+        },
+        causalSteps: [
+          {
+            zh: `每個未衰變原子核在單位時間內發生衰變的概率是一個恆定常數，即衰變常數 k（Decay constant）。`,
+            en: `Every undecayed nucleus has a fixed probability per unit time of decaying, known as the decay constant k.`
+          },
+          {
+            zh: `現存未衰變原子核數目 N 愈多，每秒衰變的核數（即放射強度 A = kN）便按正比例愈大。`,
+            en: `The larger the number of remaining nuclei N, the proportionally higher the decay rate or activity (A = kN).`
+          },
+          {
+            zh: `隨著原子核不斷衰變，N 漸減導致衰變速率 A 也同步變慢，因此形成指數遞減曲線 N = N₀e⁻ᵏᵗ。`,
+            en: `As N decreases, activity A slows down proportionally, yielding the exponential decay curve N = N₀e⁻ᵏᵗ.`
+          },
+          {
+            zh: `兩邊取自然對數得 ln N = ln N₀ − kt，把曲線拉直成負斜率 −k 的直線，藉此由實驗數據準確求取 k 與 t₁/₂。`,
+            en: `Taking natural logs gives ln N = ln N₀ − kt, transforming exponential decay into a straight line of slope −k.`
+          }
+        ],
+        traps: [
+          {
+            titleZh: `未扣除背景輻射 B 就直接把總計數率除 2 求半衰期`,
+            titleEn: `Halving total count rate without subtracting background B`,
+            wrongZh: `❌ 「t=0 時讀數 100 counts/s，降到 50 counts/s 的時間就是半衰期！」`,
+            wrongEn: `❌ "Count drops from 100 to 50 s⁻¹, so that time is t₁/₂!"`,
+            rightZh: `✅ 若背景為 20 s⁻¹，真實樣本淨計數率由 80 降至 40，即總讀數須降至 40 + 20 = 60 s⁻¹ 才剛好過了一個半衰期！`,
+            rightEn: `✅ If B = 20 s⁻¹, net activity halves from 80 to 40, meaning total reading drops to 40 + 20 = 60 s⁻¹ at one half-life!`
+          },
+          {
+            titleZh: `計算衰變鏈的 α 與 β⁻ 次數時直接先用原子序數 ΔZ 推算`,
+            titleEn: `Using ΔZ first to find α and β⁻ counts in a decay series`,
+            wrongZh: `❌ 先看 ΔZ 猜 α 和 β⁻ 數目（容易因 β⁻ 令 Z 加 1 而列錯方程）。`,
+            wrongEn: `❌ Guessing α and β⁻ from ΔZ first (confounded by β⁻ raising Z).`,
+            rightZh: `✅ β⁻ 衰變不改變核子數 A！必須先由 ΔA ÷ 4 唯一求出 α 次數 x，再代入 Z母 = Z子 + 2x − y 算出 β⁻ 次數 y。`,
+            rightEn: `✅ β⁻ does not change mass number A! Always find α count x = ΔA / 4 first, then solve β⁻ count y from Z_parent = Z_daughter + 2x − y.`
+          },
+          {
+            titleZh: `誤以為加熱、加壓或與其他元素化合會改變半衰期`,
+            titleEn: `Thinking heat, pressure, or chemical reaction alters half-life`,
+            wrongZh: `❌ 「放射性元素燒成氧化物或加熱到 1000 °C 會加速衰變。」`,
+            wrongEn: `❌ "Heating or forming a compound speeds up radioactive decay."`,
+            rightZh: `✅ 化學反應與溫度只影響核外電子，完全無法觸及原子核內部，半衰期 t₁/₂ 與衰變常數 k 恆定不變。`,
+            rightEn: `✅ Chemical bonds and heat only affect orbital electrons, never the nucleus. Both t₁/₂ and k remain strictly constant.`
+          }
+        ],
+        comparisons: [
+          {
+            id: `k-vs-t`,
+            labelZh: `衰變常數 k vs 半衰期 t₁/₂`,
+            labelEn: `Decay Constant k vs Half-Life t₁/₂`,
+            headersZh: [`比較項目`, `衰變常數 k`, `半衰期 t₁/₂`],
+            headersEn: [`Property`, `Decay Constant k`, `Half-Life t₁/₂`],
+            rows: [
+              [
+                { zh: `物理意義`, en: `Physical Meaning` },
+                { zh: `單一原子核在單位時間內衰變的概率`, en: `Probability of decay per nucleus per unit time` },
+                { zh: `未衰變核數或放射強度減至一半所需時間`, en: `Time for N or A to fall to half its initial value` }
+              ],
+              [
+                { zh: `數學關係`, en: `Relation` },
+                { zh: `k = (ln 2) / t₁/₂ ； A = kN`, en: `k = (ln 2) / t₁/₂ ; A = kN` },
+                { zh: `t₁/₂ = (ln 2) / k（兩者成反比）`, en: `t₁/₂ = (ln 2) / k (inversely proportional)` }
+              ],
+              [
+                { zh: `單位注意`, en: `Unit Caution` },
+                { zh: `計算 A = kN (Bq) 時，k 必須轉換為 s⁻¹`, en: `k must be in s⁻¹ when computing A = kN in Bq` },
+                { zh: `可用 s、min、hr 或年（與 t 一致即可用 (½)ⁿ）`, en: `Can use s, min, hr, or yr when using n = t / t₁/₂` }
+              ]
+            ]
+          },
+          {
+            id: `decay-eqs`,
+            labelZh: `α / β⁻ / γ 核衰變方程規律`,
+            labelEn: `α / β⁻ / γ Decay Equations`,
+            headersZh: [`衰變類型`, `核子數 A 變化`, `原子序數 Z 變化`, `核內微觀實質`],
+            headersEn: [`Decay Mode`, `Mass Number A`, `Atomic Number Z`, `Nuclear Process`],
+            rows: [
+              [
+                { zh: `α 衰變`, en: `α decay` },
+                { zh: `減少 4`, en: `Decreases by 4` },
+                { zh: `減少 2`, en: `Decreases by 2` },
+                { zh: `放出 ⁴₂He 原子核`, en: `Emits a ⁴₂He nucleus` }
+              ],
+              [
+                { zh: `β⁻ 衰變`, en: `β⁻ decay` },
+                { zh: `不變 (ΔA = 0)`, en: `Unchanged` },
+                { zh: `增加 1`, en: `Increases by 1` },
+                { zh: `核內中子轉為質子：¹₀n → ¹₁p + ⁰₋₁e`, en: `Neutron turns to proton: ¹₀n → ¹₁p + ⁰₋₁e` }
+              ],
+              [
+                { zh: `γ 輻射`, en: `γ emission` },
+                { zh: `不變`, en: `Unchanged` },
+                { zh: `不變`, en: `Unchanged` },
+                { zh: `激發態原子核釋放多餘能量回到基態`, en: `Excited nucleus drops to lower energy state` }
+              ]
+            ]
+          }
+        ],
+        apps: [
+          {
+            id: `ch2-app-1`,
+            tagZh: `考古定年`,
+            tagEn: `Archaeological Dating`,
+            titleZh: `碳-14 年代測定法 (Carbon-14 Dating)`,
+            titleEn: `Carbon-14 Radiocarbon Dating`,
+            pointsZh: [
+              `活生物藉呼吸與進食維持體內 C-14 / C-12 比例與大氣一致；死亡後停止攝取，C-14 按 t₁/₂ ≈ 5730 年持續衰變。`,
+              `比較古物與等質量現代活樣本的淨放射強度比 A/A₀ = (½)ⁿ 即可估算年代；不適用於無機岩石（無碳）或數百萬年化石（C-14 已近全衰變）。`
+            ],
+            pointsEn: [
+              `Living organisms maintain constant C-14/C-12 ratio; after death, intake stops and C-14 decays with t₁/₂ ≈ 5730 yr.`,
+              `Comparing net activity A/A₀ estimates age. Unsuitable for rocks (no carbon) or multi-million-year fossils.`
+            ]
+          },
+          {
+            id: `ch2-app-2`,
+            tagZh: `對數實驗分析`,
+            tagEn: `Log-Linear Lab Analysis`,
+            titleZh: `如何用 ln(淨計數率) 對時間作圖`,
+            titleEn: `Plotting ln(Corrected Count Rate) vs Time`,
+            pointsZh: [
+              `步驟一：先從所有實驗讀數減去平均背景輻射 B，得出淨計數率 C_net。`,
+              `步驟二：繪製 ln(C_net) 對 t 圖，可得一條斜率為 −k 的直線，藉 k = −斜率 算出 t₁/₂ = ln 2 / k。`,
+              `好處：直線擬合（Best-fit line）有效平均化所有隨機讀數波動，比單點讀圖更準確。`
+            ],
+            pointsEn: [
+              `Step 1: Subtract average background B from every reading to obtain C_net.`,
+              `Step 2: Plot ln(C_net) vs t to get a straight line with gradient −k, then compute t₁/₂ = ln 2 / k.`,
+              `Advantage: Best-fit line averages out random decay fluctuations across all data points.`
+            ]
+          },
+          {
+            id: `ch2-app-3`,
+            tagZh: `醫學／工業示蹤劑`,
+            tagEn: `Tracer Half-Life Selection`,
+            titleZh: `示蹤劑半衰期與輻射種類選取準則`,
+            titleEn: `Selecting Half-Life & Radiation for Tracers`,
+            pointsZh: [
+              `醫學示蹤（如 Tc-99m）：須選幾小時半衰期——既夠長完成掃描，又夠短以免病人長期受輻射；必須純 γ 射線（射出體外被偵測、體內電離傷害低）。`,
+              `地下水管測漏：須選半衰期幾小時至數天的 β/γ 源——γ 才能穿出泥土在地面探測，且數天後衰變不致長期污染食水。`
+            ],
+            pointsEn: [
+              `Medical tracer (Tc-99m): few-hour half-life (long enough to scan, short enough to minimize dose) and pure γ (escapes body, low internal ionization).`,
+              `Underground pipe leak: γ emitter (penetrates soil) with short half-life (hours/days) so water is not permanently contaminated.`
+            ]
+          }
+        ],
+        formulas: [
+          {
+            nameZh: `指數衰變與放射強度`,
+            nameEn: `Exponential Decay & Activity`,
+            html: `<span class="eq-line"><i>N</i> = <i>N</i><sub>0</sub><i>e</i><sup>−<i>kt</i></sup> , &nbsp; <i>A</i> = <i>kN</i> = <i>A</i><sub>0</sub><i>e</i><sup>−<i>kt</i></sup></span>`,
+            defZh: `N：未衰變核數；A：放射強度；k：衰變常數`,
+            defEn: `N: undecayed nuclei; A: activity; k: decay constant`,
+            unit: `Bq (s⁻¹)`
+          },
+          {
+            nameZh: `半衰期與衰變常數`,
+            nameEn: `Half-Life & Decay Constant`,
+            html: `<span class="eq-line"><i>t</i><sub>1/2</sub> = <span class="frac"><span class="num">ln 2</span><span class="den"><i>k</i></span></span></span>`,
+            defZh: `ln 2 ≈ 0.693；k 必須用 s⁻¹ 才得出 Bq`,
+            defEn: `ln 2 ≈ 0.693; k in s⁻¹ gives A in Bq`,
+            unit: `s (t₁/₂) · s⁻¹ (k)`
+          },
+          {
+            nameZh: `整數／分數半衰期倍數式`,
+            nameEn: `Half-Life Ratio Form`,
+            html: `<span class="eq-line"><span class="frac"><span class="num"><i>N</i></span><span class="den"><i>N</i><sub>0</sub></span></span> = <span class="frac"><span class="num"><i>A</i></span><span class="den"><i>A</i><sub>0</sub></span></span> = (<span class="frac"><span class="num">1</span><span class="den">2</span></span>)<sup><i>n</i></sup> , &nbsp; <i>n</i> = <span class="frac"><span class="num"><i>t</i></span><span class="den"><i>t</i><sub>1/2</sub></span></span></span>`,
+            defZh: `n：經過的半衰期個數（t 與 t₁/₂ 單位須一致）`,
+            defEn: `n: number of half-lives elapsed`,
+            unit: `無量綱 Ratio`
+          },
+          {
+            nameZh: `對數直線方程`,
+            nameEn: `Log-Linear Form`,
+            html: `<span class="eq-line">ln <i>N</i> = ln <i>N</i><sub>0</sub> − <i>kt</i></span>`,
+            defZh: `斜率 = −k；縱軸截距 = ln N₀`,
+            defEn: `Slope = −k ; y-intercept = ln N₀`,
+            unit: `無量綱`
+          }
+        ],
+        constants: [
+          { sym: `ln 2 ≈ 0.6931`, descZh: `自然對數常數`, descEn: `Natural log of 2` },
+          { sym: `1 Bq = 1 s⁻¹`, descZh: `貝克勒爾定義`, descEn: `1 decay per second` }
+        ]
+      },
+
+      ch3: {
+        intuition: {
+          zh: `無論核裂變還是核聚變，只要反應後產物總質量小於反應前總質量，消失的「質量虧損 Δm」便按 E = Δmc² 轉化為產物動能與 γ 輻射能釋出。`,
+          en: `In both fission and fusion, whenever total product mass is less than reactant mass, the missing mass defect Δm converts directly into kinetic energy and γ radiation via E = Δmc².`
+        },
+        causalSteps: [
+          {
+            zh: `將 Z 個質子與 N 個中子結合為原子核時，總質量會少於獨立核子質量之和，這段差值即質量虧損 Δm（對應結合能 BE）。`,
+            en: `Binding Z protons and N neutrons into a nucleus yields less mass than the separate nucleons; this mass defect Δm corresponds to Binding Energy.`
+          },
+          {
+            zh: `每核子結合能（BE / A）在鐵-56 達到最高峰；輕核聚變或重核裂變都會朝「更高每核子結合能（更穩定）」方向進行，從而釋放能量。`,
+            en: `BE per nucleon peaks at Fe-56. Both fusing light nuclei and splitting heavy nuclei move toward higher BE/nucleon, releasing net energy.`
+          },
+          {
+            zh: `核電廠中，慢化劑透過彈性碰撞把裂變放出的快中子減速成慢中子，提高 U-235 俘獲中子並引發鏈式反應的機率。`,
+            en: `In a reactor, the moderator slows fast neutrons via collisions into thermal neutrons so U-235 can capture them to sustain a chain reaction.`
+          },
+          {
+            zh: `硼／鎘製成的控制棒上下移動吸收多餘中子，精準維持每次裂變平均只有 1 個中子觸發下一次反應（穩定功率輸出）。`,
+            en: `Boron/cadmium control rods absorb excess neutrons to hold the chain reaction steady at 1 effective neutron per fission.`
+          }
+        ],
+        traps: [
+          {
+            titleZh: `反應堆部件功能混淆：慢化劑 vs 控制棒`,
+            titleEn: `Confusing Moderator vs Control Rods`,
+            wrongZh: `❌ 「控制棒用來減慢中子速度；慢化劑用來吸收中子。」`,
+            wrongEn: `❌ "Control rods slow down neutrons; moderator absorbs neutrons."`,
+            rightZh: `✅ 慢化劑（水／重水／石墨）只「減速」快中子而不吸收；控制棒（硼／鎘）才是真正「吸收」中子以調節功率或緊急停機！`,
+            rightEn: `✅ Moderator (water/graphite) SLOWS fast neutrons; Control rods (boron/cadmium) ABSORB neutrons to control or shut down the reaction.`
+          },
+          {
+            titleZh: `以為燃料棒用到 U-235 耗盡 100% 才會更換（2015/2017 DSE 重點）`,
+            titleEn: `Assuming fuel rods are replaced only when 100% U-235 is consumed`,
+            wrongZh: `❌ 「按總釋放能量除以輸出功率算出的年數，就是實際更換燃料棒的時間。」`,
+            wrongEn: `❌ "Calculated full-depletion lifetime equals actual replacement time."`,
+            rightZh: `✅ 在耗盡前燃料棒已被更換！因為：① U-235 濃度下降至不足維持臨界鏈式反應；② 累積的裂變產物（核毒物）吸收中子；③ 燃料棒受強輻射與高溫結構損壞。`,
+            rightEn: `✅ Fuel rods are replaced earlier because: (1) U-235 concentration drops too low to sustain the chain reaction; (2) fission products absorb neutrons; (3) radiation/heat damages rod structure.`
+          },
+          {
+            titleZh: `計算總結合能時忘記將「每核子結合能」乘以核子數 A`,
+            titleEn: `Forgetting to multiply BE per nucleon by mass number A`,
+            wrongZh: `❌ 直接把 8.59 MeV 當成整個 ⁹⁰₃₆Kr 原子核的結合能相加減。`,
+            wrongEn: `❌ Treating 8.59 MeV as total BE of ⁹⁰₃₆Kr instead of per nucleon.`,
+            rightZh: `✅ 務必看清題目單位是「MeV」還是「MeV 每核子」：總結合能 = 90 × 8.59 MeV = 773.1 MeV，而且釋放能量 = 產物總 BE − 反應物總 BE！`,
+            rightEn: `✅ Always check "MeV" vs "MeV per nucleon": Total BE = 90 × 8.59 = 773.1 MeV. Energy released = Total BE(products) − Total BE(reactants).`
+          }
+        ],
+        comparisons: [
+          {
+            id: `fission-fusion`,
+            labelZh: `核裂變 (Fission) vs 核聚變 (Fusion)`,
+            labelEn: `Nuclear Fission vs Fusion`,
+            headersZh: [`比較項目`, `核裂變 (Fission)`, `核聚變 (Fusion)`],
+            headersEn: [`Property`, `Nuclear Fission`, `Nuclear Fusion`],
+            rows: [
+              [
+                { zh: `觸發條件`, en: `Trigger Condition` },
+                { zh: `室溫即可（U-235 吸收慢中子）`, en: `Room temperature (slow neutron capture)` },
+                { zh: `極高溫度（~10⁸ K）與高壓，克服原子核間靜電排斥力`, en: `Extreme temperature & pressure to overcome electrostatic repulsion` }
+              ],
+              [
+                { zh: `單次反應釋能`, en: `Energy per Reaction` },
+                { zh: `較大（~200 MeV）`, en: `Larger (~200 MeV)` },
+                { zh: `較小（²H + ³H 約 17.6 MeV）`, en: `Smaller (~17.6 MeV for D–T)` }
+              ],
+              [
+                { zh: `每單位質量 (per kg) 釋能`, en: `Energy per kg of Fuel` },
+                { zh: `較少`, en: `Lower` },
+                { zh: `遠大於核裂變（因輕核質量極小）`, en: `Much greater than fission` }
+              ],
+              [
+                { zh: `放射性廢料與現況`, en: `Waste & Status` },
+                { zh: `產生大量長壽命高放射性廢料；已商業發電`, en: `Long-lived high-level waste; commercialized` },
+                { zh: `極少長壽命廢料；受控發電仍在研發（磁約束／慣性約束）`, en: `Minimal long-lived waste; controlled power still in R&D` }
+              ]
+            ]
+          },
+          {
+            id: `reactor-parts`,
+            labelZh: `核反應堆關鍵部件功能對比`,
+            labelEn: `Reactor Core Components`,
+            headersZh: [`部件`, `常用材料`, `核心物理作用`],
+            headersEn: [`Component`, `Typical Material`, `Core Function`],
+            rows: [
+              [
+                { zh: `燃料棒 (Fuel rods)`, en: `Fuel rods` },
+                { zh: `濃縮鈾-235 (U-235)`, en: `Enriched U-235` },
+                { zh: `進行受控核裂變鏈式反應產生熱能`, en: `Undergoes fission to release thermal energy` }
+              ],
+              [
+                { zh: `慢化劑 (Moderator)`, en: `Moderator` },
+                { zh: `水、重水、石墨`, en: `Water, heavy water, graphite` },
+                { zh: `藉碰撞將快中子減速為慢中子，增加 U-235 俘獲機會`, en: `Slows fast neutrons to thermal neutrons for U-235 capture` }
+              ],
+              [
+                { zh: `控制棒 (Control rods)`, en: `Control rods` },
+                { zh: `硼 (Boron)、鎘 (Cadmium)`, en: `Boron or cadmium` },
+                { zh: `吸收多餘中子，控制裂變速率及緊急停堆`, en: `Absorbs excess neutrons to regulate power / shut down` }
+              ],
+              [
+                { zh: `冷卻劑 (Coolant) 與屏障`, en: `Coolant & Shielding` },
+                { zh: `加壓水 / 液態鈉；厚混凝土與鉛`, en: `Pressurized water / concrete & lead` },
+                { zh: `帶走堆芯熱能產生蒸汽發電；厚屏障阻擋 γ 與中子外洩`, en: `Transfers heat to steam turbines; shielding blocks γ & neutrons` }
+              ]
+            ]
+          }
+        ],
+        apps: [
+          {
+            id: `ch3-app-1`,
+            tagZh: `DSE 計算拆解`,
+            tagEn: `DSE Calculation Strategy`,
+            titleZh: `反應堆燃料可用年期估算（如 2012/2017 LQ）`,
+            titleEn: `Estimating Reactor Fuel Lifetime`,
+            pointsZh: [
+              `已知電廠平均輸出電功率 P_out 與轉換效率 η（例如 500 MW 與 40%）：先求所需輸入核功率 P_in = P_out / η。`,
+              `將總釋放核能 E_total（MeV）乘以 1.60 × 10⁻¹³ J/MeV 換算成焦耳 J，再除以 P_in 得可用秒數，最後除以 1 年秒數（3.15 × 10⁷ s）。`
+            ],
+            pointsEn: [
+              `Given output power P_out and efficiency η (e.g., 500 MW, 40%), first find nuclear input power P_in = P_out / η.`,
+              `Convert total fission energy from MeV to Joules (× 1.60 × 10⁻¹³), divide by P_in for seconds, then divide by 3.15 × 10⁷ s/yr.`
+            ]
+          },
+          {
+            id: `ch3-app-2`,
+            tagZh: `能源利弊權衡`,
+            tagEn: `Pros & Cons of Nuclear Power`,
+            titleZh: `核能發電的優勢與社會環境爭議`,
+            titleEn: `Nuclear Power: Advantages vs Concerns`,
+            pointsZh: [
+              `優勢：能量密度極高（極少燃料供電數年）、發電過程不排放溫室氣體 CO₂ 或酸雨氣體。`,
+              `限制與風險（源自來源）：興建核電廠資金龐大；一旦發生洩漏事故後果極嚴重；高放射性核廢料半衰期極長，深層地質處置困難；鄰近居民擔心輻射洩漏。`
+            ],
+            pointsEn: [
+              `Pros: Extremely high energy density; zero CO₂ or greenhouse gas emission during electricity generation.`,
+              `Cons: Huge capital cost; catastrophic impact if an accident leaks radiation; long-lived radioactive waste disposal dilemma; public safety concerns.`
+            ]
+          },
+          {
+            id: `ch3-app-3`,
+            tagZh: `質量單位換算`,
+            tagEn: `Mass-Energy Units`,
+            titleZh: `兩種計算質量虧損釋能的路徑`,
+            titleEn: `Two Paths to Compute Energy from Δm`,
+            pointsZh: [
+              `路徑 A（給質量以 u 為單位）：先算 Δm（u），直接乘以 931 MeV 即得 MeV；若題目要求焦耳 J，再乘以 1.60 × 10⁻¹³（或把 Δm 乘以 1.661 × 10⁻²⁷ kg 再用 Δmc²）。`,
+              `路徑 B（給每核子結合能）：直接用「總釋能 = 產物總結合能 − 反應物總結合能」，不用算 Δmc²！`
+            ],
+            pointsEn: [
+              `Path A (masses in u): Compute Δm in u, multiply by 931 MeV (then × 1.60 × 10⁻¹³ for J), or convert Δm to kg and use Δmc².`,
+              `Path B (BE given): Energy released = ΣBE(products) − ΣBE(reactants) directly.`
+            ]
+          }
+        ],
+        formulas: [
+          {
+            nameZh: `愛因斯坦質能方程`,
+            nameEn: `Mass-Energy Equivalence`,
+            html: `<span class="eq-line"><i>E</i> = Δ<i>m</i><i>c</i><sup>2</sup></span>`,
+            defZh: `Δm：反應前後質量虧損 (kg)；c：真空光速`,
+            defEn: `Δm: mass defect (kg); c: speed of light`,
+            unit: `J (或 MeV)`
+          },
+          {
+            nameZh: `結合能與反應釋能`,
+            nameEn: `Energy via Binding Energy`,
+            html: `<span class="eq-line"><i>Q</i> = ΣBE<sub>products</sub> − ΣBE<sub>reactants</sub></span>`,
+            defZh: `每核子結合能 × 該原子核質量數 A = 總結合能`,
+            defEn: `BE per nucleon × mass number A = total BE`,
+            unit: `MeV`
+          },
+          {
+            nameZh: `核電廠功率與效率`,
+            nameEn: `Nuclear Plant Efficiency`,
+            html: `<span class="eq-line"><i>η</i> = <span class="frac"><span class="num"><i>P</i><sub>electric</sub></span><span class="den"><i>P</i><sub>nuclear</sub></span></span> × 100%</span>`,
+            defZh: `將核反應堆熱能轉為電能之發電效率`,
+            defEn: `Efficiency converting nuclear power to electrical output`,
+            unit: `% (無量綱)`
+          }
+        ],
+        constants: [
+          { sym: `c = 3.00 × 10⁸ m s⁻¹`, descZh: `真空光速`, descEn: `Speed of light` },
+          { sym: `1 u = 1.661 × 10⁻²⁷ kg ≈ 931 MeV`, descZh: `原子質量單位`, descEn: `Atomic mass unit` },
+          { sym: `1 MeV = 1.60 × 10⁻¹³ J`, descZh: `百萬電子伏特換算`, descEn: `MeV to Joules` }
+        ]
+      },
+
+      e3: {
+        intuition: {
+          zh: `能源使用的核心在於「減少無用熱損耗」與「用對物理機制」：LED 直接電致發光減少廢熱、建築隔熱減少傳導與輻射得熱、冷氣機作為「熱泵」搬運而非創造熱能，故製冷系數 COP 可大於 1！`,
+          en: `Smart energy use minimizes waste heat and chooses the right mechanism: LEDs emit light directly, low-U/low-OTTV envelopes block heat gain, and air-conditioners pump heat rather than converting energy, allowing COP > 1.`
+        },
+        causalSteps: [
+          {
+            zh: `電器把輸入電能轉為有用輸出（如光能、水升溫內能）與廢熱；最終能源效益 = 有用輸出能量 ÷ 輸入電器能量（而非發電廠煤炭能量）。`,
+            en: `Appliances convert electrical input into useful output + waste heat; final energy efficiency = useful output ÷ input to appliance.`
+          },
+          {
+            zh: `點光源向四面八方輻射光通量 Φ (lm)，在距離 r、法線夾角 θ 的表面產生照度 E = (Φ / 4πr²) cosθ。`,
+            en: `A point source radiates luminous flux Φ radially; at distance r and angle θ to the normal, illuminance is E = (Φ / 4πr²) cosθ.`
+          },
+          {
+            zh: `室內外溫差 ΔT 透過建築外殼傳導熱量 Q/t = UAΔT；配合太陽輻射得熱即構成總熱傳送值 OTTV，直接決定冷氣機的製冷負荷。`,
+            en: `Conduction Q/t = UAΔT plus solar radiation gain defines OTTV (W m⁻²), directly setting the cooling load of air-conditioners.`
+          },
+          {
+            zh: `風力發電機擷取每秒掃過面積 A 的空氣動能 ½(ρAv)v² = ½ρAv³；因含 v³ 項，風速翻倍會令輸出功率激增為 8 倍！`,
+            en: `A wind turbine intercepts air mass flow ρAv carrying ½v² kinetic energy per kg, yielding P = ½ηρAv³ — doubling v gives 8× power.`
+          }
+        ],
+        traps: [
+          {
+            titleZh: `混淆「電器最終能源效益」與「發電廠端對端效益」（2015 DSE 經典陷阱）`,
+            titleEn: `Confusing Appliance Final Efficiency vs Power-Plant End-to-End Efficiency`,
+            wrongZh: `❌ 「煤炭 1000 J 損耗 600+100 J 後供電給燈泡產生 50 J 光能，故燈泡最終能源效益 = 50 / 1000 = 5%！」`,
+            wrongEn: `❌ "Coal 1000 J gives 50 J light, so lamp's final efficiency = 50/1000 = 5%!"`,
+            rightZh: `✅ 供入燈泡的電能只有 1000 − 600 − 100 = 300 J（250 J 熱 + 50 J 光）！燈泡本身「最終能源效益」= 50 / 300 = 16.7%；5% 是「端對端整體效益」。`,
+            rightEn: `✅ Input to the lamp itself is 300 J (250 J heat + 50 J light). Lamp's final efficiency = 50/300 = 16.7%; 5% is the end-to-end efficiency!`
+          },
+          {
+            titleZh: `照度定律中的角度 θ 誤代成「光線與牆面／桌面」的夾角`,
+            titleEn: `Using angle with surface instead of angle with the NORMAL in Illuminance Law`,
+            wrongZh: `❌ 直接把光線與地面夾角 30° 代入 cos 30° 計算地面照度。`,
+            wrongEn: `❌ Substituting angle with the horizontal surface into cos θ.`,
+            rightZh: `✅ 公式 E = (Φ / 4πr²) cosθ 中的 θ 永遠是「光線與平面法線 (Normal)」的夾角！若光線與平面夾角 30°，則 θ = 90° − 30° = 60°。`,
+            rightEn: `✅ θ is ALWAYS the angle between the light ray and the surface NORMAL. If ray makes 30° with the floor, θ = 90° − 30° = 60°.`
+          },
+          {
+            titleZh: `誤以為冷氣機 COP > 1 違反能量守恆定律`,
+            titleEn: `Thinking Air-Con COP > 1 violates Conservation of Energy`,
+            wrongZh: `❌ 「效率不可能大於 100%，所以 COP = 3.0 是錯的！」`,
+            wrongEn: `❌ "Efficiency cannot exceed 100%, so COP = 3.0 is impossible!"`,
+            rightZh: `✅ 冷氣機是「熱泵」，消耗電功率 P 從室內搬運熱量 Q_c/t 到室外，並非把電能轉成冷能！排向室外熱率 Q_h/t = Q_c/t + P 完全遵守能量守恆。`,
+            rightEn: `✅ An air-con is a heat pump moving existing heat Q_c using electrical work P; heat rejected outdoors Q_h/t = Q_c/t + P obeys energy conservation.`
+          }
+        ],
+        comparisons: [
+          {
+            id: `lighting-compare`,
+            labelZh: `三大光源：鎢絲燈 vs 慳電膽 (CFL) vs LED`,
+            labelEn: `Incandescent vs CFL vs LED`,
+            headersZh: [`比較項目`, `鎢絲燈 (Incandescent)`, `慳電膽 (CFL)`, `發光二極管 (LED)`],
+            headersEn: [`Feature`, `Incandescent`, `CFL`, `LED`],
+            rows: [
+              [
+                { zh: `發光原理`, en: `Mechanism` },
+                { zh: `電流加熱鎢絲至白熱（大量紅外廢熱）`, en: `Hot filament glowing (huge IR heat loss)` },
+                { zh: `汞氣體放電發 UV 再激發熒光粉`, en: `Mercury UV discharge excites phosphor` },
+                { zh: `半導體電子電洞復合直接電致發光`, en: `Electroluminescence in semiconductor` }
+              ],
+              [
+                { zh: `發光效能 Φ/P`, en: `Luminous Efficacy` },
+                { zh: `最低 (~10–15 lm W⁻¹)`, en: `Lowest (~10–15 lm W⁻¹)` },
+                { zh: `中等 (~50–70 lm W⁻¹)`, en: `Moderate (~50–70 lm W⁻¹)` },
+                { zh: `最高 (> 90–130 lm W⁻¹)`, en: `Highest (> 90–130 lm W⁻¹)` }
+              ],
+              [
+                { zh: `環保與壽命`, en: `Lifespan & Eco` },
+                { zh: `壽命短 (~1000 hr)`, en: `Short (~1000 hr)` },
+                { zh: `含劇毒水銀（汞），須特別回收`, en: `Contains toxic mercury; slow warm-up` },
+                { zh: `壽命極長、不含水銀、瞬時全亮`, en: `Longest lifespan, mercury-free, instant on` }
+              ]
+            ]
+          },
+          {
+            id: `ev-vs-petrol`,
+            labelZh: `電動車 (EV) vs 傳統燃油車`,
+            labelEn: `Electric Vehicle vs Petrol Car`,
+            headersZh: [`比較項目`, `電動車 (EV)`, `傳統燃油車 (ICE)`],
+            headersEn: [`Property`, `Electric Vehicle`, `Petrol Car`],
+            rows: [
+              [
+                { zh: `動力效率`, en: `Drivetrain Efficiency` },
+                { zh: `電動摩打 ~85–90%`, en: `Electric motor ~85–90%` },
+                { zh: `內燃機僅 ~20–30%（大量廢熱散失）`, en: `Internal combustion engine ~20–30%` }
+              ],
+              [
+                { zh: `制動能量回收`, en: `Braking Recovery` },
+                { zh: `具再生制動 (Regenerative braking)，把動能轉回電能充電`, en: `Regenerative braking converts KE back to battery charge` },
+                { zh: `動能全數於煞車碟化為廢熱損耗`, en: `All KE wasted as heat in brake pads` }
+              ],
+              [
+                { zh: `排放評估關鍵`, en: `Emission Evaluation` },
+                { zh: `路邊零排放；整體碳排須計入上游發電廠端對端效益`, en: `Zero tailpipe emission; must include power plant end-to-end efficiency` },
+                { zh: `直接排放 CO₂、NOₓ 及懸浮微粒於市區街道`, en: `Direct urban tailpipe emission of CO₂, NOₓ & particulates` }
+              ]
+            ]
+          }
+        ],
+        apps: [
+          {
+            id: `e3-app-1`,
+            tagZh: `建築節能設計`,
+            tagEn: `Green Building Design`,
+            titleZh: `雙層玻璃窗與降低 OTTV 四大策略`,
+            titleEn: `Double Glazing & Lowering OTTV`,
+            pointsZh: [
+              `雙層玻璃中間夾靜止空氣或真空層（極低熱導率 κ），大大減低整體熱傳送系數 U = κ / d，同時減少熱傳導得熱。`,
+              `降低 OTTV 方法：淺色反光外牆、外置遮陽棚（遮擋直射太陽輻射）、Low-E 低輻射鍍膜玻璃（透可見光同時反射紅外熱輻射）、增設隔熱層。`
+            ],
+            pointsEn: [
+              `Double-glazed windows trap stagnant air/vacuum (tiny κ), slashing overall U-value and conduction heat gain.`,
+              `Lower OTTV via light-colored walls, external shading fins, Low-E coated glass (blocks IR), and thermal insulation.`
+            ]
+          },
+          {
+            id: `e3-app-2`,
+            tagZh: `能源計算實戰`,
+            tagEn: `Appliance Efficiency Calc`,
+            titleZh: `電熱水壺與加熱效益計算（來源題解）`,
+            titleEn: `Electric Kettle Heating Calculation`,
+            pointsZh: [
+              `如 E3 進度評估：將 1.2 kg 水由 20 °C 加熱至 100 °C（c = 4200 J kg⁻¹ °C⁻¹），效用輸出 = mcΔT = 1.2 × 4200 × 80 = 403,200 J。`,
+              `若電熱水壺最終能源效益為 70%，輸入電能 = 403,200 / 0.70 = 576,000 J（其餘 30% 散失於壺身及周圍空氣）。`
+            ],
+            pointsEn: [
+              `Heating 1.2 kg water from 20 °C to 100 °C: useful output = mcΔT = 1.2 × 4200 × 80 = 403,200 J.`,
+              `With 70% final efficiency, electrical input = 403,200 / 0.70 = 576,000 J.`
+            ]
+          },
+          {
+            id: `e3-app-3`,
+            tagZh: `可再生能源選址`,
+            tagEn: `Renewable Siting`,
+            titleZh: `風力發電機間距與太陽能板傾角`,
+            titleEn: `Wind Turbine Spacing & Solar Tilt`,
+            pointsZh: [
+              `風機不可排得太密：上游風機擷取動能後會產生低速「尾流（Wake）」與湍流，令下游風機功率按 v³ 急跌。`,
+              `太陽能板面積需求極大：大氣層頂太陽常數為 1366 W m⁻²，經大氣吸收散射到達地面最大約 1000 W m⁻²，故需朝南傾斜以最大化 cosθ 接收率。`
+            ],
+            pointsEn: [
+              `Wind turbines need wide spacing: upstream wakes slow down wind speed and create turbulence, slashing downstream P ∝ v³.`,
+              `Top-of-atmosphere solar constant is 1366 W m⁻² (~1000 W m⁻² max on ground); panels tilt toward the sun to maximize cosθ.`
+            ]
+          }
+        ],
+        formulas: [
+          {
+            nameZh: `最終能源效益`,
+            nameEn: `Final Energy Efficiency`,
+            html: `<span class="eq-line"><i>η</i> = <span class="frac"><span class="num"><i>E</i><sub>useful</sub></span><span class="den"><i>E</i><sub>input</sub></span></span> × 100%</span>`,
+            defZh: `計算某電器效用輸出與輸入電能之比`,
+            defEn: `Useful energy output divided by appliance input`,
+            unit: `%`
+          },
+          {
+            nameZh: `點光源照度定律`,
+            nameEn: `Illuminance Law`,
+            html: `<span class="eq-line"><i>E</i> = <span class="frac"><span class="num"><i>Φ</i></span><span class="den">4π<i>r</i><sup>2</sup></span></span> cos <i>θ</i></span>`,
+            defZh: `Φ：光通量 (lm)；θ：光線與法線夾角`,
+            defEn: `Φ: luminous flux; θ: angle to surface normal`,
+            unit: `lx (lm m⁻²)`
+          },
+          {
+            nameZh: `熱傳導率與 U 值`,
+            nameEn: `Thermal Conduction & U-value`,
+            html: `<span class="eq-line"><span class="frac"><span class="num"><i>Q</i></span><span class="den"><i>t</i></span></span> = <span class="frac"><span class="num"><i>κA</i>(<i>T</i><sub>H</sub> − <i>T</i><sub>C</sub>)</span><span class="den"><i>d</i></span></span> = <i>UA</i>Δ<i>T</i> , &nbsp; <i>U</i> = <span class="frac"><span class="num"><i>κ</i></span><span class="den"><i>d</i></span></span></span>`,
+            defZh: `κ：熱導率；d：厚度；U：熱傳送系數`,
+            defEn: `κ: conductivity; d: thickness; U: U-value`,
+            unit: `W (Q/t) · W m⁻² K⁻¹ (U)`
+          },
+          {
+            nameZh: `冷氣機製冷系數`,
+            nameEn: `Air-Conditioner COP`,
+            html: `<span class="eq-line">COP = <span class="frac"><span class="num"><i>Q</i><sub>c</sub> / <i>t</i></span><span class="den"><i>P</i></span></span> , &nbsp; <span class="frac"><span class="num"><i>Q</i><sub>h</sub></span><span class="den"><i>t</i></span></span> = <span class="frac"><span class="num"><i>Q</i><sub>c</sub></span><span class="den"><i>t</i></span></span> + <i>P</i></span>`,
+            defZh: `Q_c/t：製冷量（吸熱率）；P：輸入電功率`,
+            defEn: `Q_c/t: cooling capacity; P: electrical power`,
+            unit: `無量綱 (通常 2.5–4.0)`
+          },
+          {
+            nameZh: `風力發電機最大功率`,
+            nameEn: `Wind Turbine Power`,
+            html: `<span class="eq-line"><i>P</i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> <i>ηρAv</i><sup>3</sup> , &nbsp; <i>A</i> = π<i>r</i><sup>2</sup></span>`,
+            defZh: `ρ：空氣密度；A：葉片掃過圓面積；v：風速`,
+            defEn: `ρ: air density; A: swept area; v: wind speed`,
+            unit: `W`
+          }
+        ],
+        constants: [
+          { sym: `Solar Constant = 1366 W m⁻²`, descZh: `大氣層頂太陽常數`, descEn: `Top-of-atmosphere irradiance` },
+          { sym: `c_water = 4200 J kg⁻¹ °C⁻¹`, descZh: `水的比熱容量`, descEn: `Specific heat capacity of water` }
+        ]
+      },
+
+      e4: {
+        intuition: {
+          zh: `醫學成像選擇取決於「看結構還是看功能」與「能否穿透與是否電離」：胎兒產檢首選非電離超聲波 B-scan；骨骼看 X 光；微細軟組織橫切面看 CT；追蹤器官代謝功能則靠注射 Tc-99m 伽瑪示蹤！`,
+          en: `Choosing a medical imaging modality balances structural vs. functional detail, penetration, and ionizing risk: safe B-scan ultrasound for foetuses, X-ray for bones, CT for 3D soft-tissue cross-sections, and Tc-99m radionuclide imaging for organ metabolism.`
+        },
+        causalSteps: [
+          {
+            zh: `超聲波脈衝抵達不同聲阻抗 Z = ρc 的組織介面時，依 α = [(Z₂−Z₁)/(Z₂+Z₁)]² 產生部分反射回波（Echo）與透射。`,
+            en: `When an ultrasound pulse meets an interface of different acoustic impedance Z = ρc, fraction α = [(Z₂−Z₁)/(Z₂+Z₁)]² reflects as an echo.`
+          },
+          {
+            zh: `皮膚必須塗上聲阻抗與軟組織相近的耦合凝膠（Coupling gel）排走空氣，否則空氣-皮膚 Z 差數千倍會令 99.9% 聲波在體表反彈！`,
+            en: `Coupling gel expels air between probe and skin; without gel, the huge air-tissue impedance mismatch reflects 99.9% of ultrasound.`
+          },
+          {
+            zh: `X 射線穿過人體時按 I = I₀e⁻ᵘˣ 指數衰減；骨骼含高原子序數鈣故線性衰減系數 μ 極大（HVL 薄），令底片透射少而呈白色對比。`,
+            en: `X-rays attenuate exponentially via I = I₀e⁻ᵘˣ. High-Z calcium in bone gives large μ (thin HVL), leaving unexposed white shadows on film.`
+          },
+          {
+            zh: `放射性核素（如 Tc-99m）同時受物理衰變 t_p 與人體代謝排泄 t_b 影響，兩者並聯加速令有效半衰期 t_e 更短：1/t_e = 1/t_p + 1/t_b。`,
+            en: `Radionuclides clear via both physical decay (t_p) and biological excretion (t_b), producing a shorter effective half-life: 1/t_e = 1/t_p + 1/t_b.`
+          }
+        ],
+        traps: [
+          {
+            titleZh: `計算超聲波介面深度時忘記將脈衝往返時間 t 除以 2`,
+            titleEn: `Forgetting the factor of ½ in ultrasound pulse-echo depth`,
+            wrongZh: `❌ 「回波在 t = 40 μs 後收到，深度 d = c × t = 1540 × 40×10⁻⁶！」`,
+            wrongEn: `❌ "Echo returns at t = 40 μs, so depth d = c × t!"`,
+            rightZh: `✅ 超聲波脈衝是由探頭射入介面再「反射折返」探頭，走了 2 倍距離！必須用 d = ½ct！`,
+            rightEn: `✅ Pulse-echo travels down AND back (round trip = 2d). Always use d = ½ct!`
+          },
+          {
+            titleZh: `高頻超聲波的取捨陷阱：解像度 vs 穿透深度`,
+            titleEn: `High-frequency ultrasound trade-off: Resolution vs Penetration`,
+            wrongZh: `❌ 「頻率愈高能量愈大，所以高頻超聲波穿透得愈深！」`,
+            wrongEn: `❌ "Higher frequency means more energy, so it penetrates deeper!"`,
+            rightZh: `✅ 恰恰相反！高頻波長短 → 解像度較高（可分辨 λ/2 間距），但組織吸收與散射衰減劇增 → 穿透深度較淺！深層內臟須用低頻 (2–5 MHz)。`,
+            rightEn: `✅ Opposite! Higher frequency gives shorter λ → better resolution, BUT attenuates much faster → shallower penetration depth.`
+          },
+          {
+            titleZh: `建議用 CT 電腦斷層掃描檢查孕婦胎兒（2018 DSE 陷阱）`,
+            titleEn: `Suggesting CT scan to examine a foetus`,
+            wrongZh: `❌ 「CT 橫切面最清晰，用來照胎兒最理想。」`,
+            wrongEn: `❌ "CT gives great 3D detail, so use it for foetal checks."`,
+            rightZh: `✅ 堅決反對！CT 屬高劑量電離 X 光掃描，極易損害胎兒發育細胞或基因突變；檢查胎兒必須選非電離安全無害的「超聲波 B 掃描」！`,
+            rightEn: `✅ Disagree! CT delivers high ionizing radiation dose, risking foetal cell/gene damage. Use non-ionizing ultrasound B-scan instead.`
+          }
+        ],
+        comparisons: [
+          {
+            id: `xray-ct-radionuclide`,
+            labelZh: `X 光平片 vs CT 掃描 vs 放射性核素成像`,
+            labelEn: `X-Ray vs CT Scan vs Radionuclide Imaging`,
+            headersZh: [`比較項目`, `X 光平片 (X-ray)`, `電腦斷層掃描 (CT)`, `放射性核素成像 (Tc-99m)`],
+            headersEn: [`Aspect`, `X-Ray Radiography`, `CT Scan`, `Radionuclide Imaging`],
+            rows: [
+              [
+                { zh: `輻射源位置`, en: `Source Location` },
+                { zh: `體外 X 光管（開關可控）`, en: `External X-ray tube` },
+                { zh: `體外多角度旋轉 X 光管`, en: `External rotating X-ray tube` },
+                { zh: `體內注射放射性示蹤劑`, en: `Internal injected tracer` }
+              ],
+              [
+                { zh: `提供資訊類型`, en: `Info Provided` },
+                { zh: `結構資訊（2D 影像，組織前後重疊）`, en: `Structural (2D, overlapping tissues)` },
+                { zh: `精細 3D 橫切面結構（無重疊，可分辨軟組織微細 μ 差）`, en: `Detailed 3D cross-sectional structure (no overlap)` },
+                { zh: `主要提供生理「功能與代謝」資訊（結構解像度極低）`, en: `Mainly FUNCTIONAL / metabolic info (low spatial resolution)` }
+              ],
+              [
+                { zh: `有效輻射劑量`, en: `Effective Dose` },
+                { zh: `較低`, en: `Lower` },
+                { zh: `極高（數百張 X 光等效劑量）`, en: `Much higher (multiple projections)` },
+                { zh: `一般高於普通 X 光，低於 CT`, en: `Higher than X-ray, lower than CT` }
+              ]
+            ]
+          },
+          {
+            id: `ascan-bscan`,
+            labelZh: `超聲波 A 掃描 vs B 掃描 vs 內窺鏡`,
+            labelEn: `A-Scan vs B-Scan vs Endoscope`,
+            headersZh: [`比較項目`, `A 掃描 (Amplitude)`, `B 掃描 (Brightness)`, `光纖內窺鏡 (Endoscope)`],
+            headersEn: [`Feature`, `A-Scan`, `B-Scan`, `Fibre Optic Endoscope`],
+            rows: [
+              [
+                { zh: `成像維度與原理`, en: `Principle & Dimension` },
+                { zh: `1D 振幅-時間波形圖（測兩波峰時間差）`, en: `1D amplitude vs time trace` },
+                { zh: `2D 切面影像（反射強度轉像素光暗）`, en: `2D cross-section (brightness modulation)` },
+                { zh: `可見光全內反射（相干光纖束傳像）`, en: `Visible light TIR (coherent bundle)` }
+              ],
+              [
+                { zh: `典型醫療用途`, en: `Medical Uses` },
+                { zh: `眼科測量眼球軸長、角膜厚度`, en: `Ophthalmology: measuring eyeball axial length` },
+                { zh: `產前胎兒檢查、肝膽心臟軟組織掃描`, en: `Prenatal foetal imaging, liver/heart soft-tissue scans` },
+                { zh: `微創檢查胃部、腸道、氣管內壁黏膜真彩影像`, en: `True-colour GI tract & airway mucosa inspection` }
+              ],
+              [
+                { zh: `物理限制`, en: `Limitation` },
+                { zh: `無法穿過緻密骨骼或含氣肺部`, en: `Cannot penetrate dense bone or air-filled lungs` },
+                { zh: `無法穿透肺部空氣及成人頭骨`, en: `Blocked by lung air and adult skull` },
+                { zh: `入侵性檢查；光纖不可過度彎曲以免破壞全內反射`, en: `Invasive; avoid sharp bending to preserve TIR` }
+              ]
+            ]
+          }
+        ],
+        apps: [
+          {
+            id: `e4-app-1`,
+            tagZh: `聽覺放大計算`,
+            tagEn: `Ear & Sound Level`,
+            titleZh: `人耳三段放大與 dB 聲強級（2015 DSE）`,
+            titleEn: `Ear Amplification & dB Level`,
+            pointsZh: [
+              `總壓強放大倍率 = (耳膜面積 ÷ 卵圓窗面積) × 聽小骨槓桿放大率。例：面積比為 20、總放大 25 倍，則聽小骨槓桿貢獻 = 25 / 20 = 1.25 倍。`,
+              `聲強級每增加 10 dB，聲強 I 增至 10 倍；戴耳罩使噪音從 80 W m⁻² 降至 2.5 × 10⁻⁵ W m⁻²，降幅 ΔL = 10 log₁₀(80 / 2.5×10⁻⁵) = 65.1 dB。`
+            ],
+            pointsEn: [
+              `Total pressure gain = (A_eardrum / A_oval_window) × ossicle lever gain (e.g., 25 / 20 = 1.25×).`,
+              `Every +10 dB means 10× sound intensity. Earmuff reduction ΔL = 10 log₁₀(I₁/I₂).`
+            ]
+          },
+          {
+            id: `e4-app-2`,
+            tagZh: `對比介質與衰減`,
+            tagEn: `Contrast & Attenuation`,
+            titleZh: `硫酸鋇餐與多層組織 X 光計算（2018 DSE）`,
+            titleEn: `Barium Meal & Multi-Layer Attenuation`,
+            pointsZh: [
+              `食道／腸胃與軟組織 μ 相近難分辨，吞服高原子序數（Ba, Z=56）的無毒硫酸鋇餐大幅提升消化道對比度。`,
+              `光束依次穿過肺腔 (μ₁=0.1, x₁=19.8 cm)、軟組織 (0.18, 8.8 cm)、骨骼 (0.48, 4.4 cm) 時，透射比例 I/I₀ = e⁻⁽μ₁x₁ + μ₂x₂ + μ₃x₃⁾ = e⁻⁵·⁶⁷⁶ = 0.00343。`
+            ],
+            pointsEn: [
+              `Ingesting non-toxic barium sulphate (high-Z Ba) boosts X-ray absorption contrast in the GI tract.`,
+              `Through multiple tissues, exponents add: I/I₀ = exp[−(μ₁x₁ + μ₂x₂ + μ₃x₃)].`
+            ]
+          },
+          {
+            id: `e4-app-3`,
+            tagZh: `輻射安全四大支柱`,
+            tagEn: `4 Pillars of Safety`,
+            titleZh: `醫院電離輻射四大防護（Time, Distance, Shielding, Containment）`,
+            titleEn: `Time, Distance, Shielding & Containment`,
+            pointsZh: [
+              `時間與距離：縮短掃描時長、避免不必要檢查；操作人員遠離放射源（I ∝ 1/r²）。`,
+              `屏蔽與密封氣壓：操作員穿鉛圍裙並在鉛玻璃後工作；核醫學室須維持低於室外的負氣壓（Containment），防止受污染空氣外洩！`
+            ],
+            pointsEn: [
+              `Time & Distance: Avoid unnecessary scans, minimize duration, maximize distance.`,
+              `Shielding & Containment: Wear lead aprons; nuclear medicine rooms maintain negative air pressure to prevent contaminated air leakage.`
+            ]
+          }
+        ],
+        formulas: [
+          {
+            nameZh: `鏡片焦度與瑞利判據`,
+            nameEn: `Lens Power & Rayleigh Criterion`,
+            html: `<span class="eq-line"><i>P</i> = <span class="frac"><span class="num">1</span><span class="den"><i>f</i></span></span> , &nbsp; <i>θ</i> ≈ <span class="frac"><span class="num">1.22<i>λ</i></span><span class="den"><i>d</i></span></span></span>`,
+            defZh: `f 須用米 (m) 才得屈光度 D；近視 P < 0、遠視 P > 0`,
+            defEn: `f in metres gives D; myopia P < 0, hypermetropia P > 0`,
+            unit: `D (m⁻¹) · rad`
+          },
+          {
+            nameZh: `聲強級分貝公式`,
+            nameEn: `Sound Intensity Level`,
+            html: `<span class="eq-line"><i>L</i> = 10 log<sub>10</sub>(<span class="frac"><span class="num"><i>I</i></span><span class="den"><i>I</i><sub>0</sub></span></span>)</span>`,
+            defZh: `I₀ = 10⁻¹² W m⁻² 為標準聽閾聲強`,
+            defEn: `I₀ = 10⁻¹² W m⁻² threshold of hearing`,
+            unit: `dB`
+          },
+          {
+            nameZh: `聲阻抗與強度反射係數`,
+            nameEn: `Impedance & Reflection Coeff.`,
+            html: `<span class="eq-line"><i>Z</i> = <i>ρc</i> , &nbsp; <i>α</i> = (<span class="frac"><span class="num"><i>Z</i><sub>2</sub> − <i>Z</i><sub>1</sub></span><span class="den"><i>Z</i><sub>2</sub> + <i>Z</i><sub>1</sub></span></span>)<sup>2</sup></span>`,
+            defZh: `透射強度比例 = 1 − α；深度 d = ½ct`,
+            defEn: `Transmitted fraction = 1 − α ; depth d = ½ct`,
+            unit: `kg m⁻² s⁻¹ (Rayl)`
+          },
+          {
+            nameZh: `X 射線衰減與半值厚度`,
+            nameEn: `X-ray Attenuation & HVL`,
+            html: `<span class="eq-line"><i>I</i> = <i>I</i><sub>0</sub><i>e</i><sup>−<i>μx</i></sup> , &nbsp; <i>x</i><sub>1/2</sub> = <span class="frac"><span class="num">ln 2</span><span class="den"><i>μ</i></span></span></span>`,
+            defZh: `μ：線性衰減系數 (cm⁻¹)；x₁/₂：半值厚度 (HVL)`,
+            defEn: `μ: linear attenuation coefficient; x₁/₂: HVL`,
+            unit: `cm⁻¹ (μ) · cm (x₁/₂)`
+          },
+          {
+            nameZh: `有效半衰期並聯式`,
+            nameEn: `Effective Half-Life`,
+            html: `<span class="eq-line"><span class="frac"><span class="num">1</span><span class="den"><i>t</i><sub>e</sub></span></span> = <span class="frac"><span class="num">1</span><span class="den"><i>t</i><sub>p</sub></span></span> + <span class="frac"><span class="num">1</span><span class="den"><i>t</i><sub>b</sub></span></span></span>`,
+            defZh: `t_p：物理半衰期；t_b：生物半衰期（必有 t_e < t_p, t_b）`,
+            defEn: `t_p: physical; t_b: biological half-life`,
+            unit: `hr / day`
+          }
+        ],
+        constants: [
+          { sym: `I₀ = 10⁻¹² W m⁻²`, descZh: `標準聽閾聲強`, descEn: `Threshold of hearing` },
+          { sym: `Z_soft ≈ 1.63 × 10⁶ kg m⁻² s⁻¹`, descZh: `軟組織聲阻抗`, descEn: `Soft tissue acoustic impedance` },
+          { sym: `t_p (Tc-99m) = 6 hr`, descZh: `鍀-99m 物理半衰期`, descEn: `Tc-99m physical half-life` }
+        ]
+      }
+    };
+
+    const QUICK_QUIZ = [
+      {
+        id: `q1`,
+        qZh: `【E3 · 2015 DSE】煤炭 1000 J 經電廠損耗 600 J、輸電損耗 100 J 後送入白熾燈，產生 250 J 熱與 50 J 光。該白熾燈的「最終能源效益」是多少？`,
+        qEn: `[E3 · 2015] 1000 J coal loses 600 J in plant & 100 J in cables before reaching a filament lamp (250 J heat + 50 J light). What is the lamp's final energy efficiency?`,
+        opts: [`A. 5%`, `B. 12.5%`, `C. 16.7%`, `D. 20%`],
+        ans: 2,
+        expZh: `供入燈泡電能 = 1000 − 600 − 100 = 300 J，故燈泡最終能源效益 = 50 / 300 = 16.7%（5% 只是端對端整體效益）。`,
+        expEn: `Input to lamp = 300 J, so final energy efficiency = 50 / 300 = 16.7% (5% is end-to-end).`
+      },
+      {
+        id: `q2`,
+        qZh: `【Ch 3 · 2012/2017】在核裂變反應堆中，哪一項部件負責「吸收多餘中子」以調節或中止鏈式反應？`,
+        qEn: `[Ch 3] In a fission reactor, which component absorbs excess neutrons to control or shut down the chain reaction?`,
+        opts: [`A. 慢化劑 (Moderator)`, `B. 控制棒 (Control rods)`, `C. 冷卻劑 (Coolant)`, `D. 混凝土屏障 (Shielding)`],
+        ans: 1,
+        expZh: `控制棒（硼／鎘）吸收多餘中子；慢化劑（水／石墨）只減慢快中子速度而不吸收。`,
+        expEn: `Control rods (boron/cadmium) absorb neutrons; the moderator only slows them down.`
+      },
+      {
+        id: `q3`,
+        qZh: `【Ch 2】某樣本連背景輻射讀數為 100 counts/s，背景輻射為 20 counts/s。經過 1 個半衰期後，探測器總讀數應約為多少？`,
+        qEn: `[Ch 2] Total reading is 100 counts/s with background = 20 counts/s. After 1 half-life, what is the expected total reading?`,
+        opts: [`A. 50 counts/s`, `B. 60 counts/s`, `C. 40 counts/s`, `D. 30 counts/s`],
+        ans: 1,
+        expZh: `先扣背景：淨讀數 = 80 s⁻¹；經 1 個半衰期淨讀數減半為 40 s⁻¹，加回背景 20 s⁻¹ = 60 counts/s！`,
+        expEn: `Net rate halves from 80 to 40 s⁻¹; adding back constant background 20 gives 60 counts/s.`
+      },
+      {
+        id: `q4`,
+        qZh: `【E4 · Tc-99m】鍀-99m 物理半衰期 t_p = 6 小時，生物半衰期 t_b = 24 小時（1 天），其在體內的有效半衰期 t_e 是多少？`,
+        qEn: `[E4] Tc-99m has t_p = 6 hr and t_b = 24 hr. What is its effective half-life t_e inside the body?`,
+        opts: [`A. 4.8 小時`, `B. 15 小時`, `C. 30 小時`, `D. 3.0 小時`],
+        ans: 0,
+        expZh: `由 1/t_e = 1/6 + 1/24 = 5/24，故 t_e = 24/5 = 4.8 小時（必小於 t_p 與 t_b）。`,
+        expEn: `1/t_e = 1/6 + 1/24 = 5/24 → t_e = 4.8 hr (always shorter than both t_p and t_b).`
+      },
+      {
+        id: `q5`,
+        qZh: `【E4 · 2018】為何醫學上不應使用 CT 掃描來檢查孕婦胎兒？應改用哪種成像技術？`,
+        qEn: `[E4] Why should CT scans NOT be used to check a foetus, and what should be used instead?`,
+        opts: [
+          `A. CT 無法穿透羊水；改用 X 光平片`,
+          `B. CT 輻射劑量高易傷胎兒；改用超聲波 B 掃描`,
+          `C. CT 不能看結構；改用 Tc-99m 核素成像`,
+          `D. CT 解析度不足；改用光纖內窺鏡`
+        ],
+        ans: 1,
+        expZh: `CT 使用高劑量電離 X 射線會損害胎兒細胞；超聲波 B 掃描屬非電離機械波，安全無害。`,
+        expEn: `CT delivers high ionizing X-ray dose harmful to foetal cells; ultrasound B-scan is non-ionizing and safe.`
+      }
+    ];
+
+    // =========================================================================
+    // 3. LANGUAGE & HELPER UTILITIES
+    // =========================================================================
+    function formatMathHTML(str) {
+      if (!str) return '';
+      return String(str)
+        // Convert var_sub (only outside HTML tags) into <i>var</i><sub>sub</sub>
+        .replace(/(?<![a-zA-Z0-9="\/])([A-Za-z])_([A-Za-z0-9]+)/g, '<i>$1</i><sub>$2</sub>')
+        // Convert t₁/₂ or x₁/₂ to crisp HTML sub
+        .replace(/([tx])₁\/₂/g, '<i>$1</i><sub>1/2</sub>')
+        // Convert common Unicode superscripts in units & powers to crisp <sup>
+        .replace(/10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, function (_, p) {
+          const map = {'⁻':'−','⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+          return '10<sup>' + p.split('').map(c => map[c] || c).join('') + '</sup>';
+        })
+        .replace(/([smKgC°])⁻([123])/g, '$1<sup>−$2</sup>')
+        .replace(/([smKgC°])⁻¹/g, '$1<sup>−1</sup>')
+        .replace(/([smKgC°])⁻²/g, '$1<sup>−2</sup>')
+        .replace(/([smKgC°])⁻³/g, '$1<sup>−3</sup>')
+        .replace(/([A-Za-z])₀/g, '<i>$1</i><sub>0</sub>')
+        .replace(/([A-Za-z])₁/g, '<i>$1</i><sub>1</sub>')
+        .replace(/([A-Za-z])₂/g, '<i>$1</i><sub>2</sub>')
+        .replace(/([A-Za-z])₃/g, '<i>$1</i><sub>3</sub>');
+    }
+
+    function txt(zh, en) {
+      if (appState.lang === 'en') return formatMathHTML(en);
+      if (appState.lang === 'bilingual') {
+        return `${formatMathHTML(zh)}<span class="en-sub">${formatMathHTML(en)}</span>`;
+      }
+      return formatMathHTML(zh);
+    }
+
+    function inlineTxt(zh, en) {
+      if (appState.lang === 'en') return formatMathHTML(en);
+      if (appState.lang === 'bilingual') {
+        return `${formatMathHTML(zh)} <span class="en-inline">(${formatMathHTML(en)})</span>`;
+      }
+      return formatMathHTML(zh);
+    }
+
+    function plainTxt(zh, en) {
+      if (appState.lang === 'en') return en;
+      if (appState.lang === 'bilingual') return `${zh} / ${en}`;
+      return zh;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('visible');
+      window.setTimeout(function () {
+        toast.classList.remove('visible');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE SVG GENERATORS (5 TOPICS — SMOOTH SLIDER & GOAL BANNERS)
+    // =========================================================================
+    function renderSimInner(topicKey) {
+      const s = appState.simState;
+
+      if (topicKey === 'ch1') {
+        const ray = s.ch1Ray;
+        const barrier = s.ch1Barrier;
+        const field = s.ch1Field; // 'off' | 'electric' | 'magnetic'
+        const absorbed =
+          (ray === 'alpha') ||
+          (ray === 'beta' && (barrier === 'alu' || barrier === 'lead')) ||
+          (ray === 'gamma' && barrier === 'lead');
+        const rayColor = ray === 'alpha' ? `var(--data-2)` : ray === 'beta' ? `var(--accent)` : `var(--data-3)`;
+        const barColor = barrier === 'paper' ? `var(--surface-card-white)` : barrier === 'alu' ? `var(--data-context)` : `var(--on-surface-variant)`;
+        const barWidth = barrier === 'paper' ? 8 : barrier === 'alu' ? 20 : 40;
+
+        // Electric field (Top +, Bottom -): alpha (+2e) bends gently DOWN; beta (-e) bends sharply UP
+        // Magnetic field (B into page ×): Right-moving +alpha -> force UP (gentle); Right-moving -beta (current LEFT) -> force DOWN (sharp)!
+        let curvePath = `M 55 110 L 420 110`;
+        let endLabelY = 114;
+        if (field === 'electric') {
+          if (ray === 'alpha') { curvePath = `M 55 110 Q 185 112 285 142 L 405 162`; endLabelY = 166; }
+          if (ray === 'beta') { curvePath = `M 55 110 Q 145 106 215 48 L 325 26`; endLabelY = 30; }
+        } else if (field === 'magnetic') {
+          if (ray === 'alpha') { curvePath = `M 55 110 Q 195 108 295 76 L 410 52`; endLabelY = 54; }
+          if (ray === 'beta') { curvePath = `M 55 110 Q 140 114 210 162 L 315 184`; endLabelY = 186; }
+        }
+        const barrierPath = absorbed ? (ray === 'alpha' ? `M 55 110 L 293 110` : `M 55 110 L 310 110`) : `M 55 110 L 465 110`;
+
+        let bCrosses = '';
+        if (field === 'magnetic') {
+          for (let gx = 120; gx <= 390; gx += 45) {
+            for (let gy = 38; gy <= 178; gy += 35) {
+              bCrosses += `<text x="${gx}" y="${gy}" fill="var(--on-surface-variant)" opacity="0.45" font-size="13" text-anchor="middle">×</text>`;
+            }
+          }
+        }
+
+        const svgHtml = `
+          <svg viewBox="0 0 520 204" role="img" aria-label="輻射穿透與電磁場偏轉模擬圖">
+            <rect x="12" y="78" width="44" height="64" rx="8" fill="var(--on-surface)" />
+            <text x="34" y="114" fill="var(--background)" font-size="11" font-weight="700" text-anchor="middle">Source</text>
+            ${field === 'electric' ? `
+              <rect x="110" y="14" width="210" height="13" rx="4" fill="var(--trap-accent)" />
+              <text x="215" y="24" fill="var(--on-error)" font-size="10" font-weight="700" text-anchor="middle">+ + + 正極板 (Top +) + + +</text>
+              <rect x="110" y="175" width="210" height="13" rx="4" fill="var(--accent)" />
+              <text x="215" y="185" fill="var(--on-primary)" font-size="10" font-weight="700" text-anchor="middle">− − − 負極板 (Bottom −) − − −</text>
+              <path d="${curvePath}" fill="none" stroke="${rayColor}" stroke-width="4" stroke-linecap="round" ${ray === 'gamma' ? 'stroke-dasharray="7 6"' : ''} />
+              <text x="422" y="${endLabelY}" fill="${rayColor}" font-size="12" font-weight="700">${ray === 'beta' ? 'β⁻ (大偏轉↑)' : ray === 'alpha' ? 'α (小偏轉↓)' : 'γ (不偏轉)'}</text>
+            ` : field === 'magnetic' ? `
+              <rect x="100" y="18" width="315" height="172" rx="10" fill="none" stroke="var(--outline)" stroke-dasharray="5 4" />
+              <text x="258" y="31" fill="var(--accent-ink)" font-size="10.5" font-weight="700" text-anchor="middle">勻強磁場 B × 垂直入紙 (Fleming's Left-Hand Rule)</text>
+              ${bCrosses}
+              <path d="${curvePath}" fill="none" stroke="${rayColor}" stroke-width="4" stroke-linecap="round" ${ray === 'gamma' ? 'stroke-dasharray="7 6"' : ''} />
+              <text x="420" y="${endLabelY}" fill="${rayColor}" font-size="12" font-weight="700">${ray === 'alpha' ? 'α (向上輕微偏轉↑)' : ray === 'beta' ? 'β⁻ (電流向左→向下劇烈偏轉↓)' : 'γ (不偏轉)'}</text>
+            ` : `
+              <rect x="295" y="34" width="${barWidth}" height="142" rx="4" fill="${barColor}" stroke="var(--outline)" stroke-width="2" />
+              <text x="${295 + barWidth / 2}" y="24" fill="var(--on-surface-variant)" font-size="11" font-weight="700" text-anchor="middle">${barrier === 'paper' ? 'PAPER 紙張' : barrier === 'alu' ? 'AL 鋁片 (5 mm)' : 'LEAD 厚鉛塊'}</text>
+              <path d="${barrierPath}" fill="none" stroke="${rayColor}" stroke-width="4.5" stroke-linecap="round" ${ray === 'gamma' ? 'stroke-dasharray="7 6"' : ''} />
+              <text x="495" y="114" fill="${absorbed ? 'var(--trap-ink)' : 'var(--positive)'}" font-size="12" font-weight="700" text-anchor="end">${absorbed ? (ray === 'gamma' ? '大幅衰減 ATTENUATED' : '完全阻擋 BLOCKED') : '穿透 PASS'}</text>
+            `}
+          </svg>
+        `;
+
+        let readout = '';
+        if (field === 'off') {
+          readout = ray === 'alpha'
+            ? plainTxt(`穿透測試｜α 粒子（⁴₂He, +2e）：電離力最強，在數 cm 空氣或一張薄紙即耗盡動能被完全阻擋。`, `Penetration | α (⁴₂He, +2e): Strongest ionization; completely stopped by a sheet of paper.`)
+            : ray === 'beta'
+              ? plainTxt(`穿透測試｜β⁻ 粒子（⁰₋₁e, −e）：可穿透紙張，但被數 mm 鋁片完全阻擋（常用於造紙／鋁箔厚度監控）。`, `Penetration | β⁻ (⁰₋₁e, −e): Passes through paper, stopped by ~5 mm aluminium sheet.`)
+              : plainTxt(`穿透測試｜γ 射線（高能光子）：穿透紙張與鋁片，需數 cm 厚鉛塊或厚混凝土才能大幅衰減（永不會絕對減至零）。`, `Penetration | γ photon: Penetrates paper and Al; requires thick lead to attenuate significantly.`);
+        } else if (field === 'electric') {
+          readout = ray === 'alpha'
+            ? plainTxt(`電場偏轉｜α (+2e) 受電力向負極板（下）偏轉；因質量約為電子的 7300 倍，慣性極大，偏轉角遠小於 β⁻！`, `E-Field | α (+2e) bends toward negative plate (down), but its ~7300× larger mass gives a much gentler curve than β⁻.`)
+            : ray === 'beta'
+              ? plainTxt(`電場偏轉｜β⁻ (−e) 向正極板（上）偏轉；因質量極輕、荷質比 |q/m| 極大，偏轉曲率明顯最大！`, `E-Field | β⁻ (−e) bends sharply toward positive plate (up) due to its huge charge-to-mass ratio |q/m|.`)
+              : plainTxt(`電場偏轉｜γ 射線不帶電荷 (q = 0)，在電場中不受靜電力，直線通過不偏轉。`, `E-Field | γ carries zero charge (q = 0) and travels straight through undeflected.`);
+        } else {
+          readout = ray === 'alpha'
+            ? plainTxt(`磁場偏轉（B 入紙）｜α (+2e) 向右飛，傳統電流向右 → 按弗萊明左手定則磁力向上，軌跡為大曲率半徑圓弧向上！`, `B-Field (into page) | α (+2e) moving right → conventional current right → Fleming's Left-Hand Rule gives UPWARD magnetic force.`)
+            : ray === 'beta'
+              ? plainTxt(`磁場偏轉（B 入紙）｜DSE 必考陷阱：β⁻ 帶負電向右飛，傳統電流方向必須反轉指「左」→ 左手定則磁力向下，且圓弧半徑極小劇烈向下彎！`, `B-Field (into page) | DSE Trap: β⁻ (−e) moving right means conventional current points LEFT → downward magnetic force with tight curvature!`)
+              : plainTxt(`磁場偏轉（B 入紙）｜γ 射線不帶電 (q = 0)，磁力 F = Bqv = 0，完全不偏轉。`, `B-Field (into page) | Neutral γ experiences zero magnetic force (F = 0) and stays undeflected.`);
+        }
+        return { svgHtml, readoutHtml: formatMathHTML(readout) };
+      }
+
+      if (topicKey === 'ch2') {
+        const hl = Number(s.ch2HalfLife);
+        const bg = Number(s.ch2Background);
+        const A0 = 100;
+        const k = Math.log(2) / hl;
+        let ptsNet = [], ptsTot = [];
+        for (let t = 0; t <= 12; t += 0.4) {
+          const x = 50 + (t / 12) * 430;
+          const net = A0 * Math.exp(-k * t);
+          const tot = net + bg;
+          ptsNet.push(`${x.toFixed(1)},${(175 - (net / 140) * 145).toFixed(1)}`);
+          ptsTot.push(`${x.toFixed(1)},${(175 - (tot / 140) * 145).toFixed(1)}`);
+        }
+        const xHl = 50 + (hl / 12) * 430;
+        const yNetHl = 175 - (50 / 140) * 145;
+        const yTotHl = 175 - ((50 + bg) / 140) * 145;
+        const yBg = 175 - (bg / 140) * 145;
+
+        const svgHtml = `
+          <svg viewBox="0 0 520 205" role="img" aria-label="放射性衰變對時間曲線圖">
+            <line x1="50" y1="25" x2="50" y2="175" stroke="var(--on-surface-variant)" stroke-width="1.5" />
+            <line x1="50" y1="175" x2="495" y2="175" stroke="var(--on-surface-variant)" stroke-width="1.5" />
+            <line x1="50" y1="${yBg.toFixed(1)}" x2="480" y2="${yBg.toFixed(1)}" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="5 4" />
+            <polyline fill="none" stroke="var(--data-2)" stroke-width="2.5" points="${ptsTot.join(' ')}" />
+            <polyline fill="none" stroke="var(--accent)" stroke-width="3" points="${ptsNet.join(' ')}" />
+            <line x1="${xHl.toFixed(1)}" y1="${yTotHl.toFixed(1)}" x2="${xHl.toFixed(1)}" y2="175" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3 3" />
+            <circle cx="${xHl.toFixed(1)}" cy="${yNetHl.toFixed(1)}" r="5" fill="var(--accent)" />
+            <circle cx="${xHl.toFixed(1)}" cy="${yTotHl.toFixed(1)}" r="5" fill="var(--data-2)" />
+            <text x="485" y="${(yBg - 5).toFixed(1)}" fill="var(--on-surface-variant)" font-size="10" text-anchor="end">背景 B = ${bg} s⁻¹</text>
+            <text x="58" y="34" fill="var(--data-2)" font-size="11" font-weight="600">${inlineTxt(`總讀數 C_total (${100 + bg} → ${50 + bg} at t₁/₂，漸近 B)`, `Total Reading C_total (${100 + bg} → ${50 + bg})`)}</text>
+            <text x="58" y="50" fill="var(--accent)" font-size="11" font-weight="600">${inlineTxt(`淨放射強度 A_net (100 → 50 at t₁/₂，漸近 0)`, `Net Activity A_net (100 → 50)`)}</text>
+            <text x="${xHl.toFixed(1)}" y="192" fill="var(--accent)" font-size="11" font-weight="700" text-anchor="middle">t₁/₂ = ${hl} hr</text>
+            <text x="495" y="192" fill="var(--on-surface-variant)" font-size="10" text-anchor="end">t (hr)</text>
+          </svg>
+        `;
+        const readoutHtml = plainTxt(
+          `初段總讀數 = 100 + ${bg} = ${100 + bg} s⁻¹。經過 1 個半衰期 (${hl} hr) 後，淨讀數減半至 50 s⁻¹，故總讀數應為 50 + ${bg} = ${50 + bg} s⁻¹${bg > 0 ? `（切忌直接把總讀數除 2 當成 ${(100 + bg) / 2} s⁻¹！）` : ''}。衰變常數 k = ${k.toFixed(3)} hr⁻¹。`,
+          `Initial total = ${100 + bg} s⁻¹. After 1 half-life (${hl} hr), net rate halves to 50 s⁻¹, so total reading is ${50 + bg} s⁻¹. Decay constant k = ${k.toFixed(3)} hr⁻¹.`
+        );
+        return { svgHtml, readoutHtml };
+      }
+
+      if (topicKey === 'ch3') {
+        const depth = Number(s.ch3RodDepth);
+        const part = s.ch3SelectedPart || 'moderator';
+        const rodY = 22 + (depth / 100) * 78;
+        const neutronCount = depth > 65 ? 3 : depth < 30 ? 11 : 6;
+        const nCoords = [
+          [130, 80], [162, 128], [202, 105], [235, 92], [128, 138], [198, 142],
+          [155, 74], [228, 134], [95, 110], [268, 105], [175, 92]
+        ].slice(0, neutronCount);
+        const neutronDots = nCoords.map(([nx, ny]) => `<circle cx="${nx}" cy="${ny}" r="3.6" fill="#dc2626"/><text x="${nx + 6}" y="${ny + 3}" font-size="8.5" fill="#991b1b" font-weight="700">n</text>`).join('');
+
+        const partExplain = {
+          moderator: plainTxt(`慢化劑（水／重水／石墨）：透過彈性碰撞將裂變產生的「快中子減速為慢（熱）中子」，使 U-235 更容易俘獲中子維持鏈式反應（注意：慢化劑不會吸收中子！）。`, `Moderator (water/graphite): Slows fast neutrons into thermal neutrons via elastic collisions so U-235 can capture them easily.`),
+          control: plainTxt(`控制棒（硼 Boron／鎘 Cadmium）：真正負責「吸收多餘中子」！深插 (${depth}%) 減慢或停止反應；抽起則增加功率。`, `Control Rods (boron/cadmium): Absorb excess neutrons to regulate reaction rate or shut down the reactor (${depth}% inserted).`),
+          fuel: plainTxt(`燃料棒（濃縮鈾 U-235）：俘獲慢中子後裂變釋出 ~200 MeV 動能；因裂變產物累積吸收中子，必須在耗盡前定期更換！`, `Fuel Rods (enriched U-235): Undergo fission upon thermal neutron capture; replaced before 100% depletion due to neutron-absorbing waste buildup.`),
+          coolant: plainTxt(`冷卻劑與熱交換器：帶走堆芯裂變熱能，在蒸汽發生器把二次迴路的水加熱成高壓蒸汽推動渦輪發電機，並隔離放射性一迴路水。`, `Coolant & Heat Exchanger: Transfers core heat to boil secondary-loop water into steam for turbines while isolating radioactive primary water.`)
+        };
+
+        const svgHtml = `
+          <svg viewBox="0 0 520 200" role="img" aria-label="核裂變反應堆結構圖">
+            <rect x="65" y="20" width="235" height="162" rx="14" fill="var(--accent-soft)" stroke="${part === 'moderator' ? 'var(--accent)' : 'var(--on-surface-variant)'}" stroke-width="4.5" />
+            <text x="182" y="173" fill="var(--accent-ink)" font-size="10.5" font-weight="700" text-anchor="middle">Moderator 慢化劑（減速快中子）</text>
+            <rect x="104" y="65" width="18" height="86" rx="4" fill="var(--data-2)" stroke="${part === 'fuel' ? '#111' : 'none'}" stroke-width="2" />
+            <rect x="174" y="65" width="18" height="86" rx="4" fill="var(--data-2)" stroke="${part === 'fuel' ? '#111' : 'none'}" stroke-width="2" />
+            <rect x="244" y="65" width="18" height="86" rx="4" fill="var(--data-2)" stroke="${part === 'fuel' ? '#111' : 'none'}" stroke-width="2" />
+            <rect x="139" y="${rodY.toFixed(1)}" width="16" height="88" rx="3" fill="var(--on-surface)" />
+            <rect x="209" y="${rodY.toFixed(1)}" width="16" height="88" rx="3" fill="var(--on-surface)" />
+            <text x="175" y="15" fill="var(--on-surface)" font-size="10" font-weight="700" text-anchor="middle">Control Rods 控制棒 (${depth}%)</text>
+            ${neutronDots}
+            <path d="M 300 58 L 410 58 L 410 142 L 300 142" fill="none" stroke="var(--data-1)" stroke-width="${part === 'coolant' ? 6 : 4}" />
+            <rect x="380" y="70" width="122" height="60" rx="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="441" y="95" fill="var(--on-surface)" font-size="11" font-weight="700" text-anchor="middle">Steam Turbine</text>
+            <text x="441" y="113" fill="var(--accent)" font-size="11" font-weight="700" text-anchor="middle">${depth > 65 ? 'Low Power / Stop' : depth < 30 ? 'High Output ⚡⚡' : 'Steady Output ⚡'}</text>
+          </svg>
+        `;
+        return { svgHtml, readoutHtml: partExplain[part] };
+      }
+
+      if (topicKey === 'e3') {
+        const mode = s.e3Mode;
+        const lampType = s.e3LampType || 'incandescent';
+        const cop = Number(s.e3Cop || 3.0);
+        const v = Number(s.e3WindSpeed);
+        const windRel = Math.pow(v / 4, 3).toFixed(1);
+
+        const lampMap = {
+          incandescent: { nameZh: '白熾燈', nameEn: 'Incandescent', lightJ: 50, heatJ: 250 },
+          cfl: { nameZh: '慳電膽 CFL', nameEn: 'CFL', lightJ: 150, heatJ: 150 },
+          led: { nameZh: 'LED 燈', nameEn: 'LED', lightJ: 240, heatJ: 60 }
+        };
+        const L = lampMap[lampType] || lampMap.incandescent;
+        const finalEff = ((L.lightJ / 300) * 100).toFixed(1);
+        const endEff = ((L.lightJ / 1000) * 100).toFixed(1);
+
+        const svgHtml = mode === 'lamp' ? `
+          <svg viewBox="0 0 520 185" role="img" aria-label="煤炭發電至燈具能量流向圖">
+            <rect x="14" y="40" width="90" height="90" rx="10" fill="var(--surface-container)" />
+            <text x="59" y="78" fill="var(--on-surface)" font-size="11" font-weight="700" text-anchor="middle">一次能源 Coal</text>
+            <text x="59" y="98" fill="var(--accent)" font-size="13" font-weight="700" text-anchor="middle">1000 J</text>
+            <path d="M 104 65 L 185 65" stroke="var(--data-2)" stroke-width="14" />
+            <text x="144" y="48" fill="var(--data-2)" font-size="10" font-weight="700" text-anchor="middle">電廠熱損耗 600 J</text>
+            <path d="M 104 105 L 220 105" stroke="var(--accent)" stroke-width="10" />
+            <path d="M 220 82 L 290 60" stroke="var(--warning)" stroke-width="5" />
+            <text x="255" y="48" fill="var(--warning)" font-size="10" font-weight="700" text-anchor="middle">輸電損耗 100 J</text>
+            <rect x="236" y="88" width="118" height="62" rx="10" fill="var(--accent-soft)" />
+            <text x="295" y="113" fill="var(--accent-ink)" font-size="11" font-weight="700" text-anchor="middle">最終電能 (${L.nameZh})</text>
+            <text x="295" y="133" fill="var(--accent-ink)" font-size="13" font-weight="700" text-anchor="middle">300 J</text>
+            <path d="M 354 104 L 420 74" stroke="var(--trap-accent)" stroke-width="${Math.max(2.5, L.heatJ / 26).toFixed(1)}" />
+            <text x="466" y="75" fill="var(--trap-ink)" font-size="11" font-weight="700" text-anchor="middle">廢熱 ${L.heatJ} J</text>
+            <path d="M 354 132 L 420 144" stroke="var(--positive)" stroke-width="${Math.max(3, L.lightJ / 22).toFixed(1)}" />
+            <text x="466" y="146" fill="var(--positive)" font-size="12" font-weight="700" text-anchor="middle">可見光 ${L.lightJ} J</text>
+          </svg>
+        ` : mode === 'cop' ? `
+          <svg viewBox="0 0 520 185" role="img" aria-label="冷氣機熱泵搬運模型圖">
+            <rect x="16" y="34" width="136" height="115" rx="12" fill="var(--accent-soft)" />
+            <text x="84" y="80" fill="var(--accent-ink)" font-size="12" font-weight="700" text-anchor="middle">室內冷房 Indoor</text>
+            <text x="84" y="104" fill="var(--accent-ink)" font-size="11.5" font-weight="700" text-anchor="middle">吸熱 Qc/t = ${cop.toFixed(1)} kW</text>
+            <rect x="198" y="55" width="124" height="72" rx="12" fill="var(--on-surface)" />
+            <text x="260" y="85" fill="var(--background)" font-size="12" font-weight="700" text-anchor="middle">冷氣熱泵 AC</text>
+            <text x="260" y="105" fill="var(--background)" font-size="11" text-anchor="middle">輸入電功率 P = 1.0 kW</text>
+            <rect x="366" y="34" width="138" height="115" rx="12" fill="var(--warning-soft)" />
+            <text x="435" y="80" fill="var(--warning)" font-size="12" font-weight="700" text-anchor="middle">室外排熱 Outdoor</text>
+            <text x="435" y="104" fill="var(--warning)" font-size="11.5" font-weight="700" text-anchor="middle">Qh/t = ${(cop + 1).toFixed(1)} kW</text>
+            <path d="M 152 91 L 195 91" stroke="var(--accent)" stroke-width="${(3 + cop).toFixed(1)}" />
+            <path d="M 322 91 L 363 91" stroke="var(--warning)" stroke-width="${(4.5 + cop).toFixed(1)}" />
+            <text x="260" y="162" fill="var(--positive)" font-size="11.5" font-weight="700" text-anchor="middle">能量守恆：Qh/t (${(cop + 1).toFixed(1)}) = Qc/t (${cop.toFixed(1)}) + P (1.0) · COP = ${cop.toFixed(1)}</text>
+          </svg>
+        ` : `
+          <svg viewBox="0 0 520 185" role="img" aria-label="風力發電功率立方律圖">
+            <rect x="45" y="130" width="90" height="28" rx="6" fill="var(--data-context)" />
+            <text x="90" y="148" fill="var(--on-surface)" font-size="11" font-weight="700" text-anchor="middle">4 m/s → 1× P₀</text>
+            <rect x="190" y="${Math.max(25, 158 - Math.min(130, Number(windRel) * 1.9)).toFixed(1)}" width="120" height="${Math.min(133, Math.max(28, Number(windRel) * 1.9)).toFixed(1)}" rx="8" fill="var(--accent)" />
+            <text x="250" y="176" fill="var(--accent-ink)" font-size="12" font-weight="700" text-anchor="middle">${v} m/s → ${windRel}× P₀</text>
+            <text x="395" y="88" fill="var(--on-surface)" font-size="12" font-weight="700" text-anchor="middle">P = ½ η ρ A v³</text>
+            <text x="395" y="110" fill="var(--on-surface-variant)" font-size="11" text-anchor="middle">風速倍增 → 功率 ×8</text>
+          </svg>
+        `;
+
+        const readoutHtml = mode === 'lamp'
+          ? plainTxt(`${L.nameZh}最終能源效益（以入屋電能 300 J 計）= ${L.lightJ}/300 = ${finalEff}%；但由燒煤 1000 J 計起的端對端總效益 = ${L.lightJ}/1000 = ${endEff}%（2015 DSE 必分清楚分母！）。`, `${L.nameEn} final efficiency = ${L.lightJ}/300 = ${finalEff}%, whereas overall coal-to-light efficiency = ${L.lightJ}/1000 = ${endEff}%.`)
+          : mode === 'cop'
+            ? plainTxt(`COP = ${cop.toFixed(1)} > 1 並不違反能量守恆！冷氣機只是消耗 1.0 kW 電功去「搬運」室內 ${cop.toFixed(1)} kW 熱能，室外總排熱率必為 ${(cop + 1).toFixed(1)} kW。`, `COP = ${cop.toFixed(1)} > 1 obeys energy conservation: 1.0 kW electrical work pumps ${cop.toFixed(1)} kW indoor heat, rejecting ${(cop + 1).toFixed(1)} kW outdoors.`)
+            : plainTxt(`當風速從 4 m/s 升至 ${v} m/s（${(v / 4).toFixed(1)} 倍），因每秒穿過扇葉空氣質量 ∝ v 且每公斤動能 ∝ v²，發電功率按 v³ 暴增至 ${windRel} 倍！`, `At ${v} m/s (${(v / 4).toFixed(1)}× base speed), wind power scales as v³ to ${windRel}×!`);
+        return { svgHtml, readoutHtml };
+      }
+
+      // E4 Medical Physics
+      const e4Mode = s.e4Mode;
+      const gelOn = s.e4GelOn;
+      const depthCm = Number(s.e4DepthCm || 6.0);
+      const echoUs = ((2 * (depthCm / 100)) / 1540 * 1e6).toFixed(1);
+      const boneCm = Number(s.e4BoneThickness);
+      const xRatio = Math.exp(-(0.1 * 19.8 + 0.18 * 8.8 + 0.48 * boneCm));
+      const reflectPct = gelOn ? `0.02%` : `99.9%`;
+      const transPct = gelOn ? `99.98%` : `0.1%`;
+      const targetX = 175 + (depthCm / 12) * 265;
+
+      const svgHtml = e4Mode === 'ultrasound' ? `
+        <svg viewBox="0 0 520 190" role="img" aria-label="超聲波耦合凝膠與脈衝回波測距圖">
+          <rect x="20" y="55" width="90" height="75" rx="10" fill="var(--on-surface)" />
+          <text x="65" y="92" fill="var(--background)" font-size="11" font-weight="700" text-anchor="middle">Transducer</text>
+          <text x="65" y="108" fill="var(--background)" font-size="9.5" text-anchor="middle">c ≈ 1540 m/s</text>
+          <rect x="114" y="45" width="32" height="95" rx="4" fill="${gelOn ? 'var(--accent-soft)' : 'var(--trap-soft)'}" />
+          <text x="130" y="35" fill="${gelOn ? 'var(--accent)' : 'var(--trap-ink)'}" font-size="10" font-weight="700" text-anchor="middle">${gelOn ? 'Gel 凝膠' : 'Air 空氣隙'}</text>
+          <rect x="150" y="30" width="345" height="126" rx="12" fill="var(--surface-container-low)" />
+          <text x="322" y="48" fill="var(--on-surface-variant)" font-size="10.5" font-weight="600" text-anchor="middle">Soft Tissue 軟組織 (Z = 1.63 × 10⁶ kg m⁻² s⁻¹)</text>
+          <rect x="${targetX.toFixed(1)}" y="58" width="12" height="72" rx="4" fill="var(--accent)" />
+          <text x="${targetX.toFixed(1)}" y="146" fill="var(--accent-ink)" font-size="10" font-weight="700" text-anchor="middle">器官界面 d = ${depthCm.toFixed(1)} cm</text>
+          <path d="M 110 82 L 148 82" stroke="var(--accent)" stroke-width="4.5" />
+          ${gelOn
+            ? `<path d="M 148 82 L ${targetX.toFixed(1)} 82" stroke="var(--positive)" stroke-width="4.5" />
+               <path d="M ${targetX.toFixed(1)} 104 L 114 104" stroke="var(--data-2)" stroke-width="3" stroke-dasharray="6 4" />
+               <text x="315" y="176" fill="var(--positive)" font-size="11.5" font-weight="700" text-anchor="middle">透射 ${transPct} → 往返時間 Δt = 2d/c = ${echoUs} μs（切記除以 2！）</text>`
+            : `<path d="M 146 104 L 110 104" stroke="var(--trap-accent)" stroke-width="5" />
+               <text x="322" y="176" fill="var(--trap-ink)" font-size="11.5" font-weight="700" text-anchor="middle">皮膚空氣隙 ΔZ 極大 → 表面反射 ${reflectPct}，深層器官完全無法成像！</text>`
+          }
+        </svg>
+      ` : `
+        <svg viewBox="0 0 520 185" role="img" aria-label="X射線穿過肺腔軟組織骨骼衰減圖">
+          <rect x="52" y="34" width="120" height="112" rx="6" fill="var(--accent-soft)" />
+          <text x="112" y="92" fill="var(--accent-ink)" font-size="11" font-weight="700" text-anchor="middle">Lung μ=0.1</text>
+          <rect x="176" y="34" width="100" height="112" rx="6" fill="var(--surface-container)" />
+          <text x="226" y="92" fill="var(--on-surface)" font-size="11" font-weight="700" text-anchor="middle">Soft μ=0.18</text>
+          <rect x="280" y="34" width="${(boneCm * 14).toFixed(1)}" height="112" rx="6" fill="var(--on-surface-variant)" />
+          <text x="${(280 + boneCm * 7).toFixed(1)}" y="92" fill="var(--background)" font-size="11" font-weight="700" text-anchor="middle">Bone μ=0.48</text>
+          <line x1="12" y1="126" x2="490" y2="126" stroke="var(--data-2)" stroke-width="3" stroke-dasharray="6 4" />
+          <text x="488" y="166" fill="var(--accent-ink)" font-size="12" font-weight="700" text-anchor="end">透射比 I / I₀ = ${xRatio.toFixed(5)} (${(xRatio * 100).toFixed(2)}%)</text>
+        </svg>
+      `;
+
+      const readoutHtml = e4Mode === 'ultrasound'
+        ? plainTxt(
+            gelOn
+              ? `已塗凝膠（取代空氣令 Z 匹配）：表面反射僅 ${reflectPct}；超聲波深入 ${depthCm.toFixed(1)} cm 器官反射回換能器共走 2d = ${(depthCm * 2).toFixed(1)} cm，A 掃描回波時間 Δt = ${echoUs} μs。`
+              : `未塗凝膠：空氣 (Z ≈ 430) 與皮膚 (Z ≈ 1.63×10⁶) 聲阻抗相差懸殊，${reflectPct} 超聲波在皮膚表面已被反射，無法探測體內 ${depthCm.toFixed(1)} cm 結構！`,
+            gelOn
+              ? `Gel ON (impedance matched): ${transPct} enters tissue; round-trip 2d = ${(depthCm * 2).toFixed(1)} cm gives A-scan echo at Δt = ${echoUs} μs.`
+              : `Gel OFF: huge ΔZ between air and skin reflects ${reflectPct} at the skin surface!`
+          )
+        : plainTxt(`2018 DSE 模型：肺腔 19.8 cm + 軟組織 8.8 cm + 骨骼 ${boneCm.toFixed(1)} cm → I/I₀ = exp(−Σμᵢxᵢ) = ${xRatio.toFixed(5)}（骨骼 μ 最大阻擋最多 X 光，故底片呈白色陰影）。`, `Total attenuation across lung + soft tissue + bone (${boneCm.toFixed(1)} cm) gives I/I₀ = ${xRatio.toFixed(5)}.`);
+
+      return { svgHtml, readoutHtml };
+    }
+
+    function buildSimTile(topicKey) {
+      const s = appState.simState;
+      const inner = renderSimInner(topicKey);
+
+      if (topicKey === 'ch1') {
+        const ray = s.ch1Ray, barrier = s.ch1Barrier, field = s.ch1Field;
+        return `
+          <div class="tile non-trap-item" id="sim-tile-root">
+            <h3>${txt(`互動模型：核輻射穿透阻擋 vs 電場／磁場偏轉`, `Interactive Model: Penetration vs E-Field / B-Field Deflection`)}</h3>
+            <div class="sim-goal-banner">${plainTxt(
+              `🎯 觀察任務：先在「穿透阻擋測試」比較 α、β⁻、γ 被紙張／鋁片／厚鉛塊阻擋的情況；再切換至「電場 E」及「磁場 B (×入紙)」，觀察 β⁻ 因質量極輕而劇烈偏轉，且在磁場中因負電荷電流反轉而向下彎！`,
+              `🎯 Observation Goal: Test α, β⁻, γ against Paper/Al/Lead, then switch to E-Field and B-Field (× into page) to see why light β⁻ curves sharply and reverses current direction in Fleming's Left-Hand Rule.`
+            )}</div>
+            <div class="sim-controls">
+              <button type="button" class="sim-pill ${field === 'off' ? 'active' : ''}" onclick="setSim('ch1Field', 'off')">${inlineTxt(`1. 穿透阻擋測試`, `1. Penetration Test`)}</button>
+              <button type="button" class="sim-pill ${field === 'electric' ? 'active' : ''}" onclick="setSim('ch1Field', 'electric')">${inlineTxt(`2. 電場偏轉 E`, `2. E-Field`)}</button>
+              <button type="button" class="sim-pill ${field === 'magnetic' ? 'active' : ''}" onclick="setSim('ch1Field', 'magnetic')">${inlineTxt(`3. 磁場偏轉 B (×入紙)`, `3. B-Field (×)`)}</button>
+            </div>
+            <div class="sim-controls">
+              <button type="button" class="sim-pill ${ray === 'alpha' ? 'active' : ''}" onclick="setSim('ch1Ray', 'alpha')">α (+2e)</button>
+              <button type="button" class="sim-pill ${ray === 'beta' ? 'active' : ''}" onclick="setSim('ch1Ray', 'beta')">β⁻ (−e)</button>
+              <button type="button" class="sim-pill ${ray === 'gamma' ? 'active' : ''}" onclick="setSim('ch1Ray', 'gamma')">γ (0)</button>
+              ${field === 'off' ? `
+                <button type="button" class="sim-pill ${barrier === 'paper' ? 'active' : ''}" onclick="setSim('ch1Barrier', 'paper')">${inlineTxt(`紙張`, `Paper`)}</button>
+                <button type="button" class="sim-pill ${barrier === 'alu' ? 'active' : ''}" onclick="setSim('ch1Barrier', 'alu')">${inlineTxt(`鋁片`, `Al`)}</button>
+                <button type="button" class="sim-pill ${barrier === 'lead' ? 'active' : ''}" onclick="setSim('ch1Barrier', 'lead')">${inlineTxt(`厚鉛塊`, `Lead`)}</button>
+              ` : ''}
+            </div>
+            <div class="svg-stage" id="sim-svg-stage">${inner.svgHtml}</div>
+            <div class="sim-readout" id="sim-readout-box">${inner.readoutHtml}</div>
+          </div>
+        `;
+      }
+
+      if (topicKey === 'ch2') {
+        const hl = Number(s.ch2HalfLife), bg = Number(s.ch2Background);
+        return `
+          <div class="tile non-trap-item" id="sim-tile-root">
+            <h3>${txt(`互動圖解：半衰期衰變曲線與背景輻射 B 扣除`, `Interactive Graph: Decay Curve & Background B`)}</h3>
+            <div class="sim-goal-banner">${plainTxt(
+              `🎯 觀察任務：將背景輻射 B 調高（例如 20 s⁻¹），觀察橙色總計數率曲線最終漸近於 B 而非 0；求半衰期時必須先減去 B 才減半（120 → 70 s⁻¹），切勿直接 120 ÷ 2 = 60！`,
+              `🎯 Observation Goal: Raise background B (e.g. 20 s⁻¹) and verify total count approaches B asymptotically—always subtract B BEFORE halving to find t₁/₂!`
+            )}</div>
+            <div class="sim-controls">
+              <div class="slider-field">
+                <label for="sim-hl">${inlineTxt(`半衰期 t₁/₂`, `Half-life t₁/₂`)}: <span id="val-sim-hl">${hl} hr</span></label>
+                <input type="range" id="sim-hl" min="1" max="8" step="0.5" value="${hl}" oninput="setSim('ch2HalfLife', Number(this.value), 'sim-hl', this.value + ' hr')">
+              </div>
+              <div class="slider-field">
+                <label for="sim-bg">${inlineTxt(`背景輻射 B`, `Background B`)}: <span id="val-sim-bg">${bg} s⁻¹</span></label>
+                <input type="range" id="sim-bg" min="0" max="35" step="5" value="${bg}" oninput="setSim('ch2Background', Number(this.value), 'sim-bg', this.value + ' s⁻¹')">
+              </div>
+            </div>
+            <div class="svg-stage" id="sim-svg-stage">${inner.svgHtml}</div>
+            <div class="sim-readout" id="sim-readout-box">${inner.readoutHtml}</div>
+          </div>
+        `;
+      }
+
+      if (topicKey === 'ch3') {
+        const depth = Number(s.ch3RodDepth);
+        const part = s.ch3SelectedPart || 'moderator';
+        return `
+          <div class="tile non-trap-item" id="sim-tile-root">
+            <h3>${txt(`互動示意：核反應堆堆芯四大組件與控制棒調節`, `Interactive Schematic: Fission Reactor Core & Components`)}</h3>
+            <div class="sim-goal-banner">${plainTxt(
+              `🎯 觀察任務：點選四大組件按鈕分辨「慢化劑（只減速快中子）」與「控制棒（吸收中子）」；再拖動控制棒插入深度，觀察堆芯有效慢中子數目與發電功率變化。`,
+              `🎯 Observation Goal: Click each reactor component to contrast Moderator (slows neutrons) vs Control Rods (absorbs neutrons), and drag insertion depth to regulate core neutron count.`
+            )}</div>
+            <div class="sim-controls">
+              <button type="button" class="sim-pill ${part === 'moderator' ? 'active' : ''}" onclick="setSim('ch3SelectedPart', 'moderator')">${inlineTxt(`慢化劑 Moderator`, `Moderator`)}</button>
+              <button type="button" class="sim-pill ${part === 'control' ? 'active' : ''}" onclick="setSim('ch3SelectedPart', 'control')">${inlineTxt(`控制棒 Control Rods`, `Control Rods`)}</button>
+              <button type="button" class="sim-pill ${part === 'fuel' ? 'active' : ''}" onclick="setSim('ch3SelectedPart', 'fuel')">${inlineTxt(`燃料棒 U-235`, `Fuel Rods`)}</button>
+              <button type="button" class="sim-pill ${part === 'coolant' ? 'active' : ''}" onclick="setSim('ch3SelectedPart', 'coolant')">${inlineTxt(`冷卻劑迴路`, `Coolant Loop`)}</button>
+            </div>
+            <div class="sim-controls">
+              <div class="slider-field">
+                <label for="sim-rod">${inlineTxt(`控制棒插入深度 (硼/鎘)`, `Control Rod Insertion`)}: <span id="val-sim-rod">${depth}%</span></label>
+                <input type="range" id="sim-rod" min="10" max="90" step="5" value="${depth}" oninput="setSim('ch3RodDepth', Number(this.value), 'sim-rod', this.value + '%')">
+              </div>
+            </div>
+            <div class="svg-stage" id="sim-svg-stage">${inner.svgHtml}</div>
+            <div class="sim-readout" id="sim-readout-box">${inner.readoutHtml}</div>
+          </div>
+        `;
+      }
+
+      if (topicKey === 'e3') {
+        const mode = s.e3Mode, lampType = s.e3LampType || 'incandescent', cop = Number(s.e3Cop || 3.0), v = Number(s.e3WindSpeed);
+        return `
+          <div class="tile non-trap-item" id="sim-tile-root">
+            <h3>${txt(`互動能量流圖：燈具效益對比 vs 冷氣 COP 熱泵 vs 風力 v³`, `Interactive Energy Flow: Lamp Efficiency vs COP vs Wind v³`)}</h3>
+            <div class="sim-goal-banner">${plainTxt(
+              `🎯 觀察任務：① 在「電廠→燈泡」切換白熾燈／CFL／LED，分辨「最終能源效益（除以 300 J）」與「端對端效益（除以 1000 J）」；② 在「冷氣 COP」拖動 COP 驗證室外排熱 Qh = Qc + W；③ 在「風力」驗證風速倍增時功率 ×8！`,
+              `🎯 Observation Goal: Compare Final vs End-to-End lamp efficiency, adjust AC COP to verify Qh = Qc + W, and drag wind speed v to observe P ∝ v³.`
+            )}</div>
+            <div class="sim-controls">
+              <button type="button" class="sim-pill ${mode === 'lamp' ? 'active' : ''}" onclick="setSim('e3Mode', 'lamp')">${inlineTxt(`2015 電廠→燈具`, `Coal → Lamp`)}</button>
+              <button type="button" class="sim-pill ${mode === 'cop' ? 'active' : ''}" onclick="setSim('e3Mode', 'cop')">${inlineTxt(`冷氣機 COP 熱泵`, `AC Heat Pump`)}</button>
+              <button type="button" class="sim-pill ${mode === 'wind' ? 'active' : ''}" onclick="setSim('e3Mode', 'wind')">${inlineTxt(`風力立方律 P∝v³`, `Wind P∝v³`)}</button>
+            </div>
+            ${mode === 'lamp' ? `
+              <div class="sim-controls">
+                <button type="button" class="sim-pill ${lampType === 'incandescent' ? 'active' : ''}" onclick="setSim('e3LampType', 'incandescent')">${inlineTxt(`白熾燈 (50 J 光)`, `Incandescent`)}</button>
+                <button type="button" class="sim-pill ${lampType === 'cfl' ? 'active' : ''}" onclick="setSim('e3LampType', 'cfl')">${inlineTxt(`慳電膽 CFL (150 J 光)`, `CFL`)}</button>
+                <button type="button" class="sim-pill ${lampType === 'led' ? 'active' : ''}" onclick="setSim('e3LampType', 'led')">${inlineTxt(`LED 燈 (240 J 光)`, `LED`)}</button>
+              </div>
+            ` : mode === 'cop' ? `
+              <div class="sim-controls">
+                <div class="slider-field">
+                  <label for="sim-cop">${inlineTxt(`冷氣機性能係數 COP`, `Cooling COP`)}: <span id="val-sim-cop">${cop.toFixed(1)}</span></label>
+                  <input type="range" id="sim-cop" min="2.0" max="4.5" step="0.5" value="${cop}" oninput="setSim('e3Cop', Number(this.value), 'sim-cop', Number(this.value).toFixed(1))">
+                </div>
+              </div>
+            ` : `
+              <div class="sim-controls">
+                <div class="slider-field">
+                  <label for="sim-wind">${inlineTxt(`風速 v (基準 4 m/s)`, `Wind speed v`)}: <span id="val-sim-wind">${v} m/s</span></label>
+                  <input type="range" id="sim-wind" min="4" max="16" step="2" value="${v}" oninput="setSim('e3WindSpeed', Number(this.value), 'sim-wind', this.value + ' m/s')">
+                </div>
+              </div>
+            `}
+            <div class="svg-stage" id="sim-svg-stage">${inner.svgHtml}</div>
+            <div class="sim-readout" id="sim-readout-box">${inner.readoutHtml}</div>
+          </div>
+        `;
+      }
+
+      // E4 Medical Physics
+      const e4Mode = s.e4Mode, gelOn = s.e4GelOn, depthCm = Number(s.e4DepthCm || 6.0), boneCm = Number(s.e4BoneThickness);
+      return `
+        <div class="tile non-trap-item" id="sim-tile-root">
+          <h3>${txt(`互動模型：超聲波耦合凝膠與回波測距 vs X 光多層衰減`, `Interactive Model: Ultrasound Gel & Pulse-Echo vs X-ray Attenuation`)}</h3>
+          <div class="sim-goal-banner">${plainTxt(
+            `🎯 觀察任務：① 超聲波模式切換「已塗／未塗凝膠」比較表面反射率，並拖動器官深度 d 計算往返時間 Δt = 2d/c；② X 光模式拖動骨骼厚度觀察高衰減係數 μ 如何阻擋 X 光形成白色骨骼影像。`,
+            `🎯 Observation Goal: Toggle Coupling Gel ON/OFF and drag organ depth d to verify pulse-echo round-trip time Δt = 2d/c; switch to X-ray to test multi-layer exponential attenuation.`
+          )}</div>
+          <div class="sim-controls">
+            <button type="button" class="sim-pill ${e4Mode === 'ultrasound' ? 'active' : ''}" onclick="setSim('e4Mode', 'ultrasound')">${inlineTxt(`超聲波凝膠與測距`, `Ultrasound Gel & Echo`)}</button>
+            <button type="button" class="sim-pill ${e4Mode === 'xray' ? 'active' : ''}" onclick="setSim('e4Mode', 'xray')">${inlineTxt(`2018 X光多層衰減`, `2018 X-ray Attenuation`)}</button>
+            ${e4Mode === 'ultrasound' ? `
+              <button type="button" class="sim-pill ${gelOn ? 'active' : ''}" onclick="setSim('e4GelOn', true)">${inlineTxt(`已塗耦合凝膠`, `Gel ON`)}</button>
+              <button type="button" class="sim-pill ${!gelOn ? 'active' : ''}" onclick="setSim('e4GelOn', false)">${inlineTxt(`未塗凝膠(有空氣)`, `No Gel (Air)`)}</button>
+            ` : ''}
+          </div>
+          <div class="sim-controls">
+            ${e4Mode === 'ultrasound' ? `
+              <div class="slider-field">
+                <label for="sim-depth">${inlineTxt(`器官界面深度 d`, `Organ Depth d`)}: <span id="val-sim-depth">${depthCm.toFixed(1)} cm</span></label>
+                <input type="range" id="sim-depth" min="2.0" max="12.0" step="0.5" value="${depthCm}" oninput="setSim('e4DepthCm', Number(this.value), 'sim-depth', Number(this.value).toFixed(1) + ' cm')">
+              </div>
+            ` : `
+              <div class="slider-field">
+                <label for="sim-bone">${inlineTxt(`骨骼路徑長 <i>x</i><sub>bone</sub>`, `Bone path`)}: <span id="val-sim-bone">${boneCm.toFixed(1)} cm</span></label>
+                <input type="range" id="sim-bone" min="1.0" max="8.0" step="0.2" value="${boneCm}" oninput="setSim('e4BoneThickness', Number(this.value), 'sim-bone', Number(this.value).toFixed(1) + ' cm')">
+              </div>
+            `}
+          </div>
+          <div class="svg-stage" id="sim-svg-stage">${inner.svgHtml}</div>
+          <div class="sim-readout" id="sim-readout-box">${inner.readoutHtml}</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. MAIN TOPIC RENDERER
+    // =========================================================================
+    function matchesSearch(textStr) {
+      const q = appState.searchQuery.trim().toLowerCase();
+      if (!q) return true;
+      return textStr.toLowerCase().includes(q);
+    }
+
+    function extractPlainValues(obj) {
+      if (obj === null || obj === undefined) return '';
+      if (typeof obj === 'string') return obj.replace(/<[^>]+>/g, ' ');
+      if (typeof obj === 'number') return String(obj);
+      if (Array.isArray(obj)) return obj.map(extractPlainValues).join(' ');
+      if (typeof obj === 'object') {
+        return Object.keys(obj).filter(k => k !== 'id' && k !== 'theme').map(k => extractPlainValues(obj[k])).join(' ');
+      }
+      return '';
+    }
+
+    function updateSearchSummary() {
+      const bar = document.getElementById('search-summary-bar');
+      if (!bar) return;
+      const q = appState.searchQuery.trim().toLowerCase();
+      if (!q) {
+        bar.classList.remove('visible');
+        bar.innerHTML = '';
+        return;
+      }
+      const hits = [];
+      Object.keys(TOPICS_DATA).forEach(function (key) {
+        const serialized = (extractPlainValues(TOPICS_DATA[key]) + ' ' + extractPlainValues(TOPIC_META[key])).toLowerCase();
+        if (serialized.includes(q)) {
+          hits.push(key);
+        }
+      });
+      if (hits.length === 0) {
+        bar.innerHTML = `<span>${inlineTxt(`找不到符合「${appState.searchQuery}」的概念，請試試其他關鍵字。`, `No matches found for "${appState.searchQuery}".`)}</span>`;
+      } else {
+        const chips = hits.map(function (k) {
+          const m = TOPIC_META[k];
+          const activeMark = k === appState.activeTopic ? '✓ ' : '';
+          return `<button type="button" class="jump-chip" onclick="selectTopic('${k}')">${activeMark}${plainTxt(m.tabZh, m.tabEn)}</button>`;
+        }).join('');
+        bar.innerHTML = `<span>${inlineTxt(`搜尋命中課題：`, `Matching topics:`)}</span>${chips}`;
+      }
+      bar.classList.add('visible');
+    }
+
+    function renderTopicStage() {
+      const stage = document.getElementById('topic-stage');
+      if (!stage) return;
+
+      const key = appState.activeTopic;
+      const meta = TOPIC_META[key];
+      const data = TOPICS_DATA[key];
+      const body = document.getElementById('app-body');
+      if (body) {
+        body.classList.remove('theme-nuclear', 'theme-e3', 'theme-e4');
+        body.classList.add(meta.theme);
+      }
+
+      // Update Tab Active States
+      document.querySelectorAll('.topic-tab').forEach(function (btn) {
+        const isTarget = btn.getAttribute('data-topic') === key;
+        btn.classList.toggle('active', isTarget);
+        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        const m = TOPIC_META[btn.getAttribute('data-topic')];
+        const span = btn.querySelector('.tab-text');
+        if (span && m) span.textContent = plainTxt(m.tabZh, m.tabEn);
+      });
+
+      const q = appState.searchQuery.trim().toLowerCase();
+
+      // KPI Strip
+      const kpiHtml = meta.kpis.map(function (k) {
+        return `
+          <div class="kpi-mini">
+            <div class="kpi-val">${formatMathHTML(k.val)}</div>
+            <div class="kpi-lbl">${txt(k.lblZh, k.lblEn)}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Section 1: Causal Steps
+      const causalHtml = data.causalSteps.map(function (step, idx) {
+        const isActive = appState.activeCausalStep === idx;
+        return `
+          <button type="button" class="causal-step ${isActive ? 'active' : ''}" onclick="setCausalStep(${idx})">
+            <span class="step-badge">${idx + 1}</span>
+            <span>${txt(step.zh, step.en)}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Section 1: Traps
+      const trapsHtml = data.traps.map(function (tr) {
+        const blob = (tr.titleZh + ' ' + tr.titleEn + ' ' + tr.wrongZh + ' ' + tr.rightZh + ' ' + tr.rightEn).toLowerCase();
+        const hide = q && !blob.includes(q) ? 'search-dimmed' : '';
+        const hit = q && blob.includes(q) ? 'search-hit' : '';
+        return `
+          <article class="trap-card ${hide} ${hit}">
+            <span class="trap-pill">⚠ ${inlineTxt(UI_STRINGS.trapBadge.zh, UI_STRINGS.trapBadge.en)}</span>
+            <h3 class="trap-title">${txt(tr.titleZh, tr.titleEn)}</h3>
+            <div class="trap-pair">
+              <div class="trap-wrong">${txt(tr.wrongZh, tr.wrongEn)}</div>
+              <div class="trap-right">${txt(tr.rightZh, tr.rightEn)}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Section 2: Comparison Switcher & Table
+      const cIdx = appState.compareIdx[key] || 0;
+      const activeComp = data.comparisons[cIdx] || data.comparisons[0];
+      const compTabsHtml = data.comparisons.map(function (c, i) {
+        return `<button type="button" class="sim-pill ${i === cIdx ? 'active' : ''}" onclick="setCompareIdx('${key}', ${i})">${plainTxt(c.labelZh, c.labelEn)}</button>`;
+      }).join('');
+
+      const compHeaders = (appState.lang === 'en' ? activeComp.headersEn : activeComp.headersZh).map(function (h, i) {
+        if (appState.lang === 'bilingual' && activeComp.headersEn[i]) {
+          return `<th>${activeComp.headersZh[i]}<span class="en-sub">${activeComp.headersEn[i]}</span></th>`;
+        }
+        return `<th>${h}</th>`;
+      }).join('');
+
+      const compRows = activeComp.rows.map(function (row) {
+        const rowHit = q && extractPlainValues(row).toLowerCase().includes(q);
+        const cells = row.map(function (cell, i) {
+          const content = txt(cell.zh, cell.en);
+          return `<td class="${i === 0 ? 'row-key' : ''}">${content}</td>`;
+        }).join('');
+        return `<tr style="${rowHit ? 'background:var(--accent-soft);' : ''}">${cells}</tr>`;
+      }).join('');
+
+      // Section 3: Applications & Checklist
+      const appsHtml = data.apps.map(function (ap) {
+        const isChecked = appState.checkedItems.includes(ap.id);
+        const blob = extractPlainValues(ap).toLowerCase();
+        const hide = q && !blob.includes(q) ? 'search-dimmed' : '';
+        const hit = q && blob.includes(q) ? 'search-hit' : '';
+        const pts = (appState.lang === 'en' ? ap.pointsEn : ap.pointsZh).map(function (pt, idx) {
+          if (appState.lang === 'bilingual' && ap.pointsEn[idx]) {
+            return `<li>${formatMathHTML(ap.pointsZh[idx])}<span class="en-sub">${formatMathHTML(ap.pointsEn[idx])}</span></li>`;
+          }
+          return `<li>${formatMathHTML(pt)}</li>`;
+        }).join('');
+        return `
+          <article class="app-card non-trap-item ${hide} ${hit}">
+            <div>
+              <span class="app-tag">${plainTxt(ap.tagZh, ap.tagEn)}</span>
+              <h3>${txt(ap.titleZh, ap.titleEn)}</h3>
+              <ul class="app-points">${pts}</ul>
+            </div>
+            <button type="button" class="check-btn ${isChecked ? 'checked' : ''}" onclick="toggleCheckItem('${ap.id}')">
+              <span>${isChecked ? '✓ ' + plainTxt(UI_STRINGS.checkedText.zh, UI_STRINGS.checkedText.en) : '○ ' + plainTxt(UI_STRINGS.uncheckedText.zh, UI_STRINGS.uncheckedText.en)}</span>
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      // Section 4: Formulas & Constants
+      const formulaRows = data.formulas.map(function (f) {
+        const rowHit = q && extractPlainValues(f).toLowerCase().includes(q);
+        return `
+          <tr style="${rowHit ? 'background:var(--accent-soft);' : ''}">
+            <td class="row-key">${txt(f.nameZh, f.nameEn)}</td>
+            <td><div class="eq-scroll">${f.html}</div></td>
+            <td>${txt(f.defZh, f.defEn)}</td>
+            <td><span class="unit-pill">${formatMathHTML(f.unit)}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      const constantsHtml = data.constants.map(function (c) {
+        return `
+          <div class="const-chip">
+            <strong>${formatMathHTML(c.sym)}</strong>
+            <span>${txt(c.descZh, c.descEn)}</span>
+          </div>
+        `;
+      }).join('');
+
+      const simHtml = buildSimTile(key);
+      const sec1Hide = q && !extractPlainValues(data.causalSteps).toLowerCase().includes(q) && !extractPlainValues(data.intuition).toLowerCase().includes(q) ? 'search-dimmed' : '';
+
+      stage.innerHTML = `
+        <section class="topic-hero-tile non-trap-item">
+          <div>
+            <span class="topic-badge">${plainTxt(meta.badgeZh, meta.badgeEn)}</span>
+            <h2 class="topic-title">${txt(meta.titleZh, meta.titleEn)}</h2>
+            <p class="topic-subtitle">${txt(meta.subZh, meta.subEn)}</p>
+          </div>
+          <div class="topic-kpi-strip">${kpiHtml}</div>
+        </section>
+
+        <!-- Section 1 -->
+        <section class="section-block">
+          <div class="section-header">
+            <h2 class="section-title"><span class="section-num">1</span>${txt(UI_STRINGS.sec1.zh, UI_STRINGS.sec1.en)}</h2>
+          </div>
+          <div class="bento-two-col ${sec1Hide}">
+            <div class="tile non-trap-item">
+              <div class="intuition-box">
+                <span class="intuition-tag">${plainTxt(UI_STRINGS.intuitionTag.zh, UI_STRINGS.intuitionTag.en)}</span>
+                <div>${txt(data.intuition.zh, data.intuition.en)}</div>
+              </div>
+              <h3>${plainTxt(UI_STRINGS.causalHeading.zh, UI_STRINGS.causalHeading.en)}</h3>
+              <div class="causal-list">${causalHtml}</div>
+            </div>
+            ${simHtml}
+          </div>
+          <div class="bento-two-even">${trapsHtml}</div>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="section-block non-trap-item">
+          <div class="section-header">
+            <h2 class="section-title"><span class="section-num">2</span>${txt(UI_STRINGS.sec2.zh, UI_STRINGS.sec2.en)}</h2>
+          </div>
+          <div class="tile">
+            <div class="compare-switcher">${compTabsHtml}</div>
+            <div class="table-scroll">
+              <table class="clean-table">
+                <thead><tr>${compHeaders}</tr></thead>
+                <tbody>${compRows}</tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="section-block">
+          <div class="section-header">
+            <h2 class="section-title"><span class="section-num">3</span>${txt(UI_STRINGS.sec3.zh, UI_STRINGS.sec3.en)}</h2>
+          </div>
+          <div class="bento-three-col">${appsHtml}</div>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="section-block non-trap-item">
+          <div class="section-header">
+            <h2 class="section-title"><span class="section-num">4</span>${txt(UI_STRINGS.sec4.zh, UI_STRINGS.sec4.en)}</h2>
+          </div>
+          <div class="tile">
+            <div class="table-scroll">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>${inlineTxt(`公式名稱`, `Formula`)}</th>
+                    <th>${inlineTxt(`HKDSE 表達式`, `Expression`)}</th>
+                    <th>${inlineTxt(`物理量定義`, `Symbol Definition`)}</th>
+                    <th>${inlineTxt(`SI 單位`, `SI Unit`)}</th>
+                  </tr>
+                </thead>
+                <tbody>${formulaRows}</tbody>
+              </table>
+            </div>
+            <div class="constants-strip">${constantsHtml}</div>
+          </div>
+        </section>
+      `;
+
+      updateProgressPill();
+      updateSearchSummary();
+      if (typeof renderF6AiAndCornell === 'function') renderF6AiAndCornell();
+    }
+
+    function renderQuickQuiz() {
+      const grid = document.getElementById('quick-quiz-grid');
+      if (!grid) return;
+      grid.innerHTML = QUICK_QUIZ.map(function (q, qIdx) {
+        const chosen = appState.quizAnswers[q.id];
+        const hasChosen = typeof chosen === 'number';
+        const optsHtml = q.opts.map(function (opt, oIdx) {
+          let cls = '';
+          if (hasChosen) {
+            if (oIdx === q.ans) cls = 'correct';
+            else if (oIdx === chosen) cls = 'wrong';
+          }
+          return `<button type="button" class="quiz-opt-btn ${cls}" onclick="answerQuiz('${q.id}', ${oIdx})">${opt}</button>`;
+        }).join('');
+        return `
+          <div class="quiz-item">
+            <div><strong>Q${qIdx + 1}.</strong> ${txt(q.qZh, q.qEn)}</div>
+            <div class="quiz-opts">${optsHtml}</div>
+            <div class="quiz-feedback ${hasChosen ? 'visible' : ''}">${txt(q.expZh, q.expEn)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateProgressPill() {
+      const el = document.getElementById('progress-label');
+      if (!el) return;
+      const total = Object.keys(TOPICS_DATA).reduce((sum, k) => sum + TOPICS_DATA[k].apps.length, 0);
+      const count = appState.checkedItems.length;
+      el.textContent = appState.lang === 'en'
+        ? `Checklist Progress: ${count} / ${total}`
+        : `核心檢核進度：${count} / ${total}`;
+    }
+
+    function refreshStaticChrome() {
+      const map = [
+        ['hero-eyebrow', plainTxt(UI_STRINGS.eyebrow.zh, UI_STRINGS.eyebrow.en)],
+        ['hero-title', plainTxt(UI_STRINGS.heroTitle.zh, UI_STRINGS.heroTitle.en)],
+        ['hero-lede', plainTxt(UI_STRINGS.heroLede.zh, UI_STRINGS.heroLede.en)],
+        ['zpd-top-label', plainTxt(UI_STRINGS.zpdTopBtn.zh, UI_STRINGS.zpdTopBtn.en)],
+        ['zpd-cta-title', plainTxt(UI_STRINGS.zpdCtaTitle.zh, UI_STRINGS.zpdCtaTitle.en)],
+        ['zpd-cta-desc', plainTxt(UI_STRINGS.zpdCtaDesc.zh, UI_STRINGS.zpdCtaDesc.en)],
+        ['zpd-bottom-label', plainTxt(UI_STRINGS.zpdBottomBtn.zh, UI_STRINGS.zpdBottomBtn.en)],
+        ['practice-btn-label', plainTxt(UI_STRINGS.practiceBtn.zh, UI_STRINGS.practiceBtn.en)],
+        ['download-btn-label', plainTxt(UI_STRINGS.downloadBtn.zh, UI_STRINGS.downloadBtn.en)],
+        ['lang-control-label', plainTxt(UI_STRINGS.langLabel.zh, UI_STRINGS.langLabel.en)],
+        ['search-label', plainTxt(UI_STRINGS.searchLabel.zh, UI_STRINGS.searchLabel.en)],
+        ['trap-control-label', plainTxt(UI_STRINGS.trapLabel.zh, UI_STRINGS.trapLabel.en)],
+        ['trap-btn-text', plainTxt(UI_STRINGS.trapBtn.zh, UI_STRINGS.trapBtn.en)],
+        ['drawer-title', plainTxt(UI_STRINGS.drawerTitle.zh, UI_STRINGS.drawerTitle.en)],
+        ['drawer-desc', plainTxt(UI_STRINGS.drawerDesc.zh, UI_STRINGS.drawerDesc.en)],
+        ['drawer-close-btn', plainTxt(UI_STRINGS.drawerClose.zh, UI_STRINGS.drawerClose.en)],
+        ['practice-note-label', plainTxt(UI_STRINGS.practiceNoteLabel.zh, UI_STRINGS.practiceNoteLabel.en)],
+        ['copy-note-btn', plainTxt(UI_STRINGS.copyNoteBtn.zh, UI_STRINGS.copyNoteBtn.en)]
+      ];
+      map.forEach(function (pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) el.textContent = pair[1];
+      });
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) {
+        searchInput.placeholder = plainTxt(UI_STRINGS.searchPlaceholder.zh, UI_STRINGS.searchPlaceholder.en);
+      }
+
+      ['zh', 'en', 'bilingual'].forEach(function (l) {
+        const btn = document.getElementById('lang-' + l);
+        if (btn) btn.classList.toggle('active', appState.lang === l);
+      });
+
+      const zpdTopBtn = document.getElementById('zpd-top-btn');
+      const zpdBottomBtn = document.getElementById('zpd-bottom-btn');
+      if (zpdTopBtn) zpdTopBtn.href = ZPD_APP_URL;
+      if (zpdBottomBtn) zpdBottomBtn.href = ZPD_APP_URL;
+
+      const trapBtn = document.getElementById('trap-filter-btn');
+      if (trapBtn) trapBtn.setAttribute('aria-pressed', appState.trapOnly ? 'true' : 'false');
+      document.body.classList.toggle('trap-filter-on', appState.trapOnly);
+    }
+
+    // =========================================================================
+    // 6. EVENT HANDLERS (HOISTED FUNCTIONS)
+    // =========================================================================
+    async function persistState() {
+      const payload = {
+        activeTopic: appState.activeTopic,
+        lang: appState.lang,
+        trapOnly: appState.trapOnly,
+        compareIdx: appState.compareIdx,
+        checkedItems: appState.checkedItems,
+        practiceNote: appState.practiceNote,
+        quizAnswers: appState.quizAnswers
+      };
+      try {
+        localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        // Ignore storage restrictions
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(payload);
+        } catch (err) {
+          // Graceful no-op outside host environment
+        }
+      }
+    }
+
+    function selectTopic(topicKey) {
+      if (!TOPICS_DATA[topicKey]) return;
+      appState.activeTopic = topicKey;
+      appState.activeCausalStep = 0;
+      renderTopicStage();
+      persistState();
+    }
+
+    function setLanguage(lang) {
+      appState.lang = lang;
+      refreshStaticChrome();
+      renderTopicStage();
+      renderQuickQuiz();
+      persistState();
+    }
+
+    function handleSearch(val) {
+      appState.searchQuery = val || '';
+      const clearBtn = document.getElementById('search-clear-btn');
+      if (clearBtn) clearBtn.classList.toggle('visible', appState.searchQuery.trim().length > 0);
+      renderTopicStage();
+    }
+
+    function clearSearch() {
+      appState.searchQuery = '';
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      const clearBtn = document.getElementById('search-clear-btn');
+      if (clearBtn) clearBtn.classList.remove('visible');
+      renderTopicStage();
+    }
+
+    function toggleTrapFilter() {
+      appState.trapOnly = !appState.trapOnly;
+      refreshStaticChrome();
+      persistState();
+    }
+
+    function setCausalStep(idx) {
+      appState.activeCausalStep = idx;
+      renderTopicStage();
+    }
+
+    function setCompareIdx(topicKey, idx) {
+      appState.compareIdx[topicKey] = idx;
+      renderTopicStage();
+      persistState();
+    }
+
+    function setSim(prop, val, sliderId, labelValueStr) {
+      appState.simState[prop] = val;
+      if (sliderId) {
+        const valSpan = document.getElementById('val-' + sliderId);
+        if (valSpan && labelValueStr !== undefined) valSpan.textContent = labelValueStr;
+        const inner = renderSimInner(appState.activeTopic);
+        const svgStage = document.getElementById('sim-svg-stage');
+        const readBox = document.getElementById('sim-readout-box');
+        if (svgStage) svgStage.innerHTML = inner.svgHtml;
+        if (readBox) readBox.innerHTML = inner.readoutHtml;
+        return;
+      }
+      const simRoot = document.getElementById('sim-tile-root');
+      if (simRoot) {
+        simRoot.outerHTML = buildSimTile(appState.activeTopic);
+      } else {
+        renderTopicStage();
+      }
+    }
+
+    function toggleCheckItem(itemId) {
+      const idx = appState.checkedItems.indexOf(itemId);
+      if (idx === -1) appState.checkedItems.push(itemId);
+      else appState.checkedItems.splice(idx, 1);
+      renderTopicStage();
+      persistState();
+    }
+
+    function togglePracticeDrawer() {
+      const drawer = document.getElementById('practice-drawer');
+      if (!drawer) return;
+      drawer.classList.toggle('open');
+    }
+
+    function savePracticeNote(val) {
+      appState.practiceNote = val;
+      persistState();
+    }
+
+    function copyPracticeNote() {
+      const input = document.getElementById('practice-note-input');
+      const val = ((input ? input.value : appState.practiceNote) || '').trim();
+      if (!val) {
+        showToast(plainTxt('請先在輸入欄填寫題庫備忘文字或連結！', 'Please enter a practice note or link first!'));
+        return;
+      }
+      copyTextSafeF6(val);
+      showToast(plainTxt(UI_STRINGS.copied.zh, UI_STRINGS.copied.en));
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuickQuiz();
+      persistState();
+    }
+
+    function downloadSingleHtml() {
+      const htmlContent = `<!DOCTYPE html>\n` + document.documentElement.outerHTML;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: htmlContent,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'F6_Physics_Concept_Hub.html'
+        });
+        showToast(plainTxt(UI_STRINGS.downloaded.zh, UI_STRINGS.downloaded.en));
+        return;
+      }
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'F6_Physics_Concept_Hub.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(plainTxt(UI_STRINGS.downloaded.zh, UI_STRINGS.downloaded.en));
+    }
+
+
+    // =========================================================================
+    // GEMINI SKILL PHYSICS TUTOR & CORNELL NOTE (ZIMMERMAN SDL)
+    // =========================================================================
+    const F6_TUTOR_CHIPS = {
+      ch1: [
+        '點解電離能力越強（例如 α 粒子），喺空氣入面嘅射程反而越短？',
+        '喺電場同磁場入面，點解 α 電荷係 +2e 但偏轉角度反而遠細過 β⁻？',
+        '用弗萊明左手定則判斷 β⁻ 粒子喺磁場受力方向時，點解中指要指反方向？'
+      ],
+      ch2: [
+        '由計數率曲線求半衰期時，點解一定要先減去背景輻射 B 先至可以除 2？',
+        '一條衰變鏈由 U-238 變成 Pb-206，點解一定要先用 ΔA ÷ 4 計 α 次數，再計 β⁻ 次數？',
+        '點解醫學示蹤劑（如 Tc-99m）要揀約 6 小時半衰期同埋純 γ 射線？'
+      ],
+      ch3: [
+        '核裂變同核聚變一個係拆開重核、一個係合併輕核，點解兩種反應都會釋放核能？（用每核子結合能圖解釋）',
+        '核反應堆入面「慢化劑 Moderator」同「控制棒 Control Rods」嘅材料同功能有咩分別？',
+        '2015/2017 DSE 常問：點解燃料棒未用晒 100% U-235 之前就一定要更換？'
+      ],
+      e3: [
+        '2015 DSE 能源效益題：「燈泡最終能源效益」同「由燒煤到發光嘅端對端總效益」分母有咩分別？',
+        '冷氣機性能係數 COP = 3.0 大過 1，點解完全無違反能量守恆定律？室外排熱率等於幾多？',
+        '建築物 OTTV 同 U 值有咩分別？點解雙層玻璃中間抽真空或充靜止空氣可以減低 U 值？',
+        '請推導風力發電機功率公式 P = ½ η ρ A v³，解釋點解風速大 2 倍功率會大 8 倍。'
+      ],
+      e4: [
+        '超聲波掃描點解一定要喺皮膚搽耦合凝膠 (Coupling gel)？用聲阻抗 Z = ρc 解釋。',
+        '超聲波 A 掃描量度回波時間 Δt 計算器官深度時，點解公式 d = ½ c Δt 一定要除以 2？',
+        '比較 X 光影像、CT 電腦斷層掃描同放射性核素 (Tc-99m) 成像喺原理同輻射風險上嘅分別。',
+        '光纖內窺鏡入面「相干光纖束 (Coherent bundle)」同「非相干光纖束」各自負責咩功能？'
+      ]
+    };
+
+    let f6AiTier = 'standard';
+    let f6CornellMasked = false;
+
+    function copyTextSafeF6(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(function () {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    }
+
+    function toggleF6AiDrawer() {
+      const dr = document.getElementById('f6-ai-drawer');
+      if (!dr) return;
+      dr.classList.toggle('open');
+      renderF6AiAndCornell();
+    }
+
+    function openF6AiDrawer() {
+      const dr = document.getElementById('f6-ai-drawer');
+      if (!dr) return;
+      dr.classList.add('open');
+      renderF6AiAndCornell();
+      dr.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function switchF6AiTab(tab) {
+      const pT = document.getElementById('f6-pane-tutor');
+      const pC = document.getElementById('f6-pane-cornell');
+      const bT = document.getElementById('f6-tab-tutor');
+      const bC = document.getElementById('f6-tab-cornell');
+      if (pT) pT.style.display = tab === 'tutor' ? 'grid' : 'none';
+      if (pC) pC.style.display = tab === 'cornell' ? 'grid' : 'none';
+      if (bT) bT.classList.toggle('active', tab === 'tutor');
+      if (bC) bC.classList.toggle('active', tab === 'cornell');
+      renderF6AiAndCornell();
+    }
+
+    function setF6Tier(tier) {
+      f6AiTier = tier;
+      ['support', 'standard', 'elite'].forEach(function (k) {
+        const b = document.getElementById('f6-tier-' + k);
+        if (b) b.classList.toggle('active', k === tier);
+      });
+    }
+
+    function toggleF6CornellMask() {
+      f6CornellMasked = !f6CornellMasked;
+      const notesEl = document.getElementById('f6-cornell-notes');
+      const btn = document.getElementById('f6-mask-btn');
+      if (notesEl) notesEl.classList.toggle('masked', f6CornellMasked);
+      if (btn) btn.textContent = f6CornellMasked ? '👁 顯示右欄核對答案' : '🙈 遮住右欄自我默寫';
+    }
+
+    function renderF6AiAndCornell() {
+      const key = appState.activeTopic;
+      const meta = TOPIC_META[key];
+      const data = TOPICS_DATA[key];
+      if (!meta || !data) return;
+
+      const chipWrap = document.getElementById('f6-quick-chips');
+      if (chipWrap) {
+        const qs = F6_TUTOR_CHIPS[key] || [];
+        chipWrap.innerHTML = qs.map(function (q, idx) {
+          return `<button type="button" class="ai-q-chip" data-q="${q.replace(/"/g, '&quot;')}" onclick="document.getElementById('f6-ai-input').value=this.dataset.q">${idx + 1}. ${q}</button>`;
+        }).join('');
+      }
+
+      const box = document.getElementById('f6-cornell-box');
+      if (!box) return;
+      const cuesHtml = [
+        `<div>❓ 核心機制：請按四步微觀因果鏈解釋「${meta.titleZh}」。</div>`,
+        ...data.traps.map(function (tr, i) { return `<div style="color:#b91c1c;">⚠️ DSE 陷阱 ${i + 1}：${tr.titleZh}？</div>`; }),
+        ...data.apps.slice(0, 2).map(function (ap) { return `<div>🔬 應用拆解：${ap.titleZh} 有何物理根據與注意事項？</div>`; })
+      ].join('');
+
+      const notesHtml = [
+        `<div><strong>微觀因果脈絡：</strong><br>${data.causalSteps.map(function (st, i) { return `${i + 1}. ${formatMathHTML(st.zh)}`; }).join('<br>')}</div>`,
+        ...data.traps.map(function (tr) {
+          return `<div style="background:#fef2f2;padding:8px 10px;border-radius:8px;color:#991b1b;"><strong>${tr.titleZh}</strong><br>${formatMathHTML(tr.rightZh)}</div>`;
+        }),
+        ...data.apps.slice(0, 2).map(function (ap) {
+          return `<div><strong>${ap.titleZh}：</strong>${formatMathHTML(ap.pointsZh[0] || '')}</div>`;
+        })
+      ].join('');
+
+      box.innerHTML = `
+        <div class="cornell-sheet">
+          <div class="cornell-hdr">
+            <span>LPLSS 中六物理康乃爾筆記｜${meta.tabZh}</span>
+            <span>Zimmerman 自主學習三欄結構</span>
+          </div>
+          <div class="cornell-body">
+            <div class="cornell-cues">${cuesHtml}</div>
+            <div class="cornell-notes ${f6CornellMasked ? 'masked' : ''}" id="f6-cornell-notes">${notesHtml}</div>
+          </div>
+          <div class="cornell-sum"><strong>📝 本課一句話總結 (Summary)：</strong>${formatMathHTML(data.intuition.zh)}</div>
+        </div>
+      `;
+    }
+
+    function launchF6GeminiTutor() {
+      const key = appState.activeTopic;
+      const meta = TOPIC_META[key];
+      const inp = document.getElementById('f6-ai-input');
+      const userQ = (inp && inp.value.trim()) ? inp.value.trim() : (F6_TUTOR_CHIPS[key] || ['請幫我溫習本課重點'])[0];
+      const tierMap = {
+        support: '保底 Support (目標 Level 2–3：先講清物理圖像與基本公式代入，避免複雜代數)',
+        standard: '標準 Standard (目標 Level 4–5：嚴格對齊 HKEAA Paper 1B / Paper 2 M/A 評分關鍵字與單位換算)',
+        elite: '奪星 Elite (目標 Level 5*–5**：深入剖析歷屆 DSE 高難度跨課題陷阱、對數圖斜率截距與邊界假設)'
+      };
+      const prompt = [
+        `你現在是「LPLSS HKDSE 物理自學 AI 助教」。請嚴格遵守以下規則：`,
+        `1. 範圍鎖定：只限香港中學文憑試（HKDSE）物理科必修 Book 1–5（含核物理）及選修 E3（能量和能源的使用）、E4（醫學物理學），絕不使用超綱大學公式或非 E3/E4 選修內容；如問題超綱請禮貌婉拒並拉回 DSE 範圍。`,
+        `2. 輔導階層：${tierMap[f6AiTier]}`,
+        `3. 三步漸進鷹架：先給「一句話物理直覺」→ 再列「HKDSE 標準公式與符號單位」→ 最後示範「Paper 1B / Paper 2 滿分因果答題句」，並在結尾出一題同構短問考考我。`,
+        ``,
+        `【當前溫習課題】中六物理 ${meta.tabZh}（${meta.titleZh}）`,
+        `【我的問題】${userQ}`
+      ].join('\n');
+      copyTextSafeF6(prompt);
+      showToast('已複製 DSE 物理助教提示詞！正在打開 Gemini，貼上即可發問。');
+      window.setTimeout(function () { window.open(GEMINI_SKILL_URL, '_blank', 'noopener'); }, 320);
+    }
+
+    function launchF6CornellGemini() {
+      const key = appState.activeTopic;
+      const meta = TOPIC_META[key];
+      const data = TOPICS_DATA[key];
+      const prompt = [
+        `你現在是「LPLSS HKDSE 物理康乃爾筆記及自測教練」（嚴格鎖定 HKDSE Book 5 核物理及選修 E3/E4 範圍）。`,
+        `我剛溫習完【${meta.tabZh}：${meta.titleZh}】，核心直覺是：「${data.intuition.zh}」。`,
+        `請按 Zimmerman 自主學習法：`,
+        `1. 向我逐一提出 3 條「康乃爾左欄主動回憶抽問」（涵蓋微觀因果解釋、公式單位及歷屆 DSE 常見陷阱，每次問 1 題等我作答後按 HKEAA 準則批改）；`,
+        `2. 完成 3 題後，為我生成一份考前 1 分鐘康乃爾總結清單。`
+      ].join('\n');
+      copyTextSafeF6(prompt);
+      showToast('已複製康乃爾自測提示詞！正在打開 Gemini，貼上即可開始抽問。');
+      window.setTimeout(function () { window.open(GEMINI_SKILL_URL, '_blank', 'noopener'); }, 320);
+    }
+
+    // =========================================================================
+    // 7. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      let saved = null;
+      try {
+        const raw = localStorage.getItem(LOCAL_STORE_KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch (err) {}
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const nbSaved = await window.notebookAppApi.getAppState();
+          if (nbSaved && typeof nbSaved === 'object') saved = nbSaved;
+        } catch (err) {}
+      }
+      if (saved && typeof saved === 'object') {
+        if (saved.activeTopic && TOPICS_DATA[saved.activeTopic]) appState.activeTopic = saved.activeTopic;
+        if (saved.lang) appState.lang = saved.lang;
+        if (typeof saved.trapOnly === 'boolean') appState.trapOnly = saved.trapOnly;
+        if (saved.compareIdx) appState.compareIdx = Object.assign({}, appState.compareIdx, saved.compareIdx);
+        if (Array.isArray(saved.checkedItems)) appState.checkedItems = saved.checkedItems;
+        if (typeof saved.practiceNote === 'string') appState.practiceNote = saved.practiceNote;
+        if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+      }
+
+      const noteInput = document.getElementById('practice-note-input');
+      if (noteInput && appState.practiceNote) {
+        noteInput.value = appState.practiceNote;
+      }
+
+      refreshStaticChrome();
+      renderTopicStage();
+      renderQuickQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

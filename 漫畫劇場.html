@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LPLSS 物理漫畫劇場｜雪雪 × 肥巴（白話拆解＋AI 助教升級版）</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230055a4'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EΦ%3C/text%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+    background: #f4f6fa;
+    color: #1e293b;
+  }
+  .topbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 12px 12px 12px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .top-inner { max-width: 760px; margin: 0 auto; }
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .brand-title { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .brand-sub { font-size: 11.5px; color: #64748b; display: flex; align-items: center; gap: 8px; }
+  .home-pill {
+    text-decoration: none;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 11.5px;
+    border: 1px solid #cbd5e1;
+  }
+  .home-pill:hover { background: #e2e8f0; }
+  .unit-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+  }
+  .unit-btn {
+    flex: 0 0 auto;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .unit-btn .cnt {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 11px;
+    opacity: 0.75;
+  }
+  .unit-btn.active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+  }
+  .ep-selector-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ep-select {
+    flex: 1;
+    min-width: 220px;
+    appearance: none;
+    background: #eff6ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%231d4ed8' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6l3.5 4 3.5-4z'/%3E%3C/svg%3E") no-repeat right 12px center;
+    border: 1.5px solid #93c5fd;
+    color: #1e3a8a;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 34px 9px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .ep-select:focus { outline: none; border-color: #2563eb; }
+  .peek-btn {
+    border: 1.5px solid #bfdbfe;
+    background: #ffffff;
+    color: #1d4ed8;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .peek-btn:hover { background: #eff6ff; }
+  .container { max-width: 760px; margin: 12px auto 28px auto; padding: 0 10px; }
+  .ep-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  .ep-header-text h2 { margin: 0; font-size: 14.5px; line-height: 1.35; }
+  .ep-sub { font-size: 11.5px; opacity: 0.9; margin-top: 2px; }
+  .page-pill {
+    background: rgba(255, 255, 255, 0.22);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .reader-stage {
+    position: relative;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+    user-select: none;
+    touch-action: pan-y;
+    min-height: 260px;
+  }
+  .reader-stage img { display: block; width: 100%; height: auto; }
+  .tap-zone { position: absolute; top: 0; bottom: 0; width: 32%; cursor: pointer; z-index: 2; }
+  .tap-left { left: 0; }
+  .tap-right { right: 0; }
+  .nav-bar {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .nav-btn {
+    border: none;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    min-width: 96px;
+  }
+  .nav-btn:hover:not(:disabled) { background: #1d4ed8; }
+  .nav-btn:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+  .dots { display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap; }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+  }
+  .dot.active { width: 20px; border-radius: 999px; background: #1d4ed8; }
+  .swipe-hint { text-align: center; font-size: 11.5px; color: #64748b; margin-top: 6px; }
+  .empty-card {
+    background: #ffffff;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 44px 20px;
+    text-align: center;
+    color: #475569;
+  }
+  .empty-card h3 { margin: 0 0 6px 0; color: #0f172a; font-size: 16px; }
+  .empty-card p { margin: 0; font-size: 13.5px; }
+  .status-msg { padding: 40px 20px; text-align: center; color: #475569; font-size: 14px; }
+  .takeaway-box {
+    display: none;
+    margin-top: 14px;
+    background: #ffffff;
+    border: 2px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .takeaway-box.visible { display: block; }
+  .takeaway-box summary { font-weight: 800; font-size: 14.5px; color: #1e40af; cursor: pointer; }
+  .takeaway-list {
+    margin: 12px 0 6px 0;
+    padding-left: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .takeaway-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    line-height: 1.55;
+    font-size: 13.5px;
+    color: #1e293b;
+  }
+  .takeaway-orig { font-weight: 700; color: #0f172a; }
+  .takeaway-plain {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed #cbd5e1;
+    color: #1e40af;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .ai-helper-card {
+    margin-top: 12px;
+    background: linear-gradient(135deg, #eff6ff, #f8fafc);
+    border: 1.5px solid #93c5fd;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: grid;
+    gap: 8px;
+  }
+  .ai-helper-title { font-size: 13.5px; font-weight: 800; color: #1e3a8a; }
+  .ai-btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ai-btn {
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #1d4ed8;
+    color: #ffffff;
+  }
+  .ai-btn.secondary { background: #0f172a; }
+  .ai-input-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ai-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .next-ep-wrap { display: none; margin-top: 14px; text-align: center; }
+  .next-ep-wrap.visible { display: block; }
+  .next-ep-btn {
+    background: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .toast {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 40;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand">
+        <div class="brand-title">📖 LPLSS 物理漫畫劇場｜雪雪 × 肥巴</div>
+        <div class="brand-sub">
+          <span>單頁翻閱・白話滿分拆解</span>
+          <a class="home-pill" href="index.html">🏠 溫習網總目錄</a>
+        </div>
+      </div>
+      <nav class="unit-tabs" id="unitTabs"></nav>
+      <div class="ep-selector-row" id="epSelectorRow">
+        <select class="ep-select" id="epSelect" onchange="onSelectEpisode(this.value)" aria-label="選擇漫畫話數"></select>
+        <button type="button" class="peek-btn" onclick="toggleAlwaysShowTakeaways()" id="peekBtn">📌 查看本話白話重點</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="readerArea">
+      <div class="ep-header">
+        <div class="ep-header-text">
+          <h2 id="epTitle">載入中...</h2>
+          <div class="ep-sub" id="epSubtitle"></div>
+        </div>
+        <div class="page-pill" id="pagePill">- / -</div>
+      </div>
+
+      <div class="reader-stage" id="readerStage">
+        <div class="tap-zone tap-left" onclick="prevPage()" title="上一頁"></div>
+        <div class="tap-zone tap-right" onclick="nextPage()" title="下一頁"></div>
+        <div class="status-msg" id="statusMsg">正在載入漫畫資料...</div>
+        <img id="comicImg" src="" alt="物理漫畫" style="display:none;">
+      </div>
+
+      <div class="nav-bar">
+        <button class="nav-btn" id="prevBtn" onclick="prevPage()">‹ 上一頁</button>
+        <div class="dots" id="dotsWrap"></div>
+        <button class="nav-btn" id="nextBtn" onclick="nextPage()">下一頁 ›</button>
+      </div>
+      <div class="swipe-hint">💡 提示：左右滑動漫畫、點擊畫面兩側，或按鍵盤 ← → 翻頁（翻至末頁或按右上「查看本話白話重點」即可看滿分拆解）</div>
+
+      <details class="takeaway-box" id="takeawayBox" open>
+        <summary>📌 本話核心概念與白話滿分拆解（告別難明口訣）</summary>
+        <ul class="takeaway-list" id="takeawayList"></ul>
+      </details>
+
+      <section class="ai-helper-card" aria-label="Gemini DSE 物理助教">
+        <div class="ai-helper-title">🤖 睇完呢話漫畫仲有疑問？一鍵問 HKDSE 物理 AI 助教（嚴格鎖定 DSE 課程範圍）</div>
+        <div class="ai-input-row">
+          <input type="text" id="comicAiInput" class="ai-input" placeholder="可輸入你想追問嘅情節或 DSE 題目（留空則請 AI 解釋本話重點並出 1 題快測）…">
+        </div>
+        <div class="ai-btn-row">
+          <button type="button" class="ai-btn" onclick="askGeminiAboutEpisode('tutor')">🤖 複製問題去 Gemini 物理助教 ↗</button>
+          <button type="button" class="ai-btn secondary" onclick="askGeminiAboutEpisode('cornell')">📝 將本話轉成康乃爾默寫筆記 ↗</button>
+        </div>
+      </section>
+
+      <div class="next-ep-wrap" id="nextEpWrap">
+        <button class="next-ep-btn" id="nextEpBtn" onclick="goNextEpisode()"></button>
+      </div>
+    </div>
+
+    <div class="empty-card" id="emptyCard" style="display:none;">
+      <h3>🚧 本單元漫畫製作中</h3>
+      <p>雪雪師姐與肥巴正為這個單元趕工中，請先切換到其他已有話數的單元溫習！</p>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const BASE_URL = "https://phoebushau.github.io/lplss-physics-comics/";
+    /* ★ 建立免費 Gemini App Skill 後，可把分享連結貼於此處（預設直達 Gemini Web App） */
+    const GEMINI_SKILL_URL = "https://gemini.google.com/app";
+
+    // Plain-language Cantonese HKEAA Paper 1B causal decoder for all compressed 14-char comic rhymes
+    const PLAIN_DECODER = {
+      "熱量是傳遞非儲存，流向只看高溫至低溫": "白話拆解：物體擁有的是「內能 (Internal energy)」，不可說物體「儲有多少熱量」；熱量 (Heat) 只在有溫差時由高溫物體傳向低溫物體，與哪件物體總內能較多無關。",
+      "內能拆開動勢看，降溫減動能、同態勢能穩": "白話拆解：內能 = 分子隨機運動總動能（只看溫度）+ 分子間總勢能（看物態與分子間距）。同一物態下冷卻降溫，分子平均動能下降，分子勢能則大致不變。",
+      "校準必須靠線性，冰點零度汽點百": "白話拆解：溫度計校準假設測溫物理量（如液柱長度 L）隨溫度線性變化：θ = [(L − L₀) / (L₁₀₀ − L₀)] × 100°C，其中純冰熔點為 0°C、標準大氣壓純水沸點為 100°C。",
+      "溫時斜率反比 C，線陡容量細、升溫自然快": "白話拆解：由 Pt = C ΔT 得溫度–時間圖（T–t 圖）斜率 ΔT/t = P / C。輸入功率 P 相同時，斜率越陡代表熱容量 C（或 mc）越小，所以升溫越快！",
+      "混合拔河看容量，溫差越細 C 越大": "白話拆解：冷熱液體混合（無熱散失）時 m₁c₁(T₁ − T) = m₂c₂(T − T₂)，最終平衡溫度 T 會偏近熱容量 C (= mc) 較大的一方（即 C 越大，溫度改變 ΔT 越小）。",
+      "電壓減半功四一，煲水時間變四倍": "白話拆解：電熱器電阻 R 固定，由 P = V² / R 可知：若電源電壓 V 減半（如 220 V 改接 110 V），實際功率 P 會跌至原本的 1/4（而非一半！），煲滾同一壺水所需時間 t = E / P 變為 4 倍！",
+      "流動加熱用速率，P 等 m 除 t 乘 c ΔT": "白話拆解：即熱式熱水器／持續流動液體計算題，直接用「每秒質量流率 m/t (kg s⁻¹)」列功率方程：P = (m / t) c ΔT。",
+      "實驗失熱莫死背，直熱偏高、混合偏低": "白話拆解：切忌死背：① 用電熱器直接加熱測 c = Pt / (m ΔT)：散熱去環境令實測升溫 ΔT 偏小（分母變小），算出的 c 偏高；② 把熱金屬放入水混合測金屬 c：搬運時散熱令水升溫偏小，算出的金屬 c 偏低！",
+      "物態轉變溫不變，動能穩定勢能升": "白話拆解：熔解或沸騰吸熱時溫度維持恆定，故分子平均動能不變；吸收的潛熱全部用來克服分子間引力做功，轉化為分子間勢能增加！",
+      "冰熔成水反縮距，浮於水面記分明": "白話拆解：DSE 常考反例：大多數固體熔解時體積膨脹，但 0°C 冰熔解成 0°C 水時體積反而收縮（水密度較冰大，所以冰浮於水），惟熔解吸熱故分子勢能依然上升！",
+      "蒸發表面任意溫，高能逃逸降體溫": "白話拆解：蒸發只在液體表面及任何溫度下發生；運動最快（高動能）的分子逃離液面後，留下的液體分子平均動能下降，因此產生冷卻降溫效果（如出汗散熱）。",
+      "溫時比值消 m P，冷卻斜率求放熱": "白話拆解：同一加熱器（功率 P 恆定）加熱同一質量 m 樣本時，可直接用平段時間 t_L 與斜段時間對比 Pt_L / (Pt_s) = l / (c ΔT) 約走 m 與 P！",
+      "冰水混合先預算，唔夠找數停零度": "白話拆解：0°C 冰混入熱水時，必須先分開預算「冰全熔所需吸熱 m_冰 l_f」與「熱水降至 0°C 最多可放熱 m_水 c (T − 0)」。若熱水放熱不足以熔晒所有冰，最終溫度必停在 0°C（冰水共存）！",
+      "蒸汽放熱分兩段，凝結再降莫漏數": "白話拆解：100°C 水蒸汽通入冷水時，放熱必須計足兩段：第一段「100°C 蒸汽凝結成 100°C 熱水放出的汽化潛熱 m l_v」＋ 第二段「100°C 熱水冷卻至最終溫度 T 放出的熱 m c (100 − T)」。",
+      "雙漏測熔減對照，忘減偏低露空高": "白話拆解：測冰比熔解潛熱 l_f 設不開電的對照漏斗，是為了扣除空氣傳入令冰自然熔化的質量 m₀（淨熔冰 m = m_總 − m₀）。若忘記減對照組令分母 m 偏大 → l_f 偏低；若電熱器露出冰面散熱去空氣令熔冰 m 偏小 → l_f 偏高。",
+      "磅測汽化看分母，濺水偏低滴回高": "白話拆解：電子秤測水比汽化潛熱 l_v = Pt / Δm：① 沸水飛濺出燒杯令讀得減少質量 Δm 偏大（分母變大）→ 算出的 l_v 偏低；② 杯壁水珠凝結滴回杯中令 Δm 偏小（分母變小）→ 算出的 l_v 偏高！",
+      "瓷磚凍腳非低溫，導熱快抽失熱急": "白話拆解：同處室溫下的瓷磚與地毯溫度完全相同！赤腳踩瓷磚覺得凍，是因為瓷磚是良好導熱體，從腳底抽走熱量的速率遠高於地毯。",
+      "受熱膨脹密度降，上升補位成對流": "白話拆解：DSE Paper 1B 對流滿分因果句：底部流體受熱體積膨脹 → 密度下降而上升 → 周圍較冷、密度較高的流體流下填補，形成對流循環（因此冷氣機裝高處、發熱線裝水煲底部）。",
+      "暗黑最吸亦最放，熱體仍吸淨輻出": "白話拆解：暗啞黑色表面既是最佳紅外輻射吸收體，亦是最佳輻射發射體！任何高於絕對零度的物體同時吸收及放出輻射；高溫物體降溫是因為放出輻射速率大於吸收速率。",
+      "真空只擋傳與對，鍍銀方能減輻射": "白話拆解：保溫瓶雙層玻璃抽真空只能阻止需要介質的「傳導」與「對流」（不能阻擋紅外輻射）；必須靠內壁「鍍銀光亮表面（低發射率、高反射率）」才能大幅減少熱輻射散失！"
+    };
+
+    let UNITS = [];
+    let ALL_EPISODES = [];
+    let curUnitId = "";
+    let curUnitEps = [];
+    let curEpIdx = 0;
+    let curPage = 0;
+    let touchStartX = 0;
+    let alwaysShowTakeaways = false;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    async function init() {
+      try {
+        const res = await fetch(BASE_URL + "comics.json?v=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          UNITS = [{ id: "all", label: "全部漫畫" }];
+          ALL_EPISODES = data.map(e => ({ ...e, unit: "all" }));
+        } else {
+          UNITS = data.units || [];
+          ALL_EPISODES = data.episodes || [];
+        }
+        const firstActiveUnit = UNITS.find(u => ALL_EPISODES.some(e => e.unit === u.id));
+        curUnitId = firstActiveUnit ? firstActiveUnit.id : (UNITS.length ? UNITS[0].id : "");
+        buildUnitTabs();
+        selectUnit(curUnitId);
+      } catch (err) {
+        document.getElementById("statusMsg").innerHTML =
+          "⚠️ 載入失敗，請確認網絡連線或 GitHub Pages 已更新 <code>comics.json</code>。<br><small>(" + err.message + ")</small>";
+      }
+    }
+
+    function buildUnitTabs() {
+      const wrap = document.getElementById("unitTabs");
+      wrap.innerHTML = UNITS.map(u => {
+        const count = ALL_EPISODES.filter(e => e.unit === u.id).length;
+        return `<button class="unit-btn ${u.id === curUnitId ? 'active' : ''}" data-unit="${u.id}" onclick="selectUnit('${u.id}')">${u.label}<span class="cnt">(${count})</span></button>`;
+      }).join("");
+    }
+
+    function selectUnit(unitId) {
+      curUnitId = unitId;
+      curUnitEps = ALL_EPISODES.filter(e => e.unit === unitId);
+      curEpIdx = 0;
+      curPage = 0;
+
+      document.querySelectorAll(".unit-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-unit") === unitId);
+      });
+
+      const selRow = document.getElementById("epSelectorRow");
+      const sel = document.getElementById("epSelect");
+      const readerArea = document.getElementById("readerArea");
+      const emptyCard = document.getElementById("emptyCard");
+
+      if (!curUnitEps.length) {
+        selRow.style.display = "none";
+        readerArea.style.display = "none";
+        emptyCard.style.display = "block";
+        return;
+      }
+
+      selRow.style.display = "flex";
+      readerArea.style.display = "block";
+      emptyCard.style.display = "none";
+
+      sel.innerHTML = curUnitEps.map((ep, i) =>
+        `<option value="${i}">${ep.shortTitle}</option>`
+      ).join("");
+      sel.value = "0";
+      render();
+    }
+
+    function onSelectEpisode(val) {
+      curEpIdx = parseInt(val, 10) || 0;
+      curPage = 0;
+      render();
+    }
+
+    function toggleAlwaysShowTakeaways() {
+      alwaysShowTakeaways = !alwaysShowTakeaways;
+      const btn = document.getElementById("peekBtn");
+      if (btn) btn.textContent = alwaysShowTakeaways ? "🙈 只在末頁顯示重點" : "📌 查看本話白話重點";
+      render();
+      if (alwaysShowTakeaways) {
+        const box = document.getElementById("takeawayBox");
+        if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function renderTakeawayItem(t) {
+      const trimmed = String(t || "").trim();
+      const plain = PLAIN_DECODER[trimmed];
+      if (plain) {
+        return `<li class="takeaway-item"><div class="takeaway-orig">🔖 原句口訣：${trimmed}</div><div class="takeaway-plain">💡 ${plain}</div></li>`;
+      }
+      return `<li class="takeaway-item"><div class="takeaway-orig">✅ ${trimmed}</div></li>`;
+    }
+
+    function render() {
+      if (!curUnitEps.length) return;
+      const ep = curUnitEps[curEpIdx];
+      const total = ep.pages.length;
+
+      document.getElementById("epTitle").textContent = ep.shortTitle;
+      document.getElementById("epSubtitle").textContent = ep.subtitle || "";
+      document.getElementById("pagePill").textContent = (curPage + 1) + " / " + total;
+
+      const img = document.getElementById("comicImg");
+      const statusMsg = document.getElementById("statusMsg");
+      statusMsg.style.display = "none";
+      img.style.display = "block";
+      img.src = BASE_URL + ep.pages[curPage];
+
+      if (curPage + 1 < total) {
+        const preload = new Image();
+        preload.src = BASE_URL + ep.pages[curPage + 1];
+      }
+
+      document.getElementById("prevBtn").disabled = (curPage === 0);
+      document.getElementById("nextBtn").disabled = (curPage === total - 1);
+
+      const dotsWrap = document.getElementById("dotsWrap");
+      dotsWrap.innerHTML = "";
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement("button");
+        dot.className = "dot" + (i === curPage ? " active" : "");
+        dot.setAttribute("aria-label", "第 " + (i + 1) + " 頁");
+        dot.onclick = () => { curPage = i; render(); };
+        dotsWrap.appendChild(dot);
+      }
+
+      const isLast = (curPage === total - 1);
+      const takeawayBox = document.getElementById("takeawayBox");
+      const nextEpWrap = document.getElementById("nextEpWrap");
+
+      document.getElementById("takeawayList").innerHTML = (ep.takeaways || []).map(renderTakeawayItem).join("");
+
+      if (isLast || alwaysShowTakeaways) {
+        takeawayBox.classList.add("visible");
+      } else {
+        takeawayBox.classList.remove("visible");
+      }
+
+      if (isLast) {
+        nextEpWrap.classList.add("visible");
+        const nextBtn = document.getElementById("nextEpBtn");
+        if (curEpIdx < curUnitEps.length - 1) {
+          nextBtn.textContent = "繼續閱讀：" + curUnitEps[curEpIdx + 1].shortTitle + " →";
+        } else {
+          nextBtn.textContent = "↺ 返回本單元第 1 話";
+        }
+      } else {
+        nextEpWrap.classList.remove("visible");
+      }
+    }
+
+    function copyTextSafe(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    }
+
+    function askGeminiAboutEpisode(mode) {
+      if (!curUnitEps.length) return;
+      const ep = curUnitEps[curEpIdx];
+      const userQ = (document.getElementById("comicAiInput").value || "").trim();
+      const summaryLines = (ep.takeaways || []).map(t => "- " + t + (PLAIN_DECODER[t] ? "（" + PLAIN_DECODER[t] + "）" : "")).join("\n");
+      let prompt = "";
+      if (mode === "cornell") {
+        prompt = [
+          `你現在是「LPLSS HKDSE 物理康乃爾筆記及自測教練」（嚴格鎖定 HKDSE 物理課程範圍）。`,
+          `我剛看完物理漫畫【${ep.shortTitle}】（主題：${ep.subtitle || ""}），本話核心重點如下：`,
+          summaryLines,
+          ``,
+          `請幫我整理成一份「Zimmerman 康乃爾三欄筆記」（左欄主動回憶問題、右欄 Paper 1B 滿分因果關鍵字與公式、底欄一句話總結），然後先問我第 1 條自測短問等我作答！`
+        ].join("\n");
+      } else {
+        prompt = [
+          `你現在是「LPLSS HKDSE 物理自學 AI 助教」（嚴格鎖定 HKDSE 必修 Book 1–5 及選修 E3、E4 範圍，不用超綱微積分）。`,
+          `我正在閱讀物理漫畫【${ep.shortTitle}】（第 ${curPage + 1} 頁，主題：${ep.subtitle || ""}）。`,
+          `本話重點：`,
+          summaryLines,
+          ``,
+          userQ ? `【我的問題】${userQ}` : `【我的請求】請用最清楚易明的廣東話，分三步（物理直覺 → DSE 標準公式 → 歷屆常考陷阱）幫我拆解呢話漫畫最易錯嘅概念，並出一題 DSE 選擇題考考我！`
+        ].join("\n");
+      }
+      copyTextSafe(prompt);
+      showToast("已複製提示詞！正在打開 Gemini 物理助教，貼上即可開始對話。");
+      setTimeout(() => window.open(GEMINI_SKILL_URL, "_blank", "noopener"), 320);
+    }
+
+    function prevPage() { if (curPage > 0) { curPage--; render(); } }
+    function nextPage() { if (curUnitEps.length && curPage < curUnitEps[curEpIdx].pages.length - 1) { curPage++; render(); } }
+    function goNextEpisode() {
+      const nextIdx = (curEpIdx + 1) % curUnitEps.length;
+      document.getElementById("epSelect").value = String(nextIdx);
+      onSelectEpisode(nextIdx);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const stage = document.getElementById("readerStage");
+    stage.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    stage.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (dx < -45) nextPage();
+      else if (dx > 45) prevPage();
+    }, { passive: true });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") nextPage();
+      else if (e.key === "ArrowLeft") prevPage();
+    });
+
+    init();
+  </script>
+</body>
+</html>
