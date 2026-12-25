@@ -12,6 +12,7 @@
 - **中五下｜電磁學全冊 (Book 4 Ch 1–6)**：<https://phoebushau.github.io/lplss-physics-hub/F5_2.html>
 - **中六｜核物理 Ch 1–3 及選修 E3 能量、E4 醫學物理**：<https://phoebushau.github.io/lplss-physics-hub/F6.html>
 - **雪雪 × 肥巴｜DSE 物理漫畫劇場**：<https://phoebushau.github.io/lplss-physics-hub/comics.html>（亦兼容 `/漫畫劇場.html`）
+- **🤖 LPLSS HKDSE 物理自學 AI 助教（Gemini Skill）**：<https://gemini.google.com/customize/skills/d/1L7DaDnvXOhM1PHW4pv-YC4R2-yZU7ke8?usp=sharing>
 
 ---
 
