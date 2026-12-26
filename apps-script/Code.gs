@@ -50,6 +50,14 @@ function doGet(e) {
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
+/** 老師一鍵自我檢查（在上方下拉選單揀 testDriveConnection 按 Run 即可授權及檢查 8 個檔案） */
+function testDriveConnection() {
+  Object.keys(PAGES).forEach(function (k) {
+    const content = loadPageFromDrive_(PAGES[k]);
+    Logger.log('✅ 成功讀取 ' + PAGES[k] + '（' + content.length + ' 字元）');
+  });
+}
+
 /** 由 Drive 資料夾讀取指定檔名（如有同名檔，取最近更新的一個） */
 function loadPageFromDrive_(fileName) {
   const rawId = (FOLDER_ID || '').trim();
