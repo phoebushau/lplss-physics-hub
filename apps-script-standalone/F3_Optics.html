@@ -663,8 +663,11 @@
         <div id="preset-q-bar" style="display:flex;flex-wrap:wrap;gap:0.45rem;"></div>
         <textarea id="ai-question-input" rows="3" style="width:100%;padding:0.7rem;border-radius:var(--radius-md);border:1px solid var(--line);" placeholder="輸入你對本課唔明嘅概念或 DSE 題目（例如：點解遮住半塊凸透鏡，個像唔會少咗一半？）…"></textarea>
         <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
-          <span style="font-size:var(--text-sm);color:var(--ink-muted);">系統會自動加入「只限 HKDSE 物理範圍＋蘇格拉底三步引導＋中英術語對照」護欄提示詞。</span>
-          <button type="button" class="btn btn-primary" onclick="launchGeminiTutor()">複製專屬提問並開啟 Gemini Skill ↗</button>
+          <span style="font-size:var(--text-sm);color:var(--ink-muted);">系統會自動加入「只限 HKDSE 物理範圍＋蘇格拉底三步引導＋中英術語對照」護欄提示詞（首次使用請先按一次「首次加入 Skill」）。</span>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <a class="btn btn-surface" style="text-decoration:none;" href="https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fcustomize%2Fskills%2Fd%2F1L7DaDnvXOhM1PHW4pv-YC4R2-yZU7ke8%3Fusp%3Dsharing" target="_blank" rel="noopener noreferrer">⚙️ 首次加入 Skill ↗</a>
+            <button type="button" class="btn btn-primary" onclick="launchGeminiTutor()">💬 複製提問並打開 Gemini 對話 ↗</button>
+          </div>
         </div>
       </div>
 
@@ -726,8 +729,9 @@
   <script>
     /* ★ 設定區：貼上學校 ZPD 網址及你在 gemini.google.com 分享給學生的 Gemini Skill 連結 */
     const ZPD_APP_URL = 'https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fscript.google.com%2Fa%2Fmacros%2Flplss.edu.hk%2Fs%2FAKfycbzFene3N-0Pm5Q86aRm4MiZG8fYp5M6zpUXnPfjueDA5TmAv0GLCrmoGORnZFYe-EK6%2Fexec';
-    const GEMINI_SKILL_URL = 'https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fcustomize%2Fskills%2Fd%2F1L7DaDnvXOhM1PHW4pv-YC4R2-yZU7ke8%3Fusp%3Dsharing';
-    const GEMINI_SKILL_HANDLE = '@LPLSS物理助教';
+    const GEMINI_SKILL_URL = 'https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fapp';
+    const GEMINI_SKILL_INSTALL_URL = 'https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fcustomize%2Fskills%2Fd%2F1L7DaDnvXOhM1PHW4pv-YC4R2-yZU7ke8%3Fusp%3Dsharing';
+    const GEMINI_SKILL_HANDLE = '@lplss-物理科專屬自學-ai-助教與康乃爾筆記教練';
     const STORE_KEY = 'lplss_f3_optics_hub_v2';
 
     const state = {

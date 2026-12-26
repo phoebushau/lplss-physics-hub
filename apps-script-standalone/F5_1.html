@@ -385,8 +385,11 @@
         </div>
         <textarea id="f5-ai-q" rows="3" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--outline);font-family:inherit;" placeholder="輸入你對本課唔明嘅概念或 DSE 題目（例如：點解恆溫壓縮氣體時，壓強升咗但分子平均速率完全無變快？）…"></textarea>
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-          <span style="font-size:0.82rem;color:var(--on-surface-variant);">自動加入「只限 HKDSE 物理範圍＋三步鷹架＋中英術語對照」護欄提示詞。</span>
-          <button type="button" class="pill-btn active" onclick="launchF5Gemini()">複製專屬提問並開啟 Gemini Skill ↗</button>
+          <span style="font-size:0.82rem;color:var(--on-surface-variant);">自動加入「只限 HKDSE 物理範圍＋三步鷹架＋中英術語對照」護欄提示詞（首次請先按「首次加入 Skill」）。</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <a class="pill-btn" style="text-decoration:none;" href="https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fcustomize%2Fskills%2Fd%2F1L7DaDnvXOhM1PHW4pv-YC4R2-yZU7ke8%3Fusp%3Dsharing" target="_blank" rel="noopener noreferrer">⚙️ 首次加入 Skill ↗</a>
+            <button type="button" class="pill-btn active" onclick="launchF5Gemini()">💬 複製提問並打開 Gemini 對話 ↗</button>
+          </div>
         </div>
       </div>
       <div id="f5-pane-cornell" style="display:none;gap:10px;">
@@ -440,8 +443,9 @@
   <div class="ai-toast" id="f5-toast"></div>
 
   <script>
-    const GEMINI_SKILL_URL = "https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fcustomize%2Fskills%2Fd%2F1L7DaDnvXOhM1PHW4pv-YC4R2-yZU7ke8%3Fusp%3Dsharing";
-    const GEMINI_SKILL_HANDLE = "@LPLSS物理助教";
+    const GEMINI_SKILL_URL = "https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fapp";
+    const GEMINI_SKILL_INSTALL_URL = "https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fcustomize%2Fskills%2Fd%2F1L7DaDnvXOhM1PHW4pv-YC4R2-yZU7ke8%3Fusp%3Dsharing";
+    const GEMINI_SKILL_HANDLE = "@lplss-物理科專屬自學-ai-助教與康乃爾筆記教練";
     const LOCAL_STORE_KEY = `hkdse_f5_phy_concept_state_v3`;
     const appState = {
       chapter: `heat4`,

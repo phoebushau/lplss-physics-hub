@@ -1281,9 +1281,10 @@
           <button type="button" class="sim-pill" id="f6-tier-elite" onclick="setF6Tier('elite')">奪星 Elite (5* / 5**)</button>
         </div>
         <div class="ai-chip-row" id="f6-quick-chips"></div>
-        <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;">
-          <input type="text" id="f6-ai-input" class="text-input" style="background:#fff;" placeholder="輸入你在本課遇到的 DSE 物理問題（例如：點解慢化劑同控制棒功能唔可以調轉？）…">
-          <button type="button" class="btn btn-primary" onclick="launchF6GeminiTutor()">複製提示詞並打開 Gemini ↗</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <input type="text" id="f6-ai-input" class="text-input" style="background:#fff;flex:1;min-width:220px;" placeholder="輸入你在本課遇到的 DSE 物理問題（例如：點解慢化劑同控制棒功能唔可以調轉？）…">
+          <a class="sim-pill" style="text-decoration:none;" href="https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fcustomize%2Fskills%2Fd%2F1L7DaDnvXOhM1PHW4pv-YC4R2-yZU7ke8%3Fusp%3Dsharing" target="_blank" rel="noopener noreferrer">⚙️ 首次加入 Skill ↗</a>
+          <button type="button" class="btn btn-primary" onclick="launchF6GeminiTutor()">💬 複製提問並打開 Gemini 對話 ↗</button>
         </div>
       </div>
 
@@ -1381,8 +1382,9 @@
     // =========================================================================
     /* ★ 請在此貼上你的中六 ZPD Web App 公開部署網址（結尾必須是 /exec） */
     const ZPD_APP_URL = 'https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fscript.google.com%2Fa%2Fmacros%2Flplss.edu.hk%2Fs%2FAKfycbysAd3PczwlB0TSpNIbT4dg7tfSgxCTGpWyr6UCc5bbYd3ZXXtMXYTmcE_1zbspj0Q8%2Fexec';
-    /* ★ 建立免費 Gemini App Skill 後，可把分享連結貼於此處（預設直達 Gemini Web App） */
-    const GEMINI_SKILL_URL = 'https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fcustomize%2Fskills%2Fd%2F1L7DaDnvXOhM1PHW4pv-YC4R2-yZU7ke8%3Fusp%3Dsharing';
+    const GEMINI_SKILL_URL = 'https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fapp';
+    const GEMINI_SKILL_INSTALL_URL = 'https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fcustomize%2Fskills%2Fd%2F1L7DaDnvXOhM1PHW4pv-YC4R2-yZU7ke8%3Fusp%3Dsharing';
+    const GEMINI_SKILL_HANDLE = '@lplss-物理科專屬自學-ai-助教與康乃爾筆記教練';
     const LOCAL_STORE_KEY = 'lplss_f6_physics_concept_hub_v2';
 
     const appState = {
@@ -3785,6 +3787,7 @@
         elite: '奪星 Elite (目標 Level 5*–5**：深入剖析歷屆 DSE 高難度跨課題陷阱、對數圖斜率截距與邊界假設)'
       };
       const prompt = [
+        GEMINI_SKILL_HANDLE,
         `你現在是「LPLSS HKDSE 物理自學 AI 助教」。請嚴格遵守以下規則：`,
         `1. 範圍鎖定：只限香港中學文憑試（HKDSE）物理科必修 Book 1–5（含核物理）及選修 E3（能量和能源的使用）、E4（醫學物理學），絕不使用超綱大學公式或非 E3/E4 選修內容；如問題超綱請禮貌婉拒並拉回 DSE 範圍。`,
         `2. 輔導階層：${tierMap[f6AiTier]}`,
@@ -3794,7 +3797,7 @@
         `【我的問題】${userQ}`
       ].join('\n');
       copyTextSafeF6(prompt);
-      showToast('已複製 DSE 物理助教提示詞！正在打開 Gemini，貼上即可發問。');
+      showToast('已複製 DSE 物理助教提示詞！正在打開 Gemini 對話視窗，貼上即可發問。');
       window.setTimeout(function () { window.open(GEMINI_SKILL_URL, '_blank', 'noopener'); }, 320);
     }
 
@@ -3803,6 +3806,7 @@
       const meta = TOPIC_META[key];
       const data = TOPICS_DATA[key];
       const prompt = [
+        GEMINI_SKILL_HANDLE,
         `你現在是「LPLSS HKDSE 物理康乃爾筆記及自測教練」（嚴格鎖定 HKDSE Book 5 核物理及選修 E3/E4 範圍）。`,
         `我剛溫習完【${meta.tabZh}：${meta.titleZh}】，核心直覺是：「${data.intuition.zh}」。`,
         `請按 Zimmerman 自主學習法：`,

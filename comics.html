@@ -331,8 +331,9 @@
           <input type="text" id="comicAiInput" class="ai-input" placeholder="可輸入你想追問嘅情節或 DSE 題目（留空則請 AI 解釋本話重點並出 1 題快測）…">
         </div>
         <div class="ai-btn-row">
-          <button type="button" class="ai-btn" onclick="askGeminiAboutEpisode('tutor')">🤖 複製問題去 Gemini 物理助教 ↗</button>
-          <button type="button" class="ai-btn secondary" onclick="askGeminiAboutEpisode('cornell')">📝 將本話轉成康乃爾默寫筆記 ↗</button>
+          <button type="button" class="ai-btn" onclick="askGeminiAboutEpisode('tutor')">💬 複製問題並打開 Gemini 對話 ↗</button>
+          <button type="button" class="ai-btn secondary" onclick="askGeminiAboutEpisode('cornell')">📝 轉成康乃爾默寫筆記 ↗</button>
+          <a class="ai-btn" style="background:#ffffff;color:#1e3a8a;border:1.5px solid #93c5fd;text-decoration:none;" href="https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fcustomize%2Fskills%2Fd%2F1L7DaDnvXOhM1PHW4pv-YC4R2-yZU7ke8%3Fusp%3Dsharing" target="_blank" rel="noopener noreferrer">⚙️ 首次加入物理助教 Skill ↗</a>
         </div>
       </section>
 
@@ -351,8 +352,8 @@
 
   <script>
     const BASE_URL = "https://phoebushau.github.io/lplss-physics-comics/";
-    /* ★ 建立免費 Gemini App Skill 後，可把分享連結貼於此處（預設直達 Gemini Web App） */
-    const GEMINI_SKILL_URL = "https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fcustomize%2Fskills%2Fd%2F1L7DaDnvXOhM1PHW4pv-YC4R2-yZU7ke8%3Fusp%3Dsharing";
+    const GEMINI_SKILL_URL = "https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fapp";
+    const GEMINI_SKILL_HANDLE = "@lplss-物理科專屬自學-ai-助教與康乃爾筆記教練";
 
     // Plain-language Cantonese HKEAA Paper 1B causal decoder for all compressed 14-char comic rhymes
     const PLAIN_DECODER = {
@@ -475,13 +476,42 @@
       }
     }
 
-    function renderTakeawayItem(t) {
-      const trimmed = String(t || "").trim();
-      const plain = PLAIN_DECODER[trimmed];
-      if (plain) {
-        return `<li class="takeaway-item"><div class="takeaway-orig">🔖 原句口訣：${trimmed}</div><div class="takeaway-plain">💡 ${plain}</div></li>`;
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
+    /**
+     * 支援日後在 lplss-physics-comics/comics.json 直接寫白話拆解（完全無需再改 comics.html）：
+     *  寫法 A（最簡單字串分隔）： "口訣或重點｜白話拆解：..." （用全形「｜」或半形「||」分隔）
+     *  寫法 B（物件格式）：       { "slogan": "口訣或重點", "plain": "白話拆解..." }
+     *  寫法 C（平行陣列）：       episode 內加 "plainTakeaways": ["白話 1", "白話 2", ...]
+     *  寫法 D（純白話單句）：     直接寫清楚易明的單句重點（如現有波動／力學／電磁學各話）
+     */
+    function parseTakeawayEntry(entry, idx, ep) {
+      if (entry && typeof entry === "object") {
+        const orig = String(entry.slogan || entry.title || entry.orig || "").trim();
+        const plain = String(entry.plain || entry.explain || entry.detail || "").trim();
+        return { orig, plain };
       }
-      return `<li class="takeaway-item"><div class="takeaway-orig">✅ ${trimmed}</div></li>`;
+      const raw = String(entry || "").trim();
+      const parallelPlain = (ep && Array.isArray(ep.plainTakeaways) && ep.plainTakeaways[idx])
+        ? String(ep.plainTakeaways[idx]).trim()
+        : "";
+      if (parallelPlain) return { orig: raw, plain: parallelPlain };
+      if (PLAIN_DECODER[raw]) return { orig: raw, plain: PLAIN_DECODER[raw] };
+      const sepMatch = raw.split(/\s*(?:｜|\|\|)\s*/);
+      if (sepMatch.length >= 2 && sepMatch[0] && sepMatch[1]) {
+        return { orig: sepMatch[0], plain: sepMatch.slice(1).join("｜") };
+      }
+      return { orig: raw, plain: "" };
+    }
+
+    function renderTakeawayItem(entry, idx, ep) {
+      const { orig, plain } = parseTakeawayEntry(entry, idx, ep);
+      if (plain) {
+        return `<li class="takeaway-item"><div class="takeaway-orig">🔖 核心重點：${escapeHtml(orig)}</div><div class="takeaway-plain">💡 ${escapeHtml(plain)}</div></li>`;
+      }
+      return `<li class="takeaway-item"><div class="takeaway-orig">✅ ${escapeHtml(orig)}</div></li>`;
     }
 
     function render() {
@@ -521,7 +551,9 @@
       const takeawayBox = document.getElementById("takeawayBox");
       const nextEpWrap = document.getElementById("nextEpWrap");
 
-      document.getElementById("takeawayList").innerHTML = (ep.takeaways || []).map(renderTakeawayItem).join("");
+      document.getElementById("takeawayList").innerHTML = (ep.takeaways || [])
+        .map((t, idx) => renderTakeawayItem(t, idx, ep))
+        .join("");
 
       if (isLast || alwaysShowTakeaways) {
         takeawayBox.classList.add("visible");
@@ -559,10 +591,14 @@
       if (!curUnitEps.length) return;
       const ep = curUnitEps[curEpIdx];
       const userQ = (document.getElementById("comicAiInput").value || "").trim();
-      const summaryLines = (ep.takeaways || []).map(t => "- " + t + (PLAIN_DECODER[t] ? "（" + PLAIN_DECODER[t] + "）" : "")).join("\n");
+      const summaryLines = (ep.takeaways || []).map((t, idx) => {
+        const { orig, plain } = parseTakeawayEntry(t, idx, ep);
+        return "- " + orig + (plain ? "（" + plain + "）" : "");
+      }).join("\n");
       let prompt = "";
       if (mode === "cornell") {
         prompt = [
+          GEMINI_SKILL_HANDLE,
           `你現在是「LPLSS HKDSE 物理康乃爾筆記及自測教練」（嚴格鎖定 HKDSE 物理課程範圍）。`,
           `我剛看完物理漫畫【${ep.shortTitle}】（主題：${ep.subtitle || ""}），本話核心重點如下：`,
           summaryLines,
@@ -571,6 +607,7 @@
         ].join("\n");
       } else {
         prompt = [
+          GEMINI_SKILL_HANDLE,
           `你現在是「LPLSS HKDSE 物理自學 AI 助教」（嚴格鎖定 HKDSE 必修 Book 1–5 及選修 E3、E4 範圍，不用超綱微積分）。`,
           `我正在閱讀物理漫畫【${ep.shortTitle}】（第 ${curPage + 1} 頁，主題：${ep.subtitle || ""}）。`,
           `本話重點：`,
@@ -580,7 +617,7 @@
         ].join("\n");
       }
       copyTextSafe(prompt);
-      showToast("已複製提示詞！正在打開 Gemini 物理助教，貼上即可開始對話。");
+      showToast("已複製提示詞！正在打開 Gemini 對話視窗，貼上即可發問。");
       setTimeout(() => window.open(GEMINI_SKILL_URL, "_blank", "noopener"), 320);
     }
 
