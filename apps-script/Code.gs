@@ -52,10 +52,13 @@ function doGet(e) {
 
 /** 由 Drive 資料夾讀取指定檔名（如有同名檔，取最近更新的一個） */
 function loadPageFromDrive_(fileName) {
-  if (!FOLDER_ID || FOLDER_ID.indexOf('PASTE_') === 0) {
-    throw new Error('未設定 FOLDER_ID：請在 Code.gs 第一行貼上 Drive 資料夾 ID。');
+  const rawId = (FOLDER_ID || '').trim();
+  if (!rawId || rawId.indexOf('PASTE_') === 0) {
+    throw new Error('未設定 FOLDER_ID：請在 Code.gs 貼上 Drive 資料夾 ID（或資料夾網址）。');
   }
-  const folder = DriveApp.getFolderById(FOLDER_ID);
+  const urlMatch = rawId.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+  const cleanId = urlMatch ? urlMatch[1] : rawId.split('?')[0];
+  const folder = DriveApp.getFolderById(cleanId);
   const it = folder.getFilesByName(fileName);
   let latest = null;
   while (it.hasNext()) {
