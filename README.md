@@ -22,3 +22,10 @@
    在 Google Sites 編輯頁面選擇 **「嵌入 (Embed) → 依網址 (By URL)」**，直接貼上上方對應年級的 GitHub Pages 網址（例如 `https://phoebushau.github.io/lplss-physics-hub/F4_1.html`）。日後只要推送更新至本 GitHub 倉庫 `main` 分支，約 20 秒後 Google Sites 及學生書籤即會**全自動同步最新版本**，無需再逐頁複製貼上 HTML！
 2. **更新 Gemini 物理助教專屬連結**：
    建立免費 Gemini App Skill 後，只需修改各 HTML 檔案 `<script>` 頂部的 `GEMINI_SKILL_URL` 常數並 Commit / Push 至 `main` 即可全站生效。
+
+---
+
+## 🔒 只限 LPLSS（`lplss.edu.hk`）學校 Google 帳戶登入部署方案
+
+如需將整套溫習網（與 ZPD 實戰操練及 Gemini 物理助教一樣）限制為**必須以 `@lplss.edu.hk` 學校帳戶登入才可瀏覽**，請參閱 [`apps-script/README.md`](./apps-script/README.md) 透過 **Google Apps Script 網頁應用程式（網域限定）** 一鍵讀取 Google Drive HTML 資料夾發佈。
+
