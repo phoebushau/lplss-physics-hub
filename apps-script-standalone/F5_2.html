@@ -1,0 +1,4068 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<script>
+(function () {
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (/^https?:\/\//i.test(href) && !a.getAttribute("target")) a.setAttribute("target", "_blank");
+  }, true);
+  function syncCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = String(text); ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      (document.body || document.documentElement).appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      ta.parentNode.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  try {
+    var cb = navigator.clipboard;
+    var orig = cb && cb.writeText ? cb.writeText.bind(cb) : null;
+    var patched = function (text) {
+      if (syncCopy(text)) return Promise.resolve();
+      return orig ? orig(text) : Promise.reject(new Error("clipboard unavailable"));
+    };
+    if (cb) { cb.writeText = patched; }
+    else { Object.defineProperty(navigator, "clipboard", { value: { writeText: patched }, configurable: true }); }
+  } catch (e) {}
+})();
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="showroom">
+  <title>中五物理下學期核心概念互動溫習網｜F.5 Term 2 E&amp;M Concept Hub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230055a4'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EΦ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Showroom surface & ink tokens */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #6e6e73;
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      /* Showroom primary & semantic tokens */
+      --primary: #006bd6;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --tertiary: #1d1d1f;
+      --error: #d70015;
+      --error-bg: #fff1f2;
+      --error-border: #f5b7be;
+      --on-error: #ffffff;
+      --positive: #1d7a3c;
+      --positive-bg: #eaf6ee;
+      --warning: #b25e00;
+      --warning-bg: #fef6ea;
+      --focus: #006bd6;
+
+      /* Chapter accent palettes */
+      --ch1-accent: #b25e00;
+      --ch1-bg: #fef6ea;
+      --ch2-accent: #006bd6;
+      --ch2-bg: #e8f1fd;
+      --ch3-accent: #0058b0;
+      --ch3-bg: #e8f1fd;
+      --ch4-accent: #1d7a3c;
+      --ch4-bg: #eaf6ee;
+      --ch5-accent: #156630;
+      --ch5-bg: #eaf6ee;
+      --ch6-accent: #7a3ca0;
+      --ch6-bg: #f3ecfa;
+
+      /* Active chapter token (updated via body[data-ch]) */
+      --ch-accent: var(--ch1-accent);
+      --ch-bg: var(--ch1-bg);
+
+      /* Data series & simulation diagram inks */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #1d7a3c;
+      --data-4: #7a3ca0;
+      --data-context: #aeaeb2;
+      --sim-canvas: #ffffff;
+      --wire-brown: #8b4513;
+      --wire-blue: #006bd6;
+      --wire-earth: #1d7a3c;
+      --wire-earth-stripe: #eab308;
+
+      /* Typography */
+      --font-headline: 'Inter Tight', 'Noto Sans TC', sans-serif;
+      --font-body: 'Inter', 'Noto Sans TC', sans-serif;
+      --font-label: 'Inter', 'Noto Sans TC', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans TC', monospace;
+
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Shape & effects */
+      --rounded: 9999px;
+      --rounded-md: 0.875rem;
+      --rounded-lg: 1.25rem;
+      --headline-tracking: -0.03em;
+      --figure-tracking: -0.025em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --drawer-shadow: -8px 0 36px rgb(0 0 0 / 0.14);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.25rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    body[data-ch="1"] { --ch-accent: var(--ch1-accent); --ch-bg: var(--ch1-bg); }
+    body[data-ch="2"] { --ch-accent: var(--ch2-accent); --ch-bg: var(--ch2-bg); }
+    body[data-ch="3"] { --ch-accent: var(--ch3-accent); --ch-bg: var(--ch3-bg); }
+    body[data-ch="4"] { --ch-accent: var(--ch4-accent); --ch-bg: var(--ch4-bg); }
+    body[data-ch="5"] { --ch-accent: var(--ch5-accent); --ch-bg: var(--ch5-bg); }
+    body[data-ch="6"] { --ch-accent: var(--ch6-accent); --ch-bg: var(--ch6-bg); }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Showroom Header Stack */
+    .headline-stack {
+      text-align: center;
+      padding-block: var(--space-lg) var(--space-md);
+    }
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--ch-bg);
+      color: var(--ch-accent);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+    .headline-stack h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline-stack .lede {
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: var(--space-sm) auto 0;
+      font-size: var(--subhead-size);
+    }
+
+    /* Progress Bar Pill */
+    .progress-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .progress-track {
+      width: 220px;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ch-accent);
+      border-radius: var(--rounded);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .progress-text {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Control Strip & Navigation */
+    .control-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chapter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: center;
+    }
+    .ch-tab {
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .ch-tab:hover { background: var(--surface-container); }
+    .ch-tab:active { transform: scale(0.98); }
+    .ch-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+    .ch-dot-1 { background: var(--ch1-accent); }
+    .ch-dot-2 { background: var(--ch2-accent); }
+    .ch-dot-3 { background: var(--ch3-accent); }
+    .ch-dot-4 { background: var(--ch4-accent); }
+    .ch-dot-5 { background: var(--ch5-accent); }
+    .ch-dot-6 { background: var(--ch6-accent); }
+
+    .ch-tab[aria-selected="true"] {
+      background: var(--ch-accent);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+    .ch-tab[aria-selected="true"] .ch-dot {
+      background: var(--on-primary);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      justify-content: space-between;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .search-input {
+      min-height: 44px;
+      min-width: 220px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-container);
+      padding: 4px;
+      border-radius: var(--rounded);
+      gap: 2px;
+      min-height: 44px;
+      align-items: center;
+    }
+    .seg-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .pill-btn {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .pill-btn:hover { background: var(--surface-container); }
+    .pill-btn.primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .pill-btn.primary:hover { background: var(--on-primary-container); }
+    .pill-btn.trap-active {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .pill-btn.zpd-cta {
+      background: linear-gradient(135deg, var(--ch-accent) 0%, var(--primary) 100%);
+      color: var(--on-primary);
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgb(0 0 0 / 0.14);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), filter var(--dur-micro);
+    }
+    .pill-btn.zpd-cta:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 8px 22px rgb(0 0 0 / 0.18);
+    }
+    .zpd-cta-banner {
+      background: linear-gradient(135deg, var(--ch-accent) 0%, var(--primary) 100%);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+    }
+    .zpd-cta-banner h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-primary);
+    }
+    .zpd-cta-banner p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+    .pill-btn.zpd-white {
+      background: #ffffff;
+      color: var(--ch-accent);
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.14);
+    }
+    .pill-btn.zpd-white:hover {
+      transform: translateY(-2px);
+      background: var(--ch-bg);
+    }
+    /* Crisp global HTML sub/sup inside prose, traps, comparisons, labs & quiz */
+    .bento-workspace sub, .bento-workspace sup,
+    .drawer-body sub, .drawer-body sup,
+    .footer-note sub, .footer-note sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      font-style: normal;
+      font-weight: 600;
+    }
+    .bento-workspace sub, .drawer-body sub, .footer-note sub { bottom: -0.24em; }
+    .bento-workspace sup, .drawer-body sup, .footer-note sup { top: -0.42em; }
+
+    /* Inline status banner */
+    .status-toast {
+      display: none;
+      padding: 0.65rem 1rem;
+      border-radius: var(--rounded-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.875rem;
+      font-weight: 500;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .status-toast.visible { display: flex; }
+
+    /* Bento Grid */
+    .bento-workspace {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .chapter-banner {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .chapter-banner-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .chapter-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--rounded);
+      background: var(--ch-bg);
+      color: var(--ch-accent);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .chapter-banner h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .intuition-box {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md) var(--space-lg);
+      border-left: 4px solid var(--ch-accent);
+    }
+    .intuition-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--ch-accent);
+      margin-bottom: var(--space-xs);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .span-12 { grid-column: span 12; }
+    .span-7 { grid-column: span 7; }
+    .span-6 { grid-column: span 6; }
+    .span-5 { grid-column: span 5; }
+
+    .tile-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tile-eyebrow {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--ch-accent);
+    }
+    .tile-title {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    /* Section 1: Expandable Causal Chains */
+    .causal-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .causal-item {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      overflow: hidden;
+    }
+    .causal-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.75rem 1rem;
+      border: 0;
+      background: transparent;
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .causal-trigger:hover { background: var(--surface-container); }
+    .causal-chevron {
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+    .causal-item.open .causal-chevron { transform: rotate(90deg); }
+    .causal-body {
+      display: none;
+      padding: 0 1rem 1rem;
+      color: var(--on-surface);
+      font-size: 0.92rem;
+    }
+    .causal-item.open .causal-body { display: block; }
+    .step-flow {
+      display: grid;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .step-flow li {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      background: var(--surface-container-low);
+      padding: 0.55rem 0.8rem;
+      border-radius: 0.65rem;
+    }
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded);
+      background: var(--ch-bg);
+      color: var(--ch-accent);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Interactive Diagram Lab Card */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: 4px;
+      border-radius: var(--rounded);
+    }
+    .lab-tab-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .lab-tab-btn.active {
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .lab-stage {
+      background: var(--sim-canvas);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-svg-wrap {
+      width: 100%;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container-low);
+      border-radius: 0.75rem;
+      padding: var(--space-sm);
+    }
+    .lab-svg-wrap svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+    }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .lab-btn {
+      min-height: 40px;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .lab-btn.active {
+      background: var(--ch-accent);
+      color: var(--on-primary);
+      border-color: var(--ch-accent);
+    }
+    .lab-readout {
+      background: var(--surface-container-low);
+      border-radius: 0.75rem;
+      padding: 0.7rem 1rem;
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mono-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ch-accent);
+    }
+
+    /* Red-Bordered DSE Trap Alert Cards */
+    .trap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .trap-card {
+      background: var(--error-bg);
+      border: 2px solid var(--error);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: grid;
+      gap: 0.4rem;
+      align-content: start;
+    }
+    .trap-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--error);
+    }
+    .trap-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .trap-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--on-surface);
+    }
+
+    /* Section 2: Interactive Concept Comparison */
+    .compare-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .compare-card {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: 0.5rem;
+      align-content: start;
+    }
+    .compare-card h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      color: var(--ch-accent);
+    }
+    .compare-rows {
+      display: grid;
+      gap: 0.45rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    .compare-rows li {
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--outline-variant);
+    }
+    .compare-rows li:first-child { border-top: 0; padding-top: 0; }
+
+    /* Section 3: Experiments & Mastery Checklist */
+    .exp-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .exp-card {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .exp-card.mastered {
+      background: var(--positive-bg);
+    }
+    .exp-content {
+      display: grid;
+      gap: 0.35rem;
+    }
+    .exp-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin: 0;
+    }
+    .exp-meta {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .exp-check-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .exp-check-btn[aria-pressed="true"] {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    /* Section 4: Native HTML/CSS Math Formulas & Units Table */
+    .formula-table-wrap {
+      overflow-x: auto;
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .formula-table th {
+      text-align: left;
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: 0.7rem 0.65rem;
+      border-bottom: 1px solid var(--outline);
+      white-space: nowrap;
+    }
+    .formula-table td {
+      padding: 0.8rem 0.65rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+    .formula-table tr:last-child td { border-bottom: 0; }
+    .formula-cell {
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    /* Native HTML/CSS Math Typesetting */
+    .math {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22em;
+      font-family: var(--font-mono);
+      font-size: 0.96em;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .math var {
+      font-style: italic;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.08em;
+    }
+    .math sup, .math sub {
+      font-size: 0.72em;
+      line-height: 0;
+      vertical-align: baseline;
+      position: relative;
+    }
+    .math sup { top: -0.48em; }
+    .math sub { bottom: -0.26em; }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.15;
+      margin: 0 0.15em;
+      font-size: 0.9em;
+    }
+    .frac-num {
+      padding: 0 0.25em 0.1em;
+      border-bottom: 1.5px solid currentColor;
+      text-align: center;
+    }
+    .frac-den {
+      padding: 0.1em 0.25em 0;
+      text-align: center;
+    }
+    .sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+    }
+    .sqrt-sign {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid currentColor;
+      padding: 0.05em 0.2em 0;
+    }
+    .unit-chip {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      background: var(--surface-container-low);
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.5rem;
+      white-space: nowrap;
+    }
+
+    /* Search & Traps-Only Filter States */
+    .hidden-by-filter { display: none !important; }
+    .search-empty {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    /* Slide-over Drawers (Quick Quiz & Practice Resources) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgb(29 29 31 / 0.38);
+      z-index: 40;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(520px, 100vw);
+      background: var(--background);
+      z-index: 50;
+      box-shadow: var(--drawer-shadow);
+      transform: translateX(100%);
+      transition: transform var(--dur-long) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-panel.open { transform: translateX(0); }
+    .drawer-head {
+      padding: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .drawer-head h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+    }
+    .drawer-body {
+      padding: var(--space-lg);
+      overflow-y: auto;
+      flex: 1;
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opts {
+      display: grid;
+      gap: 0.45rem;
+    }
+    .quiz-opt {
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      border-radius: 0.65rem;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .quiz-opt.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-explain {
+      font-size: 0.85rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 0.6rem;
+      background: var(--background);
+      color: var(--on-surface);
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-lg) 0 var(--space-xl);
+    }
+
+    /* Container & Responsive rules */
+    .bento-card-wrap { container-type: inline-size; }
+    @media (max-width: 960px) {
+      .span-7, .span-5, .span-6 { grid-column: span 12; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .control-bar { padding: var(--space-md); }
+      .tile { padding: var(--space-md); }
+      .search-input { width: 100%; min-width: 0; }
+      .toolbar-row { flex-direction: column; align-items: stretch; }
+      .toolbar-group { justify-content: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Lab Observation Goal Banner */
+    .lab-goal-banner {
+      background: linear-gradient(90deg, rgba(0, 107, 214, 0.09), rgba(0, 107, 214, 0.03));
+      border-left: 3.5px solid var(--ch-accent, var(--primary));
+      border-radius: 0.65rem;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.87rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin-bottom: 0.55rem;
+    }
+    .lab-goal-banner strong { color: var(--ch-accent, var(--primary)); }
+
+    /* Gemini AI Tutor & Cornell Note Drawer */
+    .ai-cornell-drawer {
+      display: none;
+      background: var(--surface-container-low, #f4f5f8);
+      border: 1.5px solid var(--outline, #d2d2d7);
+      border-radius: 1.15rem;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      gap: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    .ai-cornell-drawer.open { display: grid; }
+    .ai-chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .ai-q-chip {
+      border: 1px solid var(--outline, #d2d2d7);
+      background: #ffffff;
+      color: var(--on-surface);
+      border-radius: 999px;
+      padding: 0.36rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .ai-q-chip:hover { border-color: var(--primary); background: #eef5ff; }
+    .ai-prompt-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      border-radius: 0.7rem;
+      border: 1px solid var(--outline, #d2d2d7);
+      background: #ffffff;
+      color: var(--on-surface);
+      font-size: 0.9rem;
+    }
+    .cornell-sheet { border: 1.5px solid #18181b; border-radius: 12px; overflow: hidden; background: #ffffff; }
+    .cornell-hdr {
+      background: #f4f5f8;
+      padding: 10px 14px;
+      border-bottom: 1.5px solid #18181b;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cornell-body { display: grid; grid-template-columns: minmax(190px, 33%) 1fr; border-bottom: 1.5px solid #18181b; }
+    .cornell-cues {
+      padding: 12px;
+      border-right: 1.5px solid #18181b;
+      background: #fafafa;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: #1e293b;
+    }
+    .cornell-notes {
+      padding: 12px;
+      display: grid;
+      gap: 9px;
+      font-size: 0.89rem;
+      line-height: 1.55;
+      transition: filter 0.18s ease;
+    }
+    .cornell-notes.masked { filter: blur(7px); user-select: none; }
+    .cornell-sum { padding: 11px 14px; background: #eef5ff; color: #0b3b75; font-size: 0.89rem; line-height: 1.5; }
+    .tutor-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.68rem 1.1rem;
+      background: linear-gradient(135deg, #0055a4, #0077e6);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 85, 164, 0.28);
+    }
+    .tutor-fab:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    @media (max-width: 700px) {
+      .cornell-body { grid-template-columns: 1fr; }
+      .cornell-cues { border-right: 0; border-bottom: 1.5px solid #18181b; }
+    }
+
+  </style>
+</head>
+<body data-ch="1">
+  <div class="page-grid">
+    <header class="headline-stack">
+      <div class="eyebrow-pill" id="header-eyebrow">HKDSE Physics Book 4 · Ch 1–6</div>
+      <h1 id="main-title">中五物理下學期核心概念互動溫習網</h1>
+      <p class="lede" id="main-lede">涵蓋靜電學、電路、家居用電、電磁學、電磁感應及交流電六大課題，結合互動圖解、DSE 易錯陷阱與公式總表。</p>
+      <div class="progress-summary">
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="mastery-bar"></div>
+        </div>
+        <span class="progress-text" id="mastery-label">實驗掌握進度：0 / 18 ・ 快測得分：0 / 12</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="control-bar" aria-label="課題與溫習工具列">
+        <nav class="chapter-tabs" id="chapter-tabs" role="tablist" aria-label="六大電磁學課題">
+          <button class="ch-tab" role="tab" aria-selected="true" data-ch="1" onclick="selectChapter(1)"><span class="ch-dot ch-dot-1"></span><span id="tab-label-1">Ch 1 靜電學</span></button>
+          <button class="ch-tab" role="tab" aria-selected="false" data-ch="2" onclick="selectChapter(2)"><span class="ch-dot ch-dot-2"></span><span id="tab-label-2">Ch 2 電流與電路</span></button>
+          <button class="ch-tab" role="tab" aria-selected="false" data-ch="3" onclick="selectChapter(3)"><span class="ch-dot ch-dot-3"></span><span id="tab-label-3">Ch 3 電功率與家居用電</span></button>
+          <button class="ch-tab" role="tab" aria-selected="false" data-ch="4" onclick="selectChapter(4)"><span class="ch-dot ch-dot-4"></span><span id="tab-label-4">Ch 4 磁學與電磁學</span></button>
+          <button class="ch-tab" role="tab" aria-selected="false" data-ch="5" onclick="selectChapter(5)"><span class="ch-dot ch-dot-5"></span><span id="tab-label-5">Ch 5 電磁感應</span></button>
+          <button class="ch-tab" role="tab" aria-selected="false" data-ch="6" onclick="selectChapter(6)"><span class="ch-dot ch-dot-6"></span><span id="tab-label-6">Ch 6 交流電與電能傳輸</span></button>
+        </nav>
+
+        <div class="toolbar-row">
+          <div class="toolbar-group">
+            <div class="field-wrap">
+              <label class="field-label" id="lbl-lang" for="lang-group">顯示語言 / Language</label>
+              <div class="segmented" id="lang-group" role="group" aria-label="語言切換">
+                <button class="seg-btn" id="btn-lang-zh" aria-pressed="true" onclick="setLanguage('zh')">繁中</button>
+                <button class="seg-btn" id="btn-lang-en" aria-pressed="false" onclick="setLanguage('en')">EN</button>
+                <button class="seg-btn" id="btn-lang-both" aria-pressed="false" onclick="setLanguage('both')">雙語對照</button>
+              </div>
+            </div>
+
+            <div class="field-wrap">
+              <label class="field-label" id="lbl-search" for="keyword-search">即時關鍵字搜尋 / Search</label>
+              <input class="search-input" id="keyword-search" type="search" placeholder="搜尋概念、公式、陷阱…" oninput="handleSearch(this.value)">
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <a class="pill-btn" href="__LPLSS_GAS_EXEC_URL__" target="_top" style="text-decoration:none;">🏠 總目錄</a>
+            <a class="pill-btn zpd-cta" id="btn-zpd-top" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="lbl-zpd-top">⚡ ZPD 實戰操練 ↗</span>
+            </a>
+            <button class="pill-btn" id="btn-traps-only" aria-pressed="false" onclick="toggleTrapsOnly()">
+              <span id="lbl-traps-only">只看 DSE 易錯陷阱</span>
+            </button>
+            <button class="pill-btn primary" id="btn-open-quiz" onclick="openDrawer('quiz')">
+              <span id="lbl-open-quiz">歷屆重點快測 (12題)</span>
+            </button>
+            <button class="pill-btn" id="btn-download-html" onclick="downloadOfflineArtifact()">
+              <span id="lbl-download">下載單檔 HTML</span>
+            </button>
+            <button class="pill-btn" id="btn-practice-links" onclick="openDrawer('practice')">
+              <span id="lbl-practice">實戰練習資源</span>
+            </button>
+            <button class="pill-btn primary" id="btn-ai-cornell" onclick="toggleF52AiDrawer()" style="background:#0f172a;color:#fff;">
+              <span id="lbl-ai-cornell">🤖 AI 助教 &amp; 康乃爾筆記</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="status-toast" id="status-toast" role="status" aria-live="polite">
+          <span id="status-toast-msg"></span>
+          <button class="lab-btn" onclick="hideStatusToast()">關閉</button>
+        </div>
+      </section>
+
+      
+      <section class="ai-cornell-drawer" id="f52-ai-drawer" aria-label="DSE 物理 AI 助教與康乃爾筆記">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="lab-btn active" id="f52-tab-tutor" onclick="switchF52AiTab('tutor')">🤖 問 Gemini 物理助教（嚴格鎖定 HKDSE 範圍）</button>
+            <button type="button" class="lab-btn" id="f52-tab-cornell" onclick="switchF52AiTab('cornell')">📝 本課康乃爾筆記（Zimmerman 遮罩默寫）</button>
+          </div>
+          <button type="button" class="lab-btn" onclick="toggleF52AiDrawer()">收合 ✕</button>
+        </div>
+
+        <div id="f52-pane-tutor" style="display:grid;gap:10px;">
+          <div style="font-size:0.86rem;color:var(--on-surface-variant);">
+            選取你的目標等級，點選本課高頻 DSE 問題或自行輸入疑問；系統會自動附帶<strong>「只限 HKDSE 物理課程、三步漸進提示（直覺→公式→代數）、拒絕超綱微積分」</strong>指令，一鍵打開免費 Gemini Skill 助教：
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+            <span style="font-size:0.82rem;font-weight:600;">輔導階層：</span>
+            <button type="button" class="lab-btn" id="f52-tier-support" onclick="setF52Tier('support')">保底 Support (Lv 2–3)</button>
+            <button type="button" class="lab-btn active" id="f52-tier-standard" onclick="setF52Tier('standard')">標準 Standard (Lv 4–5)</button>
+            <button type="button" class="lab-btn" id="f52-tier-elite" onclick="setF52Tier('elite')">奪星 Elite (5* / 5**)</button>
+          </div>
+          <div class="ai-chip-row" id="f52-quick-chips"></div>
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;">
+            <input type="text" id="f52-ai-input" class="ai-prompt-input" placeholder="輸入你在本課遇到的 DSE 物理問題（例如：點解斷開電源拉開平行板 E 唔變？）…">
+            <button type="button" class="pill-btn primary" onclick="launchF52GeminiTutor()">複製提示詞並打開 Gemini ↗</button>
+          </div>
+        </div>
+
+        <div id="f52-pane-cornell" style="display:none;gap:10px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <span style="font-size:0.85rem;color:var(--on-surface-variant);">先按「🙈 遮住右欄自我默寫」，睇左欄問題口述因果鏈與 DSE 陷阱，再揭開核對！</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" class="lab-btn" id="f52-mask-btn" onclick="toggleF52CornellMask()">🙈 遮住右欄自我默寫</button>
+              <button type="button" class="pill-btn primary" onclick="launchF52CornellGemini()">複製去 Gemini 出康乃爾自測題 ↗</button>
+            </div>
+          </div>
+          <div id="f52-cornell-box"></div>
+        </div>
+      </section>
+
+      <section class="bento-workspace" id="workspace-root" aria-live="polite">
+        <div class="chapter-banner" id="chapter-banner"></div>
+
+        <div class="search-empty hidden-by-filter" id="search-empty-state">
+          <p id="search-empty-text">找不到符合關鍵字的內容，請嘗試其他物理詞彙或重設篩選。</p>
+          <button class="pill-btn primary" onclick="resetFilters()" id="btn-reset-filters">重設搜尋與篩選</button>
+        </div>
+
+        <div class="bento-grid" id="bento-grid">
+          <!-- Area 1A: Causal Chains -->
+          <article class="tile span-5 bento-card-wrap" id="tile-causal">
+            <div class="tile-header">
+              <div>
+                <div class="tile-eyebrow" id="eyebrow-causal">區域 1 · 因果脈絡</div>
+                <h3 class="tile-title" id="title-causal">核心模型與逐步因果鏈</h3>
+              </div>
+            </div>
+            <div class="causal-list" id="causal-list"></div>
+          </article>
+
+          <!-- Area 1B: Interactive Physics Diagram Lab -->
+          <article class="tile span-7 bento-card-wrap" id="tile-lab">
+            <div class="tile-header">
+              <div>
+                <div class="tile-eyebrow" id="eyebrow-lab">區域 1 · 互動圖解</div>
+                <h3 class="tile-title" id="title-lab">物理模型互動實驗室</h3>
+              </div>
+              <div class="lab-tabs" id="lab-tabs"></div>
+            </div>
+            <div class="lab-stage" id="lab-stage">
+              <div class="lab-goal-banner" id="lab-goal-banner"></div>
+              <div class="lab-svg-wrap" id="lab-svg-wrap"></div>
+              <div class="lab-controls" id="lab-controls"></div>
+              <div class="lab-readout" id="lab-readout"></div>
+            </div>
+          </article>
+
+          <!-- Area 1C: DSE Common Traps -->
+          <article class="tile span-12 bento-card-wrap" id="tile-traps">
+            <div class="tile-header">
+              <div>
+                <div class="tile-eyebrow" id="eyebrow-traps">區域 1 · 避坑必讀</div>
+                <h3 class="tile-title" id="title-traps">DSE 常見易錯陷阱</h3>
+              </div>
+            </div>
+            <div class="trap-grid" id="trap-grid"></div>
+          </article>
+
+          <!-- Area 2: Misconceptions Comparison -->
+          <article class="tile span-12 bento-card-wrap" id="tile-compare">
+            <div class="tile-header">
+              <div>
+                <div class="tile-eyebrow" id="eyebrow-compare">區域 2 · 概念辨析</div>
+                <h3 class="tile-title" id="title-compare">易混概念互動對比表</h3>
+              </div>
+              <div class="compare-switcher" id="compare-switcher"></div>
+            </div>
+            <div class="compare-grid" id="compare-grid"></div>
+          </article>
+
+          <!-- Area 3: Experiments & Real-life Applications -->
+          <article class="tile span-6 bento-card-wrap" id="tile-exp">
+            <div class="tile-header">
+              <div>
+                <div class="tile-eyebrow" id="eyebrow-exp">區域 3 · 實驗與應用</div>
+                <h3 class="tile-title" id="title-exp">必考實驗、裝置與故障排查</h3>
+              </div>
+            </div>
+            <div class="exp-list" id="exp-list"></div>
+          </article>
+
+          <!-- Area 4: Formula & SI Units Table -->
+          <article class="tile span-6 bento-card-wrap" id="tile-formula">
+            <div class="tile-header">
+              <div>
+                <div class="tile-eyebrow" id="eyebrow-formula">區域 4 · HKDSE 官方對齊</div>
+                <h3 class="tile-title" id="title-formula">公式、符號定義與 SI 單位總表</h3>
+              </div>
+            </div>
+            <div class="formula-table-wrap">
+              <table class="formula-table">
+                <thead>
+                  <tr>
+                    <th id="th-name">物理量 / 定律</th>
+                    <th id="th-eq">公式</th>
+                    <th id="th-unit">標準 SI 單位</th>
+                  </tr>
+                </thead>
+                <tbody id="formula-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <section class="zpd-cta-banner" id="zpd-cta-banner" aria-label="ZPD 智能診斷系統">
+      <div>
+        <h3 id="zpd-cta-title">溫完 E&amp;M 核心概念？立即進入 ZPD 智能診斷系統實戰！</h3>
+        <p id="zpd-cta-desc">完成 Quick-5 診斷探針、自動收集同構變式錯題本，及進行雙語 Paper 1B LQ 關鍵字操練。</p>
+      </div>
+      <a class="pill-btn zpd-white" id="btn-zpd-bottom" href="#" target="_blank" rel="noopener noreferrer">
+        <span id="lbl-zpd-bottom">⚡ 立即前往 ZPD 系統 ↗</span>
+      </a>
+    </section>
+
+    <footer class="footer-note">
+      <span id="footer-text">資料來源：HKDSE Physics Book 4 (EM Ch 1–6) 課堂筆記及香港中學文憑試歷屆試題核心概念彙編。標準常數：<i>e</i> = 1.60 × 10<sup>−19</sup> C · <i>ε</i><sub>0</sub> = 8.85 × 10<sup>−12</sup> C<sup>2</sup> N<sup>−1</sup> m<sup>−2</sup> · <i>μ</i><sub>0</sub> = 4π × 10<sup>−7</sup> T m A<sup>−1</sup> · 香港市電 220 V r.m.s. (50 Hz)。</span>
+    </footer>
+  </div>
+
+  <button type="button" class="tutor-fab" onclick="openF52AiDrawer()">🤖 問 Gemini 助教 / 康乃爾筆記</button>
+
+  <!-- Slide-over Drawer Backdrop & Panel -->
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer-panel" id="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <h3 id="drawer-title">歷屆重點概念快測</h3>
+      <button class="pill-btn" onclick="closeDrawer()" id="btn-close-drawer">關閉</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+    <script>
+    /* =========================================================================
+       ★ 請在此貼上你的中五下學期 (E&M) ZPD Web App 公開部署網址（結尾必須是 /exec）
+    ========================================================================= */
+    const ZPD_APP_URL = 'https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fscript.google.com%2Fa%2Fmacros%2Flplss.edu.hk%2Fs%2FAKfycbzKPy_9sGjSj9uTJcj8apKQDsgGc5keMmuBZDmhFEaGMKn0eie3O_ciKI5_TlWrovO7%2Fexec';
+    /* ★ 建立免費 Gemini App Skill 後，可把分享連結貼於此處（預設直達 Gemini Web App） */
+    const GEMINI_SKILL_URL = 'https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fcustomize%2Fskills%2Fd%2F1L7DaDnvXOhM1PHW4pv-YC4R2-yZU7ke8%3Fusp%3Dsharing';
+    const LOCAL_STORE_KEY = 'lplss_f5_em_concept_hub_v1';
+
+    // =========================================================================
+    // DATA MODEL: HKDSE Physics Book 4 (EM Ch 1-6) Bilingual Core Knowledge Base
+    // =========================================================================
+    const CHAPTERS = [
+      {
+        id: 1,
+        shortZh: `Ch 1 靜電學`,
+        shortEn: `Ch 1 Electrostatics`,
+        titleZh: `課題 1（EM Ch 1）：靜電學`,
+        titleEn: `Chapter 1 (EM Ch 1): Electrostatics`,
+        intuitionZh: `電荷守恆且只有電子會轉移；「排斥」是確定兩物體皆帶電的唯一證據，吸引則可能涉及中性導體的感應起電。`,
+        intuitionEn: `Charge is conserved and only electrons transfer; repulsion is the sole definitive proof that both objects carry net charge, whereas attraction may involve electrostatic induction in a neutral conductor.`,
+        causal: [
+          {
+            titleZh: `感應起電四步曲（不接觸而帶異性電荷）`,
+            titleEn: `4-Step Charging by Induction (Opposite Charge Without Contact)`,
+            stepsZh: [
+              `帶電棒靠近中性金屬球（不接觸）→ 自由電子被吸引或排斥，近端感生異性電荷、遠端同性電荷。`,
+              `以手指觸碰金屬球接地（Earthing）→ 遠端電荷經人體與地球中和（電子流入或流出）。`,
+              `保持帶電棒在旁，先移開手指（切斷接地路徑）→ 淨電荷被鎖定在球體上。`,
+              `最後移開帶電棒 → 剩餘電荷均勻分佈於導體外表面，球體最終帶異性淨電荷。`
+            ],
+            stepsEn: [
+              `Bring a charged rod near (not touching) a neutral metal sphere → free electrons shift, inducing opposite charge on the near side and like charge on the far side.`,
+              `Earth the sphere by touching it with a finger → electrons flow between the Earth and sphere to neutralize the far side.`,
+              `Keep the rod in place and remove the finger FIRST → net charge is trapped on the sphere.`,
+              `Remove the charged rod LAST → net opposite charge redistributes uniformly on the outer surface.`
+            ]
+          },
+          {
+            titleZh: `導體分享起電與點電荷電場`,
+            titleEn: `Charge Sharing & Point-Charge Electric Field`,
+            stepsZh: [
+              `兩相同金屬球接觸時，自由電子流動直至電勢相等，平分總淨電荷 Q_final = (Q₁ + Q₂) / 2。`,
+              `任何電荷 Q 四周存在電場 E，定義為單位正檢驗電荷所受電力 E = F / q。`,
+              `電場力線由正電荷出發、終止於負電荷，永不相交且必垂直於導體表面；力線越密表示電場越強。`
+            ],
+            stepsEn: [
+              `When two identical conducting spheres touch, charge flows until potentials equalize, sharing total net charge equally: Q_final = (Q₁ + Q₂) / 2.`,
+              `A charge Q sets up an electric field E around it, defined as the electric force per unit positive test charge: E = F / q.`,
+              `Field lines start on positive charges, end on negative charges, never cross, and meet conductor surfaces at 90°; denser lines indicate stronger field.`
+            ]
+          },
+          {
+            titleZh: `平行板勻強電場與空氣電離（火花 / 閃電）`,
+            titleEn: `Uniform Parallel-Plate Field & Air Ionization`,
+            stepsZh: [
+              `兩塊平行金屬板之間形成勻強電場 E = V / d，力線直、平行且等距，板外電場幾乎為零。`,
+              `帶電粒子由靜止從一板加速至另一板，電勢能流失等於動能增加：qV = ½mv²（與板距 d 無關）。`,
+              `當范德格拉夫起電機或雷雨雲積聚大量電荷，極強電場令空氣分子電離成導體，產生火花或閃電。`
+            ],
+            stepsEn: [
+              `Between two parallel charged plates, field lines are straight, parallel, and evenly spaced (uniform E = V / d); field outside is negligible.`,
+              `A charge accelerated from rest across potential difference V converts electric potential energy into kinetic energy: qV = ½mv² (independent of plate separation d).`,
+              `When massive charge accumulates on a Van de Graaff dome or storm cloud, intense electric fields ionize air into a conductor, producing sparks or lightning.`
+            ]
+          }
+        ],
+        traps: [
+          {
+            titleZh: `陷阱 1：感應起電次序顛倒`,
+            titleEn: `Trap 1: Wrong Induction Sequence`,
+            descZh: `若先移開帶電棒才移開接地手指，電子會即時經手指流回地球，令導體變回中性（DSE 2014/IA/20）。`,
+            descEn: `Removing the charged rod before lifting the earthing finger lets electrons flow right back, leaving the conductor neutral (DSE 2014/IA/20).`
+          },
+          {
+            titleZh: `陷阱 2：兩球相吸＝異性電荷？`,
+            titleEn: `Trap 2: Attraction Implies Opposite Charges?`,
+            descZh: `錯誤！三球兩兩互吸的唯一結論是「一球中性、另兩球帶異性電荷」。只有「排斥」才可確定兩者皆帶同性電荷（DSE 2015/IA/21）。`,
+            descEn: `False! If three spheres attract pairwise, one must be neutral while the other two carry opposite charges. Only repulsion proves both are charged (DSE 2015/IA/21).`
+          },
+          {
+            titleZh: `陷阱 3：平行板動能取決於板距 d？`,
+            titleEn: `Trap 3: Does Kinetic Energy Depend on Plate Separation d?`,
+            descZh: `錯！由 qV = ½mv² 可見，末動能與末速率只取決於電荷 q、質量 m 及電壓 V，拉開板距 d 不會改變末速率（只改變加速度與飛行時間）。`,
+            descEn: `No! From qV = ½mv², final kinetic energy depends only on q and V, not on separation d (increasing d reduces acceleration and increases transit time).`
+          },
+          {
+            titleZh: `陷阱 4：電場線＝粒子運動軌跡？`,
+            titleEn: `Trap 4: Field Lines = Particle Trajectory?`,
+            descZh: `彎曲電場線切線只指示該點的「受力與加速度方向」，並非帶電粒子的實際運動軌跡。`,
+            descEn: `The tangent to a curved field line shows the direction of electric force and acceleration, not necessarily the particle's path.`
+          }
+        ],
+        comparisons: [
+          {
+            id: `c1-plates`,
+            labelZh: `平行板拉開板距 d（連接電源 vs 斷開電源）`,
+            labelEn: `Increasing Plate Separation d (Connected vs Disconnected)`,
+            leftTitleZh: `保持連接電源 (V 恆定)`,
+            leftTitleEn: `Connected to Power Supply (V constant)`,
+            leftRowsZh: [
+              `板間電勢差 V：保持不變（由電源鎖定）`,
+              `電場強度 E = V / d：隨 d 增大而減小`,
+              `檢驗電荷受力 F = qE：隨 E 減小而減小`,
+              `電勢能轉動能 qV：不變`
+            ],
+            leftRowsEn: [
+              `Potential difference V: Remains constant`,
+              `Electric field E = V / d: Decreases as d increases`,
+              `Electric force F = qE: Decreases`,
+              `Kinetic energy gain qV: Unchanged`
+            ],
+            rightTitleZh: `斷開電源（孤立板 Q 恆定）`,
+            rightTitleEn: `Disconnected from Supply (Q constant)`,
+            rightRowsZh: [
+              `板上淨電荷 Q：保持不變（無處可流）`,
+              `電場強度 E：保持不變（力線密度不變）`,
+              `板間電勢差 V = Ed：隨 d 增大而增大`,
+              `檢驗電荷受力 F = qE：保持不變`
+            ],
+            rightRowsEn: [
+              `Charge on plates Q: Remains constant`,
+              `Electric field E: Remains constant`,
+              `Potential difference V = Ed: Increases as d increases`,
+              `Electric force F = qE: Unchanged`
+            ]
+          },
+          {
+            id: `c1-neutral`,
+            labelZh: `中性點 (E_net = 0) 位置比較`,
+            labelEn: `Neutral Point (E_net = 0) Location`,
+            leftTitleZh: `兩個同性電荷（如 +4Q 與 +Q）`,
+            leftTitleEn: `Two Like Charges (e.g. +4Q and +Q)`,
+            leftRowsZh: [
+              `位置：必位於兩電荷連線「之間」`,
+              `偏向：更靠近電荷量較小者（+Q）`,
+              `距離比：r₁ : r₂ = √|Q₁| : √|Q₂| = 2 : 1`,
+              `原因：兩者電場在之間方向相反才能抵消`
+            ],
+            leftRowsEn: [
+              `Location: Between the two charges`,
+              `Closer to: The smaller magnitude charge (+Q)`,
+              `Distance ratio: r₁ : r₂ = √|Q₁| : √|Q₂| = 2 : 1`,
+              `Reason: Fields point in opposite directions between them`
+            ],
+            rightTitleZh: `兩個異性電荷（如 −4Q 與 +Q）`,
+            rightTitleEn: `Two Unlike Charges (e.g. −4Q and +Q)`,
+            rightRowsZh: [
+              `位置：必位於兩電荷連線「外側」`,
+              `偏向：更靠近電荷量較小者（+Q 外側）`,
+              `若兩電荷等量異性（+Q 與 −Q）：不存在中性點`,
+              `原因：兩者之間電場同向疊加，絕不為零`
+            ],
+            rightRowsEn: [
+              `Location: Outside the segment joining them`,
+              `Closer to: The smaller magnitude charge (+Q side)`,
+              `If equal & opposite (+Q, −Q): No neutral point exists`,
+              `Reason: Between them, fields point the same way and add up`
+            ]
+          }
+        ],
+        experiments: [
+          {
+            id: `exp-1-1`,
+            titleZh: `金箔驗電器 (Gold-leaf Electroscope) 檢測帶電與電性`,
+            titleEn: `Gold-leaf Electroscope: Detecting Charge & Sign`,
+            descZh: `把待測棒靠近已帶正電的驗電器金屬帽（不接觸）：若金箔張角「增大」，待測棒必帶正電；若張角「減小」，待測棒可能帶負電或為中性。`,
+            descEn: `Bring test rod near a positively charged electroscope cap: divergence increases → rod is positively charged; divergence decreases → rod is either negatively charged or neutral.`
+          },
+          {
+            id: `exp-1-2`,
+            titleZh: `穿梭小球 (Shuttling Ball) 形成單向直流電`,
+            titleEn: `Shuttling Ball Producing Direct Current`,
+            descZh: `塗導電層的小球在兩高壓金屬板間來回碰撞，每次觸板交換電荷並受電力推向對面板，在外電路形成同一方向的脈動直流電 (d.c.)；增大電壓 V 或減小板距 d 可加快穿梭頻率，增大平均電流。`,
+            descEn: `A conducting ball shuttles between two high-voltage plates, carrying charge one way and creating pulsed d.c. Higher voltage V or smaller separation d increases frequency and average current.`
+          },
+          {
+            id: `exp-1-3`,
+            titleZh: `生活應用：靜電除塵器、影印機與避雷針`,
+            titleEn: `Applications: Electrostatic Precipitator, Photocopier & Lightning Rod`,
+            descZh: `發電廠煙囪的靜電除塵器令煤屑帶電後被集塵板吸引；影印機利用靜電吸引炭粉到紙張；避雷針必須妥善接地，把雷電電荷安全引導至地面。`,
+            descEn: `Precipitators charge ash particles to collect them on plates; photocopiers attract toner onto charged drums/paper; lightning rods must be earthed to channel charge safely.`
+          }
+        ],
+        formulas: [
+          {
+            nameZh: `庫侖定律 (電力)`,
+            nameEn: `Coulomb's Law`,
+            html: `<span class="math"><var>F</var> = <span class="frac"><span class="frac-num"><var>Q</var><sub>1</sub><var>Q</var><sub>2</sub></span><span class="frac-den">4π<i>ε</i><sub>0</sub><var>r</var><sup>2</sup></span></span></span>`,
+            unit: `N`
+          },
+          {
+            nameZh: `電場強度 (定義式)`,
+            nameEn: `Electric Field Strength`,
+            html: `<span class="math"><var>E</var> = <span class="frac"><span class="frac-num"><var>F</var></span><span class="frac-den"><var>q</var></span></span></span>`,
+            unit: `N C⁻¹ / V m⁻¹`
+          },
+          {
+            nameZh: `點電荷電場強度`,
+            nameEn: `Point Charge Field`,
+            html: `<span class="math"><var>E</var> = <span class="frac"><span class="frac-num"><var>Q</var></span><span class="frac-den">4π<i>ε</i><sub>0</sub><var>r</var><sup>2</sup></span></span></span>`,
+            unit: `N C⁻¹`
+          },
+          {
+            nameZh: `平行板勻強電場`,
+            nameEn: `Parallel-Plate Field`,
+            html: `<span class="math"><var>E</var> = <span class="frac"><span class="frac-num"><var>V</var></span><span class="frac-den"><var>d</var></span></span></span>`,
+            unit: `V m⁻¹`
+          },
+          {
+            nameZh: `電勢能變化與動能`,
+            nameEn: `PE Change & Kinetic Energy`,
+            html: `<span class="math"><var>W</var> = <var>qV</var> = <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><var>mv</var><sup>2</sup></span>`,
+            unit: `J`
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortZh: `Ch 2 電流與電路`,
+        shortEn: `Ch 2 Circuits`,
+        titleZh: `課題 2（EM Ch 2）：電流與電路`,
+        titleEn: `Chapter 2 (EM Ch 2): Electric Current & Circuits`,
+        intuitionZh: `電動勢 ε 是電源為每庫侖電荷「注入」的電勢能，電勢差 V 是外元件「消耗」的能量；因電池有內阻 r，端電壓 V = ε − Ir 必隨電流增大而下降。`,
+        intuitionEn: `e.m.f. (ε) is energy supplied per unit charge by the source, while p.d. (V) is energy dissipated per unit charge across external components. Due to internal resistance r, terminal voltage V = ε − Ir drops as current increases.`,
+        causal: [
+          {
+            titleZh: `傳統電流、電子流與歐姆定律`,
+            titleEn: `Conventional Current, Electron Flow & Ohm's Law`,
+            stepsZh: [
+              `電流 I = Q / t（1 A = 1 C s⁻¹）。傳統電流由電池正極經外電路流向負極，與自由電子實際流動方向相反。`,
+              `電動勢 ε 與電勢差 V 均為標量，單位為伏特 V（1 V = 1 J C⁻¹）。`,
+              `歐姆定律：在溫度恆定下，金屬導體兩端電壓與電流成正比（V ∝ I）。發光燈絲溫度急升導致原子振動加劇，電阻 R 隨之增大。`
+            ],
+            stepsEn: [
+              `Current I = Q / t (1 A = 1 C s⁻¹). Conventional current flows from + to − externally, opposite to electron flow.`,
+              `Both e.m.f. ε and p.d. V are scalars measured in volts (1 V = 1 J C⁻¹).`,
+              `Ohm's law: at constant temperature, V ∝ I for metallic conductors. A glowing filament heats up, increasing lattice vibration and raising resistance R.`
+            ]
+          },
+          {
+            titleZh: `電阻定律、串並聯與分壓器`,
+            titleEn: `Resistivity, Series/Parallel & Potential Divider`,
+            stepsZh: [
+              `電阻定律 R = ρl / A：導線長度倍增則 R 倍增；若半徑減半，橫截面積 A 減為 1/4，電阻增至 4 倍（DSE 2018/IA/25）。`,
+              `串聯電路電流處處相同，電壓按電阻比例分配：V_out = [R₂ / (R₁ + R₂)] V_in（常配合熱敏電阻作溫度感應開關）。`,
+              `並聯電路各支路電壓相同，總電流等於各支路電流之和，等效電阻必小於最小支路的電阻。`
+            ],
+            stepsEn: [
+              `Resistance law R = ρl / A: doubling length doubles R; halving radius reduces area A to 1/4, multiplying R by 4 (DSE 2018/IA/25).`,
+              `In series, current is identical and voltage divides proportionally: V_out = [R₂ / (R₁ + R₂)] V_in.`,
+              `In parallel, voltage is identical across branches and equivalent resistance is always smaller than the smallest branch resistance.`
+            ]
+          },
+          {
+            titleZh: `電池內阻 r 與端電壓變化`,
+            titleEn: `Internal Resistance r & Terminal Voltage`,
+            stepsZh: [
+              `實際電源內部存在內阻 r，電流 I 流過時會在電池內部損耗 Ir 電壓，故端電壓 V = ε − Ir。`,
+              `當外電路接通更多並聯支路 → 外等效電阻減小 → 總電流 I 增大 → 端電壓 V 下降（DSE 2014/IA/24）。`,
+              `若電池開路（I = 0）或接駁理想伏特計，量得端電壓等於電動勢 ε。`
+            ],
+            stepsEn: [
+              `Real cells have internal resistance r, causing internal voltage drop Ir, so terminal p.d. V = ε − Ir.`,
+              `Adding parallel branches lowers external resistance → total current I rises → terminal p.d. V drops (DSE 2014/IA/24).`,
+              `On open circuit (I = 0) or across an ideal voltmeter, terminal p.d. equals ε.`
+            ]
+          }
+        ],
+        traps: [
+          {
+            titleZh: `陷阱 1：I–V 圖 vs V–I 圖斜率陷阱`,
+            titleEn: `Trap 1: I–V vs V–I Graph Slope Trap`,
+            descZh: `必先看清座標軸！若縱軸為 I、橫軸為 V，斜率是 1/R 而非 R（線越陡＝電阻越小）。`,
+            descEn: `Always check axes! On an I–V graph (I vertical, V horizontal), slope equals 1/R, not R (steeper = lower resistance).`
+          },
+          {
+            titleZh: `陷阱 2：非歐姆導體切線斜率＝電阻？`,
+            titleEn: `Trap 2: Tangent Slope = Resistance for Non-Ohmic Conductors?`,
+            descZh: `大錯！任何時刻電阻的定義永遠是該點的比值 R = V / I，切勿使用曲線的切線斜率 ΔV / ΔI（DSE 2018/IA/23）。`,
+            descEn: `Wrong! Resistance at any point is always the ratio R = V / I, never the tangent gradient ΔV / ΔI (DSE 2018/IA/23).`
+          },
+          {
+            titleZh: `陷阱 3：導線接通兩點＝該段電阻被短路`,
+            titleEn: `Trap 3: Wire Short-Circuiting Two Points`,
+            descZh: `若電路中兩點被低電阻導線直接相連，兩點電勢差變成零，電流全走導線而不流經被短路的元件（DSE 2012/IA/27）。`,
+            descEn: `Connecting two points with a zero-resistance wire makes their p.d. zero, bypassing the shorted component (DSE 2012/IA/27).`
+          },
+          {
+            titleZh: `陷阱 4：非理想伏特計令讀數偏低`,
+            titleEn: `Trap 4: Non-Ideal Voltmeter Reads Lower`,
+            descZh: `若伏特計內阻不夠大且並聯於大電阻 R 上，總等效電阻減小，令該段分得的電壓讀數偏低。`,
+            descEn: `A non-ideal voltmeter connected across a large resistor R lowers the parallel resistance, causing the measured voltage to read lower.`
+          }
+        ],
+        comparisons: [
+          {
+            id: `c2-bulbs`,
+            labelZh: `串聯 vs 並聯燈泡亮度比較`,
+            labelEn: `Bulb Brightness: Series vs Parallel`,
+            leftTitleZh: `串聯連接（電流 I 相同）`,
+            leftTitleEn: `Series Connection (Same I)`,
+            leftRowsZh: [
+              `判斷公式：使用 P = I²R`,
+              `亮度關係：電阻 R 較大者較亮`,
+              `額定值推論：額定功率較低（電阻較高）的燈泡較亮`,
+              `若其中一燈燒毀成斷路：全部燈泡熄滅`
+            ],
+            leftRowsEn: [
+              `Formula to use: P = I²R`,
+              `Brighter bulb: Higher resistance R`,
+              `By rating: Lower rated-power bulb is brighter`,
+              `If one bulb blows (open): All bulbs go out`
+            ],
+            rightTitleZh: `並聯連接（電壓 V 相同）`,
+            rightTitleEn: `Parallel Connection (Same V)`,
+            rightRowsZh: [
+              `判斷公式：使用 P = V² / R`,
+              `亮度關係：電阻 R 較小者較亮`,
+              `額定值推論：額定功率較高（電阻較低）的燈泡較亮`,
+              `若其中一燈燒毀成斷路：其餘燈泡照常發亮`
+            ],
+            rightRowsEn: [
+              `Formula to use: P = V² / R`,
+              `Brighter bulb: Lower resistance R`,
+              `By rating: Higher rated-power bulb is brighter`,
+              `If one bulb blows (open): Other bulbs stay lit`
+            ]
+          },
+          {
+            id: `c2-meters`,
+            labelZh: `安培計 vs 伏特計特性與接駁`,
+            labelEn: `Ammeter vs Voltmeter Properties`,
+            leftTitleZh: `安培計 (Ammeter)`,
+            leftTitleEn: `Ammeter`,
+            leftRowsZh: [
+              `接駁方式：必須與元件「串聯」`,
+              `理想內阻：0 Ω（實際須遠小於電路電阻）`,
+              `誤作並聯後果：造成短路，巨大電流可能燒毀電源或安培計`,
+              `量度物理量：流經支路的電流 I`
+            ],
+            leftRowsEn: [
+              `Connection: Always in series`,
+              `Ideal resistance: 0 Ω (must be ≪ circuit R)`,
+              `If connected in parallel: Short-circuits branch, huge current`,
+              `Measures: Current I through branch`
+            ],
+            rightTitleZh: `伏特計 (Voltmeter)`,
+            rightTitleEn: `Voltmeter`,
+            rightRowsZh: [
+              `接駁方式：必須與元件「並聯」`,
+              `理想內阻：∞（實際須遠大於被測電阻）`,
+              `誤作串聯後果：總電流趨近零、燈泡不亮，伏特計讀數接近 ε`,
+              `量度物理量：兩點之間的電勢差 V`
+            ],
+            rightRowsEn: [
+              `Connection: Always in parallel`,
+              `Ideal resistance: ∞ (must be ≫ component R)`,
+              `If connected in series: Blocks current, reads ≈ ε`,
+              `Measures: Potential difference V across component`
+            ]
+          }
+        ],
+        experiments: [
+          {
+            id: `exp-2-1`,
+            titleZh: `實驗：以 V–I 線圖測定電池電動勢 ε 與內阻 r`,
+            titleEn: `Experiment: Determining e.m.f. ε & Internal Resistance r`,
+            descZh: `調節可變電阻改變電流 I，記錄多組端電壓 V 與電流 I。繪製 V 對 I 線圖（V = −rI + ε）：縱軸截距為電動勢 ε，直線斜率為 −r。`,
+            descEn: `Vary load resistance to record terminal V and I. Plot V against I (V = −rI + ε): vertical intercept = ε, slope = −r.`
+          },
+          {
+            id: `exp-2-2`,
+            titleZh: `串聯電路故障排查（短路 vs 斷路）`,
+            titleEn: `Series Circuit Fault Diagnosis (Short vs Open)`,
+            descZh: `燈泡 X 與 Y 串聯：閉合開關後兩燈都不亮、安培計讀數 = 0，而並聯在 X 上的伏特計讀數 = 電源電動勢 ε → 唯一可能是「X 燒毀成斷路」（伏特計變相串聯接通電源，DSE 2013/IA/32、2014/IA/25）。`,
+            descEn: `Bulbs X and Y in series: neither lights, ammeter reads 0, voltmeter across X reads ε → X is burnt out (open circuit), placing the voltmeter in series with the cell (DSE 2013/IA/32).`
+          },
+          {
+            id: `exp-2-3`,
+            titleZh: `熱敏電阻 (Thermistor) 自動開關電路`,
+            titleEn: `Thermistor Automatic Control Circuit`,
+            descZh: `負溫度係數熱敏電阻溫度上升時電阻下降：與固定電阻串聯分壓，若要溫度升高啟動風扇，需把電子開關並聯在固定電阻兩端；若要低溫啟動發熱器，則接於熱敏電阻兩端。`,
+            descEn: `Thermistor resistance falls as temperature rises. In a series divider, connect the fan trigger across the fixed resistor (voltage rises with T), or across the thermistor to trigger a heater when T drops.`
+          }
+        ],
+        formulas: [
+          {
+            nameZh: `電流定義`,
+            nameEn: `Electric Current`,
+            html: `<span class="math"><var>I</var> = <span class="frac"><span class="frac-num"><var>Q</var></span><span class="frac-den"><var>t</var></span></span></span>`,
+            unit: `A (C s⁻¹)`
+          },
+          {
+            nameZh: `電勢差 / 電動勢`,
+            nameEn: `p.d. / e.m.f.`,
+            html: `<span class="math"><var>V</var> = <span class="frac"><span class="frac-num"><var>E</var></span><span class="frac-den"><var>Q</var></span></span></span>`,
+            unit: `V (J C⁻¹)`
+          },
+          {
+            nameZh: `電阻與電阻定律`,
+            nameEn: `Resistance & Resistivity`,
+            html: `<span class="math"><var>R</var> = <span class="frac"><span class="frac-num"><var>V</var></span><span class="frac-den"><var>I</var></span></span> = <span class="frac"><span class="frac-num"><i>ρ</i><var>l</var></span><span class="frac-den"><var>A</var></span></span></span>`,
+            unit: `Ω (ρ: Ω m)`
+          },
+          {
+            nameZh: `串聯與並聯等效電阻`,
+            nameEn: `Series & Parallel R`,
+            html: `<span class="math"><var>R</var><sub>s</sub> = <var>R</var><sub>1</sub>+<var>R</var><sub>2</sub> ; <span class="frac"><span class="frac-num">1</span><span class="frac-den"><var>R</var><sub>p</sub></span></span> = <span class="frac"><span class="frac-num">1</span><span class="frac-den"><var>R</var><sub>1</sub></span></span>+<span class="frac"><span class="frac-num">1</span><span class="frac-den"><var>R</var><sub>2</sub></span></span></span>`,
+            unit: `Ω`
+          },
+          {
+            nameZh: `電池內阻端電壓`,
+            nameEn: `Terminal Voltage`,
+            html: `<span class="math"><var>V</var> = <i>ε</i> − <var>Ir</var></span>`,
+            unit: `V`
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortZh: `Ch 3 家居用電`,
+        shortEn: `Ch 3 Domestic`,
+        titleZh: `課題 3（EM Ch 3）：電功率與家居用電`,
+        titleEn: `Chapter 3 (EM Ch 3): Power & Domestic Electricity`,
+        intuitionZh: `香港市電為 220 V (50 Hz) 交流電，家居插座全為並聯；開關與保險絲必裝活線 (L)，水線 (E) 接金屬外殼，三者協同防止觸電與過載起火。`,
+        intuitionEn: `HK mains is 220 V (50 Hz) a.c. wired in parallel. Switches and fuses must sit on the live wire (L), while the earth wire (E) connects the metal casing—working together to prevent shock and fire.`,
+        causal: [
+          {
+            titleZh: `三腳插頭與活線／水線／保險絲防觸電因果鏈`,
+            titleEn: `3-Pin Plug Safety Chain: Live, Earth & Fuse`,
+            stepsZh: [
+              `活線 (Live, L，棕色) 交替處於高電勢（峰值 ±311 V，有效值 220 V）；中線 (Neutral, N，藍色) 接地維持 0 V；水線 (Earth, E，黃綠色) 接駁電器金屬外殼。`,
+              `若活線鬆脫意外觸及金屬外殼，水線提供極低電阻接地路徑，使巨大故障電流瞬間流經活線與水線。`,
+              `活線上的保險絲 (Fuse，低熔點合金細絲) 因過熱立即熔斷，將電器與 220 V 高電壓徹底切斷，防止使用者觸電。`
+            ],
+            stepsEn: [
+              `Live (L, brown) alternates up to ±311 V (220 V r.m.s.); Neutral (N, blue) stays at 0 V; Earth (E, yellow/green) connects to the metal casing.`,
+              `If the live wire touches the metal casing, the earth wire offers a very low-resistance path, driving a huge fault current.`,
+              `This huge current melts the live-wire fuse immediately, isolating the appliance from 220 V and preventing electric shock.`
+            ]
+          },
+          {
+            titleZh: `額定值、異地電壓與多模式電熱器`,
+            titleEn: `Rated Values, Foreign Mains & Multi-Mode Heaters`,
+            stepsZh: [
+              `所有電器標明額定電壓 V_r 與功率 P_r，由此算出操作電阻 R = V_r² / P_r（假設加熱元件電阻恆定）。`,
+              `將 220 V 1800 W 電熨斗接駁 110 V 60 Hz 市電：電壓減半，實際功率 P = V² / R 變為原本的 1/4（450 W），頻率差異不影響電熱功率（DSE 2015/IA/29）。`,
+              `多模式電熱器（加熱 vs 保溫）：於 220 V 下 <i>P</i> = <i>V</i><sup>2</sup> / <i>R</i><sub>eq</sub>，總電阻越小（開關閉合並聯／短路分壓電阻）功率越大，對應加熱模式（DSE 2012/IB/8）。`
+            ],
+            stepsEn: [
+              `Appliance ratings (V_r, P_r) give its operating resistance R = V_r² / P_r (assuming constant resistance).`,
+              `Plugging a 220 V, 1800 W iron into 110 V, 60 Hz mains halves V, cutting power P = V² / R to 1/4 (450 W); 50 Hz vs 60 Hz does not affect resistive heating (DSE 2015/IA/29).`,
+              `In dual-mode heaters, smaller equivalent resistance gives larger power <i>P</i> = <i>V</i><sup>2</sup> / <i>R</i><sub>eq</sub> (heating mode), while larger resistance gives keeping-warm mode (DSE 2012/IB/8).`
+            ]
+          },
+          {
+            titleZh: `環形幹線 (Ring Circuit) 與漏電斷路器 (RCCB)`,
+            titleEn: `Ring Main Circuit & RCCB`,
+            stepsZh: [
+              `環形幹線由配電箱出發再繞回配電箱，電流分由兩條並聯路徑供給插座，減半導線電流，可使用較幼銅線且單處斷線仍可供電。`,
+              `高功率電器（冷氣機、電熱水爐）須由配電箱拉獨立支線，避免環形幹線超載。`,
+              `漏電斷路器 (RCCB) 實時比較活線與中線電流；一旦有人觸電導致漏電至大地（I_L ≠ I_N），數十毫秒內自動跳掣斷電。`
+            ],
+            stepsEn: [
+              `A ring circuit loops from the consumer unit and back, splitting current along two paths so thinner cables suffice and a single break doesn't cut power.`,
+              `High-power appliances (air conditioners, water heaters) require dedicated radial circuits to avoid overloading.`,
+              `An RCCB monitors live vs neutral currents; if leakage to earth causes I_L ≠ I_N, it trips within milliseconds.`
+            ]
+          }
+        ],
+        traps: [
+          {
+            titleZh: `陷阱 1：並聯插座可減少總電流？`,
+            titleEn: `Trap 1: Parallel Sockets Reduce Total Current?`,
+            descZh: `錯！接駁越多並聯電器，總等效電阻越細，從總電箱抽取的總電流反而「越大」，容易引致超載起火（DSE 2015/IA/28）。`,
+            descEn: `False! Connecting more appliances in parallel lowers total resistance, increasing the total current drawn and risking overload (DSE 2015/IA/28).`
+          },
+          {
+            titleZh: `陷阱 2：千瓦小時計量度功率？`,
+            titleEn: `Trap 2: Kilowatt-Hour Meter Measures Power?`,
+            descZh: `錯！千瓦小時計 (kWh meter) 上圓盤轉動量度的是消耗的「電能 (Electrical energy)」，1 kWh = 3.6 × 10⁶ J（DSE 2023/IA/28）。`,
+            descEn: `Wrong! A kWh meter measures electrical energy consumed (1 kWh = 3.6 × 10⁶ J), not power (DSE 2023/IA/28).`
+          },
+          {
+            titleZh: `陷阱 3：開關或保險絲裝在中線也可以？`,
+            titleEn: `Trap 3: Switch or Fuse on Neutral Wire Is Fine?`,
+            descZh: `極危險！若開關或保險絲裝在中線，關掉開關或熔斷後電器雖停止運作，內部仍連接 220 V 活線，觸碰即會觸電。`,
+            descEn: `Dangerous! If placed on the neutral wire, the appliance remains live at 220 V even when switched off or after the fuse blows.`
+          },
+          {
+            titleZh: `陷阱 4：雙重絕緣電器不需保險絲／無水線不能運作？`,
+            titleEn: `Trap 4: Double Insulation Needs No Fuse / No Earth Won't Work?`,
+            descZh: `雙重絕緣電器（塑膠外殼）無需水線，但仍「必須」有保險絲防短路過熱；另外水線只作安全保護，沒有水線電器仍可正常運作（DSE 2017/IA/25）。`,
+            descEn: `Double-insulated appliances skip the earth wire, but STILL require a fuse against short-circuit fire; an appliance still works normally without an earth wire, just unsafely.`
+          }
+        ],
+        comparisons: [
+          {
+            id: `c3-safety`,
+            labelZh: `保險絲 (Fuse) vs 漏電斷路器 (RCCB) vs 水線`,
+            labelEn: `Fuse vs RCCB vs Earth Wire`,
+            leftTitleZh: `保險絲 (Fuse) 與 斷路器 (MCB)`,
+            leftTitleEn: `Fuse & MCB`,
+            leftRowsZh: [
+              `安裝位置：必須接駁於活線 (L)`,
+              `觸發條件：電流超過額定值（過載或短路）`,
+              `主要功能：防止電線過熱起火；須配合水線才可防觸電`,
+              `選用原則：略高於正常額定電流（如 1500 W / 220 V = 6.8 A，不可用 5 A，須選 10 A / 13 A）`
+            ],
+            leftRowsEn: [
+              `Location: Must be on Live wire (L)`,
+              `Trigger: Current exceeds rating (overload / short circuit)`,
+              `Purpose: Prevents overheating & fire; needs Earth wire for shock protection`,
+              `Rating rule: Just above normal I (e.g. 1500 W / 220 V = 6.8 A → use 10 A/13 A, not 5 A)`
+            ],
+            rightTitleZh: `水線 (Earth) 與 漏電斷路器 (RCCB)`,
+            rightTitleEn: `Earth Wire & RCCB`,
+            rightRowsZh: [
+              `水線接駁：接金屬外殼；雙重絕緣電器（回字標誌）不用水線`,
+              `RCCB 原理：偵測活線與中線電流差（I_L ≠ I_N）`,
+              `反應速度：極快跳掣，直接切斷漏電電流保護人身安全`,
+              `保險絲熔點：合金絲熔點必須低於銅線（DSE 2017/IA/25）`
+            ],
+            rightRowsEn: [
+              `Earth wire: Connects metal casing (omitted in double-insulated devices)`,
+              `RCCB principle: Detects current imbalance (I_L ≠ I_N)`,
+              `Response: Trips rapidly on earth leakage to protect people`,
+              `Fuse melting point: Must be lower than copper (DSE 2017/IA/25)`
+            ]
+          },
+          {
+            id: `c3-series-parallel`,
+            labelZh: `家居電器並聯原因 vs 異地電壓計算`,
+            labelEn: `Why Domestic Parallel vs Foreign Voltage`,
+            leftTitleZh: `家居電器全部並聯的原因`,
+            leftTitleEn: `Why Appliances Are Wired in Parallel`,
+            leftRowsZh: [
+              `確保每個電器均獲得額定電壓（220 V）正常運作`,
+              `每個電器可由獨立開關單獨控制開關`,
+              `若其中一個電器損毀成斷路，其他電器不受影響`,
+              `額外好處：開關總數按需要獨立運作`
+            ],
+            leftRowsEn: [
+              `Each appliance receives full mains voltage (220 V)`,
+              `Each appliance can be switched independently`,
+              `Failure of one appliance does not affect others`,
+              `Rated power output is maintained per device`
+            ],
+            rightTitleZh: `計算電費與典型家電功率`,
+            rightTitleEn: `Electricity Bill & Typical Powers`,
+            rightRowsZh: [
+              `1 度電 = 1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J`,
+              `電費公式：E (kWh) = P (kW) × t (h)，總電費 = E × 每度電費`,
+              `典型功率級別：電視待機 ~1.5 W；電風扇 ~50 W；微波爐 ~1 kW；電熱水器 ~3 kW`,
+              `碳排放估算：消耗 1 kWh 電能約對應電廠排放 0.8 kg CO₂（DSE 2016/IA/28）`
+            ],
+            rightRowsEn: [
+              `1 unit = 1 kWh = 3.6 × 10⁶ J`,
+              `Bill: E (kWh) = P (kW) × t (h); Cost = E × unit price`,
+              `Typical powers: TV standby ~1.5 W; fan ~50 W; microwave ~1 kW`,
+              `CO₂ estimate: 1 kWh often corresponds to ~0.8 kg CO₂ (DSE 2016/IA/28)`
+            ]
+          }
+        ],
+        experiments: [
+          {
+            id: `exp-3-1`,
+            titleZh: `保險絲選配與短路燒毀實驗 (DSE 2012/IA/33)`,
+            titleEn: `Fuse Selection & Short-Circuit Test (DSE 2012/IA/33)`,
+            descZh: `將電熨斗接駁電路中，若把活線與中線直接短路（或活線與已接地金屬外殼短路），保險絲立即燒斷；若中線與水線短路，電器兩端仍有電流路徑且無極大短路電流，保險絲不會立即燒斷。`,
+            descEn: `Shorting Live to Neutral or Live to Earthed casing blows the fuse immediately; shorting Neutral to Earth does not cause a surge that blows the fuse.`
+          },
+          {
+            id: `exp-3-2`,
+            titleZh: `浴室「剃鬚器電源供應」隔離變壓器 (DSE 2012/IB/9)`,
+            titleEn: `Bathroom Shaver Supply Unit Isolation (DSE 2012/IB/9)`,
+            descZh: `浴室濕氣重令皮膚電阻大幅下降，觸電風險極高。剃鬚器電源內置隔離變壓器，副線圈不接地且與 220 V 活線完全隔離；即使人體濕手觸碰輸出端其中一條導線，亦不會形成接地迴路觸電。`,
+            descEn: `Wet skin lowers body resistance in bathrooms. The shaver unit uses an isolating transformer whose secondary is unearthed, so touching one output wire does not complete a circuit to earth.`
+          },
+          {
+            id: `exp-3-3`,
+            titleZh: `三個額定 12 W 電阻串並聯最大功率耗散 (DSE 2018/IA/24)`,
+            titleEn: `Max Power of Combined Identical Resistors (DSE 2018/IA/24)`,
+            descZh: `一電阻單獨與另外兩個並聯電阻串聯：幹路電阻承受全部電流 I，兩支路各承受 I/2。為免幹路電阻超出 12 W 額定功率，幹路設為 12 W，每個並聯電阻功率為 (1/2)² × 12 = 3 W，總最大功率 = 12 + 3 + 3 = 18 W。`,
+            descEn: `One resistor in series with two in parallel: the main-branch resistor carries full I (max 12 W), each parallel resistor carries I/2 (3 W each), giving max total power 12 + 3 + 3 = 18 W.`
+          }
+        ],
+        formulas: [
+          {
+            nameZh: `電功率公式`,
+            nameEn: `Electrical Power`,
+            html: `<span class="math"><var>P</var> = <var>VI</var> = <var>I</var><sup>2</sup><var>R</var> = <span class="frac"><span class="frac-num"><var>V</var><sup>2</sup></span><span class="frac-den"><var>R</var></span></span></span>`,
+            unit: `W (J s⁻¹)`
+          },
+          {
+            nameZh: `額定電流與電阻`,
+            nameEn: `Rated Current & R`,
+            html: `<span class="math"><var>I</var><sub>r</sub> = <span class="frac"><span class="frac-num"><var>P</var><sub>r</sub></span><span class="frac-den"><var>V</var><sub>r</sub></span></span> ; <var>R</var> = <span class="frac"><span class="frac-num"><var>V</var><sub>r</sub><sup>2</sup></span><span class="frac-den"><var>P</var><sub>r</sub></span></span></span>`,
+            unit: `A / Ω`
+          },
+          {
+            nameZh: `電能與千瓦時`,
+            nameEn: `Electrical Energy`,
+            html: `<span class="math"><var>E</var> = <var>Pt</var> = <var>VIt</var></span>`,
+            unit: `J / kWh (3.6×10⁶ J)`
+          }
+        ]
+      },
+      {
+        id: 4,
+        shortZh: `Ch 4 磁學與電磁學`,
+        shortEn: `Ch 4 Magnetism`,
+        titleZh: `課題 4（EM Ch 4）：磁學與電磁學`,
+        titleEn: `Chapter 4 (EM Ch 4): Magnetism & Electromagnetism`,
+        intuitionZh: `電流產生磁場（右手握拳定則）；載流導體或運動電荷在磁場中受磁力（弗萊明左手定則），磁力永遠垂直速度，故只改變運動方向、不改變速率（不作功）。`,
+        intuitionEn: `Currents create magnetic fields (Right-Hand Grip Rule). Currents or moving charges in a magnetic field experience a force (Fleming's Left-Hand Rule) perpendicular to velocity—changing direction without changing speed.`,
+        causal: [
+          {
+            titleZh: `電流磁效應：長直導線與長螺線管`,
+            titleEn: `Magnetic Fields of Straight Wire & Long Solenoid`,
+            stepsZh: [
+              `長直載流導線四周形成同心圓磁場（右手拇指指電流，四指為磁場方向），B = μ₀I / (2πr)。點 (•) 代表指出紙面，交叉 (×) 代表指入紙面。`,
+              `長螺線管內部磁場均勻：B = μ₀NI / l = μ₀nI（n = N/l 為單位長度匝數），與截面積 A 無關；加入軟鐵芯可大大增強磁場製成電磁鐵。`,
+              `多條導線在空間某點的合磁場由矢量相加得出（DSE 2013/IA/27、2014/IA/26）。`
+            ],
+            stepsEn: [
+              `A long straight wire creates concentric circular field lines (Right-Hand Grip Rule), B = μ₀I / (2πr). Dot (•) = out of page, cross (×) = into page.`,
+              `Inside a long solenoid, field is uniform: B = μ₀NI / l = μ₀nI (independent of cross-sectional area A). A soft-iron core strongly boosts it.`,
+              `Resultant magnetic field at a point is the vector sum of individual fields (DSE 2013/IA/27).`
+            ]
+          },
+          {
+            titleZh: `載流導體受磁力與兩平行導線作用力`,
+            titleEn: `Force on Current-Carrying Wire & Parallel Wires`,
+            stepsZh: [
+              `導體受磁力 F = BIl sinθ，方向用弗萊明左手定則判斷（食指 B 磁場、中指 I 電流、拇指 F 磁力）。當 B ⊥ I 時磁力最大。`,
+              `兩平行載流導線：導線 1 在導線 2 處產生磁場，令導線 2 受磁力；由左手定則可證「同向電流相吸、反向電流相斥」。`,
+              `根據牛頓第三定律，即使兩線電流大小不同，彼此受到的磁力永遠等大反向（DSE 2012/IA/29、2019/IA/26）。`
+            ],
+            stepsEn: [
+              `Force on a wire: F = BIl sinθ, direction via Fleming's Left-Hand Rule (First = B, seCond = I, thuMb = F). Maximum when B ⊥ I.`,
+              `Two parallel wires exert equal and opposite forces (Newton's 3rd law): like currents attract, unlike currents repel.`,
+              `Even if currents differ in magnitude, the mutual magnetic force on each wire has the exact same magnitude (DSE 2012/IA/29).`
+            ]
+          },
+          {
+            titleZh: `帶電粒子圓周運動、速度選擇器與直流電動機`,
+            titleEn: `Charged Particle Circular Motion, Velocity Selector & d.c. Motor`,
+            stepsZh: [
+              `帶電粒子以速度 v 垂直進入勻強磁場，磁力 F = BQv 提供向心力 BQv = mv² / r → 軌道半徑 r = mv / (BQ)，速率與動能維持恆定。`,
+              `正交電場與磁場組成速度選擇器：當 qE = BQv 即 v = E / B 時粒子不偏轉直線通過，與電荷量 q、正負及質量 m 無關。`,
+              `直流電動機利用開環換向器 (Split-ring commutator) 每轉半圈（經豎直位置時）把線圈電流反轉一次，確保線圈朝單一方向持續轉動。`
+            ],
+            stepsEn: [
+              `A charge entering a perpendicular uniform B-field undergoes circular motion: BQv = mv² / r → r = mv / (BQ), with constant speed.`,
+              `In crossed E and B fields (velocity selector), undeflected condition qE = BQv gives v = E / B, independent of q, sign, or mass m.`,
+              `A d.c. motor uses a split-ring commutator to reverse coil current every half turn (at vertical), keeping torque in one rotational direction.`
+            ]
+          }
+        ],
+        traps: [
+          {
+            titleZh: `陷阱 1：螺線管長度與匝數同加倍，B 加倍？`,
+            titleEn: `Trap 1: Doubling Both Solenoid Length & Turns Doubles B?`,
+            descZh: `錯！B = μ₀(N / l)I，若 N 與 l 同變為 2 倍，匝數密度 n = N / l 不變，磁場 B 保持不變！（DSE 2014/IA/28）`,
+            descEn: `False! Since B = μ₀(N / l)I, doubling both N and l leaves turns per unit length n unchanged, so B stays the same (DSE 2014/IA/28).`
+          },
+          {
+            titleZh: `陷阱 2：負電荷用左手定則忘記反轉中指`,
+            titleEn: `Trap 2: Forgetting to Reverse Middle Finger for Electrons`,
+            descZh: `電子或負離子運動方向與傳統電流方向「相反」，使用左手定則時中指必須指向其運動反方向（DSE 2012/IA/30）！`,
+            descEn: `For negative charges (electrons), conventional current points OPPOSITE to velocity—point your middle finger backward! (DSE 2012/IA/30)`
+          },
+          {
+            titleZh: `陷阱 3：換向器兩側線圈在豎直位置停下？`,
+            titleEn: `Trap 3: Motor Coil Stops at Vertical Position?`,
+            descZh: `線圈豎直時（與磁場垂直）無電流且轉矩為零，但憑藉「慣性」越過豎直位置後電流反轉，得以持續轉動；若改接交流電或不用換向器，則可能只在豎直位置振盪或停下（DSE 2017/IA/26、2019/IA/27）。`,
+            descEn: `At vertical, torque is zero, so inertia carries the coil past vertical where the commutator reverses current. Replacing d.c. with 50 Hz a.c. on a commutator motor prevents continuous rotation (DSE 2019/IA/27).`
+          },
+          {
+            titleZh: `陷阱 4：不同質量粒子速度相同在速度選擇器會分開？`,
+            titleEn: `Trap 4: Different Masses Deflect in Velocity Selector?`,
+            descZh: `錯！只要速度等於 v = E / B，無論粒子質量 m 或電荷量 q 為何（甚至正負電），電力 qE 與磁力 BQv 皆完全平衡而不偏轉！`,
+            descEn: `No! Any charged particle moving at v = E / B experiences balanced qE and BQv regardless of mass m, charge magnitude q, or sign!`
+          }
+        ],
+        comparisons: [
+          {
+            id: `c4-forces`,
+            labelZh: `電場力 (F = qE) vs 磁場力 (F = BQv sinθ)`,
+            labelEn: `Electric Force vs Magnetic Force`,
+            leftTitleZh: `電場力 F_E = qE`,
+            leftTitleEn: `Electric Force F_E = qE`,
+            leftRowsZh: [
+              `對靜止或運動電荷皆可施加作用力`,
+              `方向平行於電場 E（正同向、負反向）`,
+              `可改變粒子的速率與動能（電場對粒子作功）`,
+              `勻強電場中靜止釋放：作勻加速直線運動`
+            ],
+            leftRowsEn: [
+              `Acts on both stationary and moving charges`,
+              `Parallel to E (same for +, opposite for −)`,
+              `Changes speed & kinetic energy (does work)`,
+              `From rest in uniform E: uniform linear acceleration`
+            ],
+            rightTitleZh: `磁場力 F_B = BQv sinθ`,
+            rightTitleEn: `Magnetic Force F_B = BQv sinθ`,
+            rightRowsZh: [
+              `只對「非平行於磁場運動」的電荷作用（v = 0 時 F_B = 0）`,
+              `方向永遠同時垂直於速度 v 與磁場 B`,
+              `不對粒子作功：速率與動能恆定不變（DSE 2018/IA/28）`,
+              `垂直勻強磁場中：作勻速率圓周運動 r = mv / (BQ)`
+            ],
+            rightRowsEn: [
+              `Acts ONLY on charges moving non-parallel to B (zero if v = 0)`,
+              `Always perpendicular to both v and B`,
+              `Does zero work: speed & KE remain constant (DSE 2018/IA/28)`,
+              `Perpendicular to uniform B: circular path r = mv / (BQ)`
+            ]
+          },
+          {
+            id: `c4-cores`,
+            labelZh: `軟鐵 (Soft Iron) vs 鋼 (Steel) 與電動機強化`,
+            labelEn: `Soft Iron vs Steel & Boosting Motor Torque`,
+            leftTitleZh: `軟鐵 vs 鋼的磁化特性`,
+            leftTitleEn: `Soft Iron vs Steel`,
+            leftRowsZh: [
+              `軟鐵：極易被磁化及消磁 → 用作「電磁鐵」及變壓器鐵芯`,
+              `鋼：不容易被磁化及消磁 → 用作「永久磁鐵」`,
+              `電磁鐵優點：可用電流開關控制磁性，並調校電流改變強弱`,
+              `揚聲器原理：交流電訊號流經線圈在磁場內受交變磁力震動薄膜`
+            ],
+            leftRowsEn: [
+              `Soft iron: Easily magnetized & demagnetized → electromagnets & transformer cores`,
+              `Steel: Hard to magnetize & demagnetize → permanent magnets`,
+              `Electromagnet advantage: Switchable & adjustable via current`,
+              `Loudspeaker: Signal a.c. in coil vibrates cone via magnetic force`
+            ],
+            rightTitleZh: `增加直流電動機轉動效應與能量流失`,
+            rightTitleEn: `Increasing d.c. Motor Torque & Losses`,
+            rightRowsZh: [
+              `增強轉矩：增大電流 I、增加線圈匝數 N、增大面積 A、用更強弧形磁鐵、加入軟鐵芯`,
+              `線圈水平時轉矩最大；豎直時轉矩為零`,
+              `功率守恆：電功率輸入 = 機械功率輸出 + 流失功率`,
+              `流失因素：線圈電阻發熱 (I²R)、轉軸摩擦、鐵芯渦電流`
+            ],
+            rightRowsEn: [
+              `Boost torque: Higher I, more turns N, larger area A, stronger curved magnets, soft-iron core`,
+              `Max torque when horizontal; zero when vertical`,
+              `Power balance: Electrical input = Mechanical output + Losses`,
+              `Losses: Coil heating (I²R), axle friction, core eddy currents`
+            ]
+          }
+        ],
+        experiments: [
+          {
+            id: `exp-4-1`,
+            titleZh: `斜軌銅棒磁力平衡實驗 (DSE 2013/IA/28)`,
+            titleEn: `Copper Rod on Inclined Rails in Vertical B-field`,
+            descZh: `銅棒放於傾斜導軌上並處於「豎直向下」磁場中：以左手定則判斷，磁力必沿「水平」方向（因同時垂直於棒與豎直磁場），而非沿斜面向上！`,
+            descEn: `With a vertical downward B-field, the magnetic force on the horizontal rod is purely HORIZONTAL (perpendicular to both rod and B), not along the slope (DSE 2013/IA/28).`
+          },
+          {
+            id: `exp-4-2`,
+            titleZh: `動圈揚聲器 (Loudspeaker) 運作機制`,
+            titleEn: `Moving-Coil Loudspeaker Mechanism`,
+            descZh: `帶音頻訊號的交流電流經永久磁鐵環形磁隙中的線圈，線圈受大小和方向隨訊號變化的磁力推入推出，帶動紙盆薄膜震動空氣產生聲波。`,
+            descEn: `Audio a.c. in a voice coil inside a radial permanent magnet experiences alternating magnetic forces, pushing and pulling the cone to emit sound waves.`
+          },
+          {
+            id: `exp-4-3`,
+            titleZh: `質譜儀型半圓偏轉比較粒子質量 (DSE 2018/IA/28)`,
+            titleEn: `Comparing Particle Masses via Semi-Circular Radii`,
+            descZh: `兩粒子電荷量相等且以相同速率進入勻強磁場，磁力不改變速率故射出速率仍相同；由 r = mv / (BQ) 可見半徑較大者質量較大。`,
+            descEn: `Equal-charge particles entering at equal speed exit at the same speed (magnetic force does no work); larger radius r = mv / (BQ) means greater mass m.`
+          }
+        ],
+        formulas: [
+          {
+            nameZh: `長直導線磁場`,
+            nameEn: `Straight Wire B-field`,
+            html: `<span class="math"><var>B</var> = <span class="frac"><span class="frac-num"><i>μ</i><sub>0</sub><var>I</var></span><span class="frac-den">2π<var>r</var></span></span></span>`,
+            unit: `T`
+          },
+          {
+            nameZh: `長螺線管內部磁場`,
+            nameEn: `Long Solenoid B-field`,
+            html: `<span class="math"><var>B</var> = <span class="frac"><span class="frac-num"><i>μ</i><sub>0</sub><var>NI</var></span><span class="frac-den"><var>l</var></span></span> = <i>μ</i><sub>0</sub><var>nI</var></span>`,
+            unit: `T`
+          },
+          {
+            nameZh: `載流導線受磁力`,
+            nameEn: `Force on Current`,
+            html: `<span class="math"><var>F</var> = <var>BIl</var> sin<i>θ</i></span>`,
+            unit: `N`
+          },
+          {
+            nameZh: `運動電荷磁力與圓周半徑`,
+            nameEn: `Lorentz Force & Radius`,
+            html: `<span class="math"><var>F</var> = <var>BQv</var> sin<i>θ</i> ; <var>r</var> = <span class="frac"><span class="frac-num"><var>mv</var></span><span class="frac-den"><var>BQ</var></span></span></span>`,
+            unit: `N / m`
+          },
+          {
+            nameZh: `速度選擇器平衡條件`,
+            nameEn: `Velocity Selector`,
+            html: `<span class="math"><var>v</var> = <span class="frac"><span class="frac-num"><var>E</var></span><span class="frac-den"><var>B</var></span></span></span>`,
+            unit: `m s⁻¹`
+          }
+        ]
+      },
+      {
+        id: 5,
+        shortZh: `Ch 5 電磁感應`,
+        shortEn: `Ch 5 Induction`,
+        titleZh: `課題 5（EM Ch 5）：電磁感應`,
+        titleEn: `Chapter 5 (EM Ch 5): Electromagnetic Induction`,
+        intuitionZh: `只有當穿過線圈的磁通量 Φ = BA cosθ 發生變化（或導體切割磁場線）時才會感生電動勢；感生電流方向永遠抗拒引發它的磁通量變化（楞次定律＝能量守恆）。`,
+        intuitionEn: `An e.m.f. is induced only when magnetic flux Φ = BA cosθ changes (or a conductor cuts field lines). Induced current always opposes the flux change causing it (Lenz's law = conservation of energy).`,
+        causal: [
+          {
+            titleZh: `法拉第電磁感應定律與磁通量變化`,
+            titleEn: `Faraday's Law & Magnetic Flux Change`,
+            stepsZh: [
+              `磁通量 Φ = BA cosθ（θ 為磁場與線圈「法線」的夾角，單位韋伯 Wb）；N 匝線圈的磁通匝鏈數為 NΦ。`,
+              `法拉第定律：感生電動勢大小 ε = N (ΔΦ / Δt)（移動直導線切割磁場線時 ε = Blv）。`,
+              `只要電路為閉合迴路，便會產生感生電流 I = ε / R；若為開路，兩端有感生電動勢（電勢差）但無感生電流。`
+            ],
+            stepsEn: [
+              `Magnetic flux Φ = BA cosθ (θ = angle between B and coil normal; unit Wb); flux linkage = NΦ.`,
+              `Faraday's law: induced e.m.f. ε = N |ΔΦ / Δt| (for a straight moving rod cutting B-lines: ε = Blv).`,
+              `A closed circuit yields induced current I = ε / R; an open rod has an induced e.m.f. (p.d.) across its ends but zero current.`
+            ]
+          },
+          {
+            titleZh: `楞次定律 (Lenz's Law) 與弗萊明右手定則`,
+            titleEn: `Lenz's Law & Fleming's Right-Hand Rule`,
+            stepsZh: [
+              `楞次定律（負號意義）：感生電流產生的磁場總是抗拒原磁通量的增減。磁鐵 N 極靠近線圈 → 線圈近端感生 N 極相斥；磁鐵遠離 → 近端感生 S 極相吸。`,
+              `抗拒運動的磁力需要外力作機械功克服，將機械能轉化為電能，體現能量守恆定律。`,
+              `直導體切割磁場線時用「弗萊明右手定則」判斷電流方向：食指 B、拇指運動 v、中指感生電流方向（在金屬棒內指向高電勢正極端）。`
+            ],
+            stepsEn: [
+              `Lenz's law: induced current creates a field opposing the flux change. Approaching N-pole → coil induces N-pole to repel; receding N-pole → induces S-pole to attract.`,
+              `Mechanical work done against this opposing magnetic force converts into electrical energy (conservation of energy).`,
+              `For moving rods, Fleming's Right-Hand Rule (First = B, thuMb = motion, seCond = induced I) points toward the higher-potential end inside the rod.`
+            ]
+          },
+          {
+            titleZh: `渦電流 (Eddy Current) 阻尼與發熱`,
+            titleEn: `Eddy Currents: Braking & Heating`,
+            stepsZh: [
+              `大塊導體（如金屬碟、中空鋁管、鋁環）處於變化磁場或切割磁場時，內部會感生迴旋渦電流。`,
+              `根據楞次定律，渦電流受磁力阻礙導體相對運動（電磁阻尼），如磁鐵在鋁管內下墜變慢（DSE 2018/IA/29）。`,
+              `同時渦電流令導體發熱（動能轉內能），跳環實驗接交流電時因磁場不斷交變而提供持續向上斥力令鋁環懸浮（DSE 2019/IA/28）。`
+            ],
+            stepsEn: [
+              `Bulk conductors experiencing changing flux or cutting B-fields develop swirling eddy currents.`,
+              `By Lenz's law, eddy currents produce opposing magnetic forces (magnetic braking), slowing a magnet falling inside an aluminium tube (DSE 2018/IA/29).`,
+              `Eddy currents also cause heating. With an a.c. supply, continuously changing flux keeps an aluminium ring levitated (DSE 2019/IA/28).`
+            ]
+          }
+        ],
+        traps: [
+          {
+            titleZh: `陷阱 1：金屬框完全進入勻強磁場後仍有電流？`,
+            titleEn: `Trap 1: Induced Current Inside Uniform Field?`,
+            descZh: `錯！正方形金屬框完全在勻強磁場內平移時，磁通量 Φ 恆定不變，感生電流為零！只在「進入」與「離開」磁場邊界期間（共 2L / v 時間）有電流（DSE 2012/IA/31）。`,
+            descEn: `False! While a square frame moves completely inside a uniform B-field, flux Φ is constant and current is zero. Current flows ONLY during entry and exit (total 2L / v) (DSE 2012/IA/31).`
+          },
+          {
+            titleZh: `陷阱 2：ε = Blv 誤代金屬棒全長 l`,
+            titleEn: `Trap 2: Using Full Rod Length l Instead of Rail Separation d`,
+            descZh: `若金屬棒長為 l 但接駁的金屬導軌間距只有 d（d < l），閉合迴路內的有效切割長度為「d」，感生電動勢為 Bdv（DSE 2017/IA/28）。`,
+            descEn: `If a rod of length l slides on rails separated by d (d < l), only the segment d inside the closed loop drives current: ε = Bdv (DSE 2017/IA/28).`
+          },
+          {
+            titleZh: `陷阱 3：線圈「水平」還是「豎直」感生電動勢最大？`,
+            titleEn: `Trap 3: Max e.m.f. When Coil Is Horizontal or Vertical?`,
+            descZh: `線圈平面「平行」磁場（水平）時，雖然 Φ = 0，但兩邊垂直切割磁場線速率最快，ΔΦ / Δt 最大 → 感生電動勢為「最大」（DSE 2015/IA/24）！`,
+            descEn: `When the coil plane is PARALLEL to B (horizontal), Φ = 0, yet the sides cut field lines perpendicularly at maximum rate → ΔΦ / Δt and e.m.f. are MAXIMUM (DSE 2015/IA/24).`
+          },
+          {
+            titleZh: `陷阱 4：開路導體下墜因感生電壓而減速？`,
+            titleEn: `Trap 4: Open Rod Slows Down While Falling?`,
+            descZh: `錯！水平開路銅棒切割地球磁場雖兩端感生電壓，但因非閉合電路故「無感生電流」，因此無向上磁力阻礙，加速度仍等於 g（DSE 2012/IA/32）。`,
+            descEn: `No! An open horizontal copper rod induces a p.d. across its ends, but with NO closed circuit there is NO current and NO opposing force—it falls at g (DSE 2012/IA/32).`
+          }
+        ],
+        comparisons: [
+          {
+            id: `c5-gen`,
+            labelZh: `交流發電機 (a.c.) vs 直流發電機 (d.c.)`,
+            labelEn: `a.c. Generator vs d.c. Generator`,
+            leftTitleZh: `交流發電機 (a.c. Generator)`,
+            leftTitleEn: `a.c. Generator`,
+            leftRowsZh: [
+              `集電裝置：一對「匯電環 (Slip rings)」配碳電刷`,
+              `線圈內部電流：正弦交變（每半圈反向）`,
+              `外電路輸出：正弦交流電 (a.c.)`,
+              `電勢零點時刻：線圈面垂直於磁場（豎直位置，Φ 最大但 ΔΦ/Δt = 0）`
+            ],
+            leftRowsEn: [
+              `Collector: Pair of slip rings + carbon brushes`,
+              `Coil current: Alternating`,
+              `External output: Sinusoidal a.c.`,
+              `Zero e.m.f. position: Coil plane perpendicular to B (max Φ, ΔΦ/Δt = 0)`
+            ],
+            rightTitleZh: `直流發電機 (d.c. Generator)`,
+            rightTitleEn: `d.c. Generator`,
+            rightRowsZh: [
+              `集電裝置：「開環換向器 (Split-ring commutator)」`,
+              `線圈內部電流：仍是交變的`,
+              `外電路輸出：脈動（不穩定但單向）直流電 (d.c.)`,
+              `提升輸出峰值：加快轉速 ω（同時增加峰值與頻率）、增加 N、B、A`
+            ],
+            rightRowsEn: [
+              `Collector: Split-ring commutator`,
+              `Coil current: Still alternating internally`,
+              `External output: Pulsating unidirectional d.c.`,
+              `Higher peak e.m.f.: Faster spin ω (raises both peak & f), larger N, B, A`
+            ]
+          },
+          {
+            id: `c5-probes`,
+            labelZh: `探察線圈 (Search Coil) vs 霍爾探測器 (Hall Probe)`,
+            labelEn: `Search Coil vs Hall Probe`,
+            leftTitleZh: `探察線圈 (Search Coil)`,
+            leftTitleEn: `Search Coil`,
+            leftRowsZh: [
+              `原理：靠磁通量變化 ΔΦ / Δt 感生電動勢`,
+              `適用範圍：只能量度「交變磁場」或變化中的磁場`,
+              `測永久磁鐵恆定磁場：靜止放置時示波器無讀數`,
+              `峰值讀數：正比於交流電頻率 f 與磁場峰值 B₀`
+            ],
+            leftRowsEn: [
+              `Principle: Induced e.m.f. from changing flux ΔΦ / Δt`,
+              `Use case: Only measures alternating/changing B-fields`,
+              `Steady magnet field: Zero CRO reading when held still`,
+              `Peak voltage: Proportional to both frequency f and B₀`
+            ],
+            rightTitleZh: `霍爾探測器 (Hall Probe)`,
+            rightTitleEn: `Hall Probe`,
+            rightRowsZh: [
+              `原理：利用半導體中載流子受磁力偏轉產生霍爾電壓`,
+              `適用範圍：同時可量度「恆定磁場」及交變磁場`,
+              `測永久磁鐵恆定磁場：可穩定讀出磁場強度 B`,
+              `方向性：探頭平面需垂直於磁場方向以得最大讀數`
+            ],
+            rightRowsEn: [
+              `Principle: Hall voltage from magnetic deflection in semiconductor`,
+              `Use case: Measures BOTH steady and alternating B-fields`,
+              `Steady magnet field: Gives steady reading`,
+              `Alignment: Probe face must be perpendicular to B`
+            ]
+          }
+        ],
+        experiments: [
+          {
+            id: `exp-5-1`,
+            titleZh: `跳環實驗 (Jumping Ring)：直流脈衝 vs 交流懸浮 (DSE 2019/IA/28)`,
+            titleEn: `Jumping Ring: d.c. Pulse vs a.c. Levitation (DSE 2019/IA/28)`,
+            descZh: `接直流電源時只在開關合上瞬間因磁通量突增產生感生渦電流而跳起，電流穩定後即跌回；改接交流電源則磁通量持續交變，感生持續排斥力令鋁環懸浮空中並發熱。`,
+            descEn: `With d.c., flux changes only at switch-on, so the ring jumps momentarily then drops. Replacing d.c. with a.c. sustains changing flux, continuously levitating and heating the ring.`
+          },
+          {
+            id: `exp-5-2`,
+            titleZh: `強磁鐵墜入中空鋁管實驗 (DSE 2018/IA/29)`,
+            titleEn: `Magnet Falling Through Hollow Aluminium Tube (DSE 2018/IA/29)`,
+            descZh: `同形狀石塊自由落體以 g 下墜；強磁鐵在鋁管內下墜時令鋁管壁感生渦電流（磁鐵上方異極相吸、下方同極相斥，從上向下看兩者方向相反），合力向上減慢磁鐵下墜。`,
+            descEn: `A stone falls freely at g. A magnet induces eddy currents in the aluminium wall (attractive above, repulsive below—opposite directions from top view), slowing its fall.`
+          },
+          {
+            id: `exp-5-3`,
+            titleZh: `生活應用：無線充電手機背板材質 (DSE 2024/IB/12)`,
+            titleEn: `Wireless Charging Phone Back Material`,
+            descZh: `無線充電靠底座交變磁場在手機線圈感生電流。手機背板須用非金屬（如玻璃或塑膠）；若用金屬背板，交變磁場會在背板感生大量渦電流造成嚴重發熱及屏蔽磁場，降低充電效率。`,
+            descEn: `Wireless charging uses alternating B-fields. A non-metallic (glass/plastic) back is required; a metal back suffers severe eddy-current heating and shields flux from the receiving coil.`
+          }
+        ],
+        formulas: [
+          {
+            nameZh: `磁通量`,
+            nameEn: `Magnetic Flux`,
+            html: `<span class="math"><i>Φ</i> = <var>BA</var> cos<i>θ</i></span>`,
+            unit: `Wb (T m²)`
+          },
+          {
+            nameZh: `法拉第與楞次定律`,
+            nameEn: `Faraday-Lenz Law`,
+            html: `<span class="math"><i>ε</i> = −<var>N</var><span class="frac"><span class="frac-num">Δ<i>Φ</i></span><span class="frac-den">Δ<var>t</var></span></span></span>`,
+            unit: `V`
+          },
+          {
+            nameZh: `動生電動勢 (直導線)`,
+            nameEn: `Motional e.m.f.`,
+            html: `<span class="math"><i>ε</i> = <var>Blv</var></span>`,
+            unit: `V`
+          }
+        ]
+      },
+      {
+        id: 6,
+        shortZh: `Ch 6 交流電與輸電`,
+        shortEn: `Ch 6 AC & Grid`,
+        titleZh: `課題 6（EM Ch 6）：交流電與電能傳輸`,
+        titleEn: `Chapter 6 (EM Ch 6): Alternating Current & Power Transmission`,
+        intuitionZh: `交流電以方均根值 (r.m.s.) 等效直流電計算平均功率；遠距離輸電須用交流電配合升壓變壓器提高輸電電壓 V，使電流 I = P/V 大幅減小，將電纜熱損耗 P_loss = I²R 降至極低！`,
+        intuitionEn: `r.m.s. values equate a.c. heating power to steady d.c. High-voltage a.c. transmission steps up V to slash line current I = P/V, drastically cutting resistive cable loss P_loss = I²R.`,
+        causal: [
+          {
+            titleZh: `方均根值 (r.m.s.) 意義與正弦峰值換算`,
+            titleEn: `r.m.s. Meaning & Sinusoidal Peak Conversion`,
+            stepsZh: [
+              `交流電方向週期性逆轉；若方向單向不變（即使大小波動），仍屬直流電 (d.c.)。`,
+              `方均根值定義：某交流電的 r.m.s. 值等於在相同純電阻上產生相同「平均功率」的穩定直流電數值。`,
+              `正弦交流電滿足 V_rms = V₀ / √2 與 I_rms = I₀ / √2。香港市電 220 V (r.m.s.) 對應峰值約 220 × √2 ≈ 311 V。`
+            ],
+            stepsEn: [
+              `a.c. reverses direction periodically; unidirectional pulsating current is still d.c.`,
+              `r.m.s. value equals the steady d.c. that dissipates the same AVERAGE power in an identical resistor.`,
+              `For sinusoidal a.c.: V_rms = V₀ / √2 and I_rms = I₀ / √2. HK mains 220 V r.m.s. has peak V₀ ≈ 311 V.`
+            ]
+          },
+          {
+            titleZh: `變壓器原理、匝數比與四大能量損耗`,
+            titleEn: `Transformer Action, Turns Ratio & 4 Energy Losses`,
+            stepsZh: [
+              `原線圈通入交流電 → 在軟鐵芯產生交變磁通量 → 傳至副線圈不斷變化而感生交流電動勢（直流電不能驅動變壓器，DSE 2018/IA/30）。`,
+              `理想變壓器效率 100%：V_s / V_p = N_s / N_p 且 V_p I_p = V_s I_s；非理想變壓器效率 η = (V_s I_s / V_p I_p) × 100%。`,
+              `四大損耗與改良：(1) 銅損 → 用粗銅線；(2) 鐵芯渦電流損耗 → 用疊片軟鐵芯 (laminated)；(3) 磁滯損耗 → 用軟鐵；(4) 漏磁 → 緊密同繞於閉合鐵芯。`
+            ],
+            stepsEn: [
+              `a.c. in primary creates alternating flux in the soft-iron core, inducing a.c. in the secondary (d.c. cannot drive a transformer, DSE 2018/IA/30).`,
+              `Ideal transformer: V_s / V_p = N_s / N_p and V_p I_p = V_s I_s; efficiency η = (V_s I_s / V_p I_p) × 100%.`,
+              `Losses & fixes: (1) copper heating → thicker copper wire; (2) eddy currents → laminated soft-iron core; (3) hysteresis → soft iron; (4) flux leakage → tight winding on closed core.`
+            ]
+          },
+          {
+            titleZh: `高壓交流輸電減低電纜損耗`,
+            titleEn: `High-Voltage a.c. Transmission Efficiency`,
+            stepsZh: [
+              `發電廠以固定功率 P 輸電：I = P / V_trans。先透過升壓變壓器把輸電電壓 V_trans 提升 k 倍，電纜電流 I 隨即降至 1/k。`,
+              `電纜電阻發熱損耗 P_loss = I² R_cable：電流減至 1/k，熱損耗大幅降至 1/k²，沿途壓降 V_drop = I R_cable 亦降至 1/k。`,
+              `架空電纜多股並聯（如 40 股鋁線）進一步減小電纜總電阻（DSE 2015/IB/8）；抵達市區後再以多級降壓變壓器降至 220 V 供電。`
+            ],
+            stepsEn: [
+              `For fixed transmitted power P, I = P / V_trans. Stepping up V_trans by factor k slashes cable current I to 1/k.`,
+              `Resistive heat loss P_loss = I² R_cable drops by 1/k², and voltage drop V_drop = I R_cable drops by 1/k.`,
+              `Bundled multi-strand aluminium cables lower total cable resistance (DSE 2015/IB/8); step-down transformers reduce voltage back to 220 V near homes.`
+            ]
+          }
+        ],
+        traps: [
+          {
+            titleZh: `陷阱 1：輸電損耗誤代 P_loss = V_trans² / R_cable`,
+            titleEn: `Trap 1: Using V_trans² / R_cable for Cable Loss`,
+            descZh: `極致命錯誤！V_trans 是線間輸電電壓，並非電纜兩端的壓降 V_drop = IR_cable。計算輸電損耗必須先求 I = P / V_trans，再代入 P_loss = I²R_cable！`,
+            descEn: `Fatal error! V_trans is the transmission voltage, NOT the voltage drop along the cable (V_drop = IR_cable). Always find I = P / V_trans first, then use P_loss = I²R_cable!`
+          },
+          {
+            titleZh: `陷阱 2：交流電頻率加倍令加熱功率加倍？`,
+            titleEn: `Trap 2: Doubling a.c. Frequency Doubles Heating Power?`,
+            descZh: `錯！純電阻的平均功率 P = V_rms² / R 只取決於方均根電壓 V_rms，與交流電頻率 f 完全無關（DSE 2016/IA/30、2019/IA/30）。`,
+            descEn: `Wrong! Average power in a pure resistor P = V_rms² / R depends solely on V_rms and is completely independent of frequency f (DSE 2016/IA/30).`
+          },
+          {
+            titleZh: `陷阱 3：示波器 (CRO) 讀出峰值卻直接當 r.m.s. 計算`,
+            titleEn: `Trap 3: Mixing CRO Peak Voltage with r.m.s. Mains Voltage`,
+            descZh: `示波器螢幕讀出的是「峰值電壓 V₀」，而市電 220 V 與電器額定值皆為「方均根值 V_rms」；代入匝數比公式前必須統一成同為 r.m.s. 或同為 peak！`,
+            descEn: `A CRO displays PEAK voltage V₀, whereas 220 V mains and ratings are r.m.s. Always convert both sides to the same basis before applying V_s / V_p = N_s / N_p!`
+          },
+          {
+            titleZh: `陷阱 4：直流電輸入變壓器會依匝數比變壓？`,
+            titleEn: `Trap 4: Does d.c. Step Up/Down in a Transformer?`,
+            descZh: `不能！穩定直流電產生恆定磁場，副線圈磁通量變化率 ΔΦ/Δt = 0，輸出電壓為 0 V（DSE 2018/IA/30）。`,
+            descEn: `No! Steady d.c. produces constant flux (ΔΦ/Δt = 0), so secondary output is 0 V (DSE 2018/IA/30).`
+          }
+        ],
+        comparisons: [
+          {
+            id: `c6-acdc`,
+            labelZh: `直流電 (d.c.) vs 交流電 (a.c.) 與平均值比較`,
+            labelEn: `d.c. vs a.c. & Equivalent Power`,
+            leftTitleZh: `直流電 (d.c.)`,
+            leftTitleEn: `Direct Current (d.c.)`,
+            leftRowsZh: [
+              `方向：電流始終單一方向流動`,
+              `注意：脈動（大小變化但單向）的電流仍是直流電`,
+              `能否驅動變壓器：不能（除開關瞬間脈衝外無持續磁通變化）`,
+              `功率計算：P = V² / R`
+            ],
+            leftRowsEn: [
+              `Direction: Always flows in one single direction`,
+              `Note: Pulsating unidirectional current is still d.c.`,
+              `Transformer operation: Cannot drive a transformer continuously`,
+              `Power: P = V² / R`
+            ],
+            rightTitleZh: `正弦交流電 (Sinusoidal a.c.)`,
+            rightTitleEn: `Sinusoidal a.c.`,
+            rightRowsZh: [
+              `方向：電流週期性地正負交替逆轉`,
+              `峰值與有效值：V₀ = √2 V_rms ≈ 1.414 V_rms`,
+              `比較 2 V 峰值交流電 vs 1.5 V 直流電：2 V 峰值之 V_rms = 1.41 V < 1.5 V，功率較小`,
+              `平均功率：P_avg = V_rms I_rms = ½ V₀ I₀`
+            ],
+            rightRowsEn: [
+              `Direction: Periodically reverses polarity`,
+              `Peak vs r.m.s.: V₀ = √2 V_rms ≈ 1.414 V_rms`,
+              `2 V peak a.c. vs 1.5 V d.c.: 2 V peak has V_rms = 1.41 V < 1.5 V (less power)`,
+              `Average power: P_avg = V_rms I_rms = ½ V₀ I₀`
+            ]
+          },
+          {
+            id: `c6-transformer`,
+            labelZh: `變壓器四大能量損耗與工程改良對策`,
+            labelEn: `4 Transformer Losses & Engineering Fixes`,
+            leftTitleZh: `線圈與鐵芯能量損耗機制`,
+            leftTitleEn: `Loss Mechanisms`,
+            leftRowsZh: [
+              `1. 銅損 (Copper loss)：原、副線圈銅線具電阻，發熱損耗 I²R`,
+              `2. 渦電流損耗 (Eddy current loss)：軟鐵芯在交變磁場下感生渦電流發熱`,
+              `3. 磁滯損耗 (Hysteresis loss)：鐵芯反覆被磁化及反向磁化消耗內能`,
+              `4. 漏磁損耗 (Flux leakage)：部分磁力線沒穿過副線圈而散失`
+            ],
+            leftRowsEn: [
+              `1. Copper loss: I²R Joule heating in coil windings`,
+              `2. Eddy current loss: Induced swirling currents heat up the iron core`,
+              `3. Hysteresis loss: Repeated magnetization cycles dissipate heat`,
+              `4. Flux leakage: Not all primary flux links the secondary coil`
+            ],
+            rightTitleZh: `對應改良措施`,
+            rightTitleEn: `Corresponding Improvements`,
+            rightRowsZh: [
+              `1. 採用較粗的低電阻銅線繞製線圈`,
+              `2. 採用「疊片式軟鐵芯」(Laminated soft-iron core)，片間塗絕緣層增大渦電流路徑電阻`,
+              `3. 選用易磁化易去磁的軟鐵 (Soft iron)，不可用鋼`,
+              `4. 將原、副線圈緊密重疊繞在同一閉合鐵芯上`
+            ],
+            rightRowsEn: [
+              `1. Use thicker, low-resistance copper wire`,
+              `2. Use a laminated soft-iron core (insulated sheets restrict eddy currents)`,
+              `3. Use soft iron (never steel) for easy magnetization reversal`,
+              `4. Wind primary and secondary coils closely on a closed core`
+            ]
+          }
+        ],
+        experiments: [
+          {
+            id: `exp-6-1`,
+            titleZh: `計算多組負荷與非理想變壓器電流 (DSE 2016/IA/31, 2017/IA/30)`,
+            titleEn: `Transformer Efficiency & Mains Current Calculation`,
+            descZh: `已知副線圈並聯多盞額定燈泡總功率 P_out 與效率 η：先算輸入功率 P_in = P_out / η，再除以原線圈電壓 V_p 即得原線圈電流 I_p = P_in / V_p（切勿在非理想變壓器直接套用 I_p / I_s = N_s / N_p！）。`,
+            descEn: `Given secondary load P_out and efficiency η: compute P_in = P_out / η, then I_p = P_in / V_p. Never use I_p / I_s = N_s / N_p when η < 100%!`
+          },
+          {
+            id: `exp-6-2`,
+            titleZh: `高壓架空電纜與雀鳥觸電分析 (DSE 2015/IB/8)`,
+            titleEn: `Overhead High-Voltage Cables & Birds (DSE 2015/IB/8)`,
+            descZh: `電纜由 40 股並聯鋁線組成，總電阻極低；雀鳥雙腳站於同一條高壓電纜上，兩腳間幾厘米導線電阻微乎其微，電勢差 V = IR 幾乎為零，故無危險電流流經鳥身；但人若站地觸及電纜則構成巨大電勢差而觸電。`,
+            descEn: `40 parallel strands keep cable resistance tiny. A bird's two feet on one wire span negligible resistance (V = IR ≈ 0), so negligible current flows through it; touching the cable while grounded creates a fatal p.d.`
+          },
+          {
+            id: `exp-6-3`,
+            titleZh: `長距離輸電雙線總電阻陷阱`,
+            titleEn: `Two-Wire Total Cable Length Pitfall`,
+            descZh: `計算輸電總損耗 P_loss = I²R_cable 時，若題目給出單程距離 d（如 10 km）及每公里單線電阻，往返兩條電纜的總長度須計為 2d（若題目明言「總長度 10 km」則直接用 10 km）。`,
+            descEn: `Check carefully whether the question states a one-way distance d (requiring 2d for live + return cables) or already gives the total cable length.`
+          }
+        ],
+        formulas: [
+          {
+            nameZh: `正弦交流電有效值`,
+            nameEn: `Sinusoidal r.m.s.`,
+            html: `<span class="math"><var>V</var><sub>rms</sub> = <span class="frac"><span class="frac-num"><var>V</var><sub>0</sub></span><span class="frac-den"><span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">2</span></span></span></span> ; <var>I</var><sub>rms</sub> = <span class="frac"><span class="frac-num"><var>I</var><sub>0</sub></span><span class="frac-den"><span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">2</span></span></span></span></span>`,
+            unit: `V / A`
+          },
+          {
+            nameZh: `交流平均功率`,
+            nameEn: `Mean a.c. Power`,
+            html: `<span class="math"><var>P</var><sub>avg</sub> = <var>V</var><sub>rms</sub><var>I</var><sub>rms</sub> = <var>I</var><sub>rms</sub><sup>2</sup><var>R</var> = <span class="frac"><span class="frac-num"><var>V</var><sub>rms</sub><sup>2</sup></span><span class="frac-den"><var>R</var></span></span></span>`,
+            unit: `W`
+          },
+          {
+            nameZh: `變壓器匝數比與效率`,
+            nameEn: `Transformer Ratio & Efficiency`,
+            html: `<span class="math"><span class="frac"><span class="frac-num"><var>V</var><sub>s</sub></span><span class="frac-den"><var>V</var><sub>p</sub></span></span> = <span class="frac"><span class="frac-num"><var>N</var><sub>s</sub></span><span class="frac-den"><var>N</var><sub>p</sub></span></span> ; <i>η</i> = <span class="frac"><span class="frac-num"><var>V</var><sub>s</sub><var>I</var><sub>s</sub></span><span class="frac-den"><var>V</var><sub>p</sub><var>I</var><sub>p</sub></span></span>×100%</span>`,
+            unit: `無單位 / %`
+          },
+          {
+            nameZh: `電纜電流與熱損耗`,
+            nameEn: `Transmission Loss`,
+            html: `<span class="math"><var>I</var> = <span class="frac"><span class="frac-num"><var>P</var></span><span class="frac-den"><var>V</var></span></span> ; <var>P</var><sub>loss</sub> = <var>I</var><sup>2</sup><var>R</var><sub>cable</sub></span>`,
+            unit: `A / W`
+          }
+        ]
+      }
+    ];
+
+    const QUICK_QUIZ = [
+      {
+        id: `q1`,
+        ch: `Ch 1 · 2014/IA/20`,
+        qZh: `把帶負電膠棒靠近中性金屬球，用手觸碰球體另一端接地後，若「先移開膠棒再移開手指」，金屬球最終會：`,
+        qEn: `A negatively charged rod is held near a neutral metal sphere. After earthing by finger, if the ROD is removed BEFORE the finger, the sphere ends up:`,
+        optsZh: [`帶正電`, `帶負電`, `保持中性`, `視乎接地位置而定`],
+        optsEn: [`Positively charged`, `Negatively charged`, `Neutral`, `Depends on earthing point`],
+        ans: 2,
+        expZh: `正確答案：保持中性。先移開膠棒時，地球與球體仍接通，被鎖住的正電荷會立刻被從地面流回的電子中和。`,
+        expEn: `Answer: Neutral. Removing the rod while still earthed allows electrons from Earth to flow back and neutralize the sphere.`
+      },
+      {
+        id: `q2`,
+        ch: `Ch 1 · 2015/IA/21`,
+        qZh: `三個輕質金屬球 X、Y、Z 兩兩靠近時均互相吸引。下列哪項必然正確？`,
+        qEn: `Three light metal spheres X, Y, Z attract one another in every pair. Which MUST be true?`,
+        optsZh: [`三球均帶異性電荷`, `一球中性，另兩球帶同性電荷`, `一球中性，另兩球帶異性電荷`, `三球皆為中性`],
+        optsEn: [`All carry unlike charges`, `One neutral, two like charges`, `One neutral, two unlike charges`, `All neutral`],
+        ans: 2,
+        expZh: `正確答案：一球中性，另兩球帶異性電荷。若有兩球帶同性電荷必互相排斥，不可能三對全部相吸。`,
+        expEn: `Answer: One neutral, two unlike charges. Any two like-charged spheres would repel.`
+      },
+      {
+        id: `q3`,
+        ch: `Ch 2 · 2018/IA/23`,
+        qZh: `一非歐姆導體的 I–V 線圖為曲線，在 V = 14 V 時通過電流為 7 A。該點導體的電阻是：`,
+        qEn: `On a curved I–V graph of a non-ohmic conductor, the current is 7 A at V = 14 V. What is its resistance at V = 14 V?`,
+        optsZh: [`等於該點切線斜率`, `等於 2 Ω (14 / 7)`, `等於 0.5 Ω (7 / 14)`, `無法由單點求得`],
+        optsEn: [`Equal to tangent slope`, `2 Ω (14 / 7)`, `0.5 Ω (7 / 14)`, `Cannot be found from one point`],
+        ans: 1,
+        expZh: `正確答案：2 Ω。電阻永遠定義為該點的電壓與電流比值 R = V / I = 14 / 7 = 2 Ω，而非切線斜率。`,
+        expEn: `Answer: 2 Ω. Resistance at a point is always defined as the ratio R = V / I = 14 / 7 = 2 Ω, never tangent slope.`
+      },
+      {
+        id: `q4`,
+        ch: `Ch 2 · 2018/IA/25`,
+        qZh: `兩條同長度導線 X 與 Y 並聯接同一電源，通過電流相等。若 X 半徑為 Y 的一半，X 與 Y 電阻率之比 ρ_X : ρ_Y 為：`,
+        qEn: `Wires X and Y of equal length carry equal current when connected in parallel to the same supply. If radius of X is half that of Y, find ρ_X : ρ_Y:`,
+        optsZh: [`1 : 4`, `4 : 1`, `1 : 2`, `2 : 1`],
+        optsEn: [`1 : 4`, `4 : 1`, `1 : 2`, `2 : 1`],
+        ans: 0,
+        expZh: `正確答案：1 : 4。並聯電流相等表示 R_X = R_Y；由 R = ρl / (πr²)，r_X = ½r_Y 令面積少 4 倍，故 ρ_X 須少 4 倍才保持電阻相等。`,
+        expEn: `Answer: 1 : 4. Equal current in parallel means R_X = R_Y. Since R = ρl / (πr²), half radius means 1/4 area, so ρ_X must be 1/4 of ρ_Y.`
+      },
+      {
+        id: `q5`,
+        ch: `Ch 3 · 2015/IA/29`,
+        qZh: `一個香港買的 220 V 50 Hz 1800 W 電熨斗，接駁外地 110 V 60 Hz 市電插座，同一設定下其熱度會：`,
+        qEn: `A 220 V 50 Hz 1800 W electric iron is plugged into a 110 V 60 Hz socket abroad. On the same setting, its temperature is:`,
+        optsZh: [`無法運作因頻率不同`, `與香港相同`, `比在香港時低（功率變 1/4）`, `比在香港時高`],
+        optsEn: [`Does not work (wrong frequency)`, `Same as in HK`, `Colder (1/4 power)`, `Hotter than in HK`],
+        ans: 2,
+        expZh: `正確答案：比在香港時低。電阻 R 不變時，P = V² / R ∝ V²，電壓減半令實際功率降至 450 W（1/4），60 Hz 不影響純電阻發熱。`,
+        expEn: `Answer: Colder. With constant R, P = V² / R drops to 1/4 when V is halved; 60 Hz vs 50 Hz does not affect resistive heating.`
+      },
+      {
+        id: `q6`,
+        ch: `Ch 3 · 2017/IA/25`,
+        qZh: `下列哪項有關保險絲的描述正確？`,
+        qEn: `Which statement about fuses is correct?`,
+        optsZh: [`保險絲應裝在中線上`, `雙重絕緣電器不需保險絲`, `5 A 保險絲適用於「220 V, 1500 W」發熱器`, `保險絲熔點應比銅低`],
+        optsEn: [`Fuse goes on neutral wire`, `Double-insulated appliances need no fuse`, `5 A fuse suits a 220 V 1500 W heater`, `Fuse melting point should be lower than copper`],
+        ans: 3,
+        expZh: `正確答案：保險絲熔點應比銅低。1500 W / 220 V = 6.82 A > 5 A 會即時熔斷；保險絲必裝活線，雙重絕緣電器仍需保險絲。`,
+        expEn: `Answer: Fuse melting point must be lower than copper (so it melts before copper wires overheat).`
+      },
+      {
+        id: `q7`,
+        ch: `Ch 4 · 2014/IA/28`,
+        qZh: `一密堆積長螺線管帶恆定直流電。下列哪項改變可增加螺線管中央的磁通量密度 B？`,
+        qEn: `A closely packed long solenoid carries constant d.c. Which change increases the magnetic flux density B at its centre?`,
+        optsZh: [`長度與匝數同加倍`, `截面積加倍`, `長度加倍但匝數不變`, `長度與截面積不變，總匝數加倍`],
+        optsEn: [`Double both length and turns`, `Double cross-sectional area`, `Double length, same turns`, `Same length & area, double turns`],
+        ans: 3,
+        expZh: `正確答案：長度與截面積不變，總匝數加倍。因 B = μ₀(N / l)I，B 只取決於單位長度匝數 N / l，與截面積 A 無關。`,
+        expEn: `Answer: Same length & area, double turns. Since B = μ₀(N / l)I, B depends only on turns per unit length N / l.`
+      },
+      {
+        id: `q8`,
+        ch: `Ch 4 · 2018/IA/28`,
+        qZh: `質量不同但帶等量電荷的粒子 P 與 Q 以相同速率垂直進入勻強磁場，畫出不同半徑的半圓射出。下列何者正確？`,
+        qEn: `Particles P and Q of equal charge but different masses enter a uniform B-field at equal speed and trace different semi-circular radii. Which is true?`,
+        optsZh: [`兩者皆加速射出磁場`, `半徑較大者質量較大，且射出速率相同`, `半徑較大者質量較小`, `磁力對兩粒子作正功`],
+        optsEn: [`Both exit faster`, `Larger radius has larger mass, and same exit speed`, `Larger radius has smaller mass`, `Magnetic force does positive work`],
+        ans: 1,
+        expZh: `正確答案：半徑較大者質量較大，且射出速率相同。磁力永遠垂直速度故不作功（速率不變），而 r = mv / (BQ) ∝ m。`,
+        expEn: `Answer: Larger radius = larger mass, same exit speed. Magnetic force does zero work, and r = mv / (BQ) ∝ m.`
+      },
+      {
+        id: `q9`,
+        ch: `Ch 5 · 2012/IA/31`,
+        qZh: `邊長 L 的正方形金屬框以恆速 v 完全橫過寬度 5L 的勻強磁場區域。金屬框內有感生電流的總時間為：`,
+        qEn: `A square metal frame of side L moves at constant speed v completely across a uniform magnetic field of width 5L. Total time with induced current is:`,
+        optsZh: [`L / v`, `2L / v`, `5L / v`, `6L / v`],
+        optsEn: [`L / v`, `2L / v`, `5L / v`, `6L / v`],
+        ans: 1,
+        expZh: `正確答案：2L / v。完全在磁場內移動時磁通量 Φ 不變（無電流），只在進入 (L / v) 與離開 (L / v) 期間感生電流。`,
+        expEn: `Answer: 2L / v. Flux is constant while completely inside the field; current is induced only during entry (L / v) and exit (L / v).`
+      },
+      {
+        id: `q10`,
+        ch: `Ch 5 · 2019/IA/28`,
+        qZh: `跳環實驗中鋁環套在通直流電線圈上，閉合開關後只跳起一下便跌下。如何改動可令鋁環持續懸浮空中？`,
+        qEn: `In the jumping ring experiment on a d.c. coil, the ring jumps briefly then drops. Which change makes it float continuously?`,
+        optsZh: [`用更輕的環`, `把直流電源改為交流電源`, `線圈匝數加倍`, `用電阻率更小的金屬環`],
+        optsEn: [`Use a lighter ring`, `Replace d.c. with an a.c. supply`, `Double coil turns`, `Use lower resistivity metal`],
+        ans: 1,
+        expZh: `正確答案：把直流電源改為交流電源。交流電產生持續變化的磁通量，令鋁環不斷感生渦電流提供持續排斥力。`,
+        expEn: `Answer: Replace d.c. with an a.c. supply so flux varies continuously, sustaining eddy-current repulsion.`
+      },
+      {
+        id: `q11`,
+        ch: `Ch 6 · 2016/IA/30`,
+        qZh: `某正弦交流電提供方均根電壓 V_rms。若把其頻率加倍而峰值電壓減半，新的方均根電壓為：`,
+        qEn: `A sinusoidal a.c. has r.m.s. voltage V_rms. If its frequency is doubled and peak voltage is halved, the new r.m.s. voltage is:`,
+        optsZh: [`V_rms`, `2 V_rms`, `0.5 V_rms`, `0.25 V_rms`],
+        optsEn: [`V_rms`, `2 V_rms`, `0.5 V_rms`, `0.25 V_rms`],
+        ans: 2,
+        expZh: `正確答案：0.5 V_rms。因 V_rms = V₀ / √2，與頻率完全無關，峰值減半即令方均根電壓減半。`,
+        expEn: `Answer: 0.5 V_rms. Since V_rms = V₀ / √2 is independent of frequency, halving V₀ halves V_rms.`
+      },
+      {
+        id: `q12`,
+        ch: `Ch 6 · 2015/IB/8 變式`,
+        qZh: `輸送固定電功率 P 時，若透過升壓變壓器把輸電電壓提高至原本的 5 倍，同一電纜上的功率損耗 P_loss 會變為原本的：`,
+        qEn: `When transmitting fixed power P, stepping up the transmission voltage by 5 times reduces cable power loss P_loss to:`,
+        optsZh: [`1 / 5`, `1 / 10`, `1 / 25`, `5 倍`],
+        optsEn: [`1 / 5`, `1 / 10`, `1 / 25`, `5 times`],
+        ans: 2,
+        expZh: `正確答案：1 / 25。因 I = P / V 減至 1 / 5，故 P_loss = I²R 減至 (1 / 5)² = 1 / 25。`,
+        expEn: `Answer: 1 / 25. Current I = P / V drops to 1/5, so P_loss = I²R drops to (1/5)² = 1/25.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE (persisted via window.notebookAppApi)
+    // =========================================================================
+    let appState = {
+      activeCh: 1,
+      lang: `zh`,
+      trapsOnly: false,
+      searchQuery: ``,
+      checkedExp: {},
+      quizAnswers: {},
+      labTab: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
+      compareIdx: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
+      sim: {
+        ch1Step: 1,
+        ch1Mode: `connected`,
+        ch1Sep: 20,
+        ch2Mode: `series`,
+        ch2Ratio: 2,
+        ch2Rint: 2,
+        ch3Fault: `normal`,
+        ch3HeaterClosed: false,
+        ch3Mains: 220,
+        ch4WireDir: `same`,
+        ch4SelV: 1.0,
+        ch4SelSign: `pos`,
+        ch5MagAction: `in`,
+        ch5FrameX: 1,
+        ch6Vpeak: 311,
+        ch6GridV: 200
+      }
+    };
+
+    let activeDrawerMode = null;
+
+    function formatMathHTML(str) {
+      if (!str) return ``;
+      return String(str)
+        // Special compound symbol IR_cable
+        .replace(/\bIR_cable\b/g, `<i>IR</i><sub>cable</sub>`)
+        // Greek or Latin var_sub -> <i>var</i><sub>sub</sub>
+        .replace(/(?<![a-zA-Z0-9="\/])([A-Za-zρμΦε])_([A-Za-z0-9]+)/g, `<i>$1</i><sub>$2</sub>`)
+        // Unicode 10^power -> 10<sup>...</sup>
+        .replace(/10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, function (_, p) {
+          const map = { '⁻': '−', '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
+          return `10<sup>` + p.split(``).map(c => map[c] || c).join(``) + `</sup>`;
+        })
+        // Common SI unit negative exponents
+        .replace(/([smKCNA])⁻¹/g, `$1<sup>−1</sup>`)
+        .replace(/([smKCNA])⁻²/g, `$1<sup>−2</sup>`)
+        .replace(/([smKCNA])⁻³/g, `$1<sup>−3</sup>`)
+        // Subscript digits on single physics variables (e.g. Q₁, R₂, V₀, F₁₂)
+        .replace(/\b([A-Za-zεμΦ])([₀₁₂₃]+)/g, function (_, v, d) {
+          const map = { '₀': '0', '₁': '1', '₂': '2', '₃': '3' };
+          return `<i>` + v + `</i><sub>` + d.split(``).map(c => map[c] || c).join(``) + `</sub>`;
+        })
+        // Common squared / cubed symbols like I²R, V², r², k²
+        .replace(/([A-Za-z])²/g, `<i>$1</i><sup>2</sup>`)
+        .replace(/([A-Za-z])³/g, `<i>$1</i><sup>3</sup>`);
+    }
+
+    function t(zh, en) {
+      if (appState.lang === `zh`) return formatMathHTML(zh);
+      if (appState.lang === `en`) return formatMathHTML(en);
+      return `${formatMathHTML(zh)}<br><span style="color:var(--on-surface-variant);font-size:0.88em;">${formatMathHTML(en)}</span>`;
+    }
+
+    function tInline(zh, en) {
+      if (appState.lang === `zh`) return zh;
+      if (appState.lang === `en`) return en;
+      return `${zh} / ${en}`;
+    }
+
+    function tHtml(zh, en) {
+      return formatMathHTML(tInline(zh, en));
+    }
+
+    async function saveState() {
+      try {
+        localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        // Ignore storage quota or sandbox restrictions
+      }
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore transient sandbox save errors
+      }
+    }
+
+    async function loadState() {
+      let saved = null;
+      try {
+        const raw = localStorage.getItem(LOCAL_STORE_KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch (err) {
+        // Ignore storage restrictions
+      }
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const nbSaved = await window.notebookAppApi.getAppState();
+          if (nbSaved && typeof nbSaved === `object`) saved = nbSaved;
+        }
+      } catch (err) {
+        // Ignore load errors on first visit
+      }
+      if (saved && typeof saved === `object`) {
+        appState = {
+          ...appState,
+          ...saved,
+          checkedExp: { ...appState.checkedExp, ...(saved.checkedExp || {}) },
+          quizAnswers: { ...appState.quizAnswers, ...(saved.quizAnswers || {}) },
+          labTab: { ...appState.labTab, ...(saved.labTab || {}) },
+          compareIdx: { ...appState.compareIdx, ...(saved.compareIdx || {}) },
+          sim: { ...appState.sim, ...(saved.sim || {}) }
+        };
+      }
+    }
+
+    // =========================================================================
+    // TOP TOOLBAR & CHAPTER NAVIGATION HANDLERS
+    // =========================================================================
+    function selectChapter(chId) {
+      stopCh5Animations();
+      appState.activeCh = chId;
+      document.body.setAttribute(`data-ch`, String(chId));
+      const tabs = document.querySelectorAll(`.ch-tab`);
+      tabs.forEach(btn => {
+        const isMatch = Number(btn.getAttribute(`data-ch`)) === chId;
+        btn.setAttribute(`aria-selected`, isMatch ? `true` : `false`);
+      });
+      renderWorkspace();
+      saveState();
+    }
+
+    function setLanguage(lang) {
+      appState.lang = lang;
+      const btns = {
+        zh: document.getElementById(`btn-lang-zh`),
+        en: document.getElementById(`btn-lang-en`),
+        both: document.getElementById(`btn-lang-both`)
+      };
+      Object.keys(btns).forEach(k => {
+        if (btns[k]) btns[k].setAttribute(`aria-pressed`, k === lang ? `true` : `false`);
+      });
+      updateChromeLabels();
+      renderWorkspace();
+      if (activeDrawerMode) renderDrawerContent();
+      saveState();
+    }
+
+    function handleSearch(val) {
+      appState.searchQuery = val.trim().toLowerCase();
+      applyFilters();
+      if (typeof renderF52AiAndCornell === 'function') renderF52AiAndCornell();
+    }
+
+    function toggleTrapsOnly() {
+      appState.trapsOnly = !appState.trapsOnly;
+      const btn = document.getElementById(`btn-traps-only`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, appState.trapsOnly ? `true` : `false`);
+        btn.classList.toggle(`trap-active`, appState.trapsOnly);
+      }
+      applyFilters();
+      saveState();
+    }
+
+    function resetFilters() {
+      appState.trapsOnly = false;
+      appState.searchQuery = ``;
+      const searchEl = document.getElementById(`keyword-search`);
+      if (searchEl) searchEl.value = ``;
+      const btn = document.getElementById(`btn-traps-only`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, `false`);
+        btn.classList.remove(`trap-active`);
+      }
+      applyFilters();
+      saveState();
+    }
+
+    function showStatusToast(msg) {
+      const box = document.getElementById(`status-toast`);
+      const text = document.getElementById(`status-toast-msg`);
+      if (text) text.textContent = msg;
+      if (box) box.classList.add(`visible`);
+    }
+
+    function hideStatusToast() {
+      const box = document.getElementById(`status-toast`);
+      if (box) box.classList.remove(`visible`);
+    }
+
+    function downloadOfflineArtifact() {
+      const ch = CHAPTERS.find(c => c.id === appState.activeCh) || CHAPTERS[0];
+      const lines = [
+        `HKDSE Physics F.5 Term 2 (EM Ch 1-6) Offline Revision Summary`,
+        `===========================================================`,
+        ``
+      ];
+      CHAPTERS.forEach(c => {
+        lines.push(`${c.titleZh} / ${c.titleEn}`);
+        lines.push(`Intuition: ${c.intuitionZh}`);
+        lines.push(`DSE Traps:`);
+        c.traps.forEach(tr => lines.push(`  - ${tr.titleZh}: ${tr.descZh}`));
+        lines.push(``);
+      });
+      const textPayload = lines.join(`\n`);
+
+      try {
+        const htmlContent = `<!DOCTYPE html>\n${document.documentElement.outerHTML}`;
+        const blob = new Blob([htmlContent], { type: `text/html;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `HKDSE_F5_EM_Concept_Hub.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showStatusToast(tInline(`已觸發單檔 HTML 離線下載（若檢視器沙盒限制檔案下載，亦可點擊「匯出純文字筆記」）。`, `Single-file HTML download triggered.`));
+      } catch (e) {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: textPayload,
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename: `HKDSE_F5_EM_Revision_${ch.id}.txt`
+          });
+          showStatusToast(tInline(`已透過筆記匯出接口下載 Ch 1–6 純文字精要筆記。`, `Exported Ch 1–6 text study summary.`));
+        }
+      }
+    }
+
+    // =========================================================================
+    // CHROME & PROGRESS UPDATES
+    // =========================================================================
+    function updateChromeLabels() {
+      const titleEl = document.getElementById(`main-title`);
+      const ledeEl = document.getElementById(`main-lede`);
+      const lblTraps = document.getElementById(`lbl-traps-only`);
+      const lblQuiz = document.getElementById(`lbl-open-quiz`);
+      const lblDl = document.getElementById(`lbl-download`);
+      const lblPrac = document.getElementById(`lbl-practice`);
+      const searchEl = document.getElementById(`keyword-search`);
+
+      if (titleEl) titleEl.textContent = tInline(`中五物理下學期核心概念互動溫習網`, `F.5 Term 2 E&M Concept Hub`);
+      if (ledeEl) ledeEl.textContent = tInline(
+        `涵蓋靜電學、電路、家居用電、電磁學、電磁感應及交流電六大課題，結合互動圖解、DSE 易錯陷阱與公式總表。`,
+        `Interactive HKDSE Book 4 (Ch 1–6) revision hub featuring causal chains, live simulations, DSE trap alerts, and official formulas.`
+      );
+      const lblZpdTop = document.getElementById(`lbl-zpd-top`);
+      const btnZpdTop = document.getElementById(`btn-zpd-top`);
+      const lblZpdBottom = document.getElementById(`lbl-zpd-bottom`);
+      const btnZpdBottom = document.getElementById(`btn-zpd-bottom`);
+      const zpdTitle = document.getElementById(`zpd-cta-title`);
+      const zpdDesc = document.getElementById(`zpd-cta-desc`);
+      if (lblZpdTop) lblZpdTop.textContent = tInline(`⚡ ZPD 實戰操練 ↗`, `⚡ ZPD Practice ↗`);
+      if (lblZpdBottom) lblZpdBottom.textContent = tInline(`⚡ 立即前往 ZPD 系統 ↗`, `⚡ Launch ZPD App ↗`);
+      if (zpdTitle) zpdTitle.textContent = tInline(`溫完 E&M 核心概念？立即進入 ZPD 智能診斷系統實戰！`, `Done reviewing E&M concepts? Test yourself in the ZPD Diagnostic App!`);
+      if (zpdDesc) zpdDesc.textContent = tInline(`完成 Quick-5 診斷探針、自動收集同構變式錯題本，及進行雙語 Paper 1B LQ 關鍵字操練。`, `Take Quick-5 probes, practise isomorphic variants in your Mistake Book, and drill Paper 1B LQ keywords.`);
+      if (btnZpdTop) btnZpdTop.href = ZPD_APP_URL;
+      if (btnZpdBottom) btnZpdBottom.href = ZPD_APP_URL;
+
+      if (lblTraps) lblTraps.textContent = tInline(`只看 DSE 易錯陷阱`, `DSE Traps Only`);
+      if (lblQuiz) lblQuiz.textContent = tInline(`歷屆重點快測 (12題)`, `DSE Quick Quiz (12)`);
+      if (lblDl) lblDl.textContent = tInline(`下載單檔 HTML`, `Download HTML`);
+      if (lblPrac) lblPrac.textContent = tInline(`實戰練習資源`, `Practice Links`);
+      if (searchEl) searchEl.placeholder = tInline(`搜尋概念、公式、陷阱…`, `Search concepts, formulas, traps…`);
+
+      CHAPTERS.forEach(c => {
+        const tabEl = document.getElementById(`tab-label-${c.id}`);
+        if (tabEl) tabEl.textContent = appState.lang === `en` ? c.shortEn : c.shortZh;
+      });
+
+      const setTxt = (id, zh, en) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = tInline(zh, en);
+      };
+      setTxt(`eyebrow-causal`, `區域 1 · 因果脈絡`, `Section 1 · Causal Flow`);
+      setTxt(`title-causal`, `核心模型與逐步因果鏈`, `Core Models & Causal Chains`);
+      setTxt(`eyebrow-lab`, `區域 1 · 互動圖解`, `Section 1 · Interactive Diagram`);
+      setTxt(`title-lab`, `物理模型互動實驗室`, `Interactive Concept Lab`);
+      setTxt(`eyebrow-traps`, `區域 1 · 避坑必讀`, `Section 1 · Exam Pitfalls`);
+      setTxt(`title-traps`, `DSE 常見易錯陷阱`, `Common HKDSE Traps`);
+      setTxt(`eyebrow-compare`, `區域 2 · 概念辨析`, `Section 2 · Contrasts`);
+      setTxt(`title-compare`, `易混概念互動對比表`, `Interactive Concept Comparison`);
+      setTxt(`eyebrow-exp`, `區域 3 · 實驗與應用`, `Section 3 · Experiments & Apps`);
+      setTxt(`title-exp`, `必考實驗、裝置與故障排查`, `Required Experiments, Devices & Faults`);
+      setTxt(`eyebrow-formula`, `區域 4 · HKDSE 官方對齊`, `Section 4 · Official Alignment`);
+      setTxt(`title-formula`, `公式、符號定義與 SI 單位總表`, `Formulas, Symbols & SI Units`);
+      setTxt(`th-name`, `物理量 / 定律`, `Quantity / Law`);
+      setTxt(`th-eq`, `公式`, `Formula`);
+      setTxt(`th-unit`, `標準 SI 單位`, `SI Unit`);
+
+      updateProgressDisplay();
+    }
+
+    function updateProgressDisplay() {
+      const totalExp = CHAPTERS.reduce((acc, c) => acc + c.experiments.length, 0);
+      const doneExp = Object.values(appState.checkedExp).filter(Boolean).length;
+      let quizScore = 0;
+      QUICK_QUIZ.forEach(q => {
+        if (appState.quizAnswers[q.id] === q.ans) quizScore++;
+      });
+      const pct = Math.round(((doneExp + quizScore) / (totalExp + QUICK_QUIZ.length)) * 100);
+      const bar = document.getElementById(`mastery-bar`);
+      const lbl = document.getElementById(`mastery-label`);
+      if (bar) bar.style.width = `${pct}%`;
+      if (lbl) {
+        lbl.textContent = tInline(
+          `實驗掌握進度：${doneExp} / ${totalExp} ・ 快測得分：${quizScore} / ${QUICK_QUIZ.length} (${pct}%)`,
+          `Experiments Mastered: ${doneExp} / ${totalExp} · Quiz Score: ${quizScore} / ${QUICK_QUIZ.length} (${pct}%)`
+        );
+      }
+    }
+
+    // =========================================================================
+    // RENDER WORKSPACE FOR ACTIVE CHAPTER
+    // =========================================================================
+    function renderWorkspace() {
+      const ch = CHAPTERS.find(c => c.id === appState.activeCh) || CHAPTERS[0];
+
+      // Banner
+      const bannerEl = document.getElementById(`chapter-banner`);
+      if (bannerEl) {
+        bannerEl.innerHTML = `
+          <div class="chapter-banner-head">
+            <span class="chapter-badge">${tInline(ch.shortZh, ch.shortEn)}</span>
+            <span style="font-size:var(--label-size);color:var(--on-surface-variant);font-weight:500;">HKDSE Book 4 · E&amp;M</span>
+          </div>
+          <h2>${t(ch.titleZh, ch.titleEn)}</h2>
+          <div class="intuition-box">
+            <div class="intuition-label">${tInline(`一句話物理直覺`, `One-Line Physical Intuition`)}</div>
+            <div>${t(ch.intuitionZh, ch.intuitionEn)}</div>
+          </div>
+        `;
+      }
+
+      // 1A. Causal Chains
+      const causalEl = document.getElementById(`causal-list`);
+      if (causalEl) {
+        causalEl.innerHTML = ch.causal.map((item, idx) => {
+          const steps = appState.lang === `en`
+            ? item.stepsEn
+            : appState.lang === `zh`
+              ? item.stepsZh
+              : item.stepsZh.map((s, i) => `${s}<br><span style="color:var(--on-surface-variant);font-size:0.88em;">${item.stepsEn[i]}</span>`);
+          return `
+            <div class="causal-item ${idx === 0 ? `open` : ``}" data-search-block="causal">
+              <button class="causal-trigger" onclick="toggleCausalItem(this)" aria-expanded="${idx === 0 ? `true` : `false`}">
+                <span>${tInline(item.titleZh, item.titleEn)}</span>
+                <span class="causal-chevron" aria-hidden="true">&#8250;</span>
+              </button>
+              <div class="causal-body">
+                <ol class="step-flow">
+                  ${steps.map((st, sIdx) => `<li><span class="step-num">${sIdx + 1}</span><span>${formatMathHTML(st)}</span></li>`).join(``)}
+                </ol>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      // 1B. Interactive Lab
+      renderInteractiveLab(ch.id);
+
+      // 1C. DSE Traps
+      const trapEl = document.getElementById(`trap-grid`);
+      if (trapEl) {
+        trapEl.innerHTML = ch.traps.map(tr => `
+          <div class="trap-card" data-search-block="trap">
+            <div class="trap-tag">! ${tInline(`DSE 易錯陷阱`, `DSE Trap`)}</div>
+            <h4 class="trap-title">${t(tr.titleZh, tr.titleEn)}</h4>
+            <p class="trap-desc">${t(tr.descZh, tr.descEn)}</p>
+          </div>
+        `).join(``);
+      }
+
+      // 2. Comparisons
+      renderComparisons(ch);
+
+      // 3. Experiments Checklist
+      const expEl = document.getElementById(`exp-list`);
+      if (expEl) {
+        expEl.innerHTML = ch.experiments.map(ex => {
+          const checked = Boolean(appState.checkedExp[ex.id]);
+          return `
+            <div class="exp-card ${checked ? `mastered` : ``}" data-search-block="exp">
+              <div class="exp-content">
+                <h4 class="exp-title">${t(ex.titleZh, ex.titleEn)}</h4>
+                <p class="exp-meta">${t(ex.descZh, ex.descEn)}</p>
+              </div>
+              <button class="exp-check-btn" aria-pressed="${checked ? `true` : `false`}" onclick="toggleExpMastered('${ex.id}')">
+                ${checked ? tInline(`✓ 已掌握`, `✓ Done`) : tInline(`打勾標記`, `Mark`)}
+              </button>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      // 4. Formula Table
+      const tbodyEl = document.getElementById(`formula-tbody`);
+      if (tbodyEl) {
+        tbodyEl.innerHTML = ch.formulas.map(f => `
+          <tr data-search-block="formula">
+            <td><strong>${t(f.nameZh, f.nameEn)}</strong></td>
+            <td class="formula-cell">${f.html}</td>
+            <td><span class="unit-chip">${formatMathHTML(f.unit)}</span></td>
+          </tr>
+        `).join(``);
+      }
+
+      applyFilters();
+    }
+
+    function toggleCausalItem(btn) {
+      const item = btn.closest(`.causal-item`);
+      if (!item) return;
+      const isOpen = item.classList.toggle(`open`);
+      btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+    }
+
+    function toggleExpMastered(expId) {
+      appState.checkedExp[expId] = !appState.checkedExp[expId];
+      renderWorkspace();
+      updateProgressDisplay();
+      saveState();
+    }
+
+    function renderComparisons(ch) {
+      const idx = appState.compareIdx[ch.id] || 0;
+      const swEl = document.getElementById(`compare-switcher`);
+      const gridEl = document.getElementById(`compare-grid`);
+      if (swEl) {
+        swEl.innerHTML = ch.comparisons.map((cmp, i) => `
+          <button class="lab-btn ${i === idx ? `active` : ``}" onclick="switchComparison(${ch.id}, ${i})">
+            ${tHtml(cmp.labelZh, cmp.labelEn)}
+          </button>
+        `).join(``);
+      }
+      const c = ch.comparisons[idx] || ch.comparisons[0];
+      if (gridEl && c) {
+        const leftRows = appState.lang === `en` ? c.leftRowsEn : appState.lang === `zh` ? c.leftRowsZh : c.leftRowsZh.map((r, i) => `${r}<br><span style="color:var(--on-surface-variant);font-size:0.86em;">${c.leftRowsEn[i]}</span>`);
+        const rightRows = appState.lang === `en` ? c.rightRowsEn : appState.lang === `zh` ? c.rightRowsZh : c.rightRowsZh.map((r, i) => `${r}<br><span style="color:var(--on-surface-variant);font-size:0.86em;">${c.rightRowsEn[i]}</span>`);
+        gridEl.innerHTML = `
+          <div class="compare-card" data-search-block="compare">
+            <h4>${t(c.leftTitleZh, c.leftTitleEn)}</h4>
+            <ul class="compare-rows">${leftRows.map(r => `<li>${formatMathHTML(r)}</li>`).join(``)}</ul>
+          </div>
+          <div class="compare-card" data-search-block="compare">
+            <h4>${t(c.rightTitleZh, c.rightTitleEn)}</h4>
+            <ul class="compare-rows">${rightRows.map(r => `<li>${formatMathHTML(r)}</li>`).join(``)}</ul>
+          </div>
+        `;
+      }
+    }
+
+    function switchComparison(chId, idx) {
+      appState.compareIdx[chId] = idx;
+      const ch = CHAPTERS.find(c => c.id === chId);
+      if (ch) renderComparisons(ch);
+      saveState();
+    }
+
+    function applyFilters() {
+      const q = appState.searchQuery;
+      const trapsOnly = appState.trapsOnly;
+
+      const tileCausal = document.getElementById(`tile-causal`);
+      const tileLab = document.getElementById(`tile-lab`);
+      const tileTraps = document.getElementById(`tile-traps`);
+      const tileCompare = document.getElementById(`tile-compare`);
+      const tileExp = document.getElementById(`tile-exp`);
+      const tileFormula = document.getElementById(`tile-formula`);
+      const emptyEl = document.getElementById(`search-empty-state`);
+
+      [tileCausal, tileLab, tileCompare, tileExp, tileFormula].forEach(el => {
+        if (el) el.classList.toggle(`hidden-by-filter`, trapsOnly);
+      });
+      if (tileTraps) tileTraps.classList.remove(`hidden-by-filter`);
+
+      let visibleCount = 0;
+      const blocks = document.querySelectorAll(`[data-search-block]`);
+      blocks.forEach(blk => {
+        const parentTile = blk.closest(`.tile`);
+        if (parentTile && parentTile.classList.contains(`hidden-by-filter`)) return;
+        const match = !q || blk.textContent.toLowerCase().includes(q);
+        blk.classList.toggle(`hidden-by-filter`, !match);
+        if (match) visibleCount++;
+      });
+
+      if (!trapsOnly && !q && tileLab) visibleCount++;
+      if (emptyEl) {
+        emptyEl.classList.toggle(`hidden-by-filter`, visibleCount > 0 || !q);
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE DIAGRAM LABS (2 per Chapter = 12 interactive diagrams)
+    // =========================================================================
+    const LAB_TABS = {
+      1: [{ zh: `感應起電四步曲`, en: `Induction 4 Steps` }, { zh: `平行板電場 E = V/d`, en: `Parallel Plates` }],
+      2: [{ zh: `串並聯燈泡亮度`, en: `Series/Parallel Bulbs` }, { zh: `V–I 圖測內阻 r`, en: `V–I Internal R` }],
+      3: [{ zh: `三線插頭防觸電`, en: `3-Pin Safety` }, { zh: `電熱器雙模式`, en: `Dual-Mode Heater` }],
+      4: [{ zh: `平行導線作用力`, en: `Parallel Wires Force` }, { zh: `速度選擇器`, en: `Velocity Selector` }],
+      5: [{ zh: `楞次定律磁鐵線圈`, en: `Lenz's Law Coil` }, { zh: `線圈穿過磁場`, en: `Frame Through B` }],
+      6: [{ zh: `交流峰值與方均根`, en: `AC Peak vs r.m.s.` }, { zh: `高壓輸電與損耗`, en: `HV Grid Loss` }]
+    };
+
+    const LAB_GOALS = {
+      '1-0': {
+        zh: '🎯 觀察任務：依序點選步驟 1 → 4，特別留意步驟 3 必須「先移開接地手指、後移開帶電棒」，才能把異性淨電荷鎖在金屬球上（DSE Paper 1B 必考排序題）。',
+        en: '🎯 Observation Goal: Step through 1 → 4 and verify why you MUST remove the earthing finger (Step 3) BEFORE removing the charged rod (Step 4) to trap net opposite charge.'
+      },
+      '1-1': {
+        zh: '🎯 觀察任務：切換「連接電源 (V 恆定)」與「斷開電源 (Q 恆定)」後拖動板距 d，比較兩種情況下電場強度 E = V/d 與板間電壓 V 的變化差異。',
+        en: '🎯 Observation Goal: Toggle Connected (V fixed) vs Disconnected (Q fixed) while dragging plate separation d to contrast how E and V respond.'
+      },
+      '2-0': {
+        zh: '🎯 觀察任務：比較同一對不同電阻燈泡在「串聯（同電流 I，用 P = I²R，大電阻較亮）」與「並聯（同電壓 V，用 P = V²/R，小電阻較亮）」下誰更光亮！',
+        en: '🎯 Observation Goal: Compare which bulb shines brighter in Series (same I, P = I²R → larger R brighter) vs Parallel (same V, P = V²/R → smaller R brighter).'
+      },
+      '2-1': {
+        zh: '🎯 觀察任務：拖動內阻 r 滑桿，觀察端電壓 V–I 直線的縱軸截距（恆等於電動勢 ε = 12 V）與負斜率（−r）如何隨電池老化內阻變大而傾斜。',
+        en: '🎯 Observation Goal: Drag internal resistance r to see why the y-intercept stays fixed at e.m.f. ε = 12 V while the downward slope equals −r.'
+      },
+      '3-0': {
+        zh: '🎯 觀察任務：比較活線鬆脫碰及金屬外殼時，「無水線（外殼維持 220 V 致命觸電）」與「有水線（瞬間形成大電流燒斷活線保險絲）」的安全機制。',
+        en: '🎯 Observation Goal: Contrast a live-to-casing fault WITHOUT Earth wire (220 V shock hazard) vs WITH Earth wire (large fault current blows the live fuse safely).'
+      },
+      '3-1': {
+        zh: '🎯 觀察任務：切換開關 S 閉合（短路 R₂，總電阻變小 → 高功率加熱）與斷開（串聯 R₁+R₂ → 低功率保溫），並測試把 220 V 電熱器插到 110 V 時功率跌至 1/4！',
+        en: '🎯 Observation Goal: Toggle Switch S between Heating (shorts R₂, small R_eq) and Keep-Warm (R₁+R₂ in series), and test why 110 V drops power to 1/4 of 220 V!'
+      },
+      '4-0': {
+        zh: '🎯 觀察任務：切換「同向電流相吸、反向電流相斥」，注意不論 I₁、I₂ 大小是否相等，兩導線互施磁力必符合牛頓第三定律 F₁₂ = F₂₁！',
+        en: '🎯 Observation Goal: Toggle Same vs Opposite currents; note that even if I₁ ≠ I₂, the magnetic forces on both wires always obey Newton\'s 3rd Law (F₁₂ = F₂₁).'
+      },
+      '4-1': {
+        zh: '🎯 觀察任務：拖動速度比 v / (E/B) 並切換正負電荷，驗證只有 v = E/B 時電力與磁力平衡直線通過，且此篩選速度與電荷正負、質量及電量無關！',
+        en: '🎯 Observation Goal: Adjust v / (E/B) and flip charge sign (+q / −q) to verify undeflected passage occurs strictly at v = E/B regardless of charge sign or mass.'
+      },
+      '5-0': {
+        zh: '🎯 觀察任務：點擊「▶ 自動演示插入→停頓→拔出」，觀察線圈左端如何按楞次定律「來拒去留」（N 極靠近感生 N 極排斥；停頓時 ΔΦ=0 無電流；離開感生 S 極吸引）。',
+        en: '🎯 Observation Goal: Play the Insert → Pause → Pull-out sequence to see Lenz\'s Law in action (repels approaching N-pole, zero current when stationary, attracts departing N-pole).'
+      },
+      '5-1': {
+        zh: '🎯 觀察任務：點擊「▶ 自動勻速穿過磁場」或拖動滑桿，對照下方同步繪製的 I–x 圖：只有「進入邊界 (↺ +I)」與「離開邊界 (↻ −I)」有感生電流，完全在勻強磁場內運動時 I = 0！',
+        en: '🎯 Observation Goal: Run the uniform-motion animation and watch the live I–x pulse graph: current flows ONLY while crossing boundaries (+I entering, 0 fully inside, −I exiting)!'
+      },
+      '6-0': {
+        zh: '🎯 觀察任務：拖動峰值電壓 V₀ 或點選「香港市電 V₀ = 311 V」，觀察紅虛線方均根電壓 V_rms = V₀ / √2 ≈ 220 V（即產生相同平均熱功率的等效直流電壓）。',
+        en: '🎯 Observation Goal: Drag peak voltage V₀ or tap HK Mains (311 V) to compare peak V₀ against the equivalent d.c. heating voltage V_rms = V₀ / √2 = 220 V.'
+      },
+      '6-1': {
+        zh: '🎯 觀察任務：將輸電電壓 V_trans 由 40 kV 逐步調高至 400 kV（升壓 10 倍），觀察輸電電流 I 跌至 1/10、電纜發熱損耗 P_loss = I²R 暴跌至 1/100！',
+        en: '🎯 Observation Goal: Raise transmission voltage from 40 kV to 400 kV (×10) and verify cable current drops by ×10 while heat loss P_loss = I²R plunges by ×100!'
+      }
+    };
+
+    let ch5AnimTimer = null;
+    let ch5MagTimer = null;
+
+    function stopCh5Animations() {
+      if (ch5AnimTimer) { clearInterval(ch5AnimTimer); ch5AnimTimer = null; }
+      if (ch5MagTimer) { clearTimeout(ch5MagTimer); ch5MagTimer = null; }
+    }
+
+    function toggleCh5FramePlay() {
+      if (ch5AnimTimer) {
+        stopCh5Animations();
+        renderInteractiveLab(5);
+        return;
+      }
+      if (Number(appState.sim.ch5FrameX) >= 7) appState.sim.ch5FrameX = 0;
+      ch5AnimTimer = setInterval(() => {
+        let next = Math.round((Number(appState.sim.ch5FrameX) + 0.25) * 100) / 100;
+        if (next > 7) {
+          appState.sim.ch5FrameX = 7;
+          stopCh5Animations();
+          renderInteractiveLab(5);
+          return;
+        }
+        appState.sim.ch5FrameX = next;
+        renderInteractiveLab(5, true);
+      }, 90);
+      renderInteractiveLab(5);
+    }
+
+    function playCh5MagnetSeq() {
+      stopCh5Animations();
+      appState.sim.ch5MagAction = 'in';
+      renderInteractiveLab(5);
+      ch5MagTimer = setTimeout(() => {
+        appState.sim.ch5MagAction = 'still';
+        renderInteractiveLab(5);
+        ch5MagTimer = setTimeout(() => {
+          appState.sim.ch5MagAction = 'out';
+          renderInteractiveLab(5);
+        }, 1200);
+      }, 1200);
+    }
+
+    function switchLabTab(chId, idx) {
+      stopCh5Animations();
+      appState.labTab[chId] = idx;
+      renderInteractiveLab(chId);
+      saveState();
+    }
+
+    function setSimParam(key, val, chId, fromSliderId) {
+      appState.sim[key] = val;
+      renderInteractiveLab(chId, Boolean(fromSliderId), fromSliderId);
+      saveState();
+    }
+
+    function renderInteractiveLab(chId, preserveControls, sliderId) {
+      const tabsEl = document.getElementById(`lab-tabs`);
+      const goalEl = document.getElementById(`lab-goal-banner`);
+      const svgEl = document.getElementById(`lab-svg-wrap`);
+      const ctrlEl = document.getElementById(`lab-controls`);
+      const readEl = document.getElementById(`lab-readout`);
+      if (!tabsEl || !svgEl || !ctrlEl || !readEl) return;
+      const curTabForGoal = appState.labTab[chId] || 0;
+      const goalObj = LAB_GOALS[`${chId}-${curTabForGoal}`];
+      if (goalEl && goalObj) {
+        goalEl.innerHTML = formatMathHTML(tInline(goalObj.zh, goalObj.en));
+      }
+
+      const curTab = appState.labTab[chId] || 0;
+      const defs = LAB_TABS[chId] || [];
+      tabsEl.innerHTML = defs.map((d, i) => `
+        <button class="lab-tab-btn ${i === curTab ? `active` : ``}" onclick="switchLabTab(${chId}, ${i})">${tInline(d.zh, d.en)}</button>
+      `).join(``);
+
+      const s = appState.sim;
+
+      // ---------------- CH 1 LABS ----------------
+      if (chId === 1 && curTab === 0) {
+        const st = s.ch1Step;
+        const showRod = st !== 4;
+        const showHand = st === 2;
+        const leftCharge = st >= 1 ? `+ + +` : `+ − + −`;
+        const rightCharge = st === 1 ? `− − −` : st >= 2 ? `` : ``;
+        const spreadCharge = st === 4;
+        svgEl.innerHTML = `
+          <svg viewBox="0 0 460 190" aria-hidden="true">
+            ${showRod ? `<rect x="24" y="75" width="96" height="36" rx="18" fill="var(--data-1)"/><text x="72" y="98" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="700">− − − −</text>` : ``}
+            <circle cx="240" cy="95" r="52" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <rect x="234" y="147" width="12" height="32" fill="var(--on-surface-variant)"/>
+            <rect x="210" y="175" width="60" height="8" rx="4" fill="var(--on-surface-variant)"/>
+            ${st === 1 ? `<text x="206" y="100" fill="var(--error)" font-size="15" font-weight="700">+ +</text><text x="255" y="100" fill="var(--data-1)" font-size="15" font-weight="700">− −</text>` : ``}
+            ${st === 2 || st === 3 ? `<text x="206" y="100" fill="var(--error)" font-size="15" font-weight="700">+ + +</text>` : ``}
+            ${spreadCharge ? `<text x="240" y="64" text-anchor="middle" fill="var(--error)" font-size="14" font-weight="700">+ +</text><text x="240" y="134" text-anchor="middle" fill="var(--error)" font-size="14" font-weight="700">+ +</text>` : ``}
+            ${showHand ? `<path d="M292 95 L350 95 L350 155" fill="none" stroke="var(--positive)" stroke-width="3" stroke-dasharray="5 3"/><text x="362" y="92" fill="var(--positive)" font-size="12" font-weight="700">Earth (e⁻ →)</text><line x1="336" y1="155" x2="364" y2="155" stroke="var(--positive)" stroke-width="2.5"/><line x1="342" y1="162" x2="358" y2="162" stroke="var(--positive)" stroke-width="2"/>` : ``}
+          </svg>
+        `;
+        ctrlEl.innerHTML = [1, 2, 3, 4].map(n => `
+          <button class="lab-btn ${st === n ? `active` : ``}" onclick="setSimParam('ch1Step', ${n}, 1)">${tInline(`步驟 ${n}`, `Step ${n}`)}</button>
+        `).join(``);
+        const descMap = {
+          1: tInline(`1. 負電棒靠近：近端感生正電荷，自由電子被排斥至遠端。`, `1. Negative rod approaches: electrons pushed to far side.`),
+          2: tInline(`2. 手指接地：遠端電子經地球流走，遠端被中和。`, `2. Earthing: electrons drain to Earth, neutralizing far side.`),
+          3: tInline(`3. 先移開手指：切斷接地路徑，淨正電荷被鎖定在球上。`, `3. Lift finger FIRST: net positive charge is trapped.`),
+          4: tInline(`4. 最後移開膠棒：正電荷均勻分佈於球體表面。`, `4. Remove rod LAST: positive charge spreads uniformly.`)
+        };
+        readEl.innerHTML = `<span>${descMap[st]}</span><span class="mono-val">${tInline(`淨電荷：${st >= 2 ? `+Q` : `0`}`, `Net Q: ${st >= 2 ? `+Q` : `0`}`)}</span>`;
+      } else if (chId === 1 && curTab === 1) {
+        const mode = s.ch1Mode;
+        const d = Number(s.ch1Sep);
+        const gap = 40 + d * 2.2;
+        const V = mode === `connected` ? 12 : Math.round(12 * (d / 20));
+        const E = Math.round((V / (d / 100)) * 10) / 10;
+        const lines = mode === `connected` ? Math.max(3, Math.round(7 - (d - 10) / 8)) : 5;
+        const lineYs = Array.from({ length: lines }, (_, i) => 38 + ((114) / (lines + 1)) * (i + 1));
+        const x1 = 230 - gap / 2;
+        const x2 = 230 + gap / 2;
+        svgEl.innerHTML = `
+          <svg viewBox="0 0 460 190" aria-hidden="true">
+            <rect x="${x1 - 8}" y="28" width="8" height="134" rx="2" fill="var(--error)"/>
+            <rect x="${x2}" y="28" width="8" height="134" rx="2" fill="var(--data-1)"/>
+            <text x="${x1 - 14}" y="22" text-anchor="end" fill="var(--error)" font-size="13" font-weight="700">+V</text>
+            <text x="${x2 + 14}" y="22" fill="var(--data-1)" font-size="13" font-weight="700">0 V</text>
+            ${lineYs.map(y => `<line x1="${x1}" y1="${y}" x2="${x2 - 4}" y2="${y}" stroke="var(--ch-accent)" stroke-width="2"/><polygon points="${x2 - 2},${y} ${x2 - 10},${y - 4} ${x2 - 10},${y + 4}" fill="var(--ch-accent)"/>`).join(``)}
+            <text x="230" y="180" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12">d = ${d} mm</text>
+          </svg>
+        `;
+        if (!preserveControls) {
+  ctrlEl.innerHTML = `
+          <button class="lab-btn ${mode === `connected` ? `active` : ``}" onclick="setSimParam('ch1Mode', 'connected', 1)">${tInline(`保持連接電源 (V 恆定)`, `Connected (V const)`)}</button>
+          <button class="lab-btn ${mode === `disconnected` ? `active` : ``}" onclick="setSimParam('ch1Mode', 'disconnected', 1)">${tInline(`斷開電源 (Q 恆定)`, `Disconnected (Q const)`)}</button>
+          <div class="field-wrap">
+            <label class="field-label" for="sl-ch1-d">${tInline(`板距 d (${d} mm)`, `Separation d (${d} mm)`)}</label>
+            <input id="sl-ch1-d" type="range" min="10" max="40" step="5" value="${d}" oninput="setSimParam('ch1Sep', Number(this.value), 1, 'sl-ch1-d')">
+          </div>
+        `;
+        } else {
+          const lbl = ctrlEl.querySelector('label[for="sl-ch1-d"]');
+          if (lbl) lbl.innerHTML = tInline(`板距 d (${d} mm)`, `Separation d (${d} mm)`);
+        }
+        readEl.innerHTML = `
+          <span>${mode === `connected` ? tInline(`V 鎖定 → d 增則 E 減`, `V fixed → larger d weakens E`) : tInline(`Q 鎖定 → E 不變而 V 增`, `Q fixed → E constant, V rises`)}</span>
+          <span class="mono-val">V = ${V} V · E = ${E} V/m</span>
+        `;
+      }
+
+      // ---------------- CH 2 LABS ----------------
+      else if (chId === 2 && curTab === 0) {
+        const mode = s.ch2Mode;
+        const ratio = Number(s.ch2Ratio);
+        const V = 12, R1 = 4, R2 = 4 * ratio;
+        let P1, P2;
+        if (mode === `series`) {
+          const I = V / (R1 + R2);
+          P1 = (I * I * R1).toFixed(1);
+          P2 = (I * I * R2).toFixed(1);
+        } else {
+          P1 = ((V * V) / R1).toFixed(1);
+          P2 = ((V * V) / R2).toFixed(1);
+        }
+        const bright1 = Math.min(1, Number(P1) / 36);
+        const bright2 = Math.min(1, Number(P2) / 36);
+        svgEl.innerHTML = `
+          <svg viewBox="0 0 460 190" aria-hidden="true">
+            <rect x="40" y="30" width="380" height="130" rx="12" fill="none" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            ${mode === `parallel` ? `<line x1="230" y1="30" x2="230" y2="160" stroke="var(--on-surface-variant)" stroke-width="2"/>` : ``}
+            <circle cx="${mode === `series` ? 160 : 140}" cy="${mode === `series` ? 30 : 95}" r="22" fill="var(--ch1-bg)" fill-opacity="${0.25 + bright1 * 0.75}" stroke="var(--ch1-accent)" stroke-width="2.5"/>
+            <text x="${mode === `series` ? 160 : 140}" y="${mode === `series` ? 35 : 100}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">A (${R1}Ω)</text>
+            <circle cx="${mode === `series` ? 300 : 320}" cy="${mode === `series` ? 30 : 95}" r="22" fill="var(--ch1-bg)" fill-opacity="${0.25 + bright2 * 0.75}" stroke="var(--ch1-accent)" stroke-width="2.5"/>
+            <text x="${mode === `series` ? 300 : 320}" y="${mode === `series` ? 35 : 100}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">B (${R2}Ω)</text>
+            <text x="230" y="176" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">12 V Supply · ${mode === `series` ? `Series (Same I)` : `Parallel (Same V)`}</text>
+          </svg>
+        `;
+        ctrlEl.innerHTML = `
+          <button class="lab-btn ${mode === `series` ? `active` : ``}" onclick="setSimParam('ch2Mode', 'series', 2)">${tInline(`串聯 (P = I²R)`, `Series (P = I²R)`)}</button>
+          <button class="lab-btn ${mode === `parallel` ? `active` : ``}" onclick="setSimParam('ch2Mode', 'parallel', 2)">${tInline(`並聯 (P = V²/R)`, `Parallel (P = V²/R)`)}</button>
+          <button class="lab-btn ${ratio === 2 ? `active` : ``}" onclick="setSimParam('ch2Ratio', 2, 2)"><i>R</i><sub>B</sub> = 2<i>R</i><sub>A</sub></button>
+          <button class="lab-btn ${ratio === 3 ? `active` : ``}" onclick="setSimParam('ch2Ratio', 3, 2)"><i>R</i><sub>B</sub> = 3<i>R</i><sub>A</sub></button>
+        `;
+        const winner = Number(P2) > Number(P1) ? tInline(`燈泡 B 較亮`, `Bulb B brighter`) : tInline(`燈泡 A 較亮`, `Bulb A brighter`);
+        readEl.innerHTML = `<span>${winner}</span><span class="mono-val"><i>P</i><sub>A</sub> = ${P1} W · <i>P</i><sub>B</sub> = ${P2} W</span>`;
+      } else if (chId === 2 && curTab === 1) {
+        const r = Number(s.ch2Rint);
+        const emf = 12;
+        const maxI = emf / r;
+        const pxPerA = 28;
+        const x2 = Math.min(406, 70 + maxI * pxPerA);
+        const iAtX2 = (x2 - 70) / pxPerA;
+        const vAtX2 = Math.max(0, emf - r * iAtX2);
+        const y2 = 155 - (vAtX2 / 12) * 113;
+        svgEl.innerHTML = `
+          <svg viewBox="0 0 460 190" aria-hidden="true">
+            <line x1="70" y1="20" x2="70" y2="155" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="70" y1="155" x2="420" y2="155" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="70" y1="42" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--primary)" stroke-width="3"/>
+            <circle cx="70" cy="42" r="5" fill="var(--error)"/>
+            <text x="58" y="46" text-anchor="end" font-size="12" font-weight="700" fill="var(--error)">ε=12V</text>
+            <text x="58" y="24" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">V (V)</text>
+            <text x="415" y="172" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">I (A)</text>
+            <text x="250" y="75" font-size="13" font-weight="600" fill="var(--primary)">Slope = −r = −${r} Ω</text>
+          </svg>
+        `;
+        if (!preserveControls) {
+  ctrlEl.innerHTML = `
+          <div class="field-wrap">
+            <label class="field-label" for="sl-ch2-r">${tInline(`電池內阻 r (${r} Ω)`, `Internal resistance r (${r} Ω)`)}</label>
+            <input id="sl-ch2-r" type="range" min="1" max="5" step="0.5" value="${r}" oninput="setSimParam('ch2Rint', Number(this.value), 2, 'sl-ch2-r')">
+          </div>
+        `;
+        } else {
+          const lbl = ctrlEl.querySelector('label[for="sl-ch2-r"]');
+          if (lbl) lbl.innerHTML = tInline(`電池內阻 r (${r} Ω)`, `Internal resistance r (${r} Ω)`);
+        }
+        readEl.innerHTML = `<span>${tInline(`縱截距固定為 ε = 12 V，內阻越大直線越陡`, `y-intercept = ε = 12 V; larger r gives steeper drop`)}</span><span class="mono-val"><i>I</i><sub>short</sub> = ${(12 / r).toFixed(1)} A</span>`;
+      }
+
+      // ---------------- CH 3 LABS ----------------
+      else if (chId === 3 && curTab === 0) {
+        const f = s.ch3Fault;
+        const fuseIntact = f !== `earthed`;
+        const shockDanger = f === `noearth`;
+        svgEl.innerHTML = `
+          <svg viewBox="0 0 460 190" aria-hidden="true">
+            <rect x="210" y="35" width="180" height="120" rx="14" fill="var(--background)" stroke="${shockDanger ? `var(--error)` : `var(--on-surface)`}" stroke-width="3"/>
+            <text x="300" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">Metal Casing</text>
+            <line x1="30" y1="75" x2="225" y2="75" stroke="var(--wire-brown)" stroke-width="3.5"/>
+            <rect x="85" y="65" width="44" height="20" rx="4" fill="${fuseIntact ? `var(--background)` : `var(--error-bg)`}" stroke="${fuseIntact ? `var(--on-surface)` : `var(--error)`}" stroke-width="2"/>
+            ${fuseIntact ? `<line x1="88" y1="75" x2="126" y2="75" stroke="var(--on-surface)" stroke-width="2"/>` : `<text x="107" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">BLOWN</text>`}
+            <text x="34" y="66" font-size="11" font-weight="700" fill="var(--wire-brown)">L (220V)</text>
+            <line x1="30" y1="110" x2="225" y2="110" stroke="var(--wire-blue)" stroke-width="3.5"/>
+            <text x="34" y="102" font-size="11" font-weight="700" fill="var(--wire-blue)">N (0V)</text>
+            ${f !== `noearth` ? `<line x1="30" y1="142" x2="210" y2="142" stroke="var(--wire-earth)" stroke-width="3.5" stroke-dasharray="6 3"/><text x="34" y="135" font-size="11" font-weight="700" fill="var(--wire-earth)">E (0V)</text>` : `<text x="34" y="142" font-size="11" font-weight="700" fill="var(--error)">NO EARTH!</text>`}
+            ${f !== `normal` ? `<path d="M225 75 Q240 60 220 45" fill="none" stroke="var(--error)" stroke-width="3"/><text x="300" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="${shockDanger ? `var(--error)` : `var(--positive)`}">${shockDanger ? `220 V SHOCK RISK!` : `Fuse Blown · SAFE`}</text>` : `<text x="300" y="100" text-anchor="middle" font-size="12" font-weight="600" fill="var(--positive)">Normal Safe Operation</text>`}
+          </svg>
+        `;
+        ctrlEl.innerHTML = `
+          <button class="lab-btn ${f === `normal` ? `active` : ``}" onclick="setSimParam('ch3Fault', 'normal', 3)">${tInline(`正常運作`, `Normal`)}</button>
+          <button class="lab-btn ${f === `noearth` ? `active` : ``}" onclick="setSimParam('ch3Fault', 'noearth', 3)">${tInline(`活線碰外殼（無水線）`, `Live Fault (No Earth)`)}</button>
+          <button class="lab-btn ${f === `earthed` ? `active` : ``}" onclick="setSimParam('ch3Fault', 'earthed', 3)">${tInline(`活線碰外殼（有水線+保險絲）`, `Live Fault (With Earth)`)}</button>
+        `;
+        const msg = f === `normal`
+          ? tInline(`活線經開關與保險絲供電，外殼維持 0 V。`, `Normal: casing stays at 0 V.`)
+          : f === `noearth`
+            ? tInline(`無水線時外殼帶 220 V 高壓，人觸碰即經人體接地觸電！`, `Without Earth wire, casing stays at 220 V—lethal shock hazard!`)
+            : tInline(`水線把巨大故障電流引至大地，瞬間燒斷活線保險絲切斷電源！`, `Earth wire channels huge fault current, blowing live fuse immediately!`);
+        readEl.innerHTML = `<span>${msg}</span><span class="mono-val">${fuseIntact ? `Fuse: OK` : `Fuse: BLOWN`}</span>`;
+      } else if (chId === 3 && curTab === 1) {
+        const closed = Boolean(s.ch3HeaterClosed);
+        const V = Number(s.ch3Mains);
+        // R1 = 88 ohm (for 550 W at 220 V), R2 in series when open: R_tot = 550 ohm (88 W at 220 V)
+        const Req = closed ? 88 : 550;
+        const P = Math.round((V * V) / Req);
+        const I = (V / Req).toFixed(2);
+        svgEl.innerHTML = `
+          <svg viewBox="0 0 460 190" aria-hidden="true">
+            <rect x="45" y="45" width="370" height="100" rx="10" fill="none" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <rect x="135" y="33" width="70" height="24" rx="6" fill="var(--ch-bg)" stroke="var(--ch-accent)" stroke-width="2"/>
+            <text x="170" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ch-accent)">R₁ (88Ω)</text>
+            <rect x="260" y="33" width="70" height="24" rx="6" fill="${closed ? `var(--surface-container)` : `var(--ch-bg)`}" stroke="${closed ? `var(--outline)` : `var(--ch-accent)`}" stroke-width="2"/>
+            <text x="295" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="${closed ? `var(--on-surface-variant)` : `var(--ch-accent)`}">R₂ (462Ω)</text>
+            <path d="M250 45 L250 85 L340 85 L340 45" fill="none" stroke="var(--primary)" stroke-width="2"/>
+            <line x1="280" y1="85" x2="${closed ? 315 : 310}" y2="${closed ? 85 : 68}" stroke="var(--primary)" stroke-width="3"/>
+            <text x="295" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="var(--primary)">Switch S: ${closed ? `CLOSED (Shorts R₂)` : `OPEN`}</text>
+            <text x="230" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">${V} V a.c. → ${closed ? `Heating Mode` : `Keep Warm Mode`}</text>
+          </svg>
+        `;
+        ctrlEl.innerHTML = `
+          <button class="lab-btn ${!closed ? `active` : ``}" onclick="setSimParam('ch3HeaterClosed', false, 3)">${tInline(`開關 S 斷開（保溫）`, `Switch S Open (Warm)`)}</button>
+          <button class="lab-btn ${closed ? `active` : ``}" onclick="setSimParam('ch3HeaterClosed', true, 3)">${tInline(`開關 S 閉合（加熱）`, `Switch S Closed (Heat)`)}</button>
+          <button class="lab-btn ${V === 220 ? `active` : ``}" onclick="setSimParam('ch3Mains', 220, 3)">220 V (HK)</button>
+          <button class="lab-btn ${V === 110 ? `active` : ``}" onclick="setSimParam('ch3Mains', 110, 3)">110 V (US/JP)</button>
+        `;
+        readEl.innerHTML = `<span>${tInline(`<i>P</i> = <i>V</i><sup>2</sup> / <i>R</i><sub>eq</sub>`, `<i>P</i> = <i>V</i><sup>2</sup> / <i>R</i><sub>eq</sub>`)}</span><span class="mono-val"><i>R</i><sub>eq</sub> = ${Req} Ω · <i>I</i> = ${I} A · <i>P</i> = ${P} W</span>`;
+      }
+
+      // ---------------- CH 4 LABS ----------------
+      else if (chId === 4 && curTab === 0) {
+        const same = s.ch4WireDir === `same`;
+        svgEl.innerHTML = `
+          <svg viewBox="0 0 460 190" aria-hidden="true">
+            <line x1="80" y1="55" x2="380" y2="55" stroke="var(--ch-accent)" stroke-width="4"/>
+            <polygon points="240,55 228,48 228,62" fill="var(--ch-accent)"/>
+            <text x="65" y="60" text-anchor="end" font-size="12" font-weight="700" fill="var(--ch-accent)">I₁</text>
+            <line x1="80" y1="135" x2="380" y2="135" stroke="var(--primary)" stroke-width="4"/>
+            <polygon points="${same ? `240,135 228,128 228,142` : `220,135 232,128 232,142`}" fill="var(--primary)"/>
+            <text x="65" y="140" text-anchor="end" font-size="12" font-weight="700" fill="var(--primary)">I₂</text>
+            <line x1="230" y1="${same ? 65 : 50}" x2="230" y2="${same ? 88 : 22}" stroke="var(--error)" stroke-width="3"/>
+            <polygon points="230,${same ? 92 : 18} 225,${same ? 82 : 28} 235,${same ? 82 : 28}" fill="var(--error)"/>
+            <line x1="230" y1="${same ? 125 : 140}" x2="230" y2="${same ? 102 : 168}" stroke="var(--error)" stroke-width="3"/>
+            <polygon points="230,${same ? 98 : 172} 225,${same ? 108 : 162} 235,${same ? 108 : 162}" fill="var(--error)"/>
+            <text x="255" y="100" font-size="13" font-weight="700" fill="var(--error)">${same ? `Attract (F₁ = F₂)` : `Repel (F₁ = F₂)`}</text>
+          </svg>
+        `;
+        ctrlEl.innerHTML = `
+          <button class="lab-btn ${same ? `active` : ``}" onclick="setSimParam('ch4WireDir', 'same', 4)">${tInline(`同向電流 → 相吸`, `Same Direction → Attract`)}</button>
+          <button class="lab-btn ${!same ? `active` : ``}" onclick="setSimParam('ch4WireDir', 'opp', 4)">${tInline(`反向電流 → 相斥`, `Opposite → Repel`)}</button>
+        `;
+        readEl.innerHTML = `<span>${same ? tInline(`同向電流產生相反方向磁場於兩線之間，磁力互相吸引。`, `Like currents attract with equal & opposite Newton 3rd-law forces.`) : tInline(`反向電流於兩線之間磁場同向加強，磁力互相排斥。`, `Unlike currents repel with equal & opposite forces.`)}</span><span class="mono-val"><i>F</i><sub>12</sub> = <i>F</i><sub>21</sub></span>`;
+      } else if (chId === 4 && curTab === 1) {
+        const vRatio = Number(s.ch4SelV);
+        const isPos = s.ch4SelSign === `pos`;
+        const bend = Math.round((vRatio - 1) * 55) * (isPos ? -1 : 1);
+        const pathD = `M 40 95 L 140 95 Q 240 ${95 + bend * 0.4} 390 ${95 + bend}`;
+        svgEl.innerHTML = `
+          <svg viewBox="0 0 460 190" aria-hidden="true">
+            <rect x="130" y="20" width="210" height="14" rx="4" fill="var(--error)"/>
+            <rect x="130" y="156" width="210" height="14" rx="4" fill="var(--data-1)"/>
+            <text x="122" y="32" text-anchor="end" font-size="11" font-weight="700" fill="var(--error)">+ Plate</text>
+            <text x="122" y="168" text-anchor="end" font-size="11" font-weight="700" fill="var(--data-1)">− Plate</text>
+            <text x="235" y="58" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">× B into page · ↓ E downward</text>
+            <path d="${pathD}" fill="none" stroke="var(--ch-accent)" stroke-width="3"/>
+            <circle cx="140" cy="95" r="7" fill="${isPos ? `var(--error)` : `var(--data-1)`}"/>
+            <text x="140" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)">${isPos ? `+` : `−`}</text>
+          </svg>
+        `;
+        if (!preserveControls) {
+  ctrlEl.innerHTML = `
+          <button class="lab-btn ${isPos ? `active` : ``}" onclick="setSimParam('ch4SelSign', 'pos', 4)">${tInline(`正電荷 (+q)`, `Positive (+q)`)}</button>
+          <button class="lab-btn ${!isPos ? `active` : ``}" onclick="setSimParam('ch4SelSign', 'neg', 4)">${tInline(`電子 / 負電荷 (−q)`, `Electron (−q)`)}</button>
+          <div class="field-wrap">
+            <label class="field-label" for="sl-ch4-v">${tInline(`入射速度 v / (E/B) = ${vRatio.toFixed(1)}`, `Speed v / (E/B) = ${vRatio.toFixed(1)}`)}</label>
+            <input id="sl-ch4-v" type="range" min="0.5" max="1.5" step="0.1" value="${vRatio}" oninput="setSimParam('ch4SelV', Number(this.value), 4, 'sl-ch4-v')">
+          </div>
+        `;
+        } else {
+          const lbl = ctrlEl.querySelector('label[for="sl-ch4-v"]');
+          if (lbl) lbl.innerHTML = tInline(`入射速度 v / (E/B) = ${vRatio.toFixed(1)}`, `Speed v / (E/B) = ${vRatio.toFixed(1)}`);
+        }
+        const status = Math.abs(vRatio - 1) < 0.05
+          ? tInline(`qE = BQv → 直線通過不偏轉！`, `qE = BQv → Undeflected!`)
+          : vRatio > 1
+            ? tInline(`v > E/B → 磁力勝過電力`, `v > E/B → Magnetic force dominates`)
+            : tInline(`v < E/B → 電力勝過磁力`, `v < E/B → Electric force dominates`);
+        readEl.innerHTML = `<span>${status}</span><span class="mono-val">v = ${vRatio.toFixed(1)} (E/B)</span>`;
+      }
+
+      // ---------------- CH 5 LABS ----------------
+      else if (chId === 5 && curTab === 0) {
+        const act = s.ch5MagAction;
+        const magX = act === `in` ? 110 : act === `still` ? 130 : 65;
+        const coilPole = act === `in` ? `N` : act === `out` ? `S` : `—`;
+        const galvAngle = act === `in` ? -30 : act === `out` ? 30 : 0;
+        svgEl.innerHTML = `
+          <svg viewBox="0 0 460 190" aria-hidden="true">
+            <rect x="${magX}" y="70" width="55" height="36" fill="var(--data-context)" rx="4"/>
+            <rect x="${magX + 55}" y="70" width="45" height="36" fill="var(--error)" rx="4"/>
+            <text x="${magX + 25}" y="93" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">S</text>
+            <text x="${magX + 77}" y="93" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700">N</text>
+            ${act === `in` ? `<text x="${magX + 50}" y="58" text-anchor="middle" fill="var(--ch-accent)" font-size="12" font-weight="700">v →</text>` : act === `out` ? `<text x="${magX + 50}" y="58" text-anchor="middle" fill="var(--ch-accent)" font-size="12" font-weight="700">← v</text>` : ``}
+            <rect x="240" y="55" width="90" height="66" rx="10" fill="var(--background)" stroke="var(--ch-accent)" stroke-width="3"/>
+            <text x="255" y="93" font-size="16" font-weight="700" fill="${act === `in` ? `var(--error)` : `var(--data-1)`}">${coilPole}</text>
+            <circle cx="390" cy="88" r="28" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="390" y1="88" x2="${390 + 20 * Math.sin(galvAngle * Math.PI / 180)}" y2="${88 - 20 * Math.cos(galvAngle * Math.PI / 180)}" stroke="var(--error)" stroke-width="3"/>
+            <text x="390" y="132" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">Galvanometer</text>
+          </svg>
+        `;
+        ctrlEl.innerHTML = `
+          <button class="lab-btn ${act === `in` ? `active` : ``}" onclick="stopCh5Animations();setSimParam('ch5MagAction', 'in', 5)">${tInline(`N 極移向線圈`, `N Moves In`)}</button>
+          <button class="lab-btn ${act === `still` ? `active` : ``}" onclick="stopCh5Animations();setSimParam('ch5MagAction', 'still', 5)">${tInline(`靜止不動`, `Stationary`)}</button>
+          <button class="lab-btn ${act === `out` ? `active` : ``}" onclick="stopCh5Animations();setSimParam('ch5MagAction', 'out', 5)">${tInline(`N 極移離線圈`, `N Moves Out`)}</button>
+          <button class="lab-btn active" style="background:#0f172a;color:#fff;" onclick="playCh5MagnetSeq()">${tInline(`▶ 自動演示插入→停頓→拔出`, `▶ Auto Play Sequence`)}</button>
+        `;
+        const msg = act === `in`
+          ? tInline(`磁通量增加 → 線圈左端感生 N 極相斥抗拒進入`, `Flux increases → induces N-pole to repel`)
+          : act === `still`
+            ? tInline(`磁通量不變 (ΔΦ/Δt = 0) → 無感生電流`, `Flux constant → zero induced current`)
+            : tInline(`磁通量減少 → 線圈左端感生 S 極相吸抗拒離開`, `Flux decreases → induces S-pole to attract`);
+        readEl.innerHTML = `<span>${msg}</span><span class="mono-val">${act === `still` ? `I = 0` : `I ≠ 0`}</span>`;
+      } else if (chId === 5 && curTab === 1) {
+        const fx = Number(s.ch5FrameX); // 0 to 7
+        const frameXpx = 45 + fx * 42;
+        const inEntry = fx >= 1 && fx <= 2;
+        const inMiddle = fx > 2 && fx < 5;
+        const inExit = fx >= 5 && fx <= 6;
+        const hasCurrent = inEntry || inExit;
+        const traceX = 65 + (fx / 7) * 330;
+        const traceY = inEntry ? 148 : inExit ? 182 : 165;
+        svgEl.innerHTML = `
+          <svg viewBox="0 0 460 198" aria-hidden="true">
+            <rect x="130" y="16" width="200" height="96" rx="8" fill="var(--ch-bg)" stroke="var(--outline)" stroke-dasharray="5 3"/>
+            <text x="230" y="34" text-anchor="middle" font-size="11" fill="var(--ch-accent)">Uniform B (× into page) · ${inMiddle ? `ΔΦ = 0 → I = 0` : hasCurrent ? `ΔΦ ≠ 0 → Induced I!` : `Φ = 0`}</text>
+            <rect x="${frameXpx}" y="48" width="42" height="42" fill="none" stroke="${hasCurrent ? `var(--error)` : `var(--on-surface)`}" stroke-width="3.5"/>
+            <text x="${frameXpx + 21}" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="${hasCurrent ? `var(--error)` : `var(--on-surface)`}">${inEntry ? `↺ +I` : inExit ? `↻ −I` : `I=0`}</text>
+            <!-- Synchronized I-x Pulse Graph -->
+            <line x1="65" y1="165" x2="395" y2="165" stroke="var(--outline)" stroke-width="1.4"/>
+            <text x="58" y="151" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--positive)">+I (↺)</text>
+            <text x="58" y="168" text-anchor="end" font-size="9.5" fill="var(--on-surface-variant)">0</text>
+            <text x="58" y="185" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--error)">−I (↻)</text>
+            <polyline points="65,165 112,165 112,148 159,148 159,165 301,165 301,182 348,182 348,165 395,165" fill="none" stroke="var(--ch-accent)" stroke-width="2.2"/>
+            <circle cx="${traceX.toFixed(1)}" cy="${traceY}" r="4.8" fill="var(--error)"/>
+          </svg>
+        `;
+        if (!preserveControls) {
+          ctrlEl.innerHTML = `
+            <button class="lab-btn ${ch5AnimTimer ? `active` : ``}" style="${ch5AnimTimer ? `background:#dc2626;color:#fff;` : `background:#0f172a;color:#fff;`}" onclick="toggleCh5FramePlay()">${ch5AnimTimer ? tInline(`⏸ 暫停移動`, `⏸ Pause`) : tInline(`▶ 自動勻速穿過磁場`, `▶ Auto Move Frame`)}</button>
+            <div class="field-wrap">
+              <label class="field-label" for="sl-ch5-fx">${tInline(`線框位置階段 (${fx.toFixed(1)}/7)`, `Frame Position (${fx.toFixed(1)}/7)`)}</label>
+              <input id="sl-ch5-fx" type="range" min="0" max="7" step="0.25" value="${fx}" oninput="stopCh5Animations();setSimParam('ch5FrameX', Number(this.value), 5, 'sl-ch5-fx')">
+            </div>
+          `;
+        } else {
+          const sl = document.getElementById('sl-ch5-fx');
+          if (sl && !sliderId) sl.value = fx;
+          const lbl = ctrlEl.querySelector('label[for="sl-ch5-fx"]');
+          if (lbl) lbl.innerHTML = tInline(`線框位置階段 (${fx.toFixed(1)}/7)`, `Frame Position (${fx.toFixed(1)}/7)`);
+        }
+        readEl.innerHTML = `<span>${hasCurrent ? tInline(`正跨越磁場邊界，感生電流不為零`, `Crossing boundary: current induced`) : tInline(`磁通量不變，感生電流為零`, `Constant flux: zero current`)}</span><span class="mono-val">${hasCurrent ? `I = Blv / R` : `I = 0`}</span>`;
+      }
+
+      // ---------------- CH 6 LABS ----------------
+      else if (chId === 6 && curTab === 0) {
+        const V0 = Number(s.ch6Vpeak);
+        const Vrms = Math.round(V0 / Math.SQRT2);
+        const ampPx = (V0 / 400) * 62;
+        const rmsY = 95 - (Vrms / 400) * 62;
+        const pts = [];
+        for (let x = 50; x <= 410; x += 6) {
+          const ang = ((x - 50) / 360) * Math.PI * 2;
+          const y = 95 - Math.sin(ang) * ampPx;
+          pts.push(`${x},${y.toFixed(1)}`);
+        }
+        svgEl.innerHTML = `
+          <svg viewBox="0 0 460 190" aria-hidden="true">
+            <line x1="50" y1="95" x2="420" y2="95" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="50" y1="20" x2="50" y2="170" stroke="var(--outline)" stroke-width="1.5"/>
+            <polyline points="${pts.join(` `)}" fill="none" stroke="var(--ch-accent)" stroke-width="3"/>
+            <line x1="50" y1="${rmsY.toFixed(1)}" x2="410" y2="${rmsY.toFixed(1)}" stroke="var(--error)" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="412" y="${(rmsY + 4).toFixed(1)}" font-size="11" font-weight="700" fill="var(--error)">V<tspan baseline-shift="sub" font-size="80%">rms</tspan> = ${Vrms} V</text>
+            <text x="140" y="${(95 - ampPx - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ch-accent)">Peak V₀=${V0}V</text>
+          </svg>
+        `;
+        if (!preserveControls) {
+  ctrlEl.innerHTML = `
+          <div class="field-wrap">
+            <label class="field-label" for="sl-ch6-v0">${tInline(`峰值電壓 V₀ (${V0} V)`, `Peak Voltage V₀ (${V0} V)`)}</label>
+            <input id="sl-ch6-v0" type="range" min="100" max="400" step="10" value="${V0}" oninput="setSimParam('ch6Vpeak', Number(this.value), 6, 'sl-ch6-v0')">
+          </div>
+          <button class="lab-btn ${V0 === 311 ? `active` : ``}" onclick="setSimParam('ch6Vpeak', 311, 6)">${tInline(`香港市電 (V₀ = 311 V)`, `HK Mains (311 V)`)}</button>
+        `;
+        } else {
+          const lbl = ctrlEl.querySelector('label[for="sl-ch6-v0"]');
+          if (lbl) lbl.innerHTML = tInline(`峰值電壓 V₀ (${V0} V)`, `Peak Voltage V₀ (${V0} V)`);
+        }
+        readEl.innerHTML = `<span>${tInline(`等效直流電壓 <i>V</i><sub>rms</sub> = <i>V</i><sub>0</sub> / √2`, `Equivalent d.c. <i>V</i><sub>rms</sub> = <i>V</i><sub>0</sub> / √2`)}</span><span class="mono-val"><i>V</i><sub>rms</sub> = ${Vrms} V</span>`;
+      } else if (chId === 6 && curTab === 1) {
+        const Vkv = Number(s.ch6GridV);
+        const Pmw = 200; // 200 MW
+        const I = (Pmw * 1e6) / (Vkv * 1e3); // Amps
+        const R = 10; // 10 ohm cable
+        const PlossMW = ((I * I * R) / 1e6).toFixed(2);
+        const pctLoss = ((Number(PlossMW) / Pmw) * 100).toFixed(2);
+        const barW = Math.min(280, Math.max(8, Number(pctLoss) * 4.5));
+        svgEl.innerHTML = `
+          <svg viewBox="0 0 460 190" aria-hidden="true">
+            <rect x="35" y="45" width="76" height="54" rx="8" fill="var(--ch-bg)" stroke="var(--ch-accent)" stroke-width="2"/>
+            <text x="73" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ch-accent)">200 MW</text>
+            <text x="73" y="86" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">Power Plant</text>
+            <line x1="111" y1="72" x2="345" y2="72" stroke="var(--on-surface)" stroke-width="3"/>
+            <text x="228" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">V = ${Vkv} kV · I = ${Math.round(I)} A</text>
+            <rect x="345" y="45" width="80" height="54" rx="8" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="2"/>
+            <text x="385" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="var(--positive)">City 220V</text>
+            <text x="35" y="132" font-size="12" font-weight="600" fill="var(--on-surface)">Cable Heat Loss (R = 10 Ω):</text>
+            <rect x="35" y="142" width="280" height="16" rx="8" fill="var(--surface-container)"/>
+            <rect x="35" y="142" width="${barW}" height="16" rx="8" fill="var(--error)"/>
+            <text x="325" y="155" font-size="12" font-weight="700" fill="var(--error)">${PlossMW} MW (${pctLoss}%)</text>
+          </svg>
+        `;
+        if (!preserveControls) {
+  ctrlEl.innerHTML = `
+          <div class="field-wrap">
+            <label class="field-label" for="sl-ch6-grid">${tInline(`輸電電壓 <i>V</i><sub>trans</sub> (${Vkv} kV)`, `Grid Voltage <i>V</i><sub>trans</sub> (${Vkv} kV)`)}</label>
+            <input id="sl-ch6-grid" type="range" min="40" max="400" step="40" value="${Vkv}" oninput="setSimParam('ch6GridV', Number(this.value), 6, 'sl-ch6-grid')">
+          </div>
+        `;
+        } else {
+          const lbl = ctrlEl.querySelector('label[for="sl-ch6-grid"]');
+          if (lbl) lbl.innerHTML = tInline(`輸電電壓 <i>V</i><sub>trans</sub> (${Vkv} kV)`, `Grid Voltage <i>V</i><sub>trans</sub> (${Vkv} kV)`);
+        }
+        readEl.innerHTML = `<span>${tInline(`電壓升 k 倍 → 電流跌 k 倍 → 損耗大跌 k² 倍`, `Voltage ×k → Current ÷k → Heat loss ÷k²`)}</span><span class="mono-val"><i>P</i><sub>loss</sub> = ${PlossMW} MW</span>`;
+      }
+    }
+
+    // =========================================================================
+    // DRAWERS: DSE QUICK QUIZ & PRACTICE RESOURCES
+    // =========================================================================
+    function openDrawer(mode) {
+      activeDrawerMode = mode;
+      renderDrawerContent();
+      const backdrop = document.getElementById(`drawer-backdrop`);
+      const panel = document.getElementById(`drawer-panel`);
+      if (backdrop) backdrop.classList.add(`open`);
+      if (panel) panel.classList.add(`open`);
+    }
+
+    function closeDrawer() {
+      activeDrawerMode = null;
+      const backdrop = document.getElementById(`drawer-backdrop`);
+      const panel = document.getElementById(`drawer-panel`);
+      if (backdrop) backdrop.classList.remove(`open`);
+      if (panel) panel.classList.remove(`open`);
+    }
+
+    function renderDrawerContent() {
+      const titleEl = document.getElementById(`drawer-title`);
+      const bodyEl = document.getElementById(`drawer-body`);
+      const closeBtn = document.getElementById(`btn-close-drawer`);
+      if (closeBtn) closeBtn.textContent = tInline(`關閉`, `Close`);
+      if (!titleEl || !bodyEl) return;
+
+      if (activeDrawerMode === `quiz`) {
+        titleEl.textContent = tInline(`HKDSE 歷屆重點概念快測 (12 題)`, `HKDSE Concept Quick Quiz (12 Qs)`);
+        const resetBar = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+            <span style="font-size:0.88rem;color:var(--on-surface-variant);">${tInline(`點選答案即時顯示詳解，進度自動儲存。`, `Tap an option for instant feedback; progress auto-saved.`)}</span>
+            <button class="lab-btn" onclick="resetQuizAnswers(this)">${tInline(`重設快測`, `Reset Quiz`)}</button>
+          </div>
+        `;
+        const cards = QUICK_QUIZ.map((q, idx) => {
+          const picked = appState.quizAnswers[q.id];
+          const opts = appState.lang === `en` ? q.optsEn : appState.lang === `zh` ? q.optsZh : q.optsZh.map((o, i) => `${o} / ${q.optsEn[i]}`);
+          return `
+            <div class="quiz-card">
+              <div class="tile-eyebrow">${q.ch}</div>
+              <div><strong>${idx + 1}. ${t(q.qZh, q.qEn)}</strong></div>
+              <div class="quiz-opts">
+                ${opts.map((opt, oIdx) => {
+                  let cls = `quiz-opt`;
+                  if (picked !== undefined) {
+                    if (oIdx === q.ans) cls += ` correct`;
+                    else if (oIdx === picked) cls += ` wrong`;
+                  }
+                  return `<button class="${cls}" onclick="answerQuiz('${q.id}', ${oIdx})">${String.fromCharCode(65 + oIdx)}. ${formatMathHTML(opt)}</button>`;
+                }).join(``)}
+              </div>
+              ${picked !== undefined ? `<div class="quiz-explain">${t(q.expZh, q.expEn)}</div>` : ``}
+            </div>
+          `;
+        }).join(``);
+        bodyEl.innerHTML = resetBar + cards;
+      } else if (activeDrawerMode === `practice`) {
+        titleEl.textContent = tInline(`HKDSE 實戰練習與官方資源指引`, `HKDSE Practice & Official Resources`);
+        bodyEl.innerHTML = `
+          <div class="quiz-card">
+            <h4 style="margin:0;">${tInline(`1. 香港考試及評核局 (HKEAA) 物理科練習資源`, `1. HKEAA HKDSE Physics Past Papers & Specimen Papers`)}</h4>
+            <p style="margin:0;font-size:0.9rem;color:var(--on-surface-variant);">${tInline(`可於香港考試及評核局網站（hkeaa.edu.hk）查閱物理科評核大綱、範例試卷及歷屆考試報告（特別留意 Book 4 Paper 1A/1B 常見考生表現評語）。`, `Visit the official HKEAA Physics subject page (hkeaa.edu.hk) for syllabus, specimen papers, and annual examiners' reports.`)}</p>
+          </div>
+          <div class="quiz-card">
+            <h4 style="margin:0;">${tInline(`2. 校本與公開試分課題操練建議`, `2. Recommended By-Topic Drill Order`)}</h4>
+            <p style="margin:0;font-size:0.9rem;color:var(--on-surface-variant);">${tInline(`建議完成每課「區域 3 實驗清單」打勾後，立即打開本頁「歷屆重點快測」完成對應題目，再配合學校歷屆試題集 (DSE 2012–2025 Book 4 Ch 1–6) 作計時操練。`, `After checking off each chapter's experiments in Section 3, test yourself with the built-in 12-question DSE Quick Quiz before timed paper drills.`)}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
+              <a class="pill-btn zpd-cta" href="${ZPD_APP_URL}" target="_blank" rel="noopener noreferrer">${tInline(`⚡ 開啟 ZPD 智能診斷系統 ↗`, `⚡ Open ZPD Diagnostic App ↗`)}</a>
+              <button class="pill-btn primary" onclick="openDrawer('quiz')">${tInline(`立即前往 12 題重點快測`, `Launch 12-Question Quick Quiz`)}</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderDrawerContent();
+      updateProgressDisplay();
+      saveState();
+    }
+
+    function resetQuizAnswers(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = tInline(`再按一次確認重設`, `Tap again to confirm`);
+        return;
+      }
+      appState.quizAnswers = {};
+      renderDrawerContent();
+      updateProgressDisplay();
+      saveState();
+    }
+
+
+    // =========================================================================
+    // GEMINI SKILL PHYSICS TUTOR & CORNELL NOTE (ZIMMERMAN SDL)
+    // =========================================================================
+    const F52_TUTOR_CHIPS = {
+      1: [
+        '點解「吸引」唔能夠證明物體帶電，只有「排斥」先係唯一證據？',
+        '感應起電點解一定要先移開接地手指，最後先移開帶電棒？',
+        '平行板斷開電源後拉開距離 d，點解電場強度 E 唔變而電壓 V 會升？'
+      ],
+      2: [
+        '點解串聯燈泡要用 P = I²R 比較亮度，而並聯要用 P = V²/R？',
+        '非理想伏特計並聯喺高電阻電路會造成咩系統誤差？',
+        '電池有內阻 r 時，外電阻 R 變小點解端電壓 V 會下降？'
+      ],
+      3: [
+        '保險絲同開關掣點解一定要裝喺活線 (Live) 而唔可以裝喺中線？',
+        '三線插頭入面水線 (Earth) 同活線保險絲點樣合作防止金屬外殼漏電觸電？',
+        '寫住「220 V, 1000 W」嘅電熱水煲插去 110 V 電源，點解實際功率只得 250 W 而唔係 500 W？'
+      ],
+      4: [
+        '兩條平行導線電流唔相等（I₁ > I₂）時，點解大家受嘅磁力大小仍然完全相等？',
+        '粒子喺勻強磁場做圓周運動，磁力做功等於幾多？動能會唔會變？',
+        '速度選擇器入面如果改射入帶負電嘅電子，揀出嚟嘅速度 v = E/B 會唔會變？'
+      ],
+      5: [
+        '點解磁通量 Φ 好大唔代表有感生電動勢，一定要磁通量「改變率 ΔΦ/Δt」先有？',
+        '請用楞次定律同能量守恆解釋磁鐵跌落銅管點解會減速。',
+        '正方形線框勻速穿過勻強磁場時，點解完全喺磁場入面嗰段感生電流等於零？'
+      ],
+      6: [
+        '香港市電 220 V r.m.s. 嘅物理意義係咩？峰值電壓點計？',
+        '點解變壓器一定要用交流電先至有輸出，接穩恆直流電會無輸出？',
+        '高壓輸電點解唔可以直接用 P_loss = V²/R 話電壓越高損耗越大？（DSE 經典陷阱）'
+      ]
+    };
+
+    let f52AiTier = 'standard';
+    let f52CornellMasked = false;
+
+    function stripHtmlTags(s) {
+      return String(s || '').replace(/<[^>]+>/g, '');
+    }
+
+    function toggleF52AiDrawer() {
+      const dr = document.getElementById('f52-ai-drawer');
+      if (!dr) return;
+      dr.classList.toggle('open');
+      renderF52AiAndCornell();
+    }
+
+    function openF52AiDrawer() {
+      const dr = document.getElementById('f52-ai-drawer');
+      if (!dr) return;
+      dr.classList.add('open');
+      renderF52AiAndCornell();
+      dr.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function switchF52AiTab(tab) {
+      const pT = document.getElementById('f52-pane-tutor');
+      const pC = document.getElementById('f52-pane-cornell');
+      const bT = document.getElementById('f52-tab-tutor');
+      const bC = document.getElementById('f52-tab-cornell');
+      if (pT) pT.style.display = tab === 'tutor' ? 'grid' : 'none';
+      if (pC) pC.style.display = tab === 'cornell' ? 'grid' : 'none';
+      if (bT) bT.classList.toggle('active', tab === 'tutor');
+      if (bC) bC.classList.toggle('active', tab === 'cornell');
+      renderF52AiAndCornell();
+    }
+
+    function setF52Tier(tier) {
+      f52AiTier = tier;
+      ['support', 'standard', 'elite'].forEach(k => {
+        const b = document.getElementById('f52-tier-' + k);
+        if (b) b.classList.toggle('active', k === tier);
+      });
+    }
+
+    function toggleF52CornellMask() {
+      f52CornellMasked = !f52CornellMasked;
+      const notesEl = document.getElementById('f52-cornell-notes');
+      const btn = document.getElementById('f52-mask-btn');
+      if (notesEl) notesEl.classList.toggle('masked', f52CornellMasked);
+      if (btn) btn.textContent = f52CornellMasked ? '👁 顯示右欄核對答案' : '🙈 遮住右欄自我默寫';
+    }
+
+    function renderF52AiAndCornell() {
+      const ch = CHAPTERS.find(c => c.id === appState.activeCh) || CHAPTERS[0];
+      const chipWrap = document.getElementById('f52-quick-chips');
+      if (chipWrap) {
+        const qs = F52_TUTOR_CHIPS[ch.id] || [];
+        chipWrap.innerHTML = qs.map((q, idx) =>
+          `<button type="button" class="ai-q-chip" data-q="${q.replace(/"/g, '&quot;')}" onclick="document.getElementById('f52-ai-input').value=this.dataset.q">${idx + 1}. ${q}</button>`
+        ).join('');
+      }
+      const box = document.getElementById('f52-cornell-box');
+      if (!box) return;
+      const cuesHtml = [
+        ...ch.causal.map((c, i) => `<div>❓ 線索 ${i + 1}：如何逐步推導「${stripHtmlTags(c.titleZh)}」？</div>`),
+        ...ch.traps.map((tr, i) => `<div style="color:#b91c1c;">⚠️ 考評陷阱 ${i + 1}：${stripHtmlTags(tr.titleZh)}？</div>`)
+      ].join('');
+      const notesHtml = [
+        ...ch.causal.map(c => `<div><strong>${c.titleZh}：</strong><br>${c.stepsZh.map((s, idx) => `${idx + 1}. ${formatMathHTML(s)}`).join('<br>')}</div>`),
+        ...ch.traps.map(tr => `<div style="background:#fef2f2;padding:8px 10px;border-radius:8px;color:#991b1b;"><strong>避坑得分關鍵（${tr.titleZh}）：</strong>${formatMathHTML(tr.descZh)}</div>`)
+      ].join('');
+      box.innerHTML = `
+        <div class="cornell-sheet">
+          <div class="cornell-hdr">
+            <span>LPLSS 中五電磁學康乃爾筆記｜${ch.titleZh}</span>
+            <span>Zimmerman 自主學習三欄結構</span>
+          </div>
+          <div class="cornell-body">
+            <div class="cornell-cues">${cuesHtml}</div>
+            <div class="cornell-notes ${f52CornellMasked ? 'masked' : ''}" id="f52-cornell-notes">${notesHtml}</div>
+          </div>
+          <div class="cornell-sum"><strong>📝 本課一句話總結 (Summary)：</strong>${formatMathHTML(ch.intuitionZh)}</div>
+        </div>
+      `;
+    }
+
+    function copyTextSafe(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    }
+
+    function launchF52GeminiTutor() {
+      const ch = CHAPTERS.find(c => c.id === appState.activeCh) || CHAPTERS[0];
+      const inp = document.getElementById('f52-ai-input');
+      const userQ = (inp && inp.value.trim()) ? inp.value.trim() : (F52_TUTOR_CHIPS[ch.id] || ['請幫我溫習本課重點'])[0];
+      const tierMap = {
+        support: '保底 Support (目標 Level 2–3：用生活例子同最基本公式一步步拆解)',
+        standard: '標準 Standard (目標 Level 4–5：對齊 HKEAA Paper 1B 因果關鍵字與 M/A 分步評分準則)',
+        elite: '奪星 Elite (目標 Level 5*–5**：加入極端邊界條件、圖線斜率面積陷阱及歷屆高難度變式)'
+      };
+      const prompt = [
+        `你現在是「LPLSS HKDSE 物理自學 AI 助教」。請嚴格遵守以下規則：`,
+        `1. 範圍鎖定：只限香港中學文憑試（HKDSE）物理科必修 Book 1–5 及選修 E3（能量）、E4（醫學物理），絕不使用大學微積分（如 Maxwell 微分方程、∮B·dl）或超綱公式；如問題超綱請禮貌說明並拉回 DSE 範圍。`,
+        `2. 輔導階層：${tierMap[f52AiTier]}`,
+        `3. 三步漸進鷹架：先給「物理直覺與受力/電路方向判斷」→ 再列「DSE 標準公式與符號意義」→ 最後做「逐步代數/因果得分句」，並在結尾出一題同構跟進短問確認我真正明白。`,
+        ``,
+        `【當前溫習課題】中五下電磁學 ${ch.titleZh}`,
+        `【我的問題】${userQ}`
+      ].join('\n');
+      copyTextSafe(prompt);
+      showStatusToast('已複製 DSE 物理助教提示詞！正在打開 Gemini，直接貼上 (Ctrl+V / 長按貼上) 即可發問。');
+      setTimeout(() => window.open(GEMINI_SKILL_URL, '_blank', 'noopener'), 320);
+    }
+
+    function launchF52CornellGemini() {
+      const ch = CHAPTERS.find(c => c.id === appState.activeCh) || CHAPTERS[0];
+      const prompt = [
+        `你現在是「LPLSS HKDSE 物理康乃爾筆記及自測教練」（嚴格鎖定 HKDSE 物理 Book 4 電磁學範圍）。`,
+        `我剛溫習完【${ch.titleZh}】，核心直覺是：「${ch.intuitionZh}」。`,
+        `請按 Zimmerman 自主學習法：`,
+        `1. 先向我逐一提出 3 條「康乃爾左欄主動回憶短問」（涵蓋因果解釋及 DSE 常見陷阱，每次問 1 題等我回答再批改 M/A 得分關鍵字）；`,
+        `2. 我答完 3 題後，幫我整理一份精簡版康乃爾複習總結及弱點診斷。`
+      ].join('\n');
+      copyTextSafe(prompt);
+      showStatusToast('已複製康乃爾自測提示詞！正在打開 Gemini，貼上即可開始 3 題互動抽問。');
+      setTimeout(() => window.open(GEMINI_SKILL_URL, '_blank', 'noopener'), 320);
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      await loadState();
+      if (window.notebookAppApi && window.notebookAppApi.clientType === `notebooklm-mobile`) {
+        document.body.style.fontSize = `16px`;
+      }
+      setLanguage(appState.lang || `zh`);
+      selectChapter(appState.activeCh || 1);
+      if (appState.trapsOnly) {
+        const btn = document.getElementById(`btn-traps-only`);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, `true`);
+          btn.classList.add(`trap-active`);
+        }
+        applyFilters();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

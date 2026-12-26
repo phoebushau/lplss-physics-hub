@@ -1,18 +1,19 @@
 /**
- * LPLSS 物理科互動溫習網 — Google Apps Script 網頁應用程式（只限 LPLSS 帳戶）
- * ---------------------------------------------------------------------------
- * 作用：把溫習網的 HTML 檔（放在學校 Google Drive 資料夾）經 Apps Script 發佈，
- *       部署時選「誰可以存取：LPLSS（lplss.edu.hk）網域內的任何人」，
- *       學生就必須用 LPLSS Google 帳戶登入先睇到，同 ZPD 實戰操練一樣。
+ * LPLSS 物理科互動溫習網 — Google Apps Script 一鍵零權限版（只限 LPLSS 帳戶）
+ * ===========================================================================
+ * 💡 點解之前 Drive 資料夾版出 "No item with the given ID could be found"？
+ *    因為學校 lplss.edu.hk 嘅 Google Workspace 管理員封鎖咗自建 Apps Script 讀取 DriveApp API！
  *
- * 只需改下面 FOLDER_ID 一行，其餘不用改。
- * 網址用法：  <網頁應用程式網址>?page=F4_1   （無 page 參數 = 總目錄）
+ * ✅ 呢個新版本【完全唔使 Google Drive 權限、唔使填 FOLDER_ID】：
+ *    只要貼呢 1 個 Code.gs 檔案即刻跑得！（唔使逐個手動貼 8 個 HTML！）
+ *    佢會喺後台用 UrlFetchApp 由你嘅 GitHub 倉庫即時抓取最新 HTML 再派俾已登入 @lplss.edu.hk 嘅學生；
+ *    日後如果你將 GitHub Pages 關閉，或者更新咗 GitHub 檔案，呢度一樣全自動同步！
+ *
+ * （如果你連 GitHub 倉庫都想轉做 Private，就改用 apps-script-standalone/ 入面嘅內嵌 HTML 版。）
  */
 
-/** ① 貼上存放 HTML 檔的 Drive 資料夾 ID（資料夾網址 /folders/ 後面那串字） */
-const FOLDER_ID = 'PASTE_YOUR_DRIVE_FOLDER_ID_HERE';
+const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/phoebushau/lplss-physics-hub/main/';
 
-/** page 參數 → Drive 內的檔案名稱（檔名必須一模一樣） */
 const PAGES = {
   index: 'index.html',
   F3_Optics: 'F3_Optics.html',
@@ -24,12 +25,9 @@ const PAGES = {
   comics: 'comics.html'
 };
 
-/** 舊檔名別名（例如中文檔名漫畫劇場.html → comics） */
 const PAGE_ALIASES = { '漫畫劇場': 'comics' };
-
 const DEFAULT_TITLE = 'LPLSS 物理科互動溫習網';
 
-/** 網頁應用程式入口 */
 function doGet(e) {
   const requested = (e && e.parameter && e.parameter.page) || 'index';
   const key = PAGES[requested] ? requested : (PAGE_ALIASES[requested] || 'index');
@@ -37,7 +35,7 @@ function doGet(e) {
 
   let raw;
   try {
-    raw = loadPageFromDrive_(PAGES[key]);
+    raw = loadPage_(key);
   } catch (err) {
     return HtmlService.createHtmlOutput(errorPage_(String(err && err.message ? err.message : err)))
       .setTitle(DEFAULT_TITLE)
@@ -50,45 +48,34 @@ function doGet(e) {
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
-/** 老師一鍵自我檢查（在上方下拉選單揀 testDriveConnection 按 Run 即可授權及檢查 8 個檔案） */
-function testDriveConnection() {
-  Object.keys(PAGES).forEach(function (k) {
-    const content = loadPageFromDrive_(PAGES[k]);
-    Logger.log('✅ 成功讀取 ' + PAGES[k] + '（' + content.length + ' 字元）');
-  });
-}
-
-/** 由 Drive 資料夾讀取指定檔名（如有同名檔，取最近更新的一個） */
-function loadPageFromDrive_(fileName) {
-  const rawId = (FOLDER_ID || '').trim();
-  if (!rawId || rawId.indexOf('PASTE_') === 0) {
-    throw new Error('未設定 FOLDER_ID：請在 Code.gs 貼上 Drive 資料夾 ID（或資料夾網址）。');
-  }
-  const urlMatch = rawId.match(/\/folders\/([a-zA-Z0-9_-]+)/);
-  const cleanId = urlMatch ? urlMatch[1] : rawId.split('?')[0];
-  const folder = DriveApp.getFolderById(cleanId);
-  const it = folder.getFilesByName(fileName);
-  let latest = null;
-  while (it.hasNext()) {
-    const f = it.next();
-    if (f.isTrashed()) continue;
-    if (!latest || f.getLastUpdated() > latest.getLastUpdated()) latest = f;
-  }
-  if (!latest) {
-    throw new Error('資料夾內找不到「' + fileName + '」。請確認已上載並且檔名完全相同。');
-  }
-  if (latest.getMimeType() === MimeType.GOOGLE_DOCS) {
-    throw new Error('「' + fileName + '」被轉成了 Google 文件。請在 Drive 設定關閉「將上傳的檔案轉換為 Google 文件編輯器格式」，再重新上載原始 .html 檔。');
-  }
-  return latest.getBlob().getDataAsString('UTF-8');
-}
-
 /**
- * 把原本 GitHub Pages 版本的 HTML 調整成適合 Apps Script 的版本：
- *  1. 站內連結（index.html、F4_1.html …）→ 網頁應用程式網址 ?page=xxx，並以 target="_top" 開啟
- *  2. 注入一小段相容程式：外部連結自動開新分頁；「複製提示詞」在 Apps Script 框架內仍可用
- * 原檔不用改，GitHub 版本與 Drive 版本可以是同一份檔案。
+ * 優先讀取專案內嵌 HTML 檔（如有加入 index.html 等），
+ * 否則自動由 GitHub Raw 抓取並快取 5 分鐘（完全無需 DriveApp 權限！）
  */
+function loadPage_(key) {
+  try {
+    return HtmlService.createHtmlOutputFromFile(key).getContent();
+  } catch (_) {
+    // 專案內未放該 HTML 檔 → 自動由 GitHub Raw 讀取
+  }
+  const cache = CacheService.getScriptCache();
+  const cacheKey = 'lplss_phy_v1_' + key;
+  const cached = cache.get(cacheKey);
+  if (cached) return cached;
+
+  const url = GITHUB_RAW_BASE + encodeURIComponent(PAGES[key]);
+  const resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+  if (resp.getResponseCode() !== 200) {
+    throw new Error('讀取 ' + PAGES[key] + ' 失敗（HTTP ' + resp.getResponseCode() + '）');
+  }
+  const text = resp.getContentText('UTF-8');
+  // Apps Script 單一 Cache 上限 100KB，細檔自動快取 5 分鐘，大檔即時回傳
+  if (text.length < 95000) {
+    try { cache.put(cacheKey, text, 300); } catch (_) {}
+  }
+  return text;
+}
+
 function transformHtml_(html, appUrl) {
   const names = Object.keys(PAGES).concat(Object.keys(PAGE_ALIASES))
     .map(function (n) { return n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); })
@@ -110,7 +97,6 @@ function transformHtml_(html, appUrl) {
   return out;
 }
 
-/** 取 <title> 作分頁標題 */
 function extractTitle_(html) {
   const m = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
   return m ? m[1].trim() : '';
@@ -123,14 +109,9 @@ function errorPage_(msg) {
   return '<div style="font-family:sans-serif;max-width:640px;margin:48px auto;padding:24px;' +
     'border:2px solid #c62828;border-radius:12px;background:#fff5f5">' +
     '<h2 style="color:#c62828;margin-top:0">⚠️ 溫習網暫時未能載入</h2>' +
-    '<p>' + safe + '</p><p style="color:#666">（老師請檢查 Drive 資料夾及 Code.gs 設定）</p></div>';
+    '<p>' + safe + '</p></div>';
 }
 
-/**
- * Apps Script 會把網頁放在 Google 的 iframe 入面：
- *  - 指向其他網站的連結如果無 target，會被拒絕 → 自動改為開新分頁
- *  - navigator.clipboard 可能被 iframe 權限阻擋 → 先用 execCommand('copy') 同步複製
- */
 const COMPAT_SHIM_ = [
   '<script>',
   '(function () {',
