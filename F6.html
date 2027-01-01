@@ -3859,5 +3859,37 @@
 
     document.addEventListener('DOMContentLoaded', initApp);
   </script>
+  <!-- LPLSS Google Sites Iframe Compatibility (Clipboard + Embed Code Nav) -->
+  <script>
+  (function () {
+    if (/googleusercontent\.com$/i.test(location.hostname)) {
+      document.querySelectorAll("a[href=\"index.html\"]").forEach(function (a) { a.style.display = "none"; });
+    }
+    if (window.self !== window.top) {
+      function syncCopy(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = String(text); ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+          (document.body || document.documentElement).appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          ta.parentNode.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      }
+      try {
+        var cb = navigator.clipboard;
+        var orig = cb && cb.writeText ? cb.writeText.bind(cb) : null;
+        var patched = function (text) {
+          if (syncCopy(text)) return Promise.resolve();
+          return orig ? orig(text) : Promise.reject(new Error("clipboard unavailable"));
+        };
+        if (cb) { cb.writeText = patched; }
+        else { Object.defineProperty(navigator, "clipboard", { value: { writeText: patched }, configurable: true }); }
+      } catch (e) {}
+    }
+  })();
+  </script>
 </body>
 </html>
