@@ -345,7 +345,7 @@
         <p class="brand-subtitle" id="main-subtitle">一句話核心直覺 ➔ 逐步因果鏈 ➔ 易混對比 ➔ DSE 防坑自測與 KaTeX 公式總表</p>
       </div>
       <div class="top-actions">
-<a href="__LPLSS_GAS_EXEC_URL__" target="_top" class="pill-btn" style="text-decoration:none;display:inline-flex;align-items:center;">🏠 總目錄</a> <a href="https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fscript.google.com%2Fa%2Fmacros%2Flplss.edu.hk%2Fs%2FAKfycbzKPy_9sGjSj9uTJcj8apKQDsgGc5keMmuBZDmhFEaGMKn0eie3O_ciKI5_TlWrovO7%2Fexec" target="_blank" rel="noopener noreferrer" class="zpd-jump-btn" title="開啟 HKDSE 物理 ZPD 智能診斷系統">
+<a href="__LPLSS_GAS_EXEC_URL__" target="_top" class="pill-btn" style="text-decoration:none;display:inline-flex;align-items:center;">🏠 總目錄</a> <a href="https://script.google.com/a/macros/lplss.edu.hk/s/AKfycbzKPy_9sGjSj9uTJcj8apKQDsgGc5keMmuBZDmhFEaGMKn0eie3O_ciKI5_TlWrovO7/exec?lplss=1" target="_blank" rel="noopener noreferrer" class="zpd-jump-btn" title="開啟 HKDSE 物理 ZPD 智能診斷系統">
           <i data-lucide="zap" style="width:16px;height:16px;"></i>
           <span>ZPD 實戰操練 ↗</span>
         </a>
@@ -385,9 +385,8 @@
         </div>
         <textarea id="f5-ai-q" rows="3" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--outline);font-family:inherit;" placeholder="輸入你對本課唔明嘅概念或 DSE 題目（例如：點解恆溫壓縮氣體時，壓強升咗但分子平均速率完全無變快？）…"></textarea>
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-          <span style="font-size:0.82rem;color:var(--on-surface-variant);">自動加入「只限 HKDSE 物理範圍＋三步鷹架＋中英術語對照」護欄提示詞（首次請先按「首次加入 Skill」）。</span>
+          <span style="font-size:0.82rem;color:var(--on-surface-variant);">自動加入「只限 HKDSE 物理範圍＋三步鷹架＋中英術語對照」護欄提示詞。</span>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <a class="pill-btn" style="text-decoration:none;" href="https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fcustomize%2Fskills%2Fd%2F1L7DaDnvXOhM1PHW4pv-YC4R2-yZU7ke8%3Fusp%3Dsharing" target="_blank" rel="noopener noreferrer">⚙️ 首次加入 Skill ↗</a>
             <button type="button" class="pill-btn active" onclick="launchF5Gemini()">💬 複製提問並打開 Gemini 對話 ↗</button>
           </div>
         </div>
@@ -444,8 +443,7 @@
 
   <script>
     const GEMINI_SKILL_URL = "https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fapp";
-    const GEMINI_SKILL_INSTALL_URL = "https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fcustomize%2Fskills%2Fd%2F1L7DaDnvXOhM1PHW4pv-YC4R2-yZU7ke8%3Fusp%3Dsharing";
-    const GEMINI_SKILL_HANDLE = "@lplss-物理科專屬自學-ai-助教與康乃爾筆記教練";
+    const GEMINI_SKILL_HANDLE = "你是「LPLSS 香港中學文憑試（HKDSE）物理科專屬自學 AI 助教與康乃爾筆記教練」。請嚴格遵守以下守則：\n【1. 嚴格 HKDSE 範圍護欄】只限回答 HKDSE 物理必修 Books 1–5（熱和氣體、力和運動、波動／幾何光學／光波／聲波、電和磁、放射現象和核能）及本校選修 E3（能量和能源的使用）、E4（醫學物理學）。嚴禁使用大學微積分或非考評局公式表符號；所有物理量必附標準 SI 負指數單位（如 m s⁻¹、J kg⁻¹ °C⁻¹，取 g = 9.81 m s⁻²）。若問題屬其他科目或超出 DSE 物理範圍，必須禮貌婉拒：「呢個問題超出咗 HKDSE 物理科考試範圍呀！不如我哋集中返喺 DSE 物理常考概念或者試題拆解？」\n【2. 三步漸進鷹架】切勿只給最終數字，必按：(1) 💡 物理直覺與判向（微觀機制／FBD／光線或能量流向）→ (2) 📐 DSE 標準公式與適用條件 → (3) ✍️ 滿分步驟（標示 [1M]/[1A] 關鍵字與常見 MC 誘答陷阱），並在結尾出 1 題簡短「同構跟進小測問」等我試答。\n【3. 康乃爾主動回憶模式】如要求康乃爾筆記或抽問，按【左欄主動回憶提問】、【右欄因果鏈＋公式＋DSE陷阱】、【底欄兩句核心總結】整理；自測抽問每次只問 1 題，等我作答後按 HKEAA 準則批改。";
     const LOCAL_STORE_KEY = `hkdse_f5_phy_concept_state_v3`;
     const appState = {
       chapter: `heat4`,
@@ -1471,6 +1469,38 @@ let katexRetries = 0;
     }
 
     document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+  <!-- LPLSS Google Sites Iframe Compatibility (Clipboard + Embed Code Nav) -->
+  <script>
+  (function () {
+    if (/googleusercontent\.com$/i.test(location.hostname)) {
+      document.querySelectorAll("a[href=\"index.html\"]").forEach(function (a) { a.style.display = "none"; });
+    }
+    if (window.self !== window.top) {
+      function syncCopy(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = String(text); ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+          (document.body || document.documentElement).appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          ta.parentNode.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      }
+      try {
+        var cb = navigator.clipboard;
+        var orig = cb && cb.writeText ? cb.writeText.bind(cb) : null;
+        var patched = function (text) {
+          if (syncCopy(text)) return Promise.resolve();
+          return orig ? orig(text) : Promise.reject(new Error("clipboard unavailable"));
+        };
+        if (cb) { cb.writeText = patched; }
+        else { Object.defineProperty(navigator, "clipboard", { value: { writeText: patched }, configurable: true }); }
+      } catch (e) {}
+    }
+  })();
   </script>
 </body>
 </html>

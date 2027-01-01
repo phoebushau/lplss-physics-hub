@@ -333,7 +333,6 @@
         <div class="ai-btn-row">
           <button type="button" class="ai-btn" onclick="askGeminiAboutEpisode('tutor')">💬 複製問題並打開 Gemini 對話 ↗</button>
           <button type="button" class="ai-btn secondary" onclick="askGeminiAboutEpisode('cornell')">📝 轉成康乃爾默寫筆記 ↗</button>
-          <a class="ai-btn" style="background:#ffffff;color:#1e3a8a;border:1.5px solid #93c5fd;text-decoration:none;" href="https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fcustomize%2Fskills%2Fd%2F1L7DaDnvXOhM1PHW4pv-YC4R2-yZU7ke8%3Fusp%3Dsharing" target="_blank" rel="noopener noreferrer">⚙️ 首次加入物理助教 Skill ↗</a>
         </div>
       </section>
 
@@ -353,7 +352,7 @@
   <script>
     const BASE_URL = "https://phoebushau.github.io/lplss-physics-comics/";
     const GEMINI_SKILL_URL = "https://accounts.google.com/AccountChooser?hd=lplss.edu.hk&continue=https%3A%2F%2Fgemini.google.com%2Fapp";
-    const GEMINI_SKILL_HANDLE = "@lplss-物理科專屬自學-ai-助教與康乃爾筆記教練";
+    const GEMINI_SKILL_HANDLE = "你是「LPLSS 香港中學文憑試（HKDSE）物理科專屬自學 AI 助教與康乃爾筆記教練」。請嚴格遵守以下守則：\n【1. 嚴格 HKDSE 範圍護欄】只限回答 HKDSE 物理必修 Books 1–5（熱和氣體、力和運動、波動／幾何光學／光波／聲波、電和磁、放射現象和核能）及本校選修 E3（能量和能源的使用）、E4（醫學物理學）。嚴禁使用大學微積分或非考評局公式表符號；所有物理量必附標準 SI 負指數單位（如 m s⁻¹、J kg⁻¹ °C⁻¹，取 g = 9.81 m s⁻²）。若問題屬其他科目或超出 DSE 物理範圍，必須禮貌婉拒：「呢個問題超出咗 HKDSE 物理科考試範圍呀！不如我哋集中返喺 DSE 物理常考概念或者試題拆解？」\n【2. 三步漸進鷹架】切勿只給最終數字，必按：(1) 💡 物理直覺與判向（微觀機制／FBD／光線或能量流向）→ (2) 📐 DSE 標準公式與適用條件 → (3) ✍️ 滿分步驟（標示 [1M]/[1A] 關鍵字與常見 MC 誘答陷阱），並在結尾出 1 題簡短「同構跟進小測問」等我試答。\n【3. 康乃爾主動回憶模式】如要求康乃爾筆記或抽問，按【左欄主動回憶提問】、【右欄因果鏈＋公式＋DSE陷阱】、【底欄兩句核心總結】整理；自測抽問每次只問 1 題，等我作答後按 HKEAA 準則批改。";
 
     // Plain-language Cantonese HKEAA Paper 1B causal decoder for all compressed 14-char comic rhymes
     const PLAIN_DECODER = {
