@@ -2366,7 +2366,7 @@
                 </div>
               </div>
               <div class="diagram-svg-wrap">
-                <svg viewBox="0 0 640 205" aria-hidden="true">
+                <svg viewBox="0 0 640 205" width=\"100%\" aria-hidden="true">
                   <!-- Left: T-t Graph -->
                   <line x1="60" y1="20" x2="60" y2="170" stroke="var(--on-surface-variant)" stroke-width="2"/>
                   <line x1="60" y1="170" x2="380" y2="170" stroke="var(--on-surface-variant)" stroke-width="2"/>
@@ -2424,7 +2424,7 @@
               <button type="button" class="diag-btn ${!isSmallHot ? 'active' : ''}" onclick="setDiag('heat1','eq')">${tInline('50°C 小杯 vs 50°C 大桶（熱平衡）', '50°C Small vs 50°C Big')}</button>
             </div>
             <div class="diagram-svg-wrap">
-              <svg viewBox="0 0 640 205" aria-hidden="true">
+              <svg viewBox="0 0 640 205" width=\"100%\" aria-hidden="true">
                 <rect x="24" y="28" width="170" height="148" rx="18" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
                 <text x="109" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">A：少質量小杯 (0.2 kg)</text>
                 <text x="109" y="92" text-anchor="middle" font-size="26" font-weight="700" fill="var(--primary)">${tA}</text>
@@ -2499,7 +2499,7 @@
               </div>
             </div>
             <div class="diagram-svg-wrap">
-              <svg viewBox="0 0 640 210" aria-hidden="true">
+              <svg viewBox="0 0 640 210" width=\"100%\" aria-hidden="true">
                 <line x1="46" y1="14" x2="46" y2="175" stroke="var(--on-surface-variant)" stroke-width="2"/>
                 <line x1="46" y1="175" x2="615" y2="175" stroke="var(--on-surface-variant)" stroke-width="2"/>
                 <line x1="46" y1="132" x2="600" y2="132" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
@@ -2541,7 +2541,7 @@
                 </div>
               </div>
               <div class="diagram-svg-wrap">
-                <svg viewBox="0 0 640 195" aria-hidden="true">
+                <svg viewBox="0 0 640 195" width=\"100%\" aria-hidden="true">
                   <!-- Left: Dull Black Can -->
                   <rect x="48" y="38" width="110" height="122" rx="10" fill="#18181b" stroke="#52525b" stroke-width="2"/>
                   <text x="103" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">黑啞面罐</text>
@@ -2591,7 +2591,7 @@
               <button type="button" class="diag-btn ${!isDay?'active':''}" onclick="setDiag('heat3','night')">🌙 ${tInline('夜間陸風', 'Night: Land Breeze')}</button>
             </div>
             <div class="diagram-svg-wrap">
-              <svg viewBox="0 0 640 200" aria-hidden="true">
+              <svg viewBox="0 0 640 200" width=\"100%\" aria-hidden="true">
                 <path id="conv-loop" d="${loopPath}" fill="none" stroke="var(--outline)" stroke-width="2" stroke-dasharray="6 5"/>
                 <circle r="6" fill="var(--error)"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#conv-loop"/></animateMotion></circle>
                 <circle r="6" fill="var(--primary)"><animateMotion dur="3.6s" begin="1.8s" repeatCount="indefinite"><mpath href="#conv-loop"/></animateMotion></circle>
@@ -2650,7 +2650,7 @@
                 </div>
               </div>
               <div class="diagram-svg-wrap">
-                <svg viewBox="0 0 640 205" aria-hidden="true">
+                <svg viewBox="0 0 640 205" width=\"100%\" aria-hidden="true">
                   <!-- Top: s-x graph -->
                   <line x1="60" y1="16" x2="60" y2="120" stroke="var(--on-surface-variant)" stroke-width="1.8"/>
                   <line x1="50" y1="68" x2="600" y2="68" stroke="var(--on-surface-variant)" stroke-width="1.8"/>
@@ -2695,7 +2695,7 @@
               <button type="button" class="diag-btn ${!isRight?'active':''}" onclick="setDiag('wave1','left')">${tInline('← 波向左傳', '← Travels Left')}</button>
             </div>
             <div class="diagram-svg-wrap">
-              <svg viewBox="0 0 640 190" aria-hidden="true">
+              <svg viewBox="0 0 640 190" width=\"100%\" aria-hidden="true">
                 <line x1="30" y1="95" x2="610" y2="95" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="5 5"/>
                 <path d="M 40 95 Q 110 15, 180 95 T 320 95 T 460 95 T 600 95" fill="none" stroke="var(--primary)" stroke-width="4"/>
                 <path d="${isRight ? 'M 62 95 Q 132 15, 202 95 T 342 95 T 482 95 T 622 95' : 'M 18 95 Q 88 15, 158 95 T 298 95 T 438 95 T 578 95'}" fill="none" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="6 5"/>
@@ -2862,7 +2862,7 @@
                   </div>
                 </div>
               ` : ''}
-              <div class="diagram-svg-wrap"><svg viewBox="0 0 640 196" aria-hidden="true">${svgInner}</svg></div>
+              <div class="diagram-svg-wrap"><svg viewBox="0 0 640 196" width=\"100%\" aria-hidden="true">${svgInner}</svg></div>
               <p class="diagram-caption">${tInline(capZh, capEn)}</p>
             </div>`;
         }
@@ -2886,7 +2886,7 @@
               <button type="button" class="diag-btn ${mode==='n2_flat'?'active':''}" onclick="setDiag('wave2','n2_flat')">定格 t = T/4 (拉平最大動能)</button>
             </div>
             <div class="diagram-svg-wrap">
-              <svg viewBox="0 0 640 190" aria-hidden="true" id="f4-wave2-svg" data-loops="${isN2 ? 2 : 4}" data-flat="${isFlat ? '1' : '0'}" data-live="${live ? '1' : '0'}">
+              <svg viewBox="0 0 640 190" width=\"100%\" aria-hidden="true" id="f4-wave2-svg" data-loops="${isN2 ? 2 : 4}" data-flat="${isFlat ? '1' : '0'}" data-live="${live ? '1' : '0'}">
                 <line x1="40" y1="30" x2="40" y2="160" stroke="var(--on-surface)" stroke-width="5"/>
                 <line x1="600" y1="30" x2="600" y2="160" stroke="var(--on-surface)" stroke-width="5"/>
                 <line x1="40" y1="95" x2="600" y2="95" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 4"/>
@@ -2942,7 +2942,7 @@
                 </div>
               </div>
               <div class="diagram-svg-wrap">
-                <svg viewBox="0 0 640 190" aria-hidden="true" style="background:#0f172a;border-radius:12px;">
+                <svg viewBox="0 0 640 190" width=\"100%\" aria-hidden="true" style="background:#0f172a;border-radius:12px;">
                   ${[1,2,3,4,5,6,7].map(i => `<line x1="${i*80}" y1="10" x2="${i*80}" y2="180" stroke="#1e293b" stroke-width="1"/>`).join('')}
                   ${[1,2,3].map(j => `<line x1="15" y1="${j*47.5}" x2="625" y2="${j*47.5}" stroke="#1e293b" stroke-width="1"/>`).join('')}
                   <line x1="15" y1="95" x2="625" y2="95" stroke="#334155" stroke-width="1.5"/>
@@ -2968,7 +2968,7 @@
                 <button type="button" class="diag-btn ${!isIn?'active':''}" onclick="setDiagKey('wave3Phase','anti')">${tInline('反相發聲 Anti-Phase (2014 Q18 真題!)', 'Anti-Phase Speakers (2014 Q18)')}</button>
               </div>
               <div class="diagram-svg-wrap">
-                <svg viewBox="0 0 640 195" aria-hidden="true">
+                <svg viewBox="0 0 640 195" width=\"100%\" aria-hidden="true">
                   <rect x="14" y="34" width="84" height="36" rx="6" fill="var(--on-surface)"/>
                   <text x="56" y="57" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">S₁ (${isIn ? '同相' : '反相'})</text>
                   <rect x="14" y="124" width="84" height="36" rx="6" fill="var(--on-surface)"/>

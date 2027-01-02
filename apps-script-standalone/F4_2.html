@@ -580,16 +580,12 @@
     }
     .svg-canvas-box {
       width: 100%;
-      min-height: 290px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
       overflow: hidden;
     }
     .svg-canvas-box svg {
       width: 100%;
       height: auto;
-      max-height: 320px;
       display: block;
     }
     .sim-controls {
@@ -2599,15 +2595,15 @@
     function renderF42Cornell() {
       const box = document.getElementById('f42-cornell-box');
       if (!box) return;
-      const ch = CHAPTERS.find(c => c.id === appState.activeChapter) || CHAPTERS[0];
-      const cues = ch.traps.map(tr => `<div><strong>❓ 防坑提問：</strong>${tr.titleZh} (${tr.ref})</div>`).join('');
-      const notes = ch.causalSteps.map(s => `<div><strong>• ${s.labelZh}：</strong>${s.bodyZh}</div>`).concat(
-        ch.traps.map(tr => `<div style="background:#fef2f2;color:#b91c1c;padding:6px 9px;border-radius:8px;"><strong>⚠ DSE 保命：</strong>${tr.detailZh}</div>`)
+      const ch = CHAPTERS[appState.chapter] || CHAPTERS.ch1;
+      const cues = ch.traps.map(tr => `<div><strong>❓ 防坑提問：</strong>${formatMathHTML(tr.titleZh)} (${tr.ref})</div>`).join('');
+      const notes = ch.causalSteps.map(s => `<div><strong>• ${formatMathHTML(s.labelZh)}：</strong>${formatMathHTML(s.bodyZh)}</div>`).concat(
+        ch.traps.map(tr => `<div style="background:#fef2f2;color:#b91c1c;padding:6px 9px;border-radius:8px;"><strong>⚠ DSE 保命：</strong>${formatMathHTML(tr.detailZh)}</div>`)
       ).join('');
-      box.innerHTML = `<div class="cornell-sheet"><div class="cornell-hdr"><span>LPLSS 中四下力學康乃爾筆記｜${ch.titleZh}</span><span>Zimmerman 自主默寫表</span></div><div class="cornell-body"><div class="cornell-cues">${cues}</div><div class="cornell-notes ${__f42Mask?'masked':''}" id="f42-cn-notes">${notes}</div></div><div class="cornell-sum"><strong>📝 單元核心總結 (Summary)：</strong>${ch.intuitionZh}</div></div>`;
+      box.innerHTML = `<div class="cornell-sheet"><div class="cornell-hdr"><span>LPLSS 中四下力學康乃爾筆記｜${ch.titleZh}</span><span>Zimmerman 自主默寫表</span></div><div class="cornell-body"><div class="cornell-cues">${cues}</div><div class="cornell-notes ${__f42Mask?'masked':''}" id="f42-cn-notes">${notes}</div></div><div class="cornell-sum"><strong>📝 單元核心總結 (Summary)：</strong>${formatMathHTML(ch.intuitionZh)}</div></div>`;
     }
     function launchF42Gemini() {
-      const ch = CHAPTERS.find(c => c.id === appState.activeChapter) || CHAPTERS[0];
+      const ch = CHAPTERS[appState.chapter] || CHAPTERS.ch1;
       const q = (document.getElementById('f42-ai-q').value || '').trim() || `請用三步鷹架幫我複習「${ch.titleZh}」的受力分析與常犯陷阱，並出一題 DSE MC 考我！`;
       const prompt = `${GEMINI_SKILL_HANDLE}\n【LPLSS HKDSE 物理導師｜嚴格只限 HKDSE 物理課程範圍】\n當前課題：中四物理下學期（力和運動）— ${ch.titleZh}\n教學模式：${__f42Tier} Mode\n學生提問：${q}\n（請先引導畫孤立物體圖 FBD 及選定正方向，使用 g = 9.81 m s⁻² 及考評局中英術語。）`;
       if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(()=>{});
@@ -2615,7 +2611,7 @@
       setTimeout(() => window.open(GEMINI_SKILL_URL, '_blank', 'noopener'), 350);
     }
     function launchF42CornellGemini() {
-      const ch = CHAPTERS.find(c => c.id === appState.activeChapter) || CHAPTERS[0];
+      const ch = CHAPTERS[appState.chapter] || CHAPTERS.ch1;
       const prompt = `${GEMINI_SKILL_HANDLE}\n請按康乃爾筆記法（左欄提問 Cues、右欄因果與公式 Notes、底欄總結 Summary）整理 HKDSE 力學「${ch.titleZh}」，並出 3 題真實 DSE 風格快測題（等我作答後才批改）！`;
       if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(()=>{});
       showToast('已複製康乃爾指令！正在開啟 Gemini…');
@@ -2641,12 +2637,17 @@
       else if (chId === 'ch4' && labIdx === 1) renderLabCh4TwoSlopes(host);
       else if (chId === 'ch5' && labIdx === 0) renderLabCh5Impulse(host);
       else if (chId === 'ch5' && labIdx === 1) renderLabCh5Collision(host);
+
+      if (activeId) {
+        const restored = document.getElementById(activeId);
+        if (restored) restored.focus({ preventScroll: true });
+      }
     }
 
-    // Reusable SVG Arrowhead Markers (auto-oriented, theme-colored)
+    // Reusable SVG Arrowhead Markers (auto-oriented, theme-colored, iOS Safari compatible)
     function svgArrowDefs(prefix) {
       const mk = (id, cls) =>
-        `<marker id="${prefix}-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="${cls}"></path></marker>`;
+        `<marker id="${prefix}-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="${cls}"></path></marker>`;
       return `<defs>
         ${mk('primary', 'svg-primary-fill')}
         ${mk('secondary', 'svg-secondary-fill')}
@@ -2655,11 +2656,6 @@
         ${mk('purple', 'svg-purple-fill')}
         ${mk('ink', 'svg-ink')}
       </defs>`;
-    
-      if (activeId) {
-        const restored = document.getElementById(activeId);
-        if (restored) restored.focus({ preventScroll: true });
-      }
     }
 
     // --- Ch 1 Lab A: v-t Graph Analysis ---
@@ -2743,7 +2739,7 @@
 
       host.innerHTML = `
         <div class="svg-canvas-box">
-          <svg viewBox="0 0 600 322" aria-label="Synchronized s-t, v-t, and a-t motion graphs">
+          <svg viewBox="0 0 600 322" width=\"100%\" aria-label="Synchronized s-t, v-t, and a-t motion graphs">
             <rect x="0" y="0" width="600" height="322" rx="12" class="svg-bg"></rect>
 
             <!-- 1. Top Panel: s-t Graph -->
@@ -2827,7 +2823,7 @@
 
       host.innerHTML = `
         <div class="svg-canvas-box">
-          <svg viewBox="0 0 600 220" aria-label="Stopping distance simulator">
+          <svg viewBox="0 0 600 220" width=\"100%\" aria-label="Stopping distance simulator">
             <rect x="0" y="0" width="600" height="220" rx="12" class="svg-bg"></rect>
             <!-- Road -->
             <rect x="40" y="95" width="520" height="44" rx="8" class="svg-card"></rect>
@@ -2894,7 +2890,7 @@
       if (mode === 0) {
         const isUp = dir === 'up';
         svgHtml = `
-          <svg viewBox="0 0 600 260" aria-label="Rough incline free-body diagram">
+          <svg viewBox="0 0 600 260" width=\"100%\" aria-label="Rough incline free-body diagram">
             <rect x="0" y="0" width="600" height="260" rx="12" class="svg-bg"></rect>
             <polygon points="100,220 500,220 500,60" class="svg-card"></polygon>
             <g transform="translate(320,132) rotate(-21.8)">
@@ -2918,7 +2914,7 @@
         const rLen = lift === 'up' ? 98 : (lift === 'steady' ? 72 : 44);
         const rLabel = lift === 'up' ? 'R = m(g + a) > mg' : (lift === 'steady' ? 'R = mg' : 'R = m(g − a) < mg');
         svgHtml = `
-          <svg viewBox="0 0 600 260" aria-label="Lift passenger free-body diagram">
+          <svg viewBox="0 0 600 260" width=\"100%\" aria-label="Lift passenger free-body diagram">
             <rect x="0" y="0" width="600" height="260" rx="12" class="svg-bg"></rect>
             <rect x="210" y="25" width="180" height="210" rx="14" class="svg-card"></rect>
             <rect x="260" y="195" width="80" height="14" rx="3" class="svg-plank"></rect>
@@ -2937,7 +2933,7 @@
           : (lift === 'steady' ? tPlain('靜止或勻速行駛 (a = 0)：向上法向反作用力 R 與向下 W 平衡相等。', 'At rest or constant speed (a = 0): R = mg.') : tPlain('加速度 a 向下（向下加速或向上減速）：法向反作用力 R < mg（視重變輕）。', 'Acceleration DOWNWARD: R < mg (lighter feeling).'));
       } else {
         svgHtml = `
-          <svg viewBox="0 0 600 270" aria-label="Pulley connected system free-body diagram">
+          <svg viewBox="0 0 600 270" width=\"100%\" aria-label="Pulley connected system free-body diagram">
             ${svgArrowDefs('pul')}
             <rect x="0" y="0" width="600" height="270" rx="12" class="svg-bg"></rect>
             <rect x="70" y="128" width="320" height="118" rx="8" class="svg-card"></rect>
@@ -3036,7 +3032,7 @@
 
       host.innerHTML = `
         <div class="svg-canvas-box">
-          <svg viewBox="0 0 600 260" aria-label="Incline force resolver">
+          <svg viewBox="0 0 600 260" width=\"100%\" aria-label="Incline force resolver">
             ${svgArrowDefs('inc')}
             <rect x="0" y="0" width="600" height="260" rx="12" class="svg-bg"></rect>
             <polygon points="${x1},${y1} ${x2},${y2} ${x3},${y3}" class="svg-card"></polygon>
@@ -3111,7 +3107,7 @@
 
       host.innerHTML = `
         <div class="svg-canvas-box">
-          <svg viewBox="0 0 600 270" aria-label="Lever moment with oblique angle">
+          <svg viewBox="0 0 600 270" width=\"100%\" aria-label="Lever moment with oblique angle">
             ${svgArrowDefs('lev')}
             <rect x="0" y="0" width="600" height="270" rx="12" class="svg-bg"></rect>
             <!-- Line of action dashed extension -->
@@ -3178,7 +3174,7 @@
 
       host.innerHTML = `
         <div class="svg-canvas-box">
-          <svg viewBox="0 0 600 265" aria-label="Plank tipping threshold simulator">
+          <svg viewBox="0 0 600 265" width=\"100%\" aria-label="Plank tipping threshold simulator">
             ${svgArrowDefs('plk')}
             <rect x="0" y="0" width="600" height="265" rx="12" class="svg-bg"></rect>
             <!-- Supports X (x=1.0) and Y (x=3.0) -->
@@ -3250,7 +3246,7 @@
 
       host.innerHTML = `
         <div class="svg-canvas-box">
-          <svg viewBox="0 0 600 245" aria-label="Skater track energy bar chart">
+          <svg viewBox="0 0 600 245" width=\"100%\" aria-label="Skater track energy bar chart">
             <rect x="0" y="0" width="600" height="245" rx="12" class="svg-bg"></rect>
             <!-- U-Track -->
             <path d="M 80 70 Q 200 340 320 70" class="svg-primary" fill="none"></path>
@@ -3326,7 +3322,7 @@
 
       host.innerHTML = `
         <div class="svg-canvas-box">
-          <svg viewBox="0 0 600 230" aria-label="Two smooth slopes comparison">
+          <svg viewBox="0 0 600 230" width=\"100%\" aria-label="Two smooth slopes comparison">
             <rect x="0" y="0" width="600" height="230" rx="12" class="svg-bg"></rect>
             <line x1="40" y1="65" x2="560" y2="65" class="svg-grid"></line>
             <text x="265" y="52" class="svg-ink">同高度釋放 h = ${h.toFixed(1)} m</text>
@@ -3388,7 +3384,7 @@
 
       host.innerHTML = `
         <div class="svg-canvas-box">
-          <svg viewBox="0 0 600 245" aria-label="Force-time impulse cushioning graph">
+          <svg viewBox="0 0 600 245" width=\"100%\" aria-label="Force-time impulse cushioning graph">
             ${svgArrowDefs('imp')}
             <rect x="0" y="0" width="600" height="245" rx="12" class="svg-bg"></rect>
             <line x1="60" y1="210" x2="60" y2="24" class="svg-axis" marker-end="url(#imp-ink)"></line>
@@ -3485,7 +3481,7 @@
 
       host.innerHTML = `
         <div class="svg-canvas-box">
-          <svg viewBox="0 0 600 210" aria-label="1D collision simulator">
+          <svg viewBox="0 0 600 210" width=\"100%\" aria-label="1D collision simulator">
             <rect x="0" y="0" width="600" height="210" rx="12" class="svg-bg"></rect>
             ${svgArrowDefs('col')}
             <text x="26" y="28" class="svg-ink">${tPlain('碰撞前初態 (向右為正 +)', 'Initial State (Right = +)')}</text>

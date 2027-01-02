@@ -1352,7 +1352,7 @@
         if (lbl) lbl.textContent = `${(u / 50).toFixed(2)} m`;
 
         box.innerHTML = `
-          <svg viewBox="0 0 520 212" role="img" aria-label="平面鏡光線圖（含標準方向箭嘴）">
+          <svg viewBox="0 0 520 212" width=\"100%\" role="img" aria-label="平面鏡光線圖（含標準方向箭嘴）">
             <line x1="20" y1="${footY}" x2="500" y2="${footY}" stroke="#a1a1aa" stroke-width="1.5"/>
             ${!s.mirrorHalfMode ? `<line x1="${mx}" y1="24" x2="${mx}" y2="${footY}" stroke="#94a3b8" stroke-width="4" stroke-dasharray="3 3"/>` : ''}
             <!-- Mirror back hatching + Required H/2 mirror active zone -->
@@ -1456,7 +1456,7 @@
           const vio = traceColour(1.56);
 
           box.innerHTML = `
-            <svg viewBox="0 0 520 212" role="img" aria-label="三稜鏡折射與白光色散光路圖">
+            <svg viewBox="0 0 520 212" width=\"100%\" role="img" aria-label="三稜鏡折射與白光色散光路圖">
               <rect x="12" y="10" width="496" height="192" rx="6" fill="#18181b"/>
               <!-- 60 deg Glass Prism -->
               <polygon points="250,24 166,170 334,170" fill="#e0f2fe" fill-opacity="0.22" stroke="#7dd3fc" stroke-width="2.2"/>
@@ -1496,7 +1496,7 @@
           const coinY = waterY + realD;
           const imgY = waterY + appD;
           box.innerHTML = `
-            <svg viewBox="0 0 520 205" role="img" aria-label="視深光線圖（含出水點法線與方向箭嘴）">
+            <svg viewBox="0 0 520 205" width=\"100%\" role="img" aria-label="視深光線圖（含出水點法線與方向箭嘴）">
               <rect x="20" y="${waterY}" width="480" height="132" rx="6" fill="#e0f2fe"/>
               <line x1="20" y1="${waterY}" x2="500" y2="${waterY}" stroke="#0284c7" stroke-width="2"/>
               <text x="485" y="${waterY + 18}" text-anchor="end" font-size="11" font-weight="700" fill="#0369a1">介質 n = ${n.toFixed(2)}</text>
@@ -1559,7 +1559,7 @@
         }
 
         box.innerHTML = `
-          <svg viewBox="0 0 520 208" role="img" aria-label="斯涅爾定律與全內反射模擬（含箭嘴）">
+          <svg viewBox="0 0 520 208" width=\"100%\" role="img" aria-label="斯涅爾定律與全內反射模擬（含箭嘴）">
             <rect x="16" y="12" width="488" height="92" rx="4" fill="#ffffff"/>
             <rect x="16" y="104" width="488" height="92" rx="4" fill="#e0f2fe"/>
             <line x1="16" y1="104" x2="504" y2="104" stroke="#0284c7" stroke-width="2"/>
@@ -1642,7 +1642,7 @@
       const r3BlockedByCard = s.halfCovered && r3LensY < cy;
 
       box.innerHTML = `
-        <svg viewBox="0 0 520 220" role="img" aria-label="薄透鏡三條標準主光線追蹤圖（含方向箭嘴）">
+        <svg viewBox="0 0 520 220" width=\"100%\" role="img" aria-label="薄透鏡三條標準主光線追蹤圖（含方向箭嘴）">
           <!-- Principal Axis -->
           <line x1="12" y1="${cy}" x2="508" y2="${cy}" stroke="#71717a" stroke-width="1.4"/>
           <text x="266" y="${cy + 14}" font-size="9.5" font-weight="700" fill="#52525b">C</text>

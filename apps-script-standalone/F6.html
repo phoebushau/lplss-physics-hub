@@ -2849,7 +2849,7 @@
 
         if (field === 'cloud') {
           const svgHtml = `
-            <svg viewBox="0 0 520 202" role="img" aria-label="擴散雲室三類輻射電離軌跡對比圖">
+            <svg viewBox="0 0 520 202" width=\"100%\" role="img" aria-label="擴散雲室三類輻射電離軌跡對比圖">
               <rect x="14" y="14" width="492" height="174" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
               <!-- Alpha: thick, straight, short dense tracks -->
               <text x="95" y="38" fill="#fca5a5" font-size="11.5" font-weight="700" text-anchor="middle">α 軌跡（粗、直、短）</text>
@@ -2891,7 +2891,7 @@
           const alphaY = isE ? 160 : 58;
           const betaY = isE ? 28 : 188;
           const svgHtml = `
-            <svg viewBox="0 0 520 206" role="img" aria-label="三類輻射同場偏轉對比圖">
+            <svg viewBox="0 0 520 206" width=\"100%\" role="img" aria-label="三類輻射同場偏轉對比圖">
               <rect x="12" y="76" width="44" height="64" rx="8" fill="var(--on-surface)"/>
               <text x="34" y="106" fill="var(--background)" font-size="10.5" font-weight="700" text-anchor="middle">混合源</text>
               <text x="34" y="121" fill="var(--background)" font-size="9.5" text-anchor="middle">α+β⁻+γ</text>
@@ -2920,7 +2920,7 @@
 
         if (ray === 'all' && field === 'off') {
           const svgHtml = `
-            <svg viewBox="0 0 520 202" role="img" aria-label="三類輻射穿透紙張鋁片鉛塊總覽圖">
+            <svg viewBox="0 0 520 202" width=\"100%\" role="img" aria-label="三類輻射穿透紙張鋁片鉛塊總覽圖">
               <rect x="14" y="38" width="44" height="126" rx="8" fill="var(--on-surface)"/>
               <text x="36" y="104" fill="var(--background)" font-size="10.5" font-weight="700" text-anchor="middle">放射源</text>
               <rect x="175" y="28" width="10" height="146" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
@@ -2975,7 +2975,7 @@
           }
         }
         const svgHtml = `
-          <svg viewBox="0 0 520 204" role="img" aria-label="單一輻射穿透與偏轉模擬圖">
+          <svg viewBox="0 0 520 204" width=\"100%\" role="img" aria-label="單一輻射穿透與偏轉模擬圖">
             <rect x="12" y="78" width="44" height="64" rx="8" fill="var(--on-surface)" />
             <text x="34" y="114" fill="var(--background)" font-size="11" font-weight="700" text-anchor="middle">Source</text>
             ${field === 'electric' ? `
@@ -3029,7 +3029,7 @@
         const yBg = 175 - (bg / 140) * 145;
 
         const svgHtml = `
-          <svg viewBox="0 0 520 205" role="img" aria-label="線性半衰期衰變曲線與本底輻射扣除圖">
+          <svg viewBox="0 0 520 205" width=\"100%\" role="img" aria-label="線性半衰期衰變曲線與本底輻射扣除圖">
             <line x1="50" y1="25" x2="50" y2="175" stroke="var(--on-surface-variant)" stroke-width="1.5" />
             <line x1="50" y1="175" x2="495" y2="175" stroke="var(--on-surface-variant)" stroke-width="1.5" />
             <line x1="50" y1="${yBg.toFixed(1)}" x2="480" y2="${yBg.toFixed(1)}" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="5 4" />
@@ -3064,7 +3064,7 @@
         const perKgMeV = isFission ? (Number(eMeV) / 235).toFixed(2) : (Number(eMeV) / 5).toFixed(2);
 
         const svgHtml = `
-          <svg viewBox="0 0 520 196" role="img" aria-label="核反應質量虧損與質能換算天平圖">
+          <svg viewBox="0 0 520 196" width=\"100%\" role="img" aria-label="核反應質量虧損與質能換算天平圖">
             <rect x="18" y="24" width="204" height="106" rx="12" fill="var(--surface-container-low)" stroke="var(--accent)" stroke-width="2"/>
             <text x="120" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-ink)">反應前總質量 Σm_前 (較重)</text>
             <text x="120" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">${isFission ? '²³⁵₉₂U + ¹₀n (1粒慢中子)' : '²₁H (氘) + ³₁H (氚)'}</text>
@@ -3114,7 +3114,7 @@
             coolant: plainTxt(`高壓水冷卻劑與熱交換器：高壓提高水沸點保持液態，經蒸汽發生器加熱二迴路水推渦輪，嚴格隔離一迴路放射性物質。`, `Pressurized Coolant & Heat Exchanger: Transfers core heat to boil secondary-loop steam while isolating primary radioactive water.`)
           };
           const svgHtml = `
-            <svg viewBox="0 0 520 200" role="img" aria-label="選修E3核裂變反應堆結構圖">
+            <svg viewBox="0 0 520 200" width=\"100%\" role="img" aria-label="選修E3核裂變反應堆結構圖">
               <rect x="65" y="20" width="235" height="162" rx="14" fill="var(--accent-soft)" stroke="${part === 'moderator' ? 'var(--accent)' : 'var(--on-surface-variant)'}" stroke-width="4.5" />
               <text x="182" y="173" fill="var(--accent-ink)" font-size="10.5" font-weight="700" text-anchor="middle">Moderator 減速劑（減速快中子）</text>
               <rect x="104" y="65" width="18" height="86" rx="4" fill="var(--data-2)" stroke="${part === 'fuel' ? '#111' : 'none'}" stroke-width="2" />
@@ -3143,7 +3143,7 @@
           const lampX = 160, lampY = 30, floorY = 152;
           const targetX = Math.min(475, lampX + Math.tan(rad) * (floorY - lampY));
           const svgHtml = `
-            <svg viewBox="0 0 520 190" role="img" aria-label="點光源照度餘弦與平方反比定律圖">
+            <svg viewBox="0 0 520 190" width=\"100%\" role="img" aria-label="點光源照度餘弦與平方反比定律圖">
               <line x1="30" y1="${floorY}" x2="495" y2="${floorY}" stroke="var(--on-surface)" stroke-width="2.5"/>
               <line x1="${lampX}" y1="${lampY}" x2="${lampX}" y2="${floorY}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>
               <text x="${lampX - 8}" y="95" text-anchor="end" font-size="10.5" font-weight="700" fill="#475569">垂直高 h = ${hM.toFixed(1)} m</text>
@@ -3175,7 +3175,7 @@
         const endEff = ((L.lightJ / 1000) * 100).toFixed(1);
 
         const svgHtml = mode === 'lamp' ? `
-          <svg viewBox="0 0 520 185" role="img" aria-label="煤炭發電至燈具能量流向圖">
+          <svg viewBox="0 0 520 185" width=\"100%\" role="img" aria-label="煤炭發電至燈具能量流向圖">
             <rect x="14" y="40" width="90" height="90" rx="10" fill="var(--surface-container)" />
             <text x="59" y="78" fill="var(--on-surface)" font-size="11" font-weight="700" text-anchor="middle">一次能源 Coal</text>
             <text x="59" y="98" fill="var(--accent)" font-size="13" font-weight="700" text-anchor="middle">1000 J</text>
@@ -3193,7 +3193,7 @@
             <text x="466" y="146" fill="var(--positive)" font-size="12" font-weight="700" text-anchor="middle">可見光 ${L.lightJ} J</text>
           </svg>
         ` : mode === 'cop' ? `
-          <svg viewBox="0 0 520 185" role="img" aria-label="冷氣機熱泵搬運模型圖">
+          <svg viewBox="0 0 520 185" width=\"100%\" role="img" aria-label="冷氣機熱泵搬運模型圖">
             <rect x="16" y="34" width="136" height="115" rx="12" fill="var(--accent-soft)" />
             <text x="84" y="80" fill="var(--accent-ink)" font-size="12" font-weight="700" text-anchor="middle">室內冷房 Indoor</text>
             <text x="84" y="104" fill="var(--accent-ink)" font-size="11.5" font-weight="700" text-anchor="middle">吸熱 Qc/t = ${cop.toFixed(1)} kW</text>
@@ -3208,7 +3208,7 @@
             <text x="260" y="162" fill="var(--positive)" font-size="11.5" font-weight="700" text-anchor="middle">能量守恆：Qh/t (${(cop + 1).toFixed(1)}) = Qc/t (${cop.toFixed(1)}) + P (1.0) · COP = ${cop.toFixed(1)}</text>
           </svg>
         ` : `
-          <svg viewBox="0 0 520 185" role="img" aria-label="風力發電功率立方律圖">
+          <svg viewBox="0 0 520 185" width=\"100%\" role="img" aria-label="風力發電功率立方律圖">
             <rect x="45" y="130" width="90" height="28" rx="6" fill="var(--data-context)" />
             <text x="90" y="148" fill="var(--on-surface)" font-size="11" font-weight="700" text-anchor="middle">4 m s⁻¹ → 1× P₀</text>
             <rect x="190" y="${Math.max(25, 158 - Math.min(130, Number(windRel) * 1.9)).toFixed(1)}" width="120" height="${Math.min(133, Math.max(28, Number(windRel) * 1.9)).toFixed(1)}" rx="8" fill="var(--accent)" />
@@ -3233,7 +3233,7 @@
         const isMyopia = defect === 'myopia';
         const focalX = corr ? 426 : (isMyopia ? 378 : 468);
         const svgHtml = `
-          <svg viewBox="0 0 520 192" role="img" aria-label="近視與遠視屈光度鏡片矯正光路圖">
+          <svg viewBox="0 0 520 192" width=\"100%\" role="img" aria-label="近視與遠視屈光度鏡片矯正光路圖">
             <!-- Eyeball -->
             <ellipse cx="366" cy="96" rx="60" ry="54" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
             <ellipse cx="312" cy="96" rx="9" ry="28" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
@@ -3283,7 +3283,7 @@
       const croEchoX = 352 + (Number(echoUs) / 165) * 138;
 
       const svgHtml = e4Mode === 'ultrasound' ? `
-        <svg viewBox="0 0 520 192" role="img" aria-label="超聲波耦合凝膠與A掃描示波器尖峰圖">
+        <svg viewBox="0 0 520 192" width=\"100%\" role="img" aria-label="超聲波耦合凝膠與A掃描示波器尖峰圖">
           <rect x="14" y="55" width="76" height="72" rx="10" fill="var(--on-surface)" />
           <text x="52" y="90" fill="var(--background)" font-size="10.5" font-weight="700" text-anchor="middle">探頭 Probe</text>
           <text x="52" y="106" fill="var(--background)" font-size="9" text-anchor="middle">c=1540 m s⁻¹</text>
@@ -3313,7 +3313,7 @@
           <text x="260" y="176" fill="${gelOn ? 'var(--positive)' : 'var(--trap-ink)'}" font-size="11" font-weight="700" text-anchor="middle">${gelOn ? `凝膠匹配聲阻抗 → 透射 ${transPct}，A-scan 尖峰間距 Δt = 2d/c = ${echoUs} μs（深度 d = ½cΔt）` : `未塗凝膠：空氣與皮膚 ΔZ 極大 → 表面反射 ${reflectPct}，無法探測體內器官！`}</text>
         </svg>
       ` : `
-        <svg viewBox="0 0 520 185" role="img" aria-label="X射線穿過肺腔軟組織骨骼衰減圖">
+        <svg viewBox="0 0 520 185" width=\"100%\" role="img" aria-label="X射線穿過肺腔軟組織骨骼衰減圖">
           <rect x="52" y="34" width="120" height="112" rx="6" fill="var(--accent-soft)" />
           <text x="112" y="92" fill="var(--accent-ink)" font-size="11" font-weight="700" text-anchor="middle">Lung μ=0.10</text>
           <rect x="176" y="34" width="100" height="112" rx="6" fill="var(--surface-container)" />

@@ -3522,7 +3522,7 @@
         const rightCharge = st === 1 ? `− − −` : st >= 2 ? `` : ``;
         const spreadCharge = st === 4;
         svgEl.innerHTML = `
-          <svg viewBox="0 0 460 190" aria-hidden="true">
+          <svg viewBox="0 0 460 190" width=\"100%\" aria-hidden="true">
             ${showRod ? `<rect x="24" y="75" width="96" height="36" rx="18" fill="var(--data-1)"/><text x="72" y="98" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="700">− − − −</text>` : ``}
             <circle cx="240" cy="95" r="52" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5"/>
             <rect x="234" y="147" width="12" height="32" fill="var(--on-surface-variant)"/>
@@ -3555,7 +3555,7 @@
         const x2 = 230 + gap / 2;
         const fArrow = Math.min(46, Math.max(14, E * 0.36));
         svgEl.innerHTML = `
-          <svg viewBox="0 0 460 192" aria-hidden="true">
+          <svg viewBox="0 0 460 192" width=\"100%\" aria-hidden="true">
             <rect x="${x1 - 8}" y="28" width="8" height="130" rx="2" fill="var(--error)"/>
             <rect x="${x2}" y="28" width="8" height="130" rx="2" fill="var(--data-1)"/>
             <text x="${x1 - 12}" y="22" text-anchor="end" fill="var(--error)" font-size="12" font-weight="700">+${V} V (+Q)</text>
@@ -3620,7 +3620,7 @@
           }).join('');
         };
         svgEl.innerHTML = `
-          <svg viewBox="0 0 460 194" aria-hidden="true">
+          <svg viewBox="0 0 460 194" width=\"100%\" aria-hidden="true">
             ${mode === `series`
               ? `<rect x="50" y="55" width="360" height="95" rx="12" fill="none" stroke="var(--on-surface-variant)" stroke-width="2.2"/>`
               : `<rect x="50" y="32" width="360" height="126" rx="12" fill="none" stroke="var(--on-surface-variant)" stroke-width="2.2"/><line x1="145" y1="32" x2="145" y2="158" stroke="var(--on-surface-variant)" stroke-width="2.2"/><line x1="315" y1="32" x2="315" y2="158" stroke="var(--on-surface-variant)" stroke-width="2.2"/>`}
@@ -3656,7 +3656,7 @@
         const vAtX2 = Math.max(0, emf - r * iAtX2);
         const y2 = 155 - (vAtX2 / 12) * 113;
         svgEl.innerHTML = `
-          <svg viewBox="0 0 460 190" aria-hidden="true">
+          <svg viewBox="0 0 460 190" width=\"100%\" aria-hidden="true">
             <line x1="70" y1="20" x2="70" y2="155" stroke="var(--on-surface)" stroke-width="2"/>
             <line x1="70" y1="155" x2="420" y2="155" stroke="var(--on-surface)" stroke-width="2"/>
             <line x1="70" y1="42" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--primary)" stroke-width="3"/>
@@ -3687,7 +3687,7 @@
         const fuseIntact = f !== `earthed`;
         const shockDanger = f === `noearth`;
         svgEl.innerHTML = `
-          <svg viewBox="0 0 460 190" aria-hidden="true">
+          <svg viewBox="0 0 460 190" width=\"100%\" aria-hidden="true">
             <rect x="210" y="35" width="180" height="120" rx="14" fill="var(--background)" stroke="${shockDanger ? `var(--error)` : `var(--on-surface)`}" stroke-width="3"/>
             <text x="300" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">Metal Casing</text>
             <line x1="30" y1="75" x2="225" y2="75" stroke="var(--wire-brown)" stroke-width="3.5"/>
@@ -3719,7 +3719,7 @@
         const P = Math.round((V * V) / Req);
         const I = (V / Req).toFixed(2);
         svgEl.innerHTML = `
-          <svg viewBox="0 0 460 190" aria-hidden="true">
+          <svg viewBox="0 0 460 190" width=\"100%\" aria-hidden="true">
             <rect x="45" y="45" width="370" height="100" rx="10" fill="none" stroke="var(--on-surface-variant)" stroke-width="2"/>
             <rect x="135" y="33" width="70" height="24" rx="6" fill="var(--ch-bg)" stroke="var(--ch-accent)" stroke-width="2"/>
             <text x="170" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ch-accent)">R₁ (88Ω)</text>
@@ -3744,7 +3744,7 @@
       else if (chId === 4 && curTab === 0) {
         const same = s.ch4WireDir === `same`;
         svgEl.innerHTML = `
-          <svg viewBox="0 0 460 190" aria-hidden="true">
+          <svg viewBox="0 0 460 190" width=\"100%\" aria-hidden="true">
             <line x1="80" y1="55" x2="380" y2="55" stroke="var(--ch-accent)" stroke-width="4"/>
             <polygon points="240,55 228,48 228,62" fill="var(--ch-accent)"/>
             <text x="65" y="60" text-anchor="end" font-size="12" font-weight="700" fill="var(--ch-accent)">I₁</text>
@@ -3769,7 +3769,7 @@
         const bend = Math.round((vRatio - 1) * 55) * (isPos ? -1 : 1);
         const pathD = `M 40 95 L 140 95 Q 240 ${95 + bend * 0.4} 390 ${95 + bend}`;
         svgEl.innerHTML = `
-          <svg viewBox="0 0 460 190" aria-hidden="true">
+          <svg viewBox="0 0 460 190" width=\"100%\" aria-hidden="true">
             <rect x="130" y="20" width="210" height="14" rx="4" fill="var(--error)"/>
             <rect x="130" y="156" width="210" height="14" rx="4" fill="var(--data-1)"/>
             <text x="122" y="32" text-anchor="end" font-size="11" font-weight="700" fill="var(--error)">+ Plate</text>
@@ -3808,7 +3808,7 @@
         const coilPole = act === `in` ? `N` : act === `out` ? `S` : `—`;
         const galvAngle = act === `in` ? -30 : act === `out` ? 30 : 0;
         svgEl.innerHTML = `
-          <svg viewBox="0 0 460 190" aria-hidden="true">
+          <svg viewBox="0 0 460 190" width=\"100%\" aria-hidden="true">
             <rect x="${magX}" y="70" width="55" height="36" fill="var(--data-context)" rx="4"/>
             <rect x="${magX + 55}" y="70" width="45" height="36" fill="var(--error)" rx="4"/>
             <text x="${magX + 25}" y="93" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">S</text>
@@ -3843,7 +3843,7 @@
         const traceX = 65 + (fx / 7) * 330;
         const traceY = inEntry ? 148 : inExit ? 182 : 165;
         svgEl.innerHTML = `
-          <svg viewBox="0 0 460 198" aria-hidden="true">
+          <svg viewBox="0 0 460 198" width=\"100%\" aria-hidden="true">
             <rect x="130" y="16" width="200" height="96" rx="8" fill="var(--ch-bg)" stroke="var(--outline)" stroke-dasharray="5 3"/>
             <text x="230" y="34" text-anchor="middle" font-size="11" fill="var(--ch-accent)">Uniform B (× into page) · ${inMiddle ? `ΔΦ = 0 → I = 0` : hasCurrent ? `ΔΦ ≠ 0 → Induced I!` : `Φ = 0`}</text>
             <rect x="${frameXpx}" y="48" width="42" height="42" fill="none" stroke="${hasCurrent ? `var(--error)` : `var(--on-surface)`}" stroke-width="3.5"/>
@@ -3900,7 +3900,7 @@
         const phiNow = Math.cos(rad * mult);
         const emfNow = mult * Math.sin(rad * mult);
         svgEl.innerHTML = `
-          <svg viewBox="0 0 460 196" aria-hidden="true">
+          <svg viewBox="0 0 460 196" width=\"100%\" aria-hidden="true">
             <!-- N & S magnet poles + horizontal B-field -->
             <rect x="12" y="42" width="22" height="100" rx="4" fill="#dc2626"/><text x="23" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">N</text>
             <rect x="138" y="42" width="22" height="100" rx="4" fill="#2563eb"/><text x="149" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">S</text>
@@ -3955,7 +3955,7 @@
           pts.push(`${x},${y.toFixed(1)}`);
         }
         svgEl.innerHTML = `
-          <svg viewBox="0 0 460 190" aria-hidden="true">
+          <svg viewBox="0 0 460 190" width=\"100%\" aria-hidden="true">
             <line x1="50" y1="95" x2="420" y2="95" stroke="var(--outline)" stroke-width="1.5"/>
             <line x1="50" y1="20" x2="50" y2="170" stroke="var(--outline)" stroke-width="1.5"/>
             <polyline points="${pts.join(` `)}" fill="none" stroke="var(--ch-accent)" stroke-width="3"/>
@@ -3986,7 +3986,7 @@
         const pctLoss = ((Number(PlossMW) / Pmw) * 100).toFixed(2);
         const barW = Math.min(280, Math.max(8, Number(pctLoss) * 4.5));
         svgEl.innerHTML = `
-          <svg viewBox="0 0 460 190" aria-hidden="true">
+          <svg viewBox="0 0 460 190" width=\"100%\" aria-hidden="true">
             <rect x="35" y="45" width="76" height="54" rx="8" fill="var(--ch-bg)" stroke="var(--ch-accent)" stroke-width="2"/>
             <text x="73" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ch-accent)">200 MW</text>
             <text x="73" y="86" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">Power Plant</text>
