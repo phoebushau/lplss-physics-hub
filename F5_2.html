@@ -890,6 +890,33 @@
       border-top: 1.5px solid currentColor;
       padding: 0.05em 0.2em 0;
     }
+    .formula-cell .math {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+    .sheet-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .sheet-badge.on-sheet {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+    .sheet-badge.memorize {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
     .unit-chip {
       display: inline-block;
       font-family: var(--font-mono);
@@ -1146,12 +1173,12 @@
     <main>
       <section class="control-bar" aria-label="課題與溫習工具列">
         <nav class="chapter-tabs" id="chapter-tabs" role="tablist" aria-label="六大電磁學課題">
-          <button class="ch-tab" role="tab" aria-selected="true" data-ch="1" onclick="selectChapter(1)"><span class="ch-dot ch-dot-1"></span><span id="tab-label-1">Ch 1 靜電學</span></button>
-          <button class="ch-tab" role="tab" aria-selected="false" data-ch="2" onclick="selectChapter(2)"><span class="ch-dot ch-dot-2"></span><span id="tab-label-2">Ch 2 電流與電路</span></button>
-          <button class="ch-tab" role="tab" aria-selected="false" data-ch="3" onclick="selectChapter(3)"><span class="ch-dot ch-dot-3"></span><span id="tab-label-3">Ch 3 電功率與家居用電</span></button>
-          <button class="ch-tab" role="tab" aria-selected="false" data-ch="4" onclick="selectChapter(4)"><span class="ch-dot ch-dot-4"></span><span id="tab-label-4">Ch 4 磁學與電磁學</span></button>
-          <button class="ch-tab" role="tab" aria-selected="false" data-ch="5" onclick="selectChapter(5)"><span class="ch-dot ch-dot-5"></span><span id="tab-label-5">Ch 5 電磁感應</span></button>
-          <button class="ch-tab" role="tab" aria-selected="false" data-ch="6" onclick="selectChapter(6)"><span class="ch-dot ch-dot-6"></span><span id="tab-label-6">Ch 6 交流電與電能傳輸</span></button>
+          <button class="ch-tab" role="tab" aria-selected="true" data-ch="1" onclick="selectChapter(1)"><span class="ch-dot ch-dot-1"></span><span id="tab-label-1">Book 4 Ch 1 靜電學</span></button>
+          <button class="ch-tab" role="tab" aria-selected="false" data-ch="2" onclick="selectChapter(2)"><span class="ch-dot ch-dot-2"></span><span id="tab-label-2">Book 4 Ch 2 電路</span></button>
+          <button class="ch-tab" role="tab" aria-selected="false" data-ch="3" onclick="selectChapter(3)"><span class="ch-dot ch-dot-3"></span><span id="tab-label-3">Book 4 Ch 3 家居用電</span></button>
+          <button class="ch-tab" role="tab" aria-selected="false" data-ch="4" onclick="selectChapter(4)"><span class="ch-dot ch-dot-4"></span><span id="tab-label-4">Book 4 Ch 4 磁與電磁</span></button>
+          <button class="ch-tab" role="tab" aria-selected="false" data-ch="5" onclick="selectChapter(5)"><span class="ch-dot ch-dot-5"></span><span id="tab-label-5">Book 4 Ch 5 電磁感應</span></button>
+          <button class="ch-tab" role="tab" aria-selected="false" data-ch="6" onclick="selectChapter(6)"><span class="ch-dot ch-dot-6"></span><span id="tab-label-6">Book 4 Ch 6 交流電</span></button>
         </nav>
 
         <div class="toolbar-row">
@@ -1378,10 +1405,10 @@
     const CHAPTERS = [
       {
         id: 1,
-        shortZh: `Ch 1 靜電學`,
-        shortEn: `Ch 1 Electrostatics`,
-        titleZh: `課題 1（EM Ch 1）：靜電學`,
-        titleEn: `Chapter 1 (EM Ch 1): Electrostatics`,
+        shortZh: `Book 4 Ch 1 靜電學`,
+        shortEn: `Book 4 Ch 1 Electrostatics`,
+        titleZh: `課題 1（Book 4 Ch 1）：靜電學`,
+        titleEn: `Chapter 1 (Book 4 Ch 1): Electrostatics`,
         intuitionZh: `電荷守恆且只有電子會轉移；「排斥」是確定兩物體皆帶電的唯一證據，吸引則可能涉及中性導體的感應起電。`,
         intuitionEn: `Charge is conserved and only electrons transfer; repulsion is the sole definitive proof that both objects carry net charge, whereas attraction may involve electrostatic induction in a neutral conductor.`,
         causal: [
@@ -1550,30 +1577,45 @@
         formulas: [
           {
             nameZh: `庫侖定律 (電力)`,
+            sheet: true,
+            badgeZh: `📋 考評局公式表有載 (D1)`,
+            badgeEn: `On Formula Sheet (D1)`,
             nameEn: `Coulomb's Law`,
             html: `<span class="math"><var>F</var> = <span class="frac"><span class="frac-num"><var>Q</var><sub>1</sub><var>Q</var><sub>2</sub></span><span class="frac-den">4π<i>ε</i><sub>0</sub><var>r</var><sup>2</sup></span></span></span>`,
             unit: `N`
           },
           {
             nameZh: `電場強度 (定義式)`,
+            sheet: false,
+            badgeZh: `🧠 定義式須自記 (E = F/Q)`,
+            badgeEn: `Memorize Definition (E = F/Q)`,
             nameEn: `Electric Field Strength`,
             html: `<span class="math"><var>E</var> = <span class="frac"><span class="frac-num"><var>F</var></span><span class="frac-den"><var>q</var></span></span></span>`,
             unit: `N C⁻¹ / V m⁻¹`
           },
           {
             nameZh: `點電荷電場強度`,
+            sheet: true,
+            badgeZh: `📋 考評局公式表有載 (D2)`,
+            badgeEn: `On Formula Sheet (D2)`,
             nameEn: `Point Charge Field`,
             html: `<span class="math"><var>E</var> = <span class="frac"><span class="frac-num"><var>Q</var></span><span class="frac-den">4π<i>ε</i><sub>0</sub><var>r</var><sup>2</sup></span></span></span>`,
             unit: `N C⁻¹`
           },
           {
             nameZh: `平行板勻強電場`,
+            sheet: true,
+            badgeZh: `📋 考評局公式表有載 (D3)`,
+            badgeEn: `On Formula Sheet (D3)`,
             nameEn: `Parallel-Plate Field`,
             html: `<span class="math"><var>E</var> = <span class="frac"><span class="frac-num"><var>V</var></span><span class="frac-den"><var>d</var></span></span></span>`,
             unit: `V m⁻¹`
           },
           {
             nameZh: `電勢能變化與動能`,
+            sheet: false,
+            badgeZh: `🧠 能量守恆推導 (W = QV)`,
+            badgeEn: `Derived from V = W/Q`,
             nameEn: `PE Change & Kinetic Energy`,
             html: `<span class="math"><var>W</var> = <var>qV</var> = <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><var>mv</var><sup>2</sup></span>`,
             unit: `J`
@@ -1582,10 +1624,10 @@
       },
       {
         id: 2,
-        shortZh: `Ch 2 電流與電路`,
-        shortEn: `Ch 2 Circuits`,
-        titleZh: `課題 2（EM Ch 2）：電流與電路`,
-        titleEn: `Chapter 2 (EM Ch 2): Electric Current & Circuits`,
+        shortZh: `Book 4 Ch 2 電路`,
+        shortEn: `Book 4 Ch 2 Circuits`,
+        titleZh: `課題 2（Book 4 Ch 2）：電流、電路與內阻`,
+        titleEn: `Chapter 2 (Book 4 Ch 2): Circuits & Internal Resistance`,
         intuitionZh: `電動勢 ε 是電源為每庫侖電荷「注入」的電勢能，電勢差 V 是外元件「消耗」的能量；因電池有內阻 r，端電壓 V = ε − Ir 必隨電流增大而下降。`,
         intuitionEn: `e.m.f. (ε) is energy supplied per unit charge by the source, while p.d. (V) is energy dissipated per unit charge across external components. Due to internal resistance r, terminal voltage V = ε − Ir drops as current increases.`,
         causal: [
@@ -1724,6 +1766,39 @@
               `If connected in series: Blocks current, reads ≈ ε`,
               `Measures: Potential difference V across component`
             ]
+          },
+          {
+            id: `c2-nonohmic`,
+            labelZh: `歐姆 vs 非歐姆元件 I–V 特性曲線`,
+            labelEn: `Ohmic vs Non-Ohmic I–V Characteristics`,
+            leftTitleZh: `歐姆導體 vs 燈絲燈泡 (Filament Lamp)`,
+            leftTitleEn: `Ohmic Conductor vs Filament Lamp`,
+            leftRowsZh: [
+              `歐姆金屬導體（恆溫）：I–V 圖為通過原點直線，電阻 R = V / I 恆定`,
+              `燈絲燈泡：電流增大 → 溫度急升 → 金屬晶格離子振動加劇 → 電阻 R 增大`,
+              `燈絲 I–V 圖（I 為縱軸）：隨 V 增大斜率逐漸變平緩（因 R = V / I 增大）`,
+              `考評局必考：任何一點的電阻必取座標比值 R = V / I，絕非曲線切線斜率！`
+            ],
+            leftRowsEn: [
+              `Ohmic metal (constant T): Straight I–V line through origin; R = V / I constant`,
+              `Filament lamp: Higher I heats filament → stronger lattice vibration → R increases`,
+              `Filament I–V curve (I vertical): Flattens at higher V as R = V / I grows`,
+              `DSE Rule: Resistance at a point is ALWAYS R = V / I, NEVER the tangent slope!`
+            ],
+            rightTitleZh: `半導體二極管、熱敏電阻 (NTC) 與光敏電阻 (LDR)`,
+            rightTitleEn: `Semiconductor Diode, Thermistor & LDR`,
+            rightRowsZh: [
+              `半導體二極管：單向導電——正向偏壓逾導通電壓 (~0.7 V) 後電阻極小；反向偏壓電阻極大 (I ≈ 0)`,
+              `負溫度係數熱敏電阻 (NTC)：溫度上升釋放更多自由載流子 → 電阻 R 顯著下降`,
+              `光敏電阻 (LDR)：光照強度增強 → 電阻 R 顯著下降（黑暗中電阻極高）`,
+              `分壓器判向口訣：串聯分壓 V_out ∝ R，誰的電阻變大，誰分得的電勢差就上升！`
+            ],
+            rightRowsEn: [
+              `Diode: Conducts one way—low R above ~0.7 V forward bias; huge R (I ≈ 0) in reverse`,
+              `NTC Thermistor: Higher temperature releases charge carriers → R drops sharply`,
+              `LDR: Stronger light intensity → R drops sharply (high R in darkness)`,
+              `Potential divider rule: V ∝ R in series—whichever resistance share grows gets higher p.d.!`
+            ]
           }
         ],
         experiments: [
@@ -1752,30 +1827,45 @@
         formulas: [
           {
             nameZh: `電流定義`,
+            sheet: true,
+            badgeZh: `📋 考評局公式表有載 (D4: I = Q/t)`,
+            badgeEn: `On Formula Sheet (D4)`,
             nameEn: `Electric Current`,
             html: `<span class="math"><var>I</var> = <span class="frac"><span class="frac-num"><var>Q</var></span><span class="frac-den"><var>t</var></span></span></span>`,
             unit: `A (C s⁻¹)`
           },
           {
             nameZh: `電勢差 / 電動勢`,
+            sheet: true,
+            badgeZh: `📋 考評局公式表有載 (D5: V = E/Q)`,
+            badgeEn: `On Formula Sheet (D5)`,
             nameEn: `p.d. / e.m.f.`,
             html: `<span class="math"><var>V</var> = <span class="frac"><span class="frac-num"><var>E</var></span><span class="frac-den"><var>Q</var></span></span></span>`,
             unit: `V (J C⁻¹)`
           },
           {
             nameZh: `電阻與電阻定律`,
+            sheet: true,
+            badgeZh: `📋 考評局公式表有載 (D6 & D7)`,
+            badgeEn: `On Formula Sheet (D6 & D7)`,
             nameEn: `Resistance & Resistivity`,
             html: `<span class="math"><var>R</var> = <span class="frac"><span class="frac-num"><var>V</var></span><span class="frac-den"><var>I</var></span></span> = <span class="frac"><span class="frac-num"><i>ρ</i><var>l</var></span><span class="frac-den"><var>A</var></span></span></span>`,
             unit: `Ω (ρ: Ω m)`
           },
           {
             nameZh: `串聯與並聯等效電阻`,
+            sheet: true,
+            badgeZh: `📋 考評局公式表有載 (D8 & D9)`,
+            badgeEn: `On Formula Sheet (D8 & D9)`,
             nameEn: `Series & Parallel R`,
             html: `<span class="math"><var>R</var><sub>s</sub> = <var>R</var><sub>1</sub>+<var>R</var><sub>2</sub> ; <span class="frac"><span class="frac-num">1</span><span class="frac-den"><var>R</var><sub>p</sub></span></span> = <span class="frac"><span class="frac-num">1</span><span class="frac-den"><var>R</var><sub>1</sub></span></span>+<span class="frac"><span class="frac-num">1</span><span class="frac-den"><var>R</var><sub>2</sub></span></span></span>`,
             unit: `Ω`
           },
           {
             nameZh: `電池內阻端電壓`,
+            sheet: false,
+            badgeZh: `🧠 須自行記憶 (ε = V + Ir)`,
+            badgeEn: `Memorize (ε = V + Ir)`,
             nameEn: `Terminal Voltage`,
             html: `<span class="math"><var>V</var> = <i>ε</i> − <var>Ir</var></span>`,
             unit: `V`
@@ -1784,19 +1874,19 @@
       },
       {
         id: 3,
-        shortZh: `Ch 3 家居用電`,
-        shortEn: `Ch 3 Domestic`,
-        titleZh: `課題 3（EM Ch 3）：電功率與家居用電`,
-        titleEn: `Chapter 3 (EM Ch 3): Power & Domestic Electricity`,
-        intuitionZh: `香港市電為 220 V (50 Hz) 交流電，家居插座全為並聯；開關與保險絲必裝活線 (L)，水線 (E) 接金屬外殼，三者協同防止觸電與過載起火。`,
+        shortZh: `Book 4 Ch 3 家居用電`,
+        shortEn: `Book 4 Ch 3 Domestic`,
+        titleZh: `課題 3（Book 4 Ch 3）：電功率與家居用電`,
+        titleEn: `Chapter 3 (Book 4 Ch 3): Power & Domestic Electricity`,
+        intuitionZh: `香港市電為 220 V (50 Hz) 交流電，家居插座全為並聯；開關與保險絲必裝活線 (L)，地線 (E) 接金屬外殼，三者協同防止觸電與過載起火。`,
         intuitionEn: `HK mains is 220 V (50 Hz) a.c. wired in parallel. Switches and fuses must sit on the live wire (L), while the earth wire (E) connects the metal casing—working together to prevent shock and fire.`,
         causal: [
           {
-            titleZh: `三腳插頭與活線／水線／保險絲防觸電因果鏈`,
+            titleZh: `三腳插頭與活線／地線／保險絲防觸電因果鏈`,
             titleEn: `3-Pin Plug Safety Chain: Live, Earth & Fuse`,
             stepsZh: [
-              `活線 (Live, L，棕色) 交替處於高電勢（峰值 ±311 V，有效值 220 V）；中線 (Neutral, N，藍色) 接地維持 0 V；水線 (Earth, E，黃綠色) 接駁電器金屬外殼。`,
-              `若活線鬆脫意外觸及金屬外殼，水線提供極低電阻接地路徑，使巨大故障電流瞬間流經活線與水線。`,
+              `活線 (Live, L，棕色) 交替處於高電勢（峰值 ±311 V，有效值 220 V）；中線 (Neutral, N，藍色) 接地維持 0 V；地線（Earth wire, E，黃綠雙色，俗稱地線） 接駁電器金屬外殼。`,
+              `若活線鬆脫意外觸及金屬外殼，地線提供極低電阻接地路徑，使巨大故障電流瞬間流經活線與地線。`,
               `活線上的保險絲 (Fuse，低熔點合金細絲) 因過熱立即熔斷，將電器與 220 V 高電壓徹底切斷，防止使用者觸電。`
             ],
             stepsEn: [
@@ -1820,11 +1910,11 @@
             ]
           },
           {
-            titleZh: `環形幹線 (Ring Circuit) 與漏電斷路器 (RCCB)`,
+            titleZh: `環形電路 (Ring Main Circuit) 與漏電斷路器 (RCCB)`,
             titleEn: `Ring Main Circuit & RCCB`,
             stepsZh: [
-              `環形幹線由配電箱出發再繞回配電箱，電流分由兩條並聯路徑供給插座，減半導線電流，可使用較幼銅線且單處斷線仍可供電。`,
-              `高功率電器（冷氣機、電熱水爐）須由配電箱拉獨立支線，避免環形幹線超載。`,
+              `環形電路由配電箱出發再繞回配電箱，電流分由兩條並聯路徑供給插座，減半導線電流，可使用較幼銅線且單處斷線仍可供電。`,
+              `高功率電器（冷氣機、電熱水爐）須由配電箱拉獨立支線，避免環形電路超載。`,
               `漏電斷路器 (RCCB) 實時比較活線與中線電流；一旦有人觸電導致漏電至大地（I_L ≠ I_N），數十毫秒內自動跳掣斷電。`
             ],
             stepsEn: [
@@ -1854,23 +1944,23 @@
             descEn: `Dangerous! If placed on the neutral wire, the appliance remains live at 220 V even when switched off or after the fuse blows.`
           },
           {
-            titleZh: `陷阱 4：雙重絕緣電器不需保險絲／無水線不能運作？`,
+            titleZh: `陷阱 4：雙重絕緣電器不需保險絲／無地線不能運作？`,
             titleEn: `Trap 4: Double Insulation Needs No Fuse / No Earth Won't Work?`,
-            descZh: `雙重絕緣電器（塑膠外殼）無需水線，但仍「必須」有保險絲防短路過熱；另外水線只作安全保護，沒有水線電器仍可正常運作（DSE 2017/IA/25）。`,
+            descZh: `雙重絕緣電器（塑膠外殼）無須地線，但仍「必須」有保險絲防短路過熱；另外地線只作安全保護，沒有地線電器仍可正常運作（DSE 2017/IA/25）。`,
             descEn: `Double-insulated appliances skip the earth wire, but STILL require a fuse against short-circuit fire; an appliance still works normally without an earth wire, just unsafely.`
           }
         ],
         comparisons: [
           {
             id: `c3-safety`,
-            labelZh: `保險絲 (Fuse) vs 漏電斷路器 (RCCB) vs 水線`,
+            labelZh: `保險絲 (Fuse) vs 漏電斷路器 (RCCB) vs 地線`,
             labelEn: `Fuse vs RCCB vs Earth Wire`,
             leftTitleZh: `保險絲 (Fuse) 與 斷路器 (MCB)`,
             leftTitleEn: `Fuse & MCB`,
             leftRowsZh: [
               `安裝位置：必須接駁於活線 (L)`,
               `觸發條件：電流超過額定值（過載或短路）`,
-              `主要功能：防止電線過熱起火；須配合水線才可防觸電`,
+              `主要功能：防止電線過熱起火；須配合地線才可防觸電`,
               `選用原則：略高於正常額定電流（如 1500 W / 220 V = 6.8 A，不可用 5 A，須選 10 A / 13 A）`
             ],
             leftRowsEn: [
@@ -1879,10 +1969,10 @@
               `Purpose: Prevents overheating & fire; needs Earth wire for shock protection`,
               `Rating rule: Just above normal I (e.g. 1500 W / 220 V = 6.8 A → use 10 A/13 A, not 5 A)`
             ],
-            rightTitleZh: `水線 (Earth) 與 漏電斷路器 (RCCB)`,
+            rightTitleZh: `地線 (Earth) 與 漏電斷路器 (RCCB)`,
             rightTitleEn: `Earth Wire & RCCB`,
             rightRowsZh: [
-              `水線接駁：接金屬外殼；雙重絕緣電器（回字標誌）不用水線`,
+              `地線接駁：接金屬外殼；雙重絕緣電器（回字標誌）無須地線`,
               `RCCB 原理：偵測活線與中線電流差（I_L ≠ I_N）`,
               `反應速度：極快跳掣，直接切斷漏電電流保護人身安全`,
               `保險絲熔點：合金絲熔點必須低於銅線（DSE 2017/IA/25）`
@@ -1933,7 +2023,7 @@
             id: `exp-3-1`,
             titleZh: `保險絲選配與短路燒毀實驗 (DSE 2012/IA/33)`,
             titleEn: `Fuse Selection & Short-Circuit Test (DSE 2012/IA/33)`,
-            descZh: `將電熨斗接駁電路中，若把活線與中線直接短路（或活線與已接地金屬外殼短路），保險絲立即燒斷；若中線與水線短路，電器兩端仍有電流路徑且無極大短路電流，保險絲不會立即燒斷。`,
+            descZh: `將電熨斗接駁電路中，若把活線與中線直接短路（或活線與已接地金屬外殼短路），保險絲立即燒斷；若中線與地線短路，電器兩端仍有電流路徑且無極大短路電流，保險絲不會立即燒斷。`,
             descEn: `Shorting Live to Neutral or Live to Earthed casing blows the fuse immediately; shorting Neutral to Earth does not cause a surge that blows the fuse.`
           },
           {
@@ -1954,18 +2044,27 @@
         formulas: [
           {
             nameZh: `電功率公式`,
+            sheet: true,
+            badgeZh: `📋 考評局公式表有載 (D10: P = IV)`,
+            badgeEn: `On Formula Sheet (D10)`,
             nameEn: `Electrical Power`,
             html: `<span class="math"><var>P</var> = <var>VI</var> = <var>I</var><sup>2</sup><var>R</var> = <span class="frac"><span class="frac-num"><var>V</var><sup>2</sup></span><span class="frac-den"><var>R</var></span></span></span>`,
             unit: `W (J s⁻¹)`
           },
           {
             nameZh: `額定電流與電阻`,
+            sheet: false,
+            badgeZh: `🧠 由 P = V²/R 推導（先求固定 R！）`,
+            badgeEn: `Derived from P = V²/R`,
             nameEn: `Rated Current & R`,
             html: `<span class="math"><var>I</var><sub>r</sub> = <span class="frac"><span class="frac-num"><var>P</var><sub>r</sub></span><span class="frac-den"><var>V</var><sub>r</sub></span></span> ; <var>R</var> = <span class="frac"><span class="frac-num"><var>V</var><sub>r</sub><sup>2</sup></span><span class="frac-den"><var>P</var><sub>r</sub></span></span></span>`,
             unit: `A / Ω`
           },
           {
             nameZh: `電能與千瓦時`,
+            sheet: false,
+            badgeZh: `🧠 須自行記憶 (1 kWh = 3.6×10⁶ J)`,
+            badgeEn: `Memorize (1 kWh = 3.6 MJ)`,
             nameEn: `Electrical Energy`,
             html: `<span class="math"><var>E</var> = <var>Pt</var> = <var>VIt</var></span>`,
             unit: `J / kWh (3.6×10⁶ J)`
@@ -1974,10 +2073,10 @@
       },
       {
         id: 4,
-        shortZh: `Ch 4 磁學與電磁學`,
-        shortEn: `Ch 4 Magnetism`,
-        titleZh: `課題 4（EM Ch 4）：磁學與電磁學`,
-        titleEn: `Chapter 4 (EM Ch 4): Magnetism & Electromagnetism`,
+        shortZh: `Book 4 Ch 4 磁與電磁`,
+        shortEn: `Book 4 Ch 4 Electromagnetism`,
+        titleZh: `課題 4（Book 4 Ch 4）：磁學與電磁力`,
+        titleEn: `Chapter 4 (Book 4 Ch 4): Magnetism & Magnetic Force`,
         intuitionZh: `電流產生磁場（右手握拳定則）；載流導體或運動電荷在磁場中受磁力（弗萊明左手定則），磁力永遠垂直速度，故只改變運動方向、不改變速率（不作功）。`,
         intuitionEn: `Currents create magnetic fields (Right-Hand Grip Rule). Currents or moving charges in a magnetic field experience a force (Fleming's Left-Hand Rule) perpendicular to velocity—changing direction without changing speed.`,
         causal: [
@@ -2144,30 +2243,45 @@
         formulas: [
           {
             nameZh: `長直導線磁場`,
+            sheet: true,
+            badgeZh: `📋 考評局公式表有載 (D13)`,
+            badgeEn: `On Formula Sheet (D13)`,
             nameEn: `Straight Wire B-field`,
             html: `<span class="math"><var>B</var> = <span class="frac"><span class="frac-num"><i>μ</i><sub>0</sub><var>I</var></span><span class="frac-den">2π<var>r</var></span></span></span>`,
             unit: `T`
           },
           {
             nameZh: `長螺線管內部磁場`,
+            sheet: true,
+            badgeZh: `📋 考評局公式表有載 (D14)`,
+            badgeEn: `On Formula Sheet (D14)`,
             nameEn: `Long Solenoid B-field`,
             html: `<span class="math"><var>B</var> = <span class="frac"><span class="frac-num"><i>μ</i><sub>0</sub><var>NI</var></span><span class="frac-den"><var>l</var></span></span> = <i>μ</i><sub>0</sub><var>nI</var></span>`,
             unit: `T`
           },
           {
             nameZh: `載流導線受磁力`,
+            sheet: true,
+            badgeZh: `📋 考評局公式表有載 (D12)`,
+            badgeEn: `On Formula Sheet (D12)`,
             nameEn: `Force on Current`,
             html: `<span class="math"><var>F</var> = <var>BIl</var> sin<i>θ</i></span>`,
             unit: `N`
           },
           {
             nameZh: `運動電荷磁力與圓周半徑`,
+            sheet: true,
+            badgeZh: `📋 公式表有載 F=BQv sinθ (D11)；r 須推導`,
+            badgeEn: `D11 on Sheet; derive r = mv/(BQ)`,
             nameEn: `Lorentz Force & Radius`,
             html: `<span class="math"><var>F</var> = <var>BQv</var> sin<i>θ</i> ; <var>r</var> = <span class="frac"><span class="frac-num"><var>mv</var></span><span class="frac-den"><var>BQ</var></span></span></span>`,
             unit: `N / m`
           },
           {
             nameZh: `速度選擇器平衡條件`,
+            sheet: false,
+            badgeZh: `🧠 由 qE = BQv 平衡推導`,
+            badgeEn: `Derive from qE = BQv`,
             nameEn: `Velocity Selector`,
             html: `<span class="math"><var>v</var> = <span class="frac"><span class="frac-num"><var>E</var></span><span class="frac-den"><var>B</var></span></span></span>`,
             unit: `m s⁻¹`
@@ -2176,10 +2290,10 @@
       },
       {
         id: 5,
-        shortZh: `Ch 5 電磁感應`,
-        shortEn: `Ch 5 Induction`,
-        titleZh: `課題 5（EM Ch 5）：電磁感應`,
-        titleEn: `Chapter 5 (EM Ch 5): Electromagnetic Induction`,
+        shortZh: `Book 4 Ch 5 電磁感應`,
+        shortEn: `Book 4 Ch 5 Induction`,
+        titleZh: `課題 5（Book 4 Ch 5）：電磁感應`,
+        titleEn: `Chapter 5 (Book 4 Ch 5): Electromagnetic Induction`,
         intuitionZh: `只有當穿過線圈的磁通量 Φ = BA cosθ 發生變化（或導體切割磁場線）時才會感生電動勢；感生電流方向永遠抗拒引發它的磁通量變化（楞次定律＝能量守恆）。`,
         intuitionEn: `An e.m.f. is induced only when magnetic flux Φ = BA cosθ changes (or a conductor cuts field lines). Induced current always opposes the flux change causing it (Lenz's law = conservation of energy).`,
         causal: [
@@ -2346,18 +2460,27 @@
         formulas: [
           {
             nameZh: `磁通量`,
+            sheet: false,
+            badgeZh: `🧠 須自行記憶 (Φ = BA cosθ)`,
+            badgeEn: `Memorize (Φ = BA cosθ)`,
             nameEn: `Magnetic Flux`,
             html: `<span class="math"><i>Φ</i> = <var>BA</var> cos<i>θ</i></span>`,
             unit: `Wb (T m²)`
           },
           {
             nameZh: `法拉第與楞次定律`,
+            sheet: true,
+            badgeZh: `📋 考評局公式表有載 (D15)`,
+            badgeEn: `On Formula Sheet (D15)`,
             nameEn: `Faraday-Lenz Law`,
             html: `<span class="math"><i>ε</i> = −<var>N</var><span class="frac"><span class="frac-num">Δ<i>Φ</i></span><span class="frac-den">Δ<var>t</var></span></span></span>`,
             unit: `V`
           },
           {
             nameZh: `動生電動勢 (直導線)`,
+            sheet: false,
+            badgeZh: `🧠 由 ΔΦ/Δt 推導 (ε = Blv)`,
+            badgeEn: `Derive from ΔΦ/Δt (ε = Blv)`,
             nameEn: `Motional e.m.f.`,
             html: `<span class="math"><i>ε</i> = <var>Blv</var></span>`,
             unit: `V`
@@ -2366,10 +2489,10 @@
       },
       {
         id: 6,
-        shortZh: `Ch 6 交流電與輸電`,
-        shortEn: `Ch 6 AC & Grid`,
-        titleZh: `課題 6（EM Ch 6）：交流電與電能傳輸`,
-        titleEn: `Chapter 6 (EM Ch 6): Alternating Current & Power Transmission`,
+        shortZh: `Book 4 Ch 6 交流電`,
+        shortEn: `Book 4 Ch 6 AC & Grid`,
+        titleZh: `課題 6（Book 4 Ch 6）：交流電與高壓輸電`,
+        titleEn: `Chapter 6 (Book 4 Ch 6): Alternating Current & Power Transmission`,
         intuitionZh: `交流電以方均根值 (r.m.s.) 等效直流電計算平均功率；遠距離輸電須用交流電配合升壓變壓器提高輸電電壓 V，使電流 I = P/V 大幅減小，將電纜熱損耗 P_loss = I²R 降至極低！`,
         intuitionEn: `r.m.s. values equate a.c. heating power to steady d.c. High-voltage a.c. transmission steps up V to slash line current I = P/V, drastically cutting resistive cable loss P_loss = I²R.`,
         causal: [
@@ -2536,24 +2659,36 @@
         formulas: [
           {
             nameZh: `正弦交流電有效值`,
+            sheet: false,
+            badgeZh: `🧠 須自行記憶！（公式表無 V₀/√2！）`,
+            badgeEn: `MUST Memorize! (Not on Sheet!)`,
             nameEn: `Sinusoidal r.m.s.`,
             html: `<span class="math"><var>V</var><sub>rms</sub> = <span class="frac"><span class="frac-num"><var>V</var><sub>0</sub></span><span class="frac-den"><span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">2</span></span></span></span> ; <var>I</var><sub>rms</sub> = <span class="frac"><span class="frac-num"><var>I</var><sub>0</sub></span><span class="frac-den"><span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">2</span></span></span></span></span>`,
             unit: `V / A`
           },
           {
             nameZh: `交流平均功率`,
+            sheet: false,
+            badgeZh: `🧠 須以 r.m.s. 值代入 P = IV`,
+            badgeEn: `Use r.m.s. values in P = IV`,
             nameEn: `Mean a.c. Power`,
             html: `<span class="math"><var>P</var><sub>avg</sub> = <var>V</var><sub>rms</sub><var>I</var><sub>rms</sub> = <var>I</var><sub>rms</sub><sup>2</sup><var>R</var> = <span class="frac"><span class="frac-num"><var>V</var><sub>rms</sub><sup>2</sup></span><span class="frac-den"><var>R</var></span></span></span>`,
             unit: `W`
           },
           {
             nameZh: `變壓器匝數比與效率`,
+            sheet: true,
+            badgeZh: `📋 匝數比有載 (D16)；效率 η 須自記`,
+            badgeEn: `Ratio on Sheet (D16); memorize η`,
             nameEn: `Transformer Ratio & Efficiency`,
             html: `<span class="math"><span class="frac"><span class="frac-num"><var>V</var><sub>s</sub></span><span class="frac-den"><var>V</var><sub>p</sub></span></span> = <span class="frac"><span class="frac-num"><var>N</var><sub>s</sub></span><span class="frac-den"><var>N</var><sub>p</sub></span></span> ; <i>η</i> = <span class="frac"><span class="frac-num"><var>V</var><sub>s</sub><var>I</var><sub>s</sub></span><span class="frac-den"><var>V</var><sub>p</sub><var>I</var><sub>p</sub></span></span>×100%</span>`,
             unit: `無單位 / %`
           },
           {
             nameZh: `電纜電流與熱損耗`,
+            sheet: false,
+            badgeZh: `🧠 必用 P_loss = I²R_cable（勿代 V_trans²/R！）`,
+            badgeEn: `Memorize P_loss = I²R_cable`,
             nameEn: `Transmission Loss`,
             html: `<span class="math"><var>I</var> = <span class="frac"><span class="frac-num"><var>P</var></span><span class="frac-den"><var>V</var></span></span> ; <var>P</var><sub>loss</sub> = <var>I</var><sup>2</sup><var>R</var><sub>cable</sub></span>`,
             unit: `A / W`
@@ -2724,6 +2859,8 @@
         ch4SelSign: `pos`,
         ch5MagAction: `in`,
         ch5FrameX: 1,
+        ch5GenDeg: 0,
+        ch5GenFast: false,
         ch6Vpeak: 311,
         ch6GridV: 200
       }
@@ -3105,7 +3242,10 @@
       if (tbodyEl) {
         tbodyEl.innerHTML = ch.formulas.map(f => `
           <tr data-search-block="formula">
-            <td><strong>${t(f.nameZh, f.nameEn)}</strong></td>
+            <td>
+              <strong>${t(f.nameZh, f.nameEn)}</strong>
+              ${f.badgeZh ? `<div><span class="sheet-badge ${f.sheet ? `on-sheet` : `memorize`}">${tInline(f.badgeZh, f.badgeEn)}</span></div>` : ``}
+            </td>
             <td class="formula-cell">${f.html}</td>
             <td><span class="unit-chip">${formatMathHTML(f.unit)}</span></td>
           </tr>
@@ -3205,7 +3345,7 @@
       2: [{ zh: `串並聯燈泡亮度`, en: `Series/Parallel Bulbs` }, { zh: `V–I 圖測內阻 r`, en: `V–I Internal R` }],
       3: [{ zh: `三線插頭防觸電`, en: `3-Pin Safety` }, { zh: `電熱器雙模式`, en: `Dual-Mode Heater` }],
       4: [{ zh: `平行導線作用力`, en: `Parallel Wires Force` }, { zh: `速度選擇器`, en: `Velocity Selector` }],
-      5: [{ zh: `楞次定律磁鐵線圈`, en: `Lenz's Law Coil` }, { zh: `線圈穿過磁場`, en: `Frame Through B` }],
+      5: [{ zh: `楞次定律磁鐵線圈`, en: `Lenz's Law Coil` }, { zh: `線圈穿過磁場`, en: `Frame Through B` }, { zh: `發電機 Φ(t) 與 ε(t) 相位`, en: `Generator Φ vs ε` }],
       6: [{ zh: `交流峰值與方均根`, en: `AC Peak vs r.m.s.` }, { zh: `高壓輸電與損耗`, en: `HV Grid Loss` }]
     };
 
@@ -3227,7 +3367,7 @@
         en: '🎯 Observation Goal: Drag internal resistance r to see why the y-intercept stays fixed at e.m.f. ε = 12 V while the downward slope equals −r.'
       },
       '3-0': {
-        zh: '🎯 觀察任務：比較活線鬆脫碰及金屬外殼時，「無水線（外殼維持 220 V 致命觸電）」與「有水線（瞬間形成大電流燒斷活線保險絲）」的安全機制。',
+        zh: '🎯 觀察任務：比較活線鬆脫碰及金屬外殼時，「無地線（外殼維持 220 V 致命觸電）」與「有地線（瞬間形成大電流燒斷活線保險絲）」的安全機制。',
         en: '🎯 Observation Goal: Contrast a live-to-casing fault WITHOUT Earth wire (220 V shock hazard) vs WITH Earth wire (large fault current blows the live fuse safely).'
       },
       '3-1': {
@@ -3245,6 +3385,10 @@
       '5-0': {
         zh: '🎯 觀察任務：點擊「▶ 自動演示插入→停頓→拔出」，觀察線圈左端如何按楞次定律「來拒去留」（N 極靠近感生 N 極排斥；停頓時 ΔΦ=0 無電流；離開感生 S 極吸引）。',
         en: '🎯 Observation Goal: Play the Insert → Pause → Pull-out sequence to see Lenz\'s Law in action (repels approaching N-pole, zero current when stationary, attracts departing N-pole).'
+      },
+      '5-2': {
+        zh: '🎯 觀察任務：拖動發電機線圈角度 θ 或切換「轉速倍增 2ω」，親眼驗證 DSE 最高頻陷阱——線圈平行磁場（水平 90°）時磁通量 Φ = 0，但切割最快故感生電動勢 |ε| 達最大值；轉速倍增令峰值變 2 倍且週期減半！',
+        en: '🎯 Observation Goal: Rotate the generator coil angle θ or toggle 2ω spin speed to verify why Φ = 0 gives MAXIMUM |ε| (coil parallel to B), while doubling ω doubles peak e.m.f. and halves period T!'
       },
       '5-1': {
         zh: '🎯 觀察任務：點擊「▶ 自動勻速穿過磁場」或拖動滑桿，對照下方同步繪製的 I–x 圖：只有「進入邊界 (↺ +I)」與「離開邊界 (↻ −I)」有感生電流，完全在勻強磁場內運動時 I = 0！',
@@ -3377,14 +3521,23 @@
         const lineYs = Array.from({ length: lines }, (_, i) => 38 + ((114) / (lines + 1)) * (i + 1));
         const x1 = 230 - gap / 2;
         const x2 = 230 + gap / 2;
+        const fArrow = Math.min(46, Math.max(14, E * 0.36));
         svgEl.innerHTML = `
-          <svg viewBox="0 0 460 190" aria-hidden="true">
-            <rect x="${x1 - 8}" y="28" width="8" height="134" rx="2" fill="var(--error)"/>
-            <rect x="${x2}" y="28" width="8" height="134" rx="2" fill="var(--data-1)"/>
-            <text x="${x1 - 14}" y="22" text-anchor="end" fill="var(--error)" font-size="13" font-weight="700">+V</text>
-            <text x="${x2 + 14}" y="22" fill="var(--data-1)" font-size="13" font-weight="700">0 V</text>
-            ${lineYs.map(y => `<line x1="${x1}" y1="${y}" x2="${x2 - 4}" y2="${y}" stroke="var(--ch-accent)" stroke-width="2"/><polygon points="${x2 - 2},${y} ${x2 - 10},${y - 4} ${x2 - 10},${y + 4}" fill="var(--ch-accent)"/>`).join(``)}
-            <text x="230" y="180" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12">d = ${d} mm</text>
+          <svg viewBox="0 0 460 192" aria-hidden="true">
+            <rect x="${x1 - 8}" y="28" width="8" height="130" rx="2" fill="var(--error)"/>
+            <rect x="${x2}" y="28" width="8" height="130" rx="2" fill="var(--data-1)"/>
+            <text x="${x1 - 12}" y="22" text-anchor="end" fill="var(--error)" font-size="12" font-weight="700">+${V} V (+Q)</text>
+            <text x="${x2 + 12}" y="22" fill="var(--data-1)" font-size="12" font-weight="700">0 V (−Q)</text>
+            ${lineYs.map(y => `<line x1="${x1}" y1="${y}" x2="${x2 - 4}" y2="${y}" stroke="var(--ch-accent)" stroke-width="1.9" opacity="0.82"/><polygon points="${x2 - 2},${y} ${x2 - 10},${y - 3.5} ${x2 - 10},${y + 3.5}" fill="var(--ch-accent)"/>`).join(``)}
+            <!-- Test charge +q in middle with F = qE arrow -->
+            <circle cx="230" cy="93" r="8" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+            <text x="230" y="97" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">+q</text>
+            <line x1="238" y1="93" x2="${(238 + fArrow).toFixed(1)}" y2="93" stroke="#dc2626" stroke-width="3"/>
+            <polygon points="${(242 + fArrow).toFixed(1)},93 ${(234 + fArrow).toFixed(1)},88 ${(234 + fArrow).toFixed(1)},98" fill="#dc2626"/>
+            <text x="230" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">F = qE</text>
+            <text x="38" y="46" font-size="11" font-weight="700" fill="${mode === `connected` ? `var(--positive)` : `var(--error)`}">${mode === `connected` ? `🔋 已接 12 V 電池` : `✂️ 已斷開電源`}</text>
+            <text x="38" y="62" font-size="10.5" fill="var(--on-surface-variant)">${mode === `connected` ? `V 恆為 12 V` : `極板電荷 Q 鎖定不變`}</text>
+            <text x="230" y="178" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5" font-weight="700">板距 d = ${d} mm · 勻強電場 E = V/d = ${E} V m⁻¹</text>
           </svg>
         `;
         if (!preserveControls) {
@@ -3422,15 +3575,35 @@
         }
         const bright1 = Math.min(1, Number(P1) / 36);
         const bright2 = Math.min(1, Number(P2) / 36);
+        const ax = mode === `series` ? 155 : 145, ay = mode === `series` ? 55 : 95;
+        const bx = mode === `series` ? 305 : 315, by = mode === `series` ? 55 : 95;
+        const pMax = Math.max(Number(P1), Number(P2), 0.1);
+        const rel1 = Number(P1) / pMax, rel2 = Number(P2) / pMax;
+        const drawRays = (cx, cy, rel) => {
+          if (rel < 0.45) return '';
+          const rIn = 26, rOut = 26 + rel * 13;
+          return [0,45,90,135,180,225,270,315].map(deg => {
+            const rad = deg * Math.PI / 180;
+            return `<line x1="${(cx + rIn*Math.cos(rad)).toFixed(1)}" y1="${(cy + rIn*Math.sin(rad)).toFixed(1)}" x2="${(cx + rOut*Math.cos(rad)).toFixed(1)}" y2="${(cy + rOut*Math.sin(rad)).toFixed(1)}" stroke="#f59e0b" stroke-width="${(1.5 + rel*1.5).toFixed(1)}" stroke-linecap="round"/>`;
+          }).join('');
+        };
         svgEl.innerHTML = `
-          <svg viewBox="0 0 460 190" aria-hidden="true">
-            <rect x="40" y="30" width="380" height="130" rx="12" fill="none" stroke="var(--on-surface-variant)" stroke-width="2"/>
-            ${mode === `parallel` ? `<line x1="230" y1="30" x2="230" y2="160" stroke="var(--on-surface-variant)" stroke-width="2"/>` : ``}
-            <circle cx="${mode === `series` ? 160 : 140}" cy="${mode === `series` ? 30 : 95}" r="22" fill="var(--ch1-bg)" fill-opacity="${0.25 + bright1 * 0.75}" stroke="var(--ch1-accent)" stroke-width="2.5"/>
-            <text x="${mode === `series` ? 160 : 140}" y="${mode === `series` ? 35 : 100}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">A (${R1}Ω)</text>
-            <circle cx="${mode === `series` ? 300 : 320}" cy="${mode === `series` ? 30 : 95}" r="22" fill="var(--ch1-bg)" fill-opacity="${0.25 + bright2 * 0.75}" stroke="var(--ch1-accent)" stroke-width="2.5"/>
-            <text x="${mode === `series` ? 300 : 320}" y="${mode === `series` ? 35 : 100}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">B (${R2}Ω)</text>
-            <text x="230" y="176" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">12 V Supply · ${mode === `series` ? `Series (Same I)` : `Parallel (Same V)`}</text>
+          <svg viewBox="0 0 460 194" aria-hidden="true">
+            ${mode === `series`
+              ? `<rect x="50" y="55" width="360" height="95" rx="12" fill="none" stroke="var(--on-surface-variant)" stroke-width="2.2"/>`
+              : `<rect x="50" y="32" width="360" height="126" rx="12" fill="none" stroke="var(--on-surface-variant)" stroke-width="2.2"/><line x1="145" y1="32" x2="145" y2="158" stroke="var(--on-surface-variant)" stroke-width="2.2"/><line x1="315" y1="32" x2="315" y2="158" stroke="var(--on-surface-variant)" stroke-width="2.2"/>`}
+            <circle cx="${ax}" cy="${ay}" r="${(22 + rel1 * 16).toFixed(1)}" fill="#fde047" opacity="${(0.12 + rel1 * 0.45).toFixed(2)}"/>
+            ${drawRays(ax, ay, rel1)}
+            <circle cx="${ax}" cy="${ay}" r="21" fill="${rel1 > 0.7 ? `#fef08a` : `#f8fafc`}" stroke="#d97706" stroke-width="2.5"/>
+            <text x="${ax}" y="${ay - 2}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">燈 A (${R1}Ω)</text>
+            <text x="${ax}" y="${ay + 12}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">${P1} W</text>
+
+            <circle cx="${bx}" cy="${by}" r="${(22 + rel2 * 16).toFixed(1)}" fill="#fde047" opacity="${(0.12 + rel2 * 0.45).toFixed(2)}"/>
+            ${drawRays(bx, by, rel2)}
+            <circle cx="${bx}" cy="${by}" r="21" fill="${rel2 > 0.7 ? `#fef08a` : `#f8fafc`}" stroke="#d97706" stroke-width="2.5"/>
+            <text x="${bx}" y="${by - 2}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">燈 B (${R2}Ω)</text>
+            <text x="${bx}" y="${by + 12}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">${P2} W</text>
+            <text x="230" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-surface-variant)">12 V 電源 · ${mode === `series` ? `串聯電流 I 相同 ➔ 大電阻 B (${P2} W) 顯著較亮！` : `並聯電壓 V 相同 ➔ 小電阻 A (${P1} W) 顯著較亮！`}</text>
           </svg>
         `;
         ctrlEl.innerHTML = `
@@ -3497,14 +3670,14 @@
         `;
         ctrlEl.innerHTML = `
           <button class="lab-btn ${f === `normal` ? `active` : ``}" onclick="setSimParam('ch3Fault', 'normal', 3)">${tInline(`正常運作`, `Normal`)}</button>
-          <button class="lab-btn ${f === `noearth` ? `active` : ``}" onclick="setSimParam('ch3Fault', 'noearth', 3)">${tInline(`活線碰外殼（無水線）`, `Live Fault (No Earth)`)}</button>
-          <button class="lab-btn ${f === `earthed` ? `active` : ``}" onclick="setSimParam('ch3Fault', 'earthed', 3)">${tInline(`活線碰外殼（有水線+保險絲）`, `Live Fault (With Earth)`)}</button>
+          <button class="lab-btn ${f === `noearth` ? `active` : ``}" onclick="setSimParam('ch3Fault', 'noearth', 3)">${tInline(`活線碰外殼（無地線）`, `Live Fault (No Earth)`)}</button>
+          <button class="lab-btn ${f === `earthed` ? `active` : ``}" onclick="setSimParam('ch3Fault', 'earthed', 3)">${tInline(`活線碰外殼（有地線+保險絲）`, `Live Fault (With Earth)`)}</button>
         `;
         const msg = f === `normal`
           ? tInline(`活線經開關與保險絲供電，外殼維持 0 V。`, `Normal: casing stays at 0 V.`)
           : f === `noearth`
-            ? tInline(`無水線時外殼帶 220 V 高壓，人觸碰即經人體接地觸電！`, `Without Earth wire, casing stays at 220 V—lethal shock hazard!`)
-            : tInline(`水線把巨大故障電流引至大地，瞬間燒斷活線保險絲切斷電源！`, `Earth wire channels huge fault current, blowing live fuse immediately!`);
+            ? tInline(`無地線時外殼帶 220 V 高壓，人觸碰即經人體接地觸電！`, `Without Earth wire, casing stays at 220 V—lethal shock hazard!`)
+            : tInline(`地線把巨大故障電流引至大地，瞬間燒斷活線保險絲切斷電源！`, `Earth wire channels huge fault current, blowing live fuse immediately!`);
         readEl.innerHTML = `<span>${msg}</span><span class="mono-val">${fuseIntact ? `Fuse: OK` : `Fuse: BLOWN`}</span>`;
       } else if (chId === 3 && curTab === 1) {
         const closed = Boolean(s.ch3HeaterClosed);
@@ -3667,6 +3840,74 @@
           if (lbl) lbl.innerHTML = tInline(`線框位置階段 (${fx.toFixed(1)}/7)`, `Frame Position (${fx.toFixed(1)}/7)`);
         }
         readEl.innerHTML = `<span>${hasCurrent ? tInline(`正跨越磁場邊界，感生電流不為零`, `Crossing boundary: current induced`) : tInline(`磁通量不變，感生電流為零`, `Constant flux: zero current`)}</span><span class="mono-val">${hasCurrent ? `I = Blv / R` : `I = 0`}</span>`;
+      } else if (chId === 5 && curTab === 2) {
+        const deg = Number(s.ch5GenDeg || 0); // 0° = coil plane perpendicular to B (vertical), 90° = coil plane parallel to B (horizontal)
+        const fast = Boolean(s.ch5GenFast);
+        const mult = fast ? 2 : 1;
+        const rad = (deg * Math.PI) / 180;
+        const phiNorm = Math.cos(rad); // Φ = Φ₀ cos(ωt)
+        const emfNorm = mult * Math.sin(rad); // ε = N Φ₀ ω sin(ωt)
+        // Left side: cross-section of rotating coil in horizontal B-field (N on left -> S on right)
+        const cx = 86, cy = 92, halfL = 36;
+        // At deg=0 (vertical plane ⊥ B): coil segment is vertical (dx=0, dy=36); at deg=90 (horizontal plane ∥ B): coil segment is horizontal (dx=36, dy=0)
+        const dx = halfL * Math.sin(rad), dy = halfL * Math.cos(rad);
+        // Right side: synchronized Φ(t) (blue dashed) and ε(t) (red solid) over 0..360°
+        const gx0 = 190, gxW = 244, gyMid = 94;
+        let phiPts = ``, emfPts = ``;
+        for (let a = 0; a <= 360; a += 6) {
+          const x = gx0 + (a / 360) * gxW;
+          const ar = (a * Math.PI) / 180 * mult;
+          const yp = gyMid - Math.cos(ar) * 28;
+          const ye = gyMid - (mult * Math.sin(ar)) * 30;
+          phiPts += `${x.toFixed(1)},${yp.toFixed(1)} `;
+          emfPts += `${x.toFixed(1)},${ye.toFixed(1)} `;
+        }
+        const curX = gx0 + (deg / 360) * gxW;
+        const curPhiY = gyMid - Math.cos(rad * mult) * 28;
+        const curEmfY = gyMid - (mult * Math.sin(rad * mult)) * 30;
+        const phiNow = Math.cos(rad * mult);
+        const emfNow = mult * Math.sin(rad * mult);
+        svgEl.innerHTML = `
+          <svg viewBox="0 0 460 196" aria-hidden="true">
+            <!-- N & S magnet poles + horizontal B-field -->
+            <rect x="12" y="42" width="22" height="100" rx="4" fill="#dc2626"/><text x="23" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">N</text>
+            <rect x="138" y="42" width="22" height="100" rx="4" fill="#2563eb"/><text x="149" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">S</text>
+            ${[56, 92, 128].map(y => `<line x1="36" y1="${y}" x2="134" y2="${y}" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>`).join('')}
+            <!-- Coil cross-section -->
+            <line x1="${(cx - dx).toFixed(1)}" y1="${(cy - dy).toFixed(1)}" x2="${(cx + dx).toFixed(1)}" y2="${(cy + dy).toFixed(1)}" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="${(cx - dx).toFixed(1)}" cy="${(cy - dy).toFixed(1)}" r="5.5" fill="#dc2626"/>
+            <circle cx="${(cx + dx).toFixed(1)}" cy="${(cy + dy).toFixed(1)}" r="5.5" fill="#0284c7"/>
+            <text x="86" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">線圈轉角 θ = ${deg}°</text>
+            <text x="86" y="179" text-anchor="middle" font-size="9.5" font-weight="700" fill="${Math.abs(phiNow) < 0.2 ? `#dc2626` : `#2563eb`}">${Math.abs(phiNow) < 0.2 ? `線圈平行 B (Φ≈0, |ε|最大!)` : Math.abs(emfNow) < 0.25 ? `線圈垂直 B (|Φ|最大, ε≈0!)` : `切割磁場線中`}</text>
+
+            <!-- Synchronized Φ(t) & ε(t) Graph -->
+            <line x1="${gx0}" y1="${gyMid}" x2="${gx0 + gxW + 8}" y2="${gyMid}" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="${gx0}" y1="22" x2="${gx0}" y2="168" stroke="var(--outline)" stroke-width="1.5"/>
+            <polyline points="${phiPts}" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="4 3"/>
+            <polyline points="${emfPts}" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+            <line x1="${curX.toFixed(1)}" y1="24" x2="${curX.toFixed(1)}" y2="164" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2 2"/>
+            <circle cx="${curX.toFixed(1)}" cy="${curPhiY.toFixed(1)}" r="4.5" fill="#2563eb"/>
+            <circle cx="${curX.toFixed(1)}" cy="${curEmfY.toFixed(1)}" r="5" fill="#dc2626"/>
+            <text x="${gx0 + 6}" y="22" font-size="10" font-weight="700" fill="#2563eb">藍虛線：磁通量 Φ(t)</text>
+            <text x="${gx0 + 126}" y="22" font-size="10" font-weight="700" fill="#dc2626">紅實線：感生電動勢 ε(t) = −N dΦ/dt</text>
+            <text x="${gx0 + gxW}" y="179" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--on-surface-variant)">${fast ? `轉速 2ω ➔ 峰值 2ε₀ 且週期 ½T！` : `基準轉速 ω (峰值 ε₀, 週期 T)`}</text>
+          </svg>
+        `;
+        if (!preserveControls) {
+          ctrlEl.innerHTML = `
+            <button class="lab-btn ${deg === 0 ? `active` : ``}" onclick="setSimParam('ch5GenDeg', 0, 5)">0° (${tInline(`豎直 ⊥ B：Φ最大, ε=0`, `⊥ B: Max Φ, ε=0`)})</button>
+            <button class="lab-btn ${deg === 90 ? `active` : ``}" onclick="setSimParam('ch5GenDeg', 90, 5)">90° (${tInline(`水平 ∥ B：Φ=0, |ε|最大!`, `∥ B: Φ=0, Max |ε|!`)})</button>
+            <button class="lab-btn ${fast ? `active` : ``}" onclick="setSimParam('ch5GenFast', ${!fast}, 5)">${fast ? tInline(`✓ 已倍增轉速 (2ω)`, `✓ 2ω Speed`) : tInline(`測試轉速倍增 (2ω)`, `Test 2ω Speed`)}</button>
+            <div class="field-wrap">
+              <label class="field-label" for="sl-ch5-deg">${tInline(`線圈角度 θ (${deg}°)`, `Coil Angle θ (${deg}°)`)}</label>
+              <input id="sl-ch5-deg" type="range" min="0" max="360" step="15" value="${deg}" oninput="setSimParam('ch5GenDeg', Number(this.value), 5, 'sl-ch5-deg')">
+            </div>
+          `;
+        } else {
+          const lbl = ctrlEl.querySelector('label[for="sl-ch5-deg"]');
+          if (lbl) lbl.innerHTML = tInline(`線圈角度 θ (${deg}°)`, `Coil Angle θ (${deg}°)`);
+        }
+        readEl.innerHTML = `<span>${Math.abs(phiNow) < 0.2 ? tInline(`<strong>平行磁場 (Φ = 0)</strong>：兩邊垂直切割磁場線最快 ➔ <strong>斜率 |ΔΦ/Δt| 與 |ε| 最大</strong>！`, `<strong>Parallel to B (Φ = 0)</strong>: Sides cut B perpendicularly ➔ <strong>MAXIMUM |ε|</strong>!`) : tInline(`Φ 與 ε 相差 90° 相位：看 Φ–t 圖的<strong>切線斜率</strong>決定感生電動勢 ε！`, `90° phase difference: gradient of Φ–t determines induced e.m.f. ε!`)}</span><span class="mono-val">Φ=${phiNow.toFixed(2)}Φ₀ · ε=${emfNow.toFixed(2)}ε₀</span>`;
       }
 
       // ---------------- CH 6 LABS ----------------
@@ -3854,7 +4095,7 @@
       ],
       3: [
         '保險絲同開關掣點解一定要裝喺活線 (Live) 而唔可以裝喺中線？',
-        '三線插頭入面水線 (Earth) 同活線保險絲點樣合作防止金屬外殼漏電觸電？',
+        '三線插頭入面地線 (Earth) 同活線保險絲點樣合作防止金屬外殼漏電觸電？',
         '寫住「220 V, 1000 W」嘅電熱水煲插去 110 V 電源，點解實際功率只得 250 W 而唔係 500 W？'
       ],
       4: [

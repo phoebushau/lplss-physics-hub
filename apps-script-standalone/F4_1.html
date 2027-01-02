@@ -779,7 +779,7 @@
     }
     .formula-expr {
       font-family: 'Cambria Math', 'Times New Roman', Georgia, 'Noto Sans TC', serif;
-      font-size: clamp(1.22rem, 1.1rem + 0.35vw, 1.52rem);
+      font-size: clamp(1.14rem, 1.05rem + 0.25vw, 1.32rem);
       font-weight: 600;
       color: var(--on-surface);
       display: inline-flex;
@@ -791,7 +791,7 @@
       letter-spacing: 0.01em;
     }
     .formula-expr.compact {
-      font-size: clamp(1.06rem, 0.98rem + 0.28vw, 1.32rem);
+      font-size: clamp(1.04rem, 0.98rem + 0.2vw, 1.2rem);
     }
     .formula-expr i {
       font-style: italic;
@@ -880,6 +880,19 @@
       flex-shrink: 0;
       max-width: 100%;
     }
+    .sheet-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.3;
+      width: fit-content;
+    }
+    .sheet-badge.on-sheet { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .sheet-badge.memorize { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
 
     /* Bottom ZPD Banner */
     .zpd-footer-cta {
@@ -1194,10 +1207,19 @@
       activeCompIndex: 0,
       activeExpIndex: 0,
       diagState: {
+        heat1Tab: 'shc',    // 'shc' | 'flow'
+        heat1Mass: 0.5,     // kg
+        heat1Mat: 'water',  // 'water' (4200) | 'oil' (2100) | 'cu' (390)
         heat1: 'hot_small',
         heat2: 'stage2',
+        heat2Power: 1000,   // W (500..2000)
         heat3: 'day',
+        heat3Sub: 'breeze', // 'breeze' | 'surface'
         wave1: 'right',
+        wave1Sub: 'trans',  // 'trans' | 'long'
+        wave2Tab: 'ripple', // 'ripple' | 'standing'
+        wave2Ripple: 'refract', // 'refract' | 'diffract' | 'interf'
+        wave2Gap: 28,
         wave2: 'n2_t0',
         wave2Live: true,
         wave3Sub: 'cro',
@@ -1316,8 +1338,8 @@
       {
         id: 'heat1',
         domain: 'heat',
-        tabZh: `Heat Ch 1 溫度、熱與比熱容量`,
-        tabEn: `Heat Ch 1 Temp, Heat & Specific Heat Capacity`,
+        tabZh: `Book 1 Ch 1–2 溫度、熱與比熱容量`,
+        tabEn: `Book 1 Ch 1–2 Temp, Heat & Specific Heat Capacity`,
         descZh: `釐清溫度（平均分子動能）、內能（總動能＋總勢能）與熱（因溫差轉移的能量），掌握功率與比熱容量測量誤差方向。`,
         descEn: `Distinguish temperature (average KE), internal energy (total KE + PE) and heat (energy in transit), plus specific heat capacity experiments.`,
         models: [
@@ -1454,7 +1476,8 @@
         ],
         formulae: [
           {
-            nameZh: `比熱容量與熱能轉移`, nameEn: `Specific Heat Capacity & Energy Transfer`,
+            sheet: true, sheetNoteZh: `📋 考評局公式表有載 (A1)`, sheetNoteEn: `On HKEAA Formula Sheet (A1)`,
+            nameZh: `比熱容量與能量轉移`, nameEn: `Specific Heat Capacity & Energy Transfer`,
             mathHTML: `<i>E</i> = <i>m</i><i>c</i>Δ<i>T</i>`,
             fallback: `E = m c ΔT`,
             symbols: [
@@ -1465,6 +1488,7 @@
             ]
           },
           {
+            sheet: false, sheetNoteZh: `🧠 由 A1 及 C = mc 推導`, sheetNoteEn: `From A1 & C = mc`,
             nameZh: `熱容量關係式`, nameEn: `Heat Capacity Relation`,
             mathHTML: `<i>E</i> = <i>C</i>Δ<i>T</i> <span class=\"m-note\">(<i>C</i> = <i>m</i><i>c</i>)</span>`,
             fallback: `E = C ΔT   (C = m c)`,
@@ -1475,6 +1499,7 @@
             ]
           },
           {
+            sheet: true, sheetNoteZh: `📋 考評局公式表有載 (B7 / D5)`, sheetNoteEn: `On HKEAA Formula Sheet (B7 / D5)`,
             nameZh: `功率與電能計量`, nameEn: `Power & Electrical Energy`,
             mathHTML: `<i>P</i> = <span class=\"m-frac\"><span class=\"m-num\"><i>E</i></span><span class=\"m-den\"><i>t</i></span></span> = <i>V</i><i>I</i>`,
             fallback: `P = E / t = V I`,
@@ -1486,7 +1511,8 @@
             ]
           },
           {
-            nameZh: `熱平衡混合方程`, nameEn: `Thermal Equilibrium Mixture`,
+            sheet: false, sheetNoteZh: `🧠 能量守恆列式（須自行記憶）`, sheetNoteEn: `Conservation of energy (Memorize)`,
+            nameZh: `熱平衡混合與線性溫標校準`, nameEn: `Thermal Equilibrium Mixture`,
             compact: true, mathHTML: `<i>m</i><sub>h</sub><i>c</i><sub>h</sub>Δ<i>T</i><sub>h</sub> = <i>m</i><sub>c</sub><i>c</i><sub>c</sub>Δ<i>T</i><sub>c</sub>`,
             fallback: `m_h c_h ΔT_h = m_c c_c ΔT_c`,
             symbols: [
@@ -1499,8 +1525,8 @@
       {
         id: 'heat2',
         domain: 'heat',
-        tabZh: `Heat Ch 2 物態轉變與潛熱`,
-        tabEn: `Heat Ch 2 Change of State & Latent Heat`,
+        tabZh: `Book 1 Ch 3 物態變化與比潛熱`,
+        tabEn: `Book 1 Ch 3 Change of State & Specific Latent Heat`,
         descZh: `剖析物態轉變時「溫度不變」的分子勢能機制、沸騰與蒸發之微觀分別、蒸發致冷必寫關鍵字，以及冰熔解對照組設計。`,
         descEn: `Understand constant-temperature phase changes (molecular PE), boiling vs evaporation, evaporative cooling mechanism, and control setups.`,
         models: [
@@ -1570,7 +1596,7 @@
           },
           {
             pillZh: `l_f vs l_v 及蒸汽燙傷`, pillEn: `l_f vs l_v & Steam Burns`,
-            headersZh: [`項目`, `比熔解潛熱 (l_f)`, `比汽化潛熱 (l_v)`],
+            headersZh: [`項目`, `熔解比潛熱 (l_f)`, `汽化比潛熱 (l_v)`],
             headersEn: [`Item`, `Specific Latent Heat of Fusion (l_f)`, `Specific Latent Heat of Vaporization (l_v)`],
             rows: [
               [`定義`, `1 kg 固體於熔點完全熔為液體所需熱能`, `1 kg 液體於沸點完全汽化為氣體所需熱能`],
@@ -1587,7 +1613,7 @@
         experiments: [
           {
             pillZh: `冰熔解實驗（對照組目的）`, pillEn: `Melting Ice & Control Setup`,
-            titleZh: `測量冰的比熔解潛熱 l_f：為何必須設「對照組」？`, titleEn: `Measuring l_f of Ice: Purpose of Control Setup`,
+            titleZh: `測量冰的熔解比潛熱 l_f：為何必須設「對照組」？`, titleEn: `Measuring l_f of Ice: Purpose of Control Setup`,
             pointsZh: [
               `實驗組（漏斗 A）：接通電源的浸沒式電熱器放入 0°C 碎冰中；對照組（漏斗 B）：完全相同但「未通電」的電熱器放入等量碎冰中。`,
               `對照組目的：量度僅從「周圍室溫空氣」吸收熱能而熔化的冰塊質量 m_control，藉此扣除環境吸熱影響（m_net = m_A − m_B）。`,
@@ -1602,8 +1628,8 @@
             ]
           },
           {
-            pillZh: `電子天平測水比汽化潛熱 l_v`, pillEn: `Measuring l_v via Electronic Balance`,
-            titleZh: `電子天平沸騰法測水的比汽化潛熱 l_v 誤差分析`, titleEn: `Measuring l_v of Water: Error Analysis`,
+            pillZh: `電子天平測水汽化比潛熱 l_v`, pillEn: `Measuring l_v via Electronic Balance`,
+            titleZh: `電子天平沸騰法測水的汽化比潛熱 l_v 誤差分析`, titleEn: `Measuring l_v of Water: Error Analysis`,
             pointsZh: [
               `先將水加熱至沸騰才開始計時並記錄電子天平讀數變化 Δm（由 E = Pt = l_v Δm 計出 l_v）。`,
               `為何沸騰前天平讀數已輕微下降？因室溫及加熱期間水面持續發生「蒸發」，有高能水分子逃逸入空氣。`,
@@ -1625,7 +1651,7 @@
             pointsZh: [
               `向浸於乙醚的管吹氣：吹氣加速乙醚蒸發，從下方木板與水膜吸收大量汽化潛熱，令水膜冷卻並結冰黏住燒杯！`,
               `夏天離開冷氣巴士眼鏡起霧再變清：冷鏡片使空氣中水蒸氣「凝結」並釋放潛熱形成小水滴（起霧）；隨後小水滴「蒸發」吸熱消散（變清）。`,
-              `天台灑水降溫系統兩大原因：水擁有高比熱容量（升溫吸熱多）＋ 水擁有高比汽化潛熱（蒸發時從天台吸收大量熱能）。注意：水並「不是」良好導熱體！`
+              `天台灑水降溫系統兩大原因：水擁有高比熱容量（升溫吸熱多）＋ 水擁有高汽化比潛熱（蒸發時從天台吸收大量熱能）。注意：水並「不是」良好導熱體！`
             ],
             pointsEn: [
               `Blowing air through ether accelerates evaporation, absorbing latent heat from the water film beneath the beaker until it freezes.`,
@@ -1636,26 +1662,29 @@
         ],
         formulae: [
           {
-            nameZh: `熔解或凝固潛熱`, nameEn: `Latent Heat of Fusion`,
+            sheet: true, sheetNoteZh: `📋 考評局公式表有載 (A2: ΔE = l Δm)`, sheetNoteEn: `On HKEAA Formula Sheet (A2)`,
+            nameZh: `熔解或凝固潛熱（熔解比潛熱）`, nameEn: `Latent Heat of Fusion`,
             mathHTML: `<i>E</i> = <i>l</i><sub>f</sub>Δ<i>m</i>`,
             fallback: `E = l_f Δm`,
             symbols: [
               [`E`, `熔解吸收或凝固釋放的熱能 Latent heat`, `J`],
               [`Δm`, `發生狀態轉變的質量 Mass changed`, `kg`],
-              [`l_f`, `比熔解潛熱 Specific latent heat of fusion`, `J kg⁻¹`]
+              [`l_f`, `熔解比潛熱 Specific latent heat of fusion`, `J kg⁻¹`]
             ]
           },
           {
-            nameZh: `汽化或凝結潛熱`, nameEn: `Latent Heat of Vaporization`,
+            sheet: true, sheetNoteZh: `📋 考評局公式表有載 (A2: ΔE = l Δm)`, sheetNoteEn: `On HKEAA Formula Sheet (A2)`,
+            nameZh: `汽化或凝結潛熱（汽化比潛熱）`, nameEn: `Latent Heat of Vaporization`,
             mathHTML: `<i>E</i> = <i>l</i><sub>v</sub>Δ<i>m</i>`,
             fallback: `E = l_v Δm`,
             symbols: [
               [`E`, `汽化吸收或凝結釋放的熱能 Latent heat`, `J`],
               [`Δm`, `汽化或凝結的質量 Mass vaporized`, `kg`],
-              [`l_v`, `比汽化潛熱 Specific latent heat of vaporization`, `J kg⁻¹`]
+              [`l_v`, `汽化比潛熱 Specific latent heat of vaporization`, `J kg⁻¹`]
             ]
           },
           {
+            sheet: false, sheetNoteZh: `🧠 綜合 A1 + A2 列式`, sheetNoteEn: `Combined A1 + A2`,
             nameZh: `連續升溫加沸騰總能量`, nameEn: `Total Heat (Warming + Boiling)`,
             compact: true, mathHTML: `<i>P</i><i>t</i> = <i>m</i><i>c</i>Δ<i>T</i> + <i>m</i>&#39;<i>l</i><sub>v</sub>`,
             fallback: `P t = m c ΔT + m' l_v`,
@@ -1670,8 +1699,8 @@
       {
         id: 'heat3',
         domain: 'heat',
-        tabZh: `Heat Ch 3 熱轉移過程`,
-        tabEn: `Heat Ch 3 Heat Transfer Processes`,
+        tabZh: `Book 1 Ch 4 熱轉移過程`,
+        tabEn: `Book 1 Ch 4 Heat Transfer Processes`,
         descZh: `比較傳導、對流、輻射的介質條件與微觀機制，拆解保溫瓶三層防護、日海風與夜陸風對流循環及黑銀表面特性。`,
         descEn: `Compare conduction, convection and radiation mechanisms, decode vacuum flask structures, land/sea breezes, and surface emission/absorption.`,
         models: [
@@ -1787,6 +1816,7 @@
         ],
         formulae: [
           {
+            sheet: false, sheetNoteZh: `🧠 核心概念（溫差決定熱流方向）`, sheetNoteEn: `Core Concept (ΔT drives heat flow)`,
             nameZh: `熱平衡方向原則（無公式但必考）`, nameEn: `Direction of Net Heat Flow`,
             mathHTML: `<i>T</i><sub>high</sub><span class=\"m-arrow-wrap\"><span class=\"m-arrow-top\">Q</span><span class=\"m-arrow-line\">──▶</span></span><i>T</i><sub>low</sub>`,
             fallback: `T_high  —(Q)→  T_low`,
@@ -1798,6 +1828,7 @@
             ]
           },
           {
+            sheet: false, sheetNoteZh: `🧠 須自行記憶（ρ = m / V）`, sheetNoteEn: `Memorize (ρ = m / V)`,
             nameZh: `密度變化與浮沉（對流核心）`, nameEn: `Density & Convection Trigger`,
             compact: true, mathHTML: `<i>ρ</i> = <span class=\"m-frac\"><span class=\"m-num\"><i>m</i></span><span class=\"m-den\"><i>V</i></span></span> <span class=\"m-note\">(<i>T</i>↑ ⇒ <i>V</i>↑ ⇒ <i>ρ</i>↓)</span>`,
             fallback: `ρ = m / V   (T↑ ⇒ V↑ ⇒ ρ↓)`,
@@ -1811,8 +1842,8 @@
       {
         id: 'wave1',
         domain: 'wave',
-        tabZh: `Wave Ch 1 波的本質`,
-        tabEn: `Wave Ch 1 Nature of Waves`,
+        tabZh: `Book 3B Ch 4 波的本質`,
+        tabEn: `Book 3B Ch 4 Nature of Waves`,
         descZh: `掌握波動只傳能量不傳物質之本質、橫波與縱波判別、位移-距離 (s–x) 與位移-時間 (s–t) 兩大線圖判讀，以及縱波密部疏部斜率法則。`,
         descEn: `Master wave energy transfer without matter transport, transverse vs longitudinal waves, reading s–x vs s–t graphs, and C/R slope rules.`,
         models: [
@@ -1915,6 +1946,7 @@
         ],
         formulae: [
           {
+            sheet: true, sheetNoteZh: `📋 考評局公式表有載 (C1: v = fλ)`, sheetNoteEn: `On HKEAA Formula Sheet (C1)`,
             nameZh: `波動基本方程`, nameEn: `Wave Equation`,
             mathHTML: `<i>v</i> = <i>f</i><i>λ</i> = <span class=\"m-frac\"><span class=\"m-num\"><i>λ</i></span><span class=\"m-den\"><i>T</i></span></span>`,
             fallback: `v = f λ = λ / T`,
@@ -1926,6 +1958,7 @@
             ]
           },
           {
+            sheet: false, sheetNoteZh: `🧠 須自行記憶（公式表無載！）`, sheetNoteEn: `Memorize (NOT on formula sheet!)`,
             nameZh: `頻率與週期關係`, nameEn: `Frequency & Period`,
             mathHTML: `<i>f</i> = <span class=\"m-frac\"><span class=\"m-num\">1</span><span class=\"m-den\"><i>T</i></span></span>`,
             fallback: `f = 1 / T`,
@@ -1939,13 +1972,13 @@
       {
         id: 'wave2',
         domain: 'wave',
-        tabZh: `Wave Ch 2 波動現象與駐波`,
-        tabEn: `Wave Ch 2 Wave Phenomena & Stationary Waves`,
-        descZh: `掌握水波槽反射、折射（深淺水波長與速率變化）、衍射、干涉（程差判據），以及弦上駐波波節／波腹、諧波倍頻與空氣聲波異同。`,
+        tabZh: `Book 3B Ch 5 波動現象與駐波`,
+        tabEn: `Book 3B Ch 5 Wave Phenomena & Stationary Waves`,
+        descZh: `掌握水波槽反射、折射（深淺水波長與速率變化）、繞射（衍射）、干涉（程差判據），以及弦上駐波波節／波腹、多波環駐波頻率與空氣聲波異同。`,
         descEn: `Master ripple tank reflection, refraction, diffraction, interference (path difference), stationary wave nodes/antinodes, harmonics and sound vs string waves.`,
         models: [
           {
-            kickerZh: `駐波形成與諧波`, kickerEn: `Stationary Wave & Harmonics`,
+            kickerZh: `駐波形成與波環頻率`, kickerEn: `Stationary Wave & Loop Frequencies`,
             titleZh: `波節 (N)、波腹 (A) 形成原理與弦平瞬間能量`, titleEn: `Nodes (N), Antinodes (A) & Energy When String Is Flat`,
             summaryZh: `駐波由兩列「振幅、頻率與速率相同但方向相反」的行波（如入射波＋固定端反射波）疊加而成。波節並不是「沒有波到達」，而是兩列反向波持續經過並永遠互相相消干涉！`,
             summaryEn: `A stationary wave forms when two travelling waves of equal amplitude, frequency and speed travel in opposite directions and superpose. A node is NOT a point without waves—the two waves pass through continuously and cancel destructively.`,
@@ -2044,12 +2077,12 @@
             ]
           },
           {
-            pillZh: `兩端固定弦線諧波計算`, pillEn: `Harmonics on Fixed String`,
-            titleZh: `固定弦線駐波諧波：L = n(λ/2) ＆ 連續諧頻關係`, titleEn: `Harmonics on String Fixed at Both Ends: L = n(λ/2)`,
+            pillZh: `兩端固定弦線駐波頻率`, pillEn: `Stationary Wave Frequencies on Fixed String`,
+            titleZh: `固定弦線駐波條件：L = n(λ/2) ＆ 連續駐波頻率關係`, titleEn: `Stationary Waves on Fixed String: L = n(λ/2)`,
             pointsZh: [
               `基頻 (Fundamental, n = 1)：L = λ₁/2 → 1 個波環，頻率 f₁ = v / (2L)。`,
-              `第 n 諧波 (n-th harmonic)：L = n(λₙ/2) → n 個波環，頻率 fₙ = n f₁。`,
-              `快速推算技巧：任意兩個相鄰諧波頻率之差 Δf = fₙ₊₁ − fₙ 就等於基頻 f₁！（例如某弦線於 150 Hz 與 200 Hz 均形成駐波且中間無其他駐波，則 f₁ = 50 Hz，對應第 3 與第 4 諧波）。`
+              `形成 n 個波環 (n loops)：L = n(λₙ/2)，對應駐波頻率 fₙ = n f₁（f₁ 為 1 個波環最低駐波頻率）。`,
+              `快速推算技巧：任意兩個相鄰駐波頻率之差 Δf = fₙ₊₁ − fₙ 就等於最低駐波頻率 f₁！（例如某弦線於 150 Hz 與 200 Hz 均形成駐波且中間無其他駐波，則 f₁ = 50 Hz，分別有 3 個及 4 個波環）。`
             ],
             pointsEn: [
               `Fundamental (n = 1): L = λ₁/2 (1 loop), frequency f₁ = v/(2L).`,
@@ -2060,6 +2093,7 @@
         ],
         formulae: [
           {
+            sheet: false, sheetNoteZh: `🧠 由斯涅爾定律 C2 結合 v = fλ 推導`, sheetNoteEn: `Derived from C2 & v = fλ`,
             nameZh: `水波／一般波折射定律`, nameEn: `Wave Refraction Law`,
             compact: true, mathHTML: `<span class=\"m-frac\"><span class=\"m-num\">sin <i>θ</i><sub>1</sub></span><span class=\"m-den\">sin <i>θ</i><sub>2</sub></span></span> = <span class=\"m-frac\"><span class=\"m-num\"><i>v</i><sub>1</sub></span><span class=\"m-den\"><i>v</i><sub>2</sub></span></span> = <span class=\"m-frac\"><span class=\"m-num\"><i>λ</i><sub>1</sub></span><span class=\"m-den\"><i>λ</i><sub>2</sub></span></span>`,
             fallback: `sin θ₁ / sin θ₂ = v₁ / v₂ = λ₁ / λ₂`,
@@ -2070,6 +2104,7 @@
             ]
           },
           {
+            sheet: false, sheetNoteZh: `🧠 須自行記憶（留意同相 vs 反相！）`, sheetNoteEn: `Memorize (check in-phase vs anti-phase!)`,
             nameZh: `相干干涉程差條件（同相波源）`, nameEn: `Interference Path Difference (In-phase)`,
             mathHTML: `Δ = |<i>S</i><sub>1</sub><i>P</i> − <i>S</i><sub>2</sub><i>P</i>|`,
             fallback: `Δ = |S₁P − S₂P|`,
@@ -2079,7 +2114,8 @@
             ]
           },
           {
-            nameZh: `兩端固定弦線駐波諧波`, nameEn: `Fixed-End String Harmonics`,
+            sheet: false, sheetNoteZh: `🧠 須自行推導（1 波環 = λ/2）`, sheetNoteEn: `Derive (1 loop = λ/2)`,
+            nameZh: `兩端固定弦線駐波條件`, nameEn: `Fixed-End String Stationary Waves`,
             compact: true, mathHTML: `<i>L</i> = <i>n</i><span class=\"m-frac\"><span class=\"m-num\"><i>λ</i><sub>n</sub></span><span class=\"m-den\">2</span></span> , &nbsp;<i>f</i><sub>n</sub> = <i>n</i><i>f</i><sub>1</sub>`,
             fallback: `L = n (λ_n / 2),   f_n = n f₁`,
             symbols: [
@@ -2093,8 +2129,8 @@
       {
         id: 'wave3',
         domain: 'wave',
-        tabZh: `Wave Ch 3 聲波與超聲波 Sound`,
-        tabEn: `Wave Ch 3 Sound & Ultrasound`,
+        tabZh: `Book 3B Ch 7 聲波與超聲波 Sound`,
+        tabEn: `Book 3B Ch 7 Sound & Ultrasound`,
         descZh: `掌握聲波作為機械縱波（密部與疏部）的微觀本質、CRO 示波器樂音三要素（音調、響度、音品）、超聲波特性及雙揚聲器干涉與回聲計算。`,
         descEn: `Master sound as a longitudinal wave (compressions & rarefactions), CRO musical note traces (pitch, loudness, quality), ultrasound, and acoustic interference.`,
         models: [
@@ -2116,8 +2152,8 @@
           {
             kickerZh: `CRO 示波器與分貝`, kickerEn: `CRO Traces & dB Noise`,
             titleZh: `樂音三要素（音調・響度・音品）與回聲移動陷阱`, titleEn: `Pitch, Loudness, Quality on CRO & Moving-Source Echoes`,
-            summaryZh: `傳聲器把氣壓變化轉為電壓波形顯示於 CRO 示波器上：基頻 f 決定「音調 (Pitch)」，振幅 A 決定「響度 (Loudness)」，泛音組合而成的波形形狀決定「音品 (Quality)」；聲強級以分貝 (dB) 表達噪音水平。`,
-            summaryEn: `A microphone converts sound pressure into CRO voltage traces: fundamental frequency f sets Pitch, amplitude A sets Loudness, and overtone waveform shape sets Quality (timbre); noise level is measured in decibels (dB).`,
+            summaryZh: `傳聲器把氣壓變化轉為電壓波形顯示於 CRO 示波器上：基頻 f 決定「音調 (Pitch)」，振幅 A 決定「響度 (Loudness)」，波形形狀（Waveform shape）決定「音品 (Quality / Timbre)」；聲強級以分貝 (dB) 表達噪音水平。`,
+            summaryEn: `A microphone converts sound pressure into CRO voltage traces: fundamental frequency f sets Pitch, amplitude A sets Loudness, and waveform shape sets Quality (timbre); noise level is measured in decibels (dB).`,
             steps: [
               { zh: `相同 CRO 時基與 Y 增益下：波峰愈密（週期 T 愈短）➔ 頻率 f = 1/T 愈高（高音）；波峰愈高 ➔ 振幅愈大（大聲，但聲速不變！）。`, en: `Under identical CRO time-base and Y-gain: closer peaks (shorter T) ➔ higher frequency f (higher pitch); taller peaks ➔ larger amplitude (louder, same wave speed!).` },
               { zh: `只有音叉 (Tuning fork) 產生純淨正弦波；鋼琴與小提琴奏同一音符時，週期與振幅可相同（同音調、同響度），但波形鋸齒細節不同 ➔ 音品不同（2012 DSE Q22、2017 Q18）。`, en: `Only a tuning fork produces a pure sine wave; piano and violin playing the same note share the same fundamental period (pitch) and amplitude (loudness) but differ in waveform (quality).` },
@@ -2153,12 +2189,12 @@
             rows: [
               [`音調 Pitch（高低音）`, `基頻 Fundamental frequency f`, `波峰疏密（週期 T 愈短，頻率 f = 1/T 愈高）`],
               [`響度 Loudness（大小聲）`, `振幅 Amplitude A（及聲強）`, `波形上下高度（垂直格數愈高，響度愈大）`],
-              [`音品 Quality / Timbre`, `泛音組合 Overtones`, `波形形狀（音叉＝純正弦波；樂器＝複合週期波）`]
+              [`音品 Quality / Timbre`, `不同波形 (Different waveforms)`, `波形形狀（音叉＝純正弦波；樂器＝同基頻複合週期波）`]
             ],
             rowsEn: [
               [`Pitch`, `Fundamental frequency f`, `Horizontal spacing (shorter period T = higher f)`],
               [`Loudness`, `Amplitude A (intensity)`, `Vertical peak height on screen`],
-              [`Quality (Timbre)`, `Overtones / harmonics`, `Waveform shape (tuning fork = pure sine wave)`]
+              [`Quality (Timbre)`, `Waveform shape`, `Waveform shape (tuning fork = pure sine wave; instruments = complex periodic wave)`]
             ]
           }
         ],
@@ -2194,6 +2230,7 @@
         ],
         formulae: [
           {
+            sheet: true, sheetNoteZh: `📋 考評局公式表有載 (C1: v = fλ)`, sheetNoteEn: `On HKEAA Formula Sheet (C1)`,
             nameZh: `波速通用方程與聽頻波長`, nameEn: `Wave Speed & Acoustic Wavelength`,
             compact: false, mathHTML: `<i>v</i> = <i>f</i><i>λ</i> , &nbsp;<i>f</i> = <span class="m-frac"><span class="m-num">1</span><span class="m-den"><i>T</i></span></span>`,
             fallback: `v = f λ,   f = 1 / T`,
@@ -2204,6 +2241,7 @@
             ]
           },
           {
+            sheet: false, sheetNoteZh: `🧠 須自行記憶（往返路程 2d = vt！）`, sheetNoteEn: `Memorize (round-trip 2d = vt!)`,
             nameZh: `脈衝回聲測距（靜止反射面）`, nameEn: `Pulse-Echo Distance (Stationary)`,
             compact: false, mathHTML: `<i>d</i> = <span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span><i>v</i><i>t</i>`,
             fallback: `d = (1/2) v t`,
@@ -2213,6 +2251,7 @@
             ]
           },
           {
+            sheet: false, sheetNoteZh: `🧠 須自行記憶（反相時條件對調！）`, sheetNoteEn: `Memorize (flips for anti-phase!)`,
             nameZh: `雙揚聲器程差（同相 vs 反相！）`, nameEn: `Acoustic Path Difference (In-phase vs Anti-phase)`,
             compact: true, mathHTML: `Δ = |<i>S</i><sub>1</sub><i>P</i> − <i>S</i><sub>2</sub><i>P</i>|`,
             fallback: `Δ = |S₁P - S₂P|`,
@@ -2283,6 +2322,79 @@
     function renderDiagramSVG(chId) {
       const mode = STATE.diagState[chId];
       if (chId === 'heat1') {
+        const tab = STATE.diagState.heat1Tab || 'shc';
+        if (tab === 'shc') {
+          const m = Number(STATE.diagState.heat1Mass || 0.5);
+          const mat = STATE.diagState.heat1Mat || 'water';
+          const matMap = {
+            water: { zh: '水 Water', en: 'Water', c: 4200, col: '#0284c7' },
+            oil:   { zh: '食用油 Oil', en: 'Cooking Oil', c: 2100, col: '#d97706' },
+            cu:    { zh: '銅塊 Copper', en: 'Copper Block', c: 390, col: '#dc2626' }
+          };
+          const cur = matMap[mat] || matMap.water;
+          const P = 420; // W heater
+          // Slope dT/dt = P / (m*c) in degC per second; over 300 s (5 min): dT = 420 * 300 / (m * c)
+          const slopePerMin = (P * 60) / (m * cur.c);
+          const tEndMin = 5;
+          const dT5 = slopePerMin * tEndMin;
+          // Plot box: x: 60..370 (0..5 min), y: 170..25 (20°C..120°C => 1.45 px per °C)
+          const endTemp = Math.min(120, 20 + dT5);
+          const tReach120 = dT5 > 100 ? (100 / slopePerMin) : 5;
+          const endX = 60 + (tReach120 / 5) * 310;
+          const endY = 170 - ((endTemp - 20) / 100) * 145;
+          // Reference dashed line: 0.5 kg water (slope = 420*60/(0.5*4200) = 12 °C/min -> +60°C at 5 min -> 80°C)
+          const refEndY = 170 - (60 / 100) * 145;
+          return `
+            <div class="diagram-frame">
+              <div class="sim-goal-banner">🎯 ${tInline('觀察任務：固定電熱器功率 P = 420 W，切換「水 / 油 / 銅」並拉動質量 m，觀察 T–t 圖直線斜率 = P / (mc) 如何隨熱容量 C = mc 改變！', 'Goal: With constant heater power P = 420 W, switch material (c) and drag mass (m) to watch the T–t graph gradient = P/(mc) change live!')}</div>
+              <div class="diagram-toolbar">
+                <strong style="font-size:0.9rem">${tInline('互動比熱容量實驗台：恆定功率 T–t 線圖斜率 vs 熱流判向', 'Interactive SHC Bench: Constant-Power T–t Slope & Heat Flow')}</strong>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button type="button" class="diag-btn active" onclick="setDiagKey('heat1Tab','shc')">📈 T–t 斜率 = P/(mc)</button>
+                  <button type="button" class="diag-btn" onclick="setDiagKey('heat1Tab','flow')">🔥 溫度 vs 內能熱流判向</button>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;">
+                <button type="button" class="diag-btn ${mat==='water'?'active':''}" onclick="setDiagKey('heat1Mat','water')">💧 水 (c = 4200)</button>
+                <button type="button" class="diag-btn ${mat==='oil'?'active':''}" onclick="setDiagKey('heat1Mat','oil')">🫗 油 (c = 2100)</button>
+                <button type="button" class="diag-btn ${mat==='cu'?'active':''}" onclick="setDiagKey('heat1Mat','cu')">🧱 銅塊 (c = 390)</button>
+              </div>
+              <div class="sim-slider-row">
+                <div class="sim-slider-item">
+                  <label style="display:flex;justify-content:space-between;"><span>${tInline('樣本質量 m', 'Sample Mass m')}</span><span>${m.toFixed(2)} kg（熱容量 C = mc = ${Math.round(m * cur.c)} J °C⁻¹）</span></label>
+                  <input type="range" min="0.25" max="1.50" step="0.25" value="${m}" oninput="setDiagKey('heat1Mass', Number(this.value))">
+                </div>
+              </div>
+              <div class="diagram-svg-wrap">
+                <svg viewBox="0 0 640 205" aria-hidden="true">
+                  <!-- Left: T-t Graph -->
+                  <line x1="60" y1="20" x2="60" y2="170" stroke="var(--on-surface-variant)" stroke-width="2"/>
+                  <line x1="60" y1="170" x2="380" y2="170" stroke="var(--on-surface-variant)" stroke-width="2"/>
+                  <text x="14" y="28" font-size="11.5" font-weight="700" fill="var(--on-surface)">T / °C</text>
+                  <text x="35" y="173" font-size="11" fill="var(--on-surface-variant)">20°</text>
+                  <text x="30" y="98" font-size="11" fill="var(--on-surface-variant)">70°</text>
+                  <text x="24" y="29" font-size="11" fill="var(--on-surface-variant)">120°</text>
+                  <text x="342" y="190" font-size="11.5" font-weight="700" fill="var(--on-surface)">t / min (0→5)</text>
+                  <!-- Reference 0.5kg water dashed -->
+                  <line x1="60" y1="170" x2="370" y2="${refEndY.toFixed(1)}" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4"/>
+                  <text x="368" y="${(refEndY + 13).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">基準：0.5 kg 水</text>
+                  <!-- Active Heating Line -->
+                  <line x1="60" y1="170" x2="${endX.toFixed(1)}" y2="${endY.toFixed(1)}" stroke="${cur.col}" stroke-width="3.8" stroke-linecap="round"/>
+                  <circle cx="${endX.toFixed(1)}" cy="${endY.toFixed(1)}" r="5.5" fill="${cur.col}"/>
+
+                  <!-- Right: Live Readout Card -->
+                  <rect x="400" y="24" width="224" height="154" rx="14" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+                  <text x="416" y="50" font-size="13" font-weight="700" fill="${cur.col}">${cur.zh} (m = ${m.toFixed(2)} kg)</text>
+                  <text x="416" y="74" font-size="11.5" fill="var(--on-surface)">• 比熱容量 c = ${cur.c} J kg⁻¹ °C⁻¹</text>
+                  <text x="416" y="96" font-size="11.5" fill="var(--on-surface)">• 熱容量 C = mc = ${Math.round(m * cur.c)} J °C⁻¹</text>
+                  <text x="416" y="120" font-size="12" font-weight="700" fill="var(--primary)">• 斜率 ΔT/t = ${slopePerMin.toFixed(1)} °C min⁻¹</text>
+                  <text x="416" y="144" font-size="11" fill="var(--on-surface-variant)">（即 ${(slopePerMin/60).toFixed(3)} °C s⁻¹ = P / C）</text>
+                  <text x="416" y="166" font-size="10.5" font-weight="700" fill="var(--error)">⚠ 無蓋散熱 ➔ 實測斜率偏小 ➔ c 偏高！</text>
+                </svg>
+              </div>
+              <p class="diagram-caption">${tInline(`DSE 必背斜率公式：以恆定功率 P = 420 W 加熱時，T–t 圖斜率 = P / (mc) = ${(slopePerMin/60).toFixed(3)} °C s⁻¹。熱容量 C = mc 愈大，升溫斜率愈平緩！`, `With constant power P = 420 W, gradient of T–t graph = P/(mc). Larger heat capacity C = mc gives a gentler temperature-time slope!`)}</p>
+            </div>`;
+        }
         const isSmallHot = mode === 'hot_small';
         const tA = isSmallHot ? '100°C' : '50°C';
         const tB = isSmallHot ? '30°C' : '50°C';
@@ -2295,107 +2407,188 @@
           [428,150],[455,162],[482,149],[510,164],[538,150],[566,162],[592,151],
           [440,171],[470,173],[500,172],[530,173],[560,171],[585,172]
         ].map(([x,y]) =>
-          `<circle class="${clsB}" cx="${x}" cy="${y}" r="4.5" fill="${isSmallHot ? '#0284c7' : '#0284c7'}"/>`
+          `<circle class="${clsB}" cx="${x}" cy="${y}" r="4.5" fill="#0284c7"/>`
         ).join('');
         return `
           <div class="diagram-frame">
-            <div class="sim-goal-banner">🎯 ${tInline('觀察任務：比較兩容器內粒子「振動劇烈程度（＝平均動能／溫度）」與「粒子總數（＝總內能）」，驗證熱流只看溫度高低！', 'Goal: Compare particle vibration vigour (avg KE / Temp) vs total particle count (Internal Energy) to see why heat flows strictly from high T to low T!')}</div>
+            <div class="sim-goal-banner">🎯 ${tInline('觀察任務：比較兩容器內粒子「振動劇烈程度（＝分子無規運動平均動能／溫度）」與「粒子總數（＝總內能）」，驗證熱流只看溫差！', 'Goal: Compare particle vibration vigour (average random molecular KE / Temp) vs total particle count (Internal Energy) to verify heat flows strictly from high T to low T!')}</div>
             <div class="diagram-toolbar">
               <strong style="font-size:0.9rem">${tInline('微觀動態模型：熱流方向取決於溫差，而非總內能大小', 'Live Micro Model: Heat flow depends on ΔT, not total U')}</strong>
               <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <button type="button" class="diag-btn ${isSmallHot ? 'active' : ''}" onclick="setDiag('heat1','hot_small')">${tInline('100°C 小杯 vs 30°C 泳池', '100°C Cup vs 30°C Pool')}</button>
-                <button type="button" class="diag-btn ${!isSmallHot ? 'active' : ''}" onclick="setDiag('heat1','eq')">${tInline('50°C 小杯 vs 50°C 大桶', '50°C Small vs 50°C Big')}</button>
+                <button type="button" class="diag-btn" onclick="setDiagKey('heat1Tab','shc')">📈 T–t 斜率 = P/(mc)</button>
+                <button type="button" class="diag-btn active" onclick="setDiagKey('heat1Tab','flow')">🔥 溫度 vs 內能熱流判向</button>
               </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;">
+              <button type="button" class="diag-btn ${isSmallHot ? 'active' : ''}" onclick="setDiag('heat1','hot_small')">${tInline('100°C 小杯 vs 30°C 泳池', '100°C Cup vs 30°C Pool')}</button>
+              <button type="button" class="diag-btn ${!isSmallHot ? 'active' : ''}" onclick="setDiag('heat1','eq')">${tInline('50°C 小杯 vs 50°C 大桶（熱平衡）', '50°C Small vs 50°C Big')}</button>
             </div>
             <div class="diagram-svg-wrap">
               <svg viewBox="0 0 640 205" aria-hidden="true">
                 <rect x="24" y="28" width="170" height="148" rx="18" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
-                <text x="109" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">A：少質量小杯 (4 粒示範)</text>
+                <text x="109" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">A：少質量小杯 (0.2 kg)</text>
                 <text x="109" y="92" text-anchor="middle" font-size="26" font-weight="700" fill="var(--primary)">${tA}</text>
-                <text x="109" y="122" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">總內能：少｜單粒動能：${isSmallHot ? '極高!' : '中等'}</text>
+                <text x="109" y="122" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">總內能：少｜平均動能：${isSmallHot ? '極高!' : '相等'}</text>
                 ${cupDots}
 
                 <rect x="406" y="16" width="210" height="172" rx="18" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
-                <text x="511" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">B：大容量水體 (海量分子)</text>
+                <text x="511" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">B：大容量泳池 (10 000 kg)</text>
                 <text x="511" y="84" text-anchor="middle" font-size="26" font-weight="700" fill="var(--on-surface)">${tB}</text>
-                <text x="511" y="114" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">總內能：極大｜單粒動能：${isSmallHot ? '較低' : '相等'}</text>
+                <text x="511" y="114" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">總內能：極大｜平均動能：${isSmallHot ? '較低' : '相等'}</text>
                 ${poolDots}
 
                 ${isSmallHot ? `
                   <line x1="214" y1="100" x2="380" y2="100" stroke="var(--error)" stroke-width="5" stroke-linecap="round"/>
                   <polygon points="396,100 374,88 374,112" fill="var(--error)"/>
                   <text x="300" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="var(--error)">淨熱流 Q (A → B)</text>
-                  <text x="300" y="126" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">劇烈分子碰撞傳能予慢分子</text>
+                  <text x="300" y="126" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">高平均動能分子碰撞傳能予慢分子</text>
                 ` : `
                   <line x1="214" y1="100" x2="386" y2="100" stroke="var(--positive)" stroke-width="3" stroke-dasharray="6 6"/>
-                  <text x="300" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="var(--positive)">無淨熱流 (ΔT = 0)</text>
-                  <text x="300" y="126" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">兩邊平均分子動能相等＝熱平衡</text>
+                  <text x="300" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="var(--positive)">無淨熱流 (ΔT = 0 熱平衡)</text>
+                  <text x="300" y="126" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">兩邊分子無規運動平均動能相等</text>
                 `}
               </svg>
             </div>
             <p class="diagram-caption">${isSmallHot
-              ? tInline('100°C 小杯雖粒子少（總內能小），但每粒分子振動極劇烈（平均動能高），接觸時必然把能量傳給 30°C 泳池！', 'The 100°C cup has higher average molecular KE (faster jitter), so heat flows from cup to pool despite smaller total internal energy.')
-              : tInline('兩者同為 50°C 時，分子平均振動劇烈程度相同（平均動能相等），即使大桶總內能較大，亦無淨熱流。', 'At equal 50°C, average molecular KE is identical so net heat transfer is zero.')
+              ? tInline('100°C 小杯雖總內能遠小於泳池，但分子無規運動平均動能較高，接觸時熱能必由 100°C 小杯流向 30°C 泳池！', 'The 100°C cup has higher average molecular KE, so heat flows from cup to pool despite smaller total internal energy.')
+              : tInline('兩者同為 50°C 時，分子平均動能相等（達致熱平衡），即使大桶總內能較大，亦無淨熱流。', 'At equal 50°C, average molecular KE is identical so net heat transfer is zero.')
             }</p>
           </div>`;
       }
 
       if (chId === 'heat2') {
+        const P = Number(STATE.diagState.heat2Power || 1000); // W
+        const scale = 1000 / P; // higher power -> shorter durations!
+        // True proportional energy ratios for 1 kg ice from -20°C to 120°C steam:
+        // Stage 1 (-20 to 0 ice): Q1 = 42 kJ -> dx1 = 18 * scale
+        // Stage 2 (0°C melting, l_f = 334 kJ): dx2 = 58 * scale
+        // Stage 3 (0 to 100 water, 420 kJ): dx3 = 72 * scale
+        // Stage 4 (100°C boiling, l_v = 2260 kJ -> ~6.8x melting!): dx4 = 250 * scale (clamped neatly inside viewBox)
+        const x0 = 46;
+        const x1 = x0 + 18 * scale;
+        const x2 = x1 + 52 * scale;
+        const x3 = x2 + 65 * scale;
+        const x4 = x3 + 235 * scale;
+        const x5 = x4 + 22 * scale;
+        const pts = `${x0},168 ${x1.toFixed(1)},132 ${x2.toFixed(1)},132 ${x3.toFixed(1)},52 ${x4.toFixed(1)},52 ${x5.toFixed(1)},22`;
         const stages = {
-          stage1: { label: '① 固態升溫 Solid warming', T: '上升 ↑', KE: '增加 ↑', PE: '不變 —', E: '增加 ↑', dotX: 85, dotY: 145 },
-          stage2: { label: '② 熔解平線 Melting (0°C)', T: '不變 —', KE: '不變 —', PE: '增加 ↑ (拆散晶格)', E: '增加 ↑', dotX: 195, dotY: 120 },
-          stage3: { label: '③ 液態升溫 Liquid warming', T: '上升 ↑', KE: '增加 ↑', PE: '不變 —', E: '增加 ↑', dotX: 300, dotY: 85 },
-          stage4: { label: '④ 沸騰平線 Boiling (100°C)', T: '不變 —', KE: '不變 —', PE: '大幅增加 ↑ (克服引力)', E: '增加 ↑', dotX: 430, dotY: 50 },
-          stage5: { label: '⑤ 蒸汽升溫 Steam warming', T: '上升 ↑', KE: '增加 ↑', PE: '不變 —', E: '增加 ↑', dotX: 545, dotY: 26 }
+          stage1: { label: '① 固態冰升溫 (−20°C→0°C)', T: '上升 ↑', KE: '增加 ↑', PE: '不變 —', dotX: (x0+x1)/2, dotY: 150, micro: '晶格振動加快' },
+          stage2: { label: '② 0°C 熔解平線（冰水共存）', T: '0°C 不變！', KE: '不變 —', PE: '增加 ↑ (拆散晶格)', dotX: (x1+x2)/2, dotY: 132, micro: '吸收熔解比潛熱 l_f' },
+          stage3: { label: '③ 液態水升溫 (0°C→100°C)', T: '上升 ↑', KE: '增加 ↑', PE: '不變 —', dotX: (x2+x3)/2, dotY: 92, micro: '水分子運動加快（斜率較冰平緩因 c_水 = 2 c_冰）' },
+          stage4: { label: '④ 100°C 沸騰平線（水汽共存）', T: '100°C 不變！', KE: '不變 —', PE: '大幅增加 ↑ (完全脫離引力)', dotX: (x3+x4)/2, dotY: 52, micro: 'l_v = 2.26×10⁶ J kg⁻¹（平線長度為熔解 6.8 倍！）' },
+          stage5: { label: '⑤ 水蒸氣升溫 (>100°C)', T: '上升 ↑', KE: '增加 ↑', PE: '不變 —', dotX: (x4+x5)/2, dotY: 37, micro: '氣體分子高速自由飛馳' }
         };
-        const cur = stages[mode] || stages.stage2;
+        const cur = stages[mode] || stages.stage4;
         return `
           <div class="diagram-frame">
-            <div class="sim-goal-banner">🎯 ${tInline('觀察任務：依次點擊 ① 至 ⑤ 階段，對比「斜線升溫段（改動能 KE）」與「水平相變段（T 不變、只改分子勢能 PE）」！', 'Goal: Click stages 1–5 to contrast sloped warming segments (KE rises) against flat phase-change plateaus (constant T, PE rises)!')}</div>
+            <div class="sim-goal-banner">🎯 ${tInline('觀察任務：① 留意為何 100°C 沸騰平線比 0°C 熔解平線長近 6.8 倍（因汽化比潛熱 l_v ≫ 熔解比潛熱 l_f）！② 調高電熱器功率 P，觀察斜率變陡、平線縮短但熔點／沸點不變！', 'Goal: (1) See why the 100°C boiling plateau is ~6.8× longer than 0°C melting (l_v ≫ l_f); (2) Drag heater power P to watch slopes steepen & plateaus shorten while 0°C/100°C stay fixed!')}</div>
             <div class="diagram-toolbar">
-              <strong style="font-size:0.9rem">${tInline('互動加熱曲線：點擊階段查看 T、KE、PE 變化', 'Interactive Heating Curve: Click stages')}</strong>
+              <strong style="font-size:0.9rem">${tInline('真實比例加熱曲線：點擊 ①–⑤ 階段 ＋ 調校電熱器功率 P', 'True-Scale Heating Curve: Stages 1–5 & Heater Power P')}</strong>
               <div style="display:flex;gap:4px;flex-wrap:wrap">
-                <button type="button" class="diag-btn ${mode==='stage1'?'active':''}" onclick="setDiag('heat2','stage1')">① 固體</button>
-                <button type="button" class="diag-btn ${mode==='stage2'?'active':''}" onclick="setDiag('heat2','stage2')">② 熔解</button>
-                <button type="button" class="diag-btn ${mode==='stage3'?'active':''}" onclick="setDiag('heat2','stage3')">③ 液體</button>
-                <button type="button" class="diag-btn ${mode==='stage4'?'active':''}" onclick="setDiag('heat2','stage4')">④ 沸騰</button>
-                <button type="button" class="diag-btn ${mode==='stage5'?'active':''}" onclick="setDiag('heat2','stage5')">⑤ 氣體</button>
+                <button type="button" class="diag-btn ${mode==='stage1'?'active':''}" onclick="setDiag('heat2','stage1')">① 冰升溫</button>
+                <button type="button" class="diag-btn ${mode==='stage2'?'active':''}" onclick="setDiag('heat2','stage2')">② 0°C 熔解</button>
+                <button type="button" class="diag-btn ${mode==='stage3'?'active':''}" onclick="setDiag('heat2','stage3')">③ 水升溫</button>
+                <button type="button" class="diag-btn ${mode==='stage4'?'active':''}" onclick="setDiag('heat2','stage4')">④ 100°C 沸騰</button>
+                <button type="button" class="diag-btn ${mode==='stage5'?'active':''}" onclick="setDiag('heat2','stage5')">⑤ 蒸汽</button>
+              </div>
+            </div>
+            <div class="sim-slider-row">
+              <div class="sim-slider-item">
+                <label style="display:flex;justify-content:space-between;"><span>${tInline('電熱器功率 P（影響加熱快慢，不改沸點）', 'Heater Power P')}</span><span>${P} W</span></label>
+                <input type="range" min="750" max="2000" step="250" value="${P}" oninput="setDiagKey('heat2Power', Number(this.value))">
               </div>
             </div>
             <div class="diagram-svg-wrap">
-              <svg viewBox="0 0 640 205" aria-hidden="true">
-                <line x1="45" y1="15" x2="45" y2="175" stroke="var(--on-surface-variant)" stroke-width="2"/>
-                <line x1="45" y1="175" x2="585" y2="175" stroke="var(--on-surface-variant)" stroke-width="2"/>
-                <text x="16" y="25" font-size="13" font-weight="700" fill="var(--on-surface)">T/°C</text>
-                <text x="565" y="195" font-size="13" font-weight="700" fill="var(--on-surface)">Time t</text>
-                <polyline points="45,170 130,120 260,120 340,50 510,50 570,18" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                <text x="20" y="124" font-size="12" fill="var(--on-surface-variant)">0°</text>
-                <text x="12" y="54" font-size="12" fill="var(--on-surface-variant)">100°</text>
-                <circle cx="${cur.dotX}" cy="${cur.dotY}" r="9" fill="var(--error)"/>
-                <rect x="335" y="96" width="290" height="92" rx="12" fill="var(--surface-container-low)"/>
-                <text x="350" y="120" font-size="13.5" font-weight="700" fill="var(--primary)">${cur.label}</text>
-                <text x="350" y="144" font-size="12.5" font-weight="600" fill="var(--on-surface)">溫度 T：${cur.T} ｜ 平均動能 KE：${cur.KE}</text>
-                <text x="350" y="168" font-size="12.5" font-weight="600" fill="var(--on-surface)">勢能 PE：${cur.PE} ｜ 總內能 E：${cur.E}</text>
+              <svg viewBox="0 0 640 210" aria-hidden="true">
+                <line x1="46" y1="14" x2="46" y2="175" stroke="var(--on-surface-variant)" stroke-width="2"/>
+                <line x1="46" y1="175" x2="615" y2="175" stroke="var(--on-surface-variant)" stroke-width="2"/>
+                <line x1="46" y1="132" x2="600" y2="132" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="46" y1="52" x2="600" y2="52" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+                <text x="10" y="24" font-size="12" font-weight="700" fill="var(--on-surface)">T/°C</text>
+                <text x="22" y="136" font-size="11.5" font-weight="700" fill="var(--on-surface-variant)">0°</text>
+                <text x="10" y="56" font-size="11.5" font-weight="700" fill="var(--on-surface-variant)">100°</text>
+                <text x="565" y="194" font-size="12" font-weight="700" fill="var(--on-surface)">時間 t</text>
+                <!-- Melting vs Boiling length bracket -->
+                <line x1="${x1.toFixed(1)}" y1="142" x2="${x2.toFixed(1)}" y2="142" stroke="#0284c7" stroke-width="2"/>
+                <text x="${((x1+x2)/2).toFixed(1)}" y="155" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7">l_f 段</text>
+                <line x1="${x3.toFixed(1)}" y1="38" x2="${x4.toFixed(1)}" y2="38" stroke="#dc2626" stroke-width="2"/>
+                <text x="${((x3+x4)/2).toFixed(1)}" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">l_v 段（長 6.8 倍！Δt_v / Δt_f = l_v / l_f）</text>
+
+                <polyline points="${pts}" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="${Math.min(605, cur.dotX).toFixed(1)}" cy="${cur.dotY}" r="8" fill="var(--error)"/>
+
+                <rect x="290" y="102" width="334" height="68" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+                <text x="302" y="122" font-size="12.5" font-weight="700" fill="var(--primary)">${cur.label}</text>
+                <text x="302" y="141" font-size="11.5" font-weight="600" fill="var(--on-surface)">溫度 T：${cur.T} ｜ 平均動能 KE：${cur.KE} ｜ 勢能 PE：${cur.PE}</text>
+                <text x="302" y="159" font-size="11" fill="var(--on-surface-variant)">微觀機制：${cur.micro}</text>
               </svg>
             </div>
-            <p class="diagram-caption">${tInline('白話因果句：持續加熱下總內能 E 一定上升；斜線段升溫增平均動能 KE，水平段相變溫度不變、吸收的潛熱全轉為分子間勢能 PE。', 'Continuous heating always raises total internal energy E: sloped lines raise KE (and T), flat plateaus raise intermolecular PE only.')}</p>
+            <p class="diagram-caption">${tInline('DSE 高頻定量考法：恆定功率 P（不計散熱）下，汽化時間與熔解時間之比 t_v / t_f = l_v / l_f ≈ 6.8；水段斜率只有冰段一半，因為 c_水 (4200) ≈ 2 × c_冰 (2100)！', 'At constant power P, boiling duration / melting duration = l_v / l_f ≈ 6.8, and water warms at half the slope of ice because c_water ≈ 2 c_ice!')}</p>
           </div>`;
       }
 
       if (chId === 'heat3') {
+        const sub = STATE.diagState.heat3Sub || 'breeze';
+        if (sub === 'surface') {
+          return `
+            <div class="diagram-frame">
+              <div class="sim-goal-banner">🎯 ${tInline('觀察任務：對比盛載同溫 90°C 熱水的「黑啞面罐」與「銀亮面罐」——黑啞面紅外線發射率極強（散熱快），放在太陽下亦是最佳紅外線吸收體！', 'Goal: Compare two cans filled with 90°C hot water—Dull Black emits IR radiation rapidly (cools faster), whereas Shiny Silvery is a poor emitter (retains heat) & good reflector!')}</div>
+              <div class="diagram-toolbar">
+                <strong style="font-size:0.9rem">${tInline('黑啞面 vs 銀亮面紅外輻射實驗（Leslie\'s Cube）＆ 保溫瓶防護', 'Dull Black vs Shiny Silvery IR Radiation & Vacuum Flask')}</strong>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button type="button" class="diag-btn" onclick="setDiagKey('heat3Sub','breeze')">🌊 海陸風對流循環</button>
+                  <button type="button" class="diag-btn active" onclick="setDiagKey('heat3Sub','surface')">♨ 黑啞面 vs 銀亮面輻射</button>
+                </div>
+              </div>
+              <div class="diagram-svg-wrap">
+                <svg viewBox="0 0 640 195" aria-hidden="true">
+                  <!-- Left: Dull Black Can -->
+                  <rect x="48" y="38" width="110" height="122" rx="10" fill="#18181b" stroke="#52525b" stroke-width="2"/>
+                  <text x="103" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">黑啞面罐</text>
+                  <text x="103" y="108" text-anchor="middle" font-size="11" fill="#fca5a5">90°C ➔ 62°C (快涼)</text>
+                  <text x="103" y="132" text-anchor="middle" font-size="10.5" fill="#fde047">好吸收體 ＋ 好發射體</text>
+                  <!-- Strong IR wavy arrows -->
+                  <line x1="166" y1="64" x2="246" y2="64" stroke="#dc2626" stroke-width="3.5"/><polygon points="256,64 242,57 242,71" fill="#dc2626"/>
+                  <line x1="166" y1="98" x2="246" y2="98" stroke="#dc2626" stroke-width="3.5"/><polygon points="256,98 242,91 242,105" fill="#dc2626"/>
+                  <line x1="166" y1="132" x2="246" y2="132" stroke="#dc2626" stroke-width="3.5"/><polygon points="256,132 242,125 242,139" fill="#dc2626"/>
+                  <text x="210" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">強烈紅外輻射 IR</text>
+
+                  <!-- Centre IR Sensor -->
+                  <rect x="272" y="66" width="84" height="66" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+                  <text x="314" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary-container)">紅外線感應器</text>
+                  <text x="314" y="114" text-anchor="middle" font-size="10.5" fill="var(--primary)">等距量度讀數</text>
+
+                  <!-- Weak IR arrow from Silvery Can -->
+                  <line x1="464" y1="98" x2="374" y2="98" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3"/><polygon points="364,98 376,92 376,104" fill="#94a3b8"/>
+                  <text x="416" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">極微弱 IR 發射</text>
+
+                  <!-- Right: Shiny Silvery Can -->
+                  <rect x="474" y="38" width="118" height="122" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.5"/>
+                  <text x="533" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">銀亮面罐（鋁箔）</text>
+                  <text x="533" y="108" text-anchor="middle" font-size="11" fill="#0369a1">90°C ➔ 81°C (保溫)</text>
+                  <text x="533" y="132" text-anchor="middle" font-size="10.5" fill="#334155">差吸收體 ＋ 差發射體</text>
+                </svg>
+              </div>
+              <p class="diagram-caption">${tInline('DSE 陷阱必記：用閃亮鋁箔包裹熱食物保溫，是因為銀亮表面是「紅外輻射的差發射體（減少輻射散熱）」，絕非減少傳導（鋁是良導體）！', 'Wrapping hot food in shiny aluminium foil reduces RADIATION heat loss (poor emitter), NOT conduction (aluminium is a good conductor)!')}</p>
+            </div>`;
+        }
         const isDay = mode === 'day';
         const loopPath = isDay
           ? 'M 470 116 L 470 44 L 170 44 L 170 116 Z'
           : 'M 170 116 L 170 44 L 470 44 L 470 116 Z';
         return `
           <div class="diagram-frame">
-            <div class="sim-goal-banner">🎯 ${tInline('觀察任務：切換日間與夜間，追蹤循環氣流粒子如何因「水比熱容 c 遠大於陸地 ➔ 陸地日熱夜冷」而反轉風向！', 'Goal: Toggle Day vs Night and trace the moving air parcels driven by water having a much larger specific heat capacity c than land!')}</div>
+            <div class="sim-goal-banner">🎯 ${tInline('觀察任務：切換日間與夜間，追蹤循環氣流粒子如何因「水比熱容量 c 遠大於陸地 ➔ 陸地日熱夜冷」而反轉風向！', 'Goal: Toggle Day vs Night and trace the moving air parcels driven by water having a much larger specific heat capacity c than land!')}</div>
             <div class="diagram-toolbar">
               <strong style="font-size:0.9rem">${tInline('動態對流循環：日間海風 vs 夜間陸風', 'Live Convection Loop: Sea Breeze vs Land Breeze')}</strong>
-              <div style="display:flex;gap:6px">
-                <button type="button" class="diag-btn ${isDay?'active':''}" onclick="setDiag('heat3','day')">☀ ${tInline('日間海風', 'Day: Sea Breeze')}</button>
-                <button type="button" class="diag-btn ${!isDay?'active':''}" onclick="setDiag('heat3','night')">🌙 ${tInline('夜間陸風', 'Night: Land Breeze')}</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button type="button" class="diag-btn active" onclick="setDiagKey('heat3Sub','breeze')">🌊 海陸風對流循環</button>
+                <button type="button" class="diag-btn" onclick="setDiagKey('heat3Sub','surface')">♨ 黑啞面 vs 銀亮面輻射</button>
               </div>
+            </div>
+            <div style="display:flex;gap:6px;margin:6px 0;">
+              <button type="button" class="diag-btn ${isDay?'active':''}" onclick="setDiag('heat3','day')">☀ ${tInline('日間海風', 'Day: Sea Breeze')}</button>
+              <button type="button" class="diag-btn ${!isDay?'active':''}" onclick="setDiag('heat3','night')">🌙 ${tInline('夜間陸風', 'Night: Land Breeze')}</button>
             </div>
             <div class="diagram-svg-wrap">
               <svg viewBox="0 0 640 200" aria-hidden="true">
@@ -2416,23 +2609,90 @@
               </svg>
             </div>
             <p class="diagram-caption">${isDay
-              ? tInline('日間：陸地比熱容小升溫快，熱空氣膨脹密度下降而上升，海面較涼空氣流向陸地填補，形成海風。', 'Daytime: Land heats faster (lower c); warm air expands and rises over land while cooler sea air flows inland.')
-              : tInline('夜間：海水比熱容大保持較暖，海面暖空氣上升，陸地冷空氣吹向大海，形成陸風。', 'Nighttime: Sea stays warmer (higher c); warm air rises over sea and cooler land air blows seaward.')
+              ? tInline('日間：陸地比熱容量小升溫快，熱空氣膨脹密度下降而上升，海面較涼空氣流向陸地填補，形成海風。', 'Daytime: Land heats faster (lower c); warm air expands and rises over land while cooler sea air flows inland.')
+              : tInline('夜間：海水比熱容量大保持較暖，海面暖空氣上升，陸地冷空氣吹向大海，形成陸風。', 'Nighttime: Sea stays warmer (higher c); warm air rises over sea and cooler land air blows seaward.')
             }</p>
           </div>`;
       }
 
       if (chId === 'wave1') {
+        const sub = STATE.diagState.wave1Sub || 'trans';
+        if (sub === 'long') {
+          // 17 particles from x=60 to x=580 (step 32.5 px), 2 wavelengths (lambda = 260 px)
+          // s(x) = +18 * sin(2*pi*(x - 60)/260), taking RIGHTWARD as positive (+)
+          // At x=60: s=0, slope>0 -> Rarefaction R!
+          // At x=190 (half lambda): s=0, slope<0 -> Compression C!
+          // At x=320: s=0, slope>0 -> Rarefaction R!
+          // At x=450: s=0, slope<0 -> Compression C!
+          const eqDots = [];
+          const dispDots = [];
+          for (let k = 0; k <= 16; k++) {
+            const xEq = 60 + k * 32.5;
+            const ph = 2 * Math.PI * (xEq - 60) / 260;
+            const dx = 20 * Math.sin(ph);
+            const xNow = xEq + dx;
+            const isC = (k === 4 || k === 12);
+            const isR = (k === 0 || k === 8 || k === 16);
+            eqDots.push(`<circle cx="${xEq.toFixed(1)}" cy="148" r="3.2" fill="#94a3b8"/>`);
+            dispDots.push(`<circle cx="${xNow.toFixed(1)}" cy="174" r="${isC ? 5.5 : 4.5}" fill="${isC ? '#dc2626' : (isR ? '#0284c7' : '#1e293b')}"/>`);
+            if (Math.abs(dx) > 2) {
+              dispDots.push(`<line x1="${xEq.toFixed(1)}" y1="152" x2="${xNow.toFixed(1)}" y2="169" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2 2"/>`);
+            }
+          }
+          return `
+            <div class="diagram-frame">
+              <div class="sim-goal-banner">🎯 ${tInline('觀察任務（2024 1B Q5 / 2025 1A Q15 必考）：取向右位移為正 (+)，對照上方 s–x 曲線與下方真實粒子疏密——為何「負斜率過零點 = 密部 C」、「正斜率過零點 = 疏部 R」，且 C、R 中心位移皆為 0！', 'Goal (2024 1B Q5 / 2025 1A Q15): Taking rightward as (+), match the s–x curve above with the particle row below to see why negative-slope zero-crossing = Compression C and positive-slope zero-crossing = Rarefaction R!')}</div>
+              <div class="diagram-toolbar">
+                <strong style="font-size:0.9rem">${tInline('縱波 s–x 圖（向右為 +）對應真實粒子密部 (C) 與疏部 (R) 對照器', 'Longitudinal Wave s–x Graph vs Particle Compression (C) & Rarefaction (R)')}</strong>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button type="button" class="diag-btn" onclick="setDiagKey('wave1Sub','trans')">〰 橫波移位判向法</button>
+                  <button type="button" class="diag-btn active" onclick="setDiagKey('wave1Sub','long')">弹簧 縱波 s–x 密部疏部判讀</button>
+                </div>
+              </div>
+              <div class="diagram-svg-wrap">
+                <svg viewBox="0 0 640 205" aria-hidden="true">
+                  <!-- Top: s-x graph -->
+                  <line x1="60" y1="16" x2="60" y2="120" stroke="var(--on-surface-variant)" stroke-width="1.8"/>
+                  <line x1="50" y1="68" x2="600" y2="68" stroke="var(--on-surface-variant)" stroke-width="1.8"/>
+                  <text x="12" y="28" font-size="11" font-weight="700" fill="#0284c7">+s (向右)</text>
+                  <text x="12" y="116" font-size="11" font-weight="700" fill="#dc2626">−s (向左)</text>
+                  <path d="M 60 68 Q 125 -8, 190 68 T 320 68 T 450 68 T 580 68" fill="none" stroke="var(--primary)" stroke-width="3.5"/>
+                  <!-- Vertical guide lines at C (190, 450) and R (320) -->
+                  <line x1="190" y1="22" x2="190" y2="184" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+                  <circle cx="190" cy="68" r="6" fill="#dc2626"/>
+                  <text x="190" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">密部 C（s=0，負斜率：左向右擠、右向左擠）</text>
+
+                  <line x1="320" y1="36" x2="320" y2="184" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="4 3"/>
+                  <circle cx="320" cy="68" r="6" fill="#0284c7"/>
+                  <text x="320" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0284c7">疏部 R（s=0，正斜率：左右背向拉開）</text>
+
+                  <line x1="450" y1="22" x2="450" y2="184" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+                  <circle cx="450" cy="68" r="6" fill="#dc2626"/>
+
+                  <!-- Bottom: Equilibrium vs Displaced Particles -->
+                  <text x="10" y="152" font-size="10.5" fill="#64748b">平衡位</text>
+                  <text x="10" y="178" font-size="10.5" font-weight="700" fill="var(--on-surface)">瞬間位</text>
+                  ${eqDots.join('')}
+                  ${dispDots.join('')}
+                </svg>
+              </div>
+              <p class="diagram-caption">${tInline('秒殺口訣（向右為正）：s–x 圖上「左正右負夾中間（負斜率過零點）＝密部 C」；「左負右正拉兩邊（正斜率過零點）＝疏部 R」！C 與 R 中心粒子位移皆為 0 且速率最大！', 'With rightward (+): Negative-slope zero-crossing = Compression C (left shifts right, right shifts left); Positive-slope zero-crossing = Rarefaction R. At both C & R centres, s = 0 and particle speed is maximum!')}</p>
+            </div>`;
+        }
         const isRight = mode === 'right';
         return `
           <div class="diagram-frame">
             <div class="sim-goal-banner">🎯 ${tInline('觀察任務：切換波向右或向左傳播，對照虛線（下一瞬間波形）如何立即決定 Q、R 粒子的上下運動方向（橫波粒子永不隨波水平前進）！', 'Goal: Switch wave travel direction and look at the dashed next-instant curve above/below Q and R to find their vertical velocity immediately!')}</div>
             <div class="diagram-toolbar">
               <strong style="font-size:0.9rem">${tInline('互動波形移位法：判別橫波粒子下一刻上下運動方向', 'Wave-Shift Method: Particle Vertical Motion')}</strong>
-              <div style="display:flex;gap:6px">
-                <button type="button" class="diag-btn ${isRight?'active':''}" onclick="setDiag('wave1','right')">${tInline('波向右傳 →', 'Travels Right →')}</button>
-                <button type="button" class="diag-btn ${!isRight?'active':''}" onclick="setDiag('wave1','left')">${tInline('← 波向左傳', '← Travels Left')}</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button type="button" class="diag-btn active" onclick="setDiagKey('wave1Sub','trans')">〰 橫波移位判向法</button>
+                <button type="button" class="diag-btn" onclick="setDiagKey('wave1Sub','long')">弹簧 縱波 s–x 密部疏部判讀</button>
               </div>
+            </div>
+            <div style="display:flex;gap:6px;margin:6px 0;">
+              <button type="button" class="diag-btn ${isRight?'active':''}" onclick="setDiag('wave1','right')">${tInline('波向右傳 →', 'Travels Right →')}</button>
+              <button type="button" class="diag-btn ${!isRight?'active':''}" onclick="setDiag('wave1','left')">${tInline('← 波向左傳', '← Travels Left')}</button>
             </div>
             <div class="diagram-svg-wrap">
               <svg viewBox="0 0 640 190" aria-hidden="true">
@@ -2457,6 +2717,156 @@
       }
 
       if (chId === 'wave2') {
+        const wTab = STATE.diagState.wave2Tab || 'ripple';
+        if (wTab === 'ripple') {
+          const rMode = STATE.diagState.wave2Ripple || 'refract';
+          const gap = Number(STATE.diagState.wave2Gap || 28);
+          let svgInner = '';
+          let capZh = '', capEn = '';
+          if (rMode === 'refract') {
+            // Deep water on left (x < 280, lambda1 = 44 px, ray at 42 deg to horizontal normal), Shallow water on right (x >= 280, plastic plate, v2 = 0.6 v1 -> lambda2 = 26.4 px, ray bends toward normal to ~23.7 deg!)
+            // Boundary is vertical x = 280, Normal is horizontal y = 100!
+            // Deep ray angle = 38 deg below horizontal (from top-left to right): wavefronts perpendicular to ray (+52 deg)!
+            const th1 = 38 * Math.PI / 180;
+            const th2 = Math.asin(0.62 * Math.sin(th1)); // ~22.4 deg
+            const wf1 = [-3, -2, -1, 0, 1, 2].map(k => {
+              // Intersect boundary x=280 at y_b = 100 + k * (42 / sin(th1))? Wavefront spacing along boundary dy = lambda1 / sin(th1) = 34 / sin38 = 55.2 px!
+              const yb = 98 + k * 52;
+              // In deep water (x <= 280), wavefront goes from (280, yb) up-right? Wait: ray goes down-right (dx>0, dy>0 at +38 deg), so wavefront normal is (+cos38, +sin38). Thus wavefront direction inside x<=280 is (-sin38, +cos38) [down-left] and (+sin38, -cos38) [up-right]!
+              // For x <= 280, go along (-sin38, +cos38) for L1 and wait: (-sin38 < 0) stays in x <= 280! If we go (+sin38 > 0) it enters x > 280. Let's draw segment inside [30, 280] along both signs clipped to x<=280!
+              const pts = [];
+              for (const t of [-220, 220]) {
+                const px = 280 - t * Math.sin(th1);
+                const py = yb + t * Math.cos(th1);
+                pts.push([px, py]);
+              }
+              // Clip to x <= 280 is t >= 0, wait: at t=0 -> (280, yb); at t=220 -> x = 280 - 220*sin38 = 144. Let's use t from 0 to 360 -> x = 280 - 360*0.615 = 58! And what if yb < 16?
+              const xA = 280, yA = yb;
+              const xB = 280 - 350 * Math.sin(th1), yB = yb + 350 * Math.cos(th1);
+              // In shallow water (x >= 280), matching right at (280, yb) (phase continuity -> f unchanged!!), wavefront goes along (+sin(th2), -cos(th2)): for s from 0 to 360 -> x = 280 + s*sin(th2), y = yb - s*cos(th2)!
+              const xC = 280 + 350 * Math.sin(th2), yC = yb - 350 * Math.cos(th2);
+              return `<line x1="${xB.toFixed(1)}" y1="${yB.toFixed(1)}" x2="${xA}" y2="${yA.toFixed(1)}" stroke="#0284c7" stroke-width="2.6"/>` +
+                     `<line x1="${xA}" y1="${yA.toFixed(1)}" x2="${xC.toFixed(1)}" y2="${yC.toFixed(1)}" stroke="#0369a1" stroke-width="2.6"/>`;
+            }).join('');
+            svgInner = `
+              <defs><clipPath id="tank-clip"><rect x="24" y="14" width="592" height="168" rx="10"/></clipPath></defs>
+              <g clip-path="url(#tank-clip)">
+                <rect x="24" y="14" width="256" height="168" fill="#e0f2fe"/>
+                <rect x="280" y="14" width="336" height="168" fill="#bae6fd"/>
+                ${wf1}
+                <line x1="280" y1="14" x2="280" y2="182" stroke="#0f172a" stroke-width="2.2"/>
+                <!-- Horizontal Normal -->
+                <line x1="150" y1="98" x2="430" y2="98" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <!-- Wave Rays (perpendicular to wavefronts, with arrowheads!) -->
+                <line x1="148" y1="${(98 - 132*Math.tan(th1)).toFixed(1)}" x2="280" y2="98" stroke="#dc2626" stroke-width="3"/>
+                <polygon points="222,${(98 - 58*Math.tan(th1)).toFixed(1)} 208,${(98 - 58*Math.tan(th1) - 11).toFixed(1)} 214,${(98 - 58*Math.tan(th1) + 3).toFixed(1)}" fill="#dc2626"/>
+                <line x1="280" y1="98" x2="450" y2="${(98 + 170*Math.tan(th2)).toFixed(1)}" stroke="#dc2626" stroke-width="3"/>
+                <polygon points="375,${(98 + 95*Math.tan(th2)).toFixed(1)} 360,${(98 + 95*Math.tan(th2) - 8).toFixed(1)} 364,${(98 + 95*Math.tan(th2) + 5).toFixed(1)}" fill="#dc2626"/>
+                <rect x="34" y="22" width="168" height="24" rx="6" fill="#ffffffd8"/>
+                <text x="42" y="38" font-size="11.5" font-weight="700" fill="#0369a1">深水區 Deep（快 v₁・長 λ₁）</text>
+                <rect x="404" y="22" width="202" height="24" rx="6" fill="#ffffffd8"/>
+                <text x="412" y="38" font-size="11.5" font-weight="700" fill="#075985">淺水區 Shallow（慢 v₂・短 λ₂・偏向法線）</text>
+              </g>
+            `;
+            capZh = '深水入淺水四字真言：「淺・短・慢・折向法線，頻率 f 永不變」！注意作圖時藍線為波陣面（Wavefronts，在界面處必須相連不斷），紅線為波向線（Ray，永遠垂直於波陣面並加箭嘴）！';
+            capEn = 'Deep → Shallow water: Speed v decreases, wavelength λ shortens, ray bends TOWARD the normal, while frequency f stays UNCHANGED! Wavefronts meet continuously across the boundary.';
+          } else if (rMode === 'diffract') {
+            // Plane wavefronts lambda = 28 px hitting barrier at x = 220 with gap of half-height = gap px!
+            const lam = 28;
+            const inWaves = [52, 80, 108, 136, 164, 192].map(x =>
+              `<line x1="${x}" y1="22" x2="${x}" y2="174" stroke="#0284c7" stroke-width="2.6"/>`
+            ).join('');
+            // Outgoing diffracted wavefronts: flat middle section of height (gap > lam ? (gap - lam)*1.2 : 0) + circular arcs!
+            const flatHalf = Math.max(0, (gap - 18) * 0.82);
+            const spreadAng = gap <= 24 ? 82 : (gap <= 48 ? 52 : 24); // degrees fan
+            const rad = spreadAng * Math.PI / 180;
+            const outWaves = [1, 2, 3, 4, 5, 6, 7, 8].map(m => {
+              const r = m * lam;
+              const topY = 98 - flatHalf;
+              const botY = 98 + flatHalf;
+              const topArcX = 220 + r * Math.cos(rad);
+              const topArcY = Math.max(18, topY - r * Math.sin(rad));
+              const botArcX = 220 + r * Math.cos(rad);
+              const botArcY = Math.min(178, botY + r * Math.sin(rad));
+              const midX = 220 + r;
+              if (flatHalf < 4) {
+                return `<path d="M ${topArcX.toFixed(1)} ${topArcY.toFixed(1)} A ${r} ${r} 0 0 1 ${botArcX.toFixed(1)} ${botArcY.toFixed(1)}" fill="none" stroke="#0284c7" stroke-width="2.5"/>`;
+              }
+              return `<path d="M ${topArcX.toFixed(1)} ${topArcY.toFixed(1)} A ${r} ${r} 0 0 1 ${midX} ${topY.toFixed(1)} L ${midX} ${botY.toFixed(1)} A ${r} ${r} 0 0 1 ${botArcX.toFixed(1)} ${botArcY.toFixed(1)}" fill="none" stroke="#0284c7" stroke-width="2.5"/>`;
+            }).join('');
+            svgInner = `
+              <rect x="24" y="14" width="592" height="168" rx="10" fill="#e0f2fe"/>
+              ${inWaves}
+              ${outWaves}
+              <!-- Barrier with adjustable slit gap -->
+              <rect x="215" y="14" width="10" height="${Math.max(8, 98 - gap - 14)}" fill="#1e293b"/>
+              <rect x="215" y="${98 + gap}" width="10" height="${Math.max(8, 182 - (98 + gap))}" fill="#1e293b"/>
+              <text x="120" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">λ = 2.8 cm</text>
+              <text x="480" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">${gap <= 24 ? '縫寬 a ≤ λ：顯著半圓形繞射！' : (gap <= 48 ? '縫寬 a 略大於 λ：邊緣中等繞射' : '縫寬 a ≫ λ：幾乎直線通過（繞射微弱）')}</text>
+            `;
+            capZh = `繞射（衍射）鐵律：穿過窄縫後「波速 v、頻率 f、波長 λ 三者完全不變（波陣面間距不變）」！只有當縫寬 a 接近或小於波長 λ 時，波陣面才會彎曲成明顯半圓弧！`;
+            capEn = `Diffraction rule: Wave speed v, frequency f, and wavelength λ ALL remain UNCHANGED after passing through the gap! Bending becomes semicircular when gap width a ≤ λ.`;
+          } else {
+            // Two-source interference S1 (80, 66) & S2 (80, 130), separation = 64 px, lambda = 26 px -> max order n = floor(64/26) = 2!
+            const s1y = 66, s2y = 130, sx = 76, lam = 28;
+            const crests = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(m => {
+              const r = m * lam;
+              return `<circle cx="${sx}" cy="${s1y}" r="${r}" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-opacity="0.65"/>` +
+                     `<circle cx="${sx}" cy="${s2y}" r="${r}" fill="none" stroke="#0ea5e9" stroke-width="1.5" stroke-opacity="0.65"/>`;
+            }).join('');
+            svgInner = `
+              <defs><clipPath id="interf-clip"><rect x="24" y="14" width="592" height="168" rx="10"/></clipPath></defs>
+              <g clip-path="url(#interf-clip)">
+                <rect x="24" y="14" width="592" height="168" fill="#f0f9ff"/>
+                ${crests}
+                <!-- Central Antinodal Line (Δ = 0) & First Antinodal Lines (Δ = 1λ) -->
+                <line x1="${sx}" y1="98" x2="590" y2="98" stroke="#dc2626" stroke-width="2.6"/>
+                <path d="M ${sx} 98 Q 220 82, 580 34" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+                <path d="M ${sx} 98 Q 220 114, 580 162" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+                <!-- Nodal lines (Δ = 0.5λ, calm water) -->
+                <path d="M ${sx} 98 Q 210 90, 580 66" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="6 4"/>
+                <path d="M ${sx} 98 Q 210 106, 580 130" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="6 4"/>
+                <circle cx="${sx}" cy="${s1y}" r="5.5" fill="#0f172a"/>
+                <circle cx="${sx}" cy="${s2y}" r="5.5" fill="#0f172a"/>
+                <text x="${sx - 12}" y="${s1y + 4}" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f172a">S₁</text>
+                <text x="${sx - 12}" y="${s2y + 4}" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f172a">S₂</text>
+                <rect x="378" y="85" width="224" height="24" rx="6" fill="#ffffffeb"/>
+                <text x="386" y="101" font-size="11" font-weight="700" fill="#dc2626">紅實線：腹線 Antinodal (Δ = 0, 1λ)</text>
+                <rect x="378" y="52" width="224" height="22" rx="6" fill="#ffffffeb"/>
+                <text x="386" y="67" font-size="11" font-weight="700" fill="#15803d">綠虛線：節線 Nodal (Δ = 0.5λ 永遠平靜)</text>
+              </g>
+            `;
+            capZh = '雙同相波源干涉：紅實線為腹線（Δ = nλ，波峰遇波峰／波谷遇波谷，水波劇烈上下振動）；綠虛線為節線（Δ = (n+½)λ，波峰遇波谷永遠相消平靜）。若頻率 f 增大（λ 變短），節線會變密並向中央聚攏！';
+            capEn = 'Two in-phase coherent sources: Red antinodal lines (Δ = nλ, vigorous oscillation) alternate with green dashed nodal lines (Δ = (n+½)λ, permanently calm water). Increasing f shortens λ and packs nodal lines closer!';
+          }
+          return `
+            <div class="diagram-frame">
+              <div class="sim-goal-banner">🎯 ${tInline('觀察任務：自由切換水波槽三大必考現象（深淺水折射、窄縫繞射、雙波源干涉）及弦線動態駐波，掌握波陣面（Wavefronts）作圖得分要點！', 'Goal: Switch across all 3 Ripple Tank phenomena (Refraction, Slit Diffraction, Two-Source Interference) and Stationary String Waves!')}</div>
+              <div class="diagram-toolbar">
+                <strong style="font-size:0.9rem">${tInline('水波槽三大現象 ＆ 動態駐波二合一實驗台', 'Ripple Tank Phenomena & Live Stationary Wave Lab')}</strong>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button type="button" class="diag-btn active" onclick="setDiagKey('wave2Tab','ripple')">🌊 水波槽實驗台</button>
+                  <button type="button" class="diag-btn" onclick="setDiagKey('wave2Tab','standing')">🎸 弦線動態駐波</button>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;">
+                <button type="button" class="diag-btn ${rMode==='refract'?'active':''}" onclick="setDiagKey('wave2Ripple','refract')">① 深淺水折射</button>
+                <button type="button" class="diag-btn ${rMode==='diffract'?'active':''}" onclick="setDiagKey('wave2Ripple','diffract')">② 窄縫繞射（可調縫寬）</button>
+                <button type="button" class="diag-btn ${rMode==='interf'?'active':''}" onclick="setDiagKey('wave2Ripple','interf')">③ 雙波源干涉腹線與節線</button>
+              </div>
+              ${rMode === 'diffract' ? `
+                <div class="sim-slider-row">
+                  <div class="sim-slider-item">
+                    <label style="display:flex;justify-content:space-between;"><span>${tInline('障礙物縫寬 a（對比波長 λ = 2.8 cm）', 'Slit Width a (vs λ = 2.8 cm)')}</span><span>${(gap / 10).toFixed(1)} cm</span></label>
+                    <input type="range" min="16" max="72" step="4" value="${gap}" oninput="setDiagKey('wave2Gap', Number(this.value))">
+                  </div>
+                </div>
+              ` : ''}
+              <div class="diagram-svg-wrap"><svg viewBox="0 0 640 196" aria-hidden="true">${svgInner}</svg></div>
+              <p class="diagram-caption">${tInline(capZh, capEn)}</p>
+            </div>`;
+        }
+
         const isN2 = mode.startsWith('n2');
         const isFlat = mode.endsWith('flat');
         const live = STATE.diagState.wave2Live && !isFlat;
@@ -2464,12 +2874,16 @@
           <div class="diagram-frame">
             <div class="sim-goal-banner">🎯 ${tInline('觀察任務：觀察動態駐波中「波節 N 永遠靜止、同一波環內粒子同上同落」，並切換 2f₀ 觀察 L/4 點如何由波腹變波節！', 'Goal: Watch nodes N stay motionless while particles within each loop oscillate together, and switch to 2f₀ to see L/4 turn into a stationary node!')}</div>
             <div class="diagram-toolbar">
-              <strong style="font-size:0.9rem">${tInline('動態駐波模擬器：倍頻諧波與 t = T/4 拉平瞬間', 'Live Stationary Wave Simulator: Harmonics & Flat Instant')}</strong>
-              <div style="display:flex;gap:4px;flex-wrap:wrap">
-                <button type="button" class="diag-btn ${mode==='n2_t0'?'active':''}" onclick="setDiag('wave2','n2_t0')">f₀ (2 環動態)</button>
-                <button type="button" class="diag-btn ${mode==='n4_t0'?'active':''}" onclick="setDiag('wave2','n4_t0')">2f₀ (4 環動態)</button>
-                <button type="button" class="diag-btn ${mode==='n2_flat'?'active':''}" onclick="setDiag('wave2','n2_flat')">定格 t = T/4 (拉平最大動能)</button>
+              <strong style="font-size:0.9rem">${tInline('動態駐波模擬器：倍頻波環與 t = T/4 拉平瞬間', 'Live Stationary Wave Simulator: Loop Frequencies & Flat Instant')}</strong>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button type="button" class="diag-btn" onclick="setDiagKey('wave2Tab','ripple')">🌊 水波槽實驗台</button>
+                <button type="button" class="diag-btn active" onclick="setDiagKey('wave2Tab','standing')">🎸 弦線動態駐波</button>
               </div>
+            </div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;margin:6px 0;">
+              <button type="button" class="diag-btn ${mode==='n2_t0'?'active':''}" onclick="setDiag('wave2','n2_t0')">f₀ (2 環動態)</button>
+              <button type="button" class="diag-btn ${mode==='n4_t0'?'active':''}" onclick="setDiag('wave2','n4_t0')">2f₀ (4 環動態)</button>
+              <button type="button" class="diag-btn ${mode==='n2_flat'?'active':''}" onclick="setDiag('wave2','n2_flat')">定格 t = T/4 (拉平最大動能)</button>
             </div>
             <div class="diagram-svg-wrap">
               <svg viewBox="0 0 640 190" aria-hidden="true" id="f4-wave2-svg" data-loops="${isN2 ? 2 : 4}" data-flat="${isFlat ? '1' : '0'}" data-live="${live ? '1' : '0'}">
@@ -2514,8 +2928,8 @@
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;">
                 <button type="button" class="diag-btn ${inst==='fork'?'active':''}" onclick="setDiagKey('wave3Inst','fork')">${tInline('音叉 (純正弦波)', 'Tuning Fork (Sine)')}</button>
-                <button type="button" class="diag-btn ${inst==='violin'?'active':''}" onclick="setDiagKey('wave3Inst','violin')">${tInline('小提琴 (含泛音)', 'Violin (Overtones)')}</button>
-                <button type="button" class="diag-btn ${inst==='piano'?'active':''}" onclick="setDiagKey('wave3Inst','piano')">${tInline('鋼琴 (複合波形)', 'Piano (Complex)')}</button>
+                <button type="button" class="diag-btn ${inst==='violin'?'active':''}" onclick="setDiagKey('wave3Inst','violin')">${tInline('小提琴 (複合波形 A)', 'Violin (Waveform A)')}</button>
+                <button type="button" class="diag-btn ${inst==='piano'?'active':''}" onclick="setDiagKey('wave3Inst','piano')">${tInline('鋼琴 (複合波形 B)', 'Piano (Complex)')}</button>
               </div>
               <div class="sim-slider-row">
                 <div class="sim-slider-item">
@@ -2617,7 +3031,7 @@
       pathEl.setAttribute('d', d);
       const cap = document.getElementById('w3-cro-cap');
       if (cap) {
-        const nameMap = { fork: '音叉（純單一頻率正弦波）', violin: '小提琴（基頻＋豐富高次泛音）', piano: '鋼琴（複合泛音波形）' };
+        const nameMap = { fork: '音叉（純單一頻率正弦波）', violin: '小提琴（同基頻鋸齒複合波形）', piano: '鋼琴（同基頻圓潤複合波形）' };
         cap.textContent = `當前顯示：${nameMap[inst]}｜基頻 ${Math.round(freq * 220)} Hz（決定音調）、振幅 ${Math.round(amp / 55 * 100)}%（決定響度）；不論怎樣調校，空氣中聲速恆為 ~340 m s⁻¹！`;
       }
     }
@@ -3000,7 +3414,10 @@
           <div class="formula-grid">
             ${filteredForms.map(f => `
               <div class="formula-card">
-                <div class="formula-name">${highlightText(t(f.nameZh, f.nameEn))}</div>
+                <div style="display:grid;gap:4px;">
+                  <div class="formula-name">${highlightText(t(f.nameZh, f.nameEn))}</div>
+                  <div class="sheet-badge ${f.sheet ? 'on-sheet' : 'memorize'}">${tInline(f.sheetNoteZh || (f.sheet ? '📋 考評局公式表有載' : '🧠 須自行記憶'), f.sheetNoteEn || (f.sheet ? 'On HKEAA Formula Sheet' : 'Memorize'))}</div>
+                </div>
                 <div class="formula-box">
                   <div class="formula-expr ${f.compact ? 'compact' : ''}" role="math" aria-label="${escapeHTML(f.fallback)}">${f.mathHTML || escapeHTML(f.fallback)}</div>
                 </div>

@@ -40,8 +40,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
   <style>
     :root {
@@ -240,8 +238,19 @@
     .formula-title { margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--accent); }
     .formula-note { font-size: 0.76rem; font-weight: 600; color: var(--on-surface-variant); }
     .formula-stage { background: var(--surface-container-low); border-radius: var(--rounded-md); padding: 0.75rem; display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 0.65rem; }
-    .formula-eq-pill { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; padding: 0.65rem 1rem; background: var(--background); border: 1px solid var(--outline-variant); border-radius: 0.75rem; overflow-x: auto; white-space: nowrap; box-shadow: 0 1px 4px rgb(0 0 0 / 0.025); }
-    .formula-eq-pill .katex { font-size: 1.24rem; color: var(--on-surface); }
+    .formula-eq-pill { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 0.22em; padding: 0.65rem 1rem; background: var(--background); border: 1px solid var(--outline-variant); border-radius: 0.75rem; overflow-x: auto; white-space: nowrap; box-shadow: 0 1px 4px rgb(0 0 0 / 0.025); font-family: 'Cambria Math', 'Times New Roman', Georgia, 'Noto Sans TC', serif; font-size: clamp(1.14rem, 1.05rem + 0.25vw, 1.32rem); font-weight: 600; color: var(--on-surface); }
+    .math-inline, .si-sym, .si-unit { font-family: 'Cambria Math', 'Times New Roman', Georgia, 'Noto Sans TC', serif; }
+    .formula-eq-pill i, .math-inline i, .si-sym i { font-style: italic; font-weight: 600; }
+    .m-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.88em; line-height: 1.1; margin: 0 0.14em; }
+    .m-frac .m-num { border-bottom: 1.5px solid currentColor; padding: 0 4px 2px; text-align: center; }
+    .m-frac .m-den { padding: 2px 4px 0; text-align: center; }
+    .sqrt-wrap { display: inline-flex; align-items: center; vertical-align: middle; }
+    .sqrt-rad { font-size: 1.12em; line-height: 1; margin-right: 1px; }
+    .sqrt-body { border-top: 1.4px solid currentColor; padding: 1px 3px 0 2px; display: inline-flex; align-items: center; }
+    .overline-bar { text-decoration: overline; }
+    .sheet-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; line-height: 1.3; width: fit-content; }
+    .sheet-badge.on-sheet { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .sheet-badge.memorize { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
     .si-list { display: grid; gap: 2px; }
     .si-row { display: grid; grid-template-columns: minmax(52px, auto) minmax(0, 1fr) auto; gap: var(--space-sm); align-items: center; padding: 0.42rem 0; border-bottom: 1px solid var(--outline-variant); font-size: 0.9rem; }
     .si-row:last-child { border-bottom: 0; }
@@ -342,7 +351,7 @@
       <div class="brand-block">
         <span class="eyebrow-pill" id="eyebrow-text">HKDSE 中五物理純概念溫習系統 · Pure Concept Compendium</span>
         <h1 class="brand-title" id="main-title">中五物理期考核心概念互動溫習網</h1>
-        <p class="brand-subtitle" id="main-subtitle">一句話核心直覺 ➔ 逐步因果鏈 ➔ 易混對比 ➔ DSE 防坑自測與 KaTeX 公式總表</p>
+        <p class="brand-subtitle" id="main-subtitle">一句話核心直覺 ➔ 逐步因果鏈 ➔ 易混對比 ➔ DSE 防坑自測與 考評局公式總表</p>
       </div>
       <div class="top-actions">
 <a href="__LPLSS_GAS_EXEC_URL__" target="_top" class="pill-btn" style="text-decoration:none;display:inline-flex;align-items:center;">🏠 總目錄</a> <a href="https://script.google.com/a/macros/lplss.edu.hk/s/AKfycbzKPy_9sGjSj9uTJcj8apKQDsgGc5keMmuBZDmhFEaGMKn0eie3O_ciKI5_TlWrovO7/exec?lplss=1" target="_blank" rel="noopener noreferrer" class="zpd-jump-btn" title="開啟 HKDSE 物理 ZPD 智能診斷系統">
@@ -406,34 +415,34 @@
     <nav class="topic-nav" aria-label="Topic Tabs">
       <button type="button" class="topic-tab" data-tab="heat4" aria-selected="true" onclick="selectChapter('heat4')">
         <span class="topic-icon-box" aria-hidden="true"><i data-lucide="gauge"></i></span>
-        <span class="topic-tab-text"><span class="topic-code">Heat Ch 4</span><span class="topic-name" id="tab-label-heat4">氣體定律 Gas Laws</span></span>
+        <span class="topic-tab-text"><span class="topic-code">Book 1 Ch 5.1</span><span class="topic-name" id="tab-label-heat4">氣體定律 Gas Laws</span></span>
       </button>
       <button type="button" class="topic-tab" data-tab="heat5" aria-selected="false" onclick="selectChapter('heat5')">
         <span class="topic-icon-box" aria-hidden="true"><i data-lucide="atom"></i></span>
-        <span class="topic-tab-text"><span class="topic-code">Heat Ch 5</span><span class="topic-name" id="tab-label-heat5">分子運動論 Kinetic</span></span>
+        <span class="topic-tab-text"><span class="topic-code">Book 1 Ch 5.2</span><span class="topic-name" id="tab-label-heat5">分子運動論 Kinetic</span></span>
       </button>
       <button type="button" class="topic-tab" data-tab="force6" aria-selected="false" onclick="selectChapter('force6')">
         <span class="topic-icon-box" aria-hidden="true"><i data-lucide="trending-up"></i></span>
-        <span class="topic-tab-text"><span class="topic-code">Force Ch 6</span><span class="topic-name" id="tab-label-force6">拋體運動 Projectile</span></span>
+        <span class="topic-tab-text"><span class="topic-code">Book 2 Ch 8</span><span class="topic-name" id="tab-label-force6">拋體運動 Projectile</span></span>
       </button>
       <button type="button" class="topic-tab" data-tab="force7" aria-selected="false" onclick="selectChapter('force7')">
         <span class="topic-icon-box" aria-hidden="true"><i data-lucide="refresh-cw"></i></span>
-        <span class="topic-tab-text"><span class="topic-code">Force Ch 7</span><span class="topic-name" id="tab-label-force7">圓周運動 Circular</span></span>
+        <span class="topic-tab-text"><span class="topic-code">Book 2 Ch 9</span><span class="topic-name" id="tab-label-force7">圓周運動 Circular</span></span>
       </button>
       <button type="button" class="topic-tab" data-tab="force8" aria-selected="false" onclick="selectChapter('force8')">
         <span class="topic-icon-box" aria-hidden="true"><i data-lucide="globe"></i></span>
-        <span class="topic-tab-text"><span class="topic-code">Force Ch 8</span><span class="topic-name" id="tab-label-force8">萬有引力 Gravitation</span></span>
+        <span class="topic-tab-text"><span class="topic-code">Book 2 Ch 10</span><span class="topic-name" id="tab-label-force8">萬有引力 Gravitation</span></span>
       </button>
       <button type="button" class="topic-tab" data-tab="wave5" aria-selected="false" onclick="selectChapter('wave5')">
         <span class="topic-icon-box" aria-hidden="true"><i data-lucide="waves"></i></span>
-        <span class="topic-tab-text"><span class="topic-code">Wave Ch 5</span><span class="topic-name" id="tab-label-wave5">光波動本質 Light</span></span>
+        <span class="topic-tab-text"><span class="topic-code">Book 3B Ch 6</span><span class="topic-name" id="tab-label-wave5">光波動本質 Light</span></span>
       </button>
     </nav>
 
     <main id="chapter-root" aria-live="polite"></main>
 
     <footer class="footer-note">
-      <span id="footer-scope">涵蓋範圍：Heat Ch 4–5 (EDB HEAT_4) · Force Ch 6–8 (EDB MECH_6–8) · Wave Ch 5 (EDB WAVE_5)</span>
+      <span id="footer-scope">涵蓋範圍：Book 1 Ch 5（氣體）· Book 2 Ch 8–10（拋體・圓周・引力）· Book 3B Ch 6（光波）</span>
       <span id="footer-tip">HKDSE 標準常數：g = 9.81 m s⁻² · R = 8.31 J mol⁻¹ K⁻¹ · N_A = 6.02 × 10²³ mol⁻¹ · G = 6.67 × 10⁻¹¹ N m² kg⁻² · c = 3.00 × 10⁸ m s⁻¹</span>
     </footer>
   </div>
@@ -450,7 +459,7 @@
       lang: `bi`,
       mastered: {},
       causalAllOpen: false,
-      simState: { heat4Mode: `boyle`, heat4Val: 50, heat5Mode: `heat`, force6Angle: 45, force6Time: 50, force7Mode: `work`, force7Scenario: `flat`, force8R: 2, wave5Mode: `grating`, wave5Color: `red`, wave5EmIdx: 3, wave5Lambda: 650 },
+      simState: { heat4Mode: `boyle`, heat4Val: 50, heat4Scale: `kelvin`, heat5Mode: `heat`, force6Angle: 35, force6Speed: 20, force6Time: 50, force6Overlay: true, force7Mode: `work`, force7Scenario: `banked`, force8R: 2, wave5Mode: `grating`, wave5Color: `red`, wave5EmIdx: 3, wave5Lambda: 650, wave5LinesMm: 500 },
       tutorTier: `Support`,
       cornellMasked: false,
       compTabIndex: 0
@@ -458,48 +467,93 @@
     const CHAPTER_ORDER = [`heat4`, `heat5`, `force6`, `force7`, `force8`, `wave5`];
 
     function cleanTexFallback(tex) {
-      const subMap = { '0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','n':'ₙ','x':'ₓ','y':'ᵧ','a':'ₐ','e':'ₑ','o':'ₒ','r':'ᵣ','v':'ᵥ' };
-      const supMap = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻','+':'⁺','n':'ⁿ' };
-      const toSub = s => s.split('').map(c => subMap[c] || c).join('');
-      const toSup = s => s.split('').map(c => supMap[c] || c).join('');
-
       return String(tex)
-        .replace(/\\overline\{c\^2\}/g, `c̄²`)
-        .replace(/\\(?:text|mathrm)\{([^}]*)\}/g, `$1`)
-        .replace(/\\d?frac\{([^}]*)\}\{([^}]*)\}/g, `($1)/($2)`)
-        .replace(/\\sqrt\{([^}]*)\}/g, `√($1)`)
-        .replace(/\^\\circ/g, `°`)
-        .replace(/\\propto/g, `∝`)
-        .replace(/\\theta/g, `θ`)
-        .replace(/\\omega/g, `ω`)
-        .replace(/\\lambda/g, `λ`)
-        .replace(/\\Delta/g, `Δ`)
-        .replace(/\\pi/g, `π`)
-        .replace(/\\times/g, `×`)
-        .replace(/\\approx/g, `≈`)
-        .replace(/\\neq/g, `≠`)
-        .replace(/\\le/g, `≤`)
-        .replace(/\\ge/g, `≥`)
-        .replace(/\\gg/g, `≫`)
-        .replace(/\\(sin|cos|tan|min|max)/g, `$1`)
-        .replace(/\\[,;! ]/g, ` `)
-        .replace(/\^\{([^}]*)\}/g, (_, g) => toSup(g))
-        .replace(/\^([0-9\-+n])/g, (_, g) => toSup(g))
-        .replace(/_\{([^}]*)\}/g, (_, g) => g.length <= 2 ? toSub(g) : `_${g}`)
-        .replace(/_([0-9a-zA-Z])/g, (_, g) => toSub(g))
-        .replace(/[{}]/g, ``)
-        .replace(/\s{2,}/g, ` `)
+        .replace(/\\overline\{c\^2\}/g, 'c̄²')
+        .replace(/\\(?:text|mathrm)\{([^}]*)\}/g, '$1')
+        .replace(/\\d?frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
+        .replace(/\\sqrt\{([^}]*)\}/g, '√($1)')
+        .replace(/\^\\circ/g, '°')
+        .replace(/\\propto/g, '∝').replace(/\\theta/g, 'θ').replace(/\\omega/g, 'ω')
+        .replace(/\\lambda/g, 'λ').replace(/\\Delta/g, 'Δ').replace(/\\pi/g, 'π')
+        .replace(/\\times/g, '×').replace(/\\approx/g, '≈').replace(/\\neq/g, '≠')
+        .replace(/\\le/g, '≤').replace(/\\ge/g, '≥').replace(/\\gg/g, '≫')
+        .replace(/\\(sin|cos|tan|min|max)/g, '$1')
+        .replace(/\\[,;! ]/g, ' ')
+        .replace(/[{}]/g, '')
         .trim();
     }
-function m(tex, fallback) {
-      const safeTex = String(tex).replace(/&/g, `&amp;`).replace(/"/g, `&quot;`);
+
+    // Unified Zero-CDN Textbook HTML Math Renderer (matches F3/F4/F5_2/F6 typography)
+    function texToHtml(tex, isDisplay) {
+      let s = String(tex || '');
+      const savedHtml = [];
+      const stash = (html) => {
+        savedHtml.push(html);
+        return `@@${savedHtml.length - 1}@@`;
+      };
+      const saveUpright = (txt) => {
+        const clean = txt
+          .replace(/\\ /g, ' ')
+          .replace(/\^\{([^}]*)\}/g, (_, e) => `<sup>${e.replace(/-/g, '−')}</sup>`)
+          .replace(/\^([0-9+-]+)/g, (_, e) => `<sup>${e.replace(/-/g, '−')}</sup>`)
+          .replace(/-/g, '−');
+        return stash(`<span style="font-style:normal">${clean}</span>`);
+      };
+      s = s.replace(/\\overline\{c\^2\}/g, () => stash('<span class="overline-bar"><i>c</i><sup>2</sup></span>'));
+      s = s.replace(/\^\\circ\\mathrm\{C\}/g, () => saveUpright('°C'));
+      s = s.replace(/\\(?:text|mathrm)\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/g, (_, inner) => saveUpright(inner));
+      s = s.replace(/\\(sin|cos|tan|min|max)\b/g, (_, fn) => saveUpright(fn));
+      s = s.replace(/\\sqrt\{\\d?frac\{([^{}]*)\}\{([^{}]*)\}\}/g, (_, a, b) =>
+        stash(`<span class="sqrt-wrap"><span class="sqrt-rad">√</span><span class="sqrt-body"><span class="m-frac"><span class="m-num">${texToHtml(a, true)}</span><span class="m-den">${texToHtml(b, true)}</span></span></span></span>`)
+      );
+      for (let pass = 0; pass < 2; pass++) {
+        s = s.replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, a, b) =>
+          stash(isDisplay
+            ? `<span class="m-frac"><span class="m-num">${texToHtml(a, false)}</span><span class="m-den">${texToHtml(b, false)}</span></span>`
+            : `(${texToHtml(a, false)})/(${texToHtml(b, false)})`)
+        );
+        s = s.replace(/\\sqrt\{([^{}]*)\}/g, (_, a) =>
+          stash(`<span class="sqrt-wrap"><span class="sqrt-rad">√</span><span class="sqrt-body">${texToHtml(a, false)}</span></span>`)
+        );
+      }
+      s = s.replace(/\^\\circ/g, '°')
+           .replace(/\\propto/g, ' ∝ ')
+           .replace(/\\Rightarrow/g, ' ⇒ ')
+           .replace(/\\theta/g, () => stash('<i>θ</i>'))
+           .replace(/\\omega/g, () => stash('<i>ω</i>'))
+           .replace(/\\lambda/g, () => stash('<i>λ</i>'))
+           .replace(/\\Delta/g, 'Δ')
+           .replace(/\\pi/g, 'π')
+           .replace(/\\times/g, ' × ')
+           .replace(/\\approx/g, ' ≈ ')
+           .replace(/\\neq/g, ' ≠ ')
+           .replace(/\\le/g, ' ≤ ')
+           .replace(/\\ge/g, ' ≥ ')
+           .replace(/\\gg/g, ' ≫ ')
+           .replace(/\\[,;! ]/g, ' ');
+      s = s.replace(/_\{([^{}]*)\}/g, (_, g) => stash(`<sub>${g.replace(/@@(\d+)@@/g, (m0, idx) => savedHtml[Number(idx)])}</sub>`));
+      s = s.replace(/_([0-9a-zA-Z])/g, (_, g) => stash(`<sub>${/[a-zA-Z]/.test(g) ? `<i>${g}</i>` : g}</sub>`));
+      s = s.replace(/\^\{([^{}]*)\}/g, (_, g) => stash(`<sup>${g.replace(/-/g, '−').replace(/@@(\d+)@@/g, (m0, idx) => savedHtml[Number(idx)])}</sup>`));
+      s = s.replace(/\^([0-9n+-])/g, (_, g) => stash(`<sup>${g === 'n' ? '<i>n</i>' : g.replace(/-/g, '−')}</sup>`));
+      s = s.replace(/[{}]/g, '');
+      // Italicize remaining standalone Latin variables (such as p, V, n, R, T, F, A, G, M, m, r)
+      s = s.replace(/[a-zA-Z]+/g, (word) => word.split('').map(ch => `<i>${ch}</i>`).join(''));
+      // Unstash up to 4 levels
+      for (let i = 0; i < 4; i++) {
+        if (!s.includes('@@')) break;
+        s = s.replace(/@@(\d+)@@/g, (_, idx) => savedHtml[Number(idx)]);
+      }
+      return s;
+    }
+
+    function m(tex, fallback) {
       const fb = fallback || cleanTexFallback(tex);
-      return `<span class="math-inline" role="math" data-tex="${safeTex}" aria-label="${fb}">${fb}</span>`;
+      return `<span class="math-inline" role="math" aria-label="${fb.replace(/"/g, '&quot;')}">${texToHtml(tex, false)}</span>`;
     }
     const UI_TEXT = {
       eyebrow: { zh: `HKDSE 中五物理純概念溫習系統`, en: `HKDSE F.5 Physics Pure Concept Compendium`, bi: `HKDSE 中五物理純概念溫習系統 · Pure Concept Compendium` },
       title: { zh: `中五物理期考核心概念互動溫習網`, en: `F.5 Physics Exam Core Concept Explorer`, bi: `中五物理期考核心概念互動溫習網` },
-      subtitle: { zh: `一句話核心直覺 ➔ 逐步因果鏈 ➔ 易混概念對比 ➔ DSE 防坑自測與 KaTeX 公式總表`, en: `One-line intuition ➔ Causal chains ➔ Confusable comparisons ➔ DSE trap checks & HKDSE formula sheet`, bi: `一句話核心直覺 ➔ 逐步因果鏈 ➔ 易混對比 ➔ DSE 防坑自測與 KaTeX 公式總表` },
+      subtitle: { zh: `一句話核心直覺 ➔ 逐步因果鏈 ➔ 易混概念對比 ➔ DSE 防坑自測與 考評局公式總表`, en: `One-line intuition ➔ Causal chains ➔ Confusable comparisons ➔ DSE trap checks & HKDSE formula sheet`, bi: `一句話核心直覺 ➔ 逐步因果鏈 ➔ 易混對比 ➔ DSE 防坑自測與 考評局公式總表` },
       progressLabel: { zh: `防坑自測已掌握`, en: `Traps Mastered`, bi: `防坑 Mastered` },
       heroIntuitionTag: { zh: `一句話核心直覺`, en: `One-Line Core Intuition`, bi: `一句話核心直覺 One-Line Intuition` },
       heroMnemonicTag: { zh: `白話因果得分句`, en: `Plain-Language Scoring Rule`, bi: `白話因果得分句 Scoring Hook` },
@@ -512,12 +566,12 @@ function m(tex, fallback) {
       zone3Title: { zh: `必考實驗條件與 DSE 防坑自測`, en: `Key Experiments, Boundaries & DSE Trap Check`, bi: `必考實驗條件與 DSE 防坑自測` },
       zone3Hint: { zh: `先想 3 秒再點擊揭曉防坑指南`, en: `Think 3s, then click to reveal DSE traps`, bi: `先思考再點擊揭曉 DSE 防坑指南` },
       zone4Title: { zh: `公式、符號定義與 SI 單位總表`, en: `HKDSE Formulas, Symbols & SI Units`, bi: `公式、符號與 SI 單位總表 (HKDSE 標準)` },
-      zone4Hint: { zh: `KaTeX 數學排版 · HKDSE 官方符號與單位`, en: `KaTeX Typesetting · Official HKDSE Notation`, bi: `KaTeX 排版 · HKDSE 官方符號與單位` },
+      zone4Hint: { zh: `教科書原生排版 · 考評局公式表對照`, en: `Textbook Math · HKEAA Formula Sheet Alignment`, bi: `教科書排版 · 考評局公式表對照` },
       revealBtn: { zh: `點擊揭曉防坑指南`, en: `Reveal DSE Trap`, bi: `點擊揭曉 Reveal Trap` },
       hideBtn: { zh: `收起解析`, en: `Hide Explanation`, bi: `收起解析 Hide` },
       markDone: { zh: `標記已掌握`, en: `Mark Mastered`, bi: `標記已掌握 Got It` },
       markedDone: { zh: `✓ 已掌握`, en: `✓ Mastered`, bi: `✓ 已掌握 Mastered` },
-      footerScope: { zh: `涵蓋範圍：Heat Ch 4–5 (EDB HEAT_4) · Force Ch 6–8 (EDB MECH_6–8) · Wave Ch 5 (EDB WAVE_5)`, en: `Scope: Heat Ch 4–5 (EDB HEAT_4) · Force Ch 6–8 (EDB MECH_6–8) · Wave Ch 5 (EDB WAVE_5)`, bi: `範圍 Scope：Heat Ch 4–5 · Force Ch 6–8 · Wave Ch 5 (HKDSE)` },
+      footerScope: { zh: `涵蓋範圍：Book 1 Ch 5（氣體）· Book 2 Ch 8–10（拋體・圓周・引力）· Book 3B Ch 6（光波）`, en: `Scope: Heat Ch 4–5 (EDB HEAT_4) · Force Ch 6–8 (EDB MECH_6–8) · Wave Ch 5 (EDB WAVE_5)`, bi: `範圍 Scope：Heat Ch 4–5 · Force Ch 6–8 · Wave Ch 5 (HKDSE)` },
       footerTip: { zh: `HKDSE 標準常數：g = 9.81 m s⁻² · R = 8.31 J mol⁻¹ K⁻¹ · N_A = 6.02 × 10²³ mol⁻¹ · G = 6.67 × 10⁻¹¹ N m² kg⁻² · c = 3.00 × 10⁸ m s⁻¹`, en: `HKDSE Constants: g = 9.81 m s⁻² · R = 8.31 J mol⁻¹ K⁻¹ · N_A = 6.02 × 10²³ mol⁻¹ · G = 6.67 × 10⁻¹¹ N m² kg⁻² · c = 3.00 × 10⁸ m s⁻¹`, bi: `HKDSE 常數：g = 9.81 m s⁻² · R = 8.31 J mol⁻¹ K⁻¹ · N_A = 6.02 × 10²³ mol⁻¹ · G = 6.67 × 10⁻¹¹ N m² kg⁻² · c = 3.00 × 10⁸ m s⁻¹` }
     };
 
@@ -558,8 +612,8 @@ function m(tex, fallback) {
             headers: [{ zh: `定律`, en: `Law`, bi: `定律 Law` }, { zh: `恆定條件`, en: `Fixed`, bi: `恆定條件 Fixed` }, { zh: `關係式`, en: `Relation`, bi: `關係式 Relation` }, { zh: `通過原點的直線圖`, en: `Straight-Line Graph`, bi: `通過原點線圖 Graph` }],
             rows: [
               [{ zh: `波義耳定律`, en: `Boyle's Law`, bi: `波義耳定律 Boyle's` }, { zh: `質量與溫度 (${m(`m,  T`)})`, en: `Fixed mass & ${m(`T`)}`, bi: `質量與溫度 (${m(`m,  T`)})` }, { zh: `${m(String.raw`pV = \text{const}`)} (${m(String.raw`p \propto 1/V`)})`, en: `${m(String.raw`pV = \text{const}`)} (${m(String.raw`p \propto 1/V`)})`, bi: `${m(String.raw`pV = \text{const}`)} (${m(String.raw`p \propto 1/V`)})` }, { zh: `${m(`p`)} 對 ${m(`1/V`)} 通過原點`, en: `${m(`p`)} vs ${m(`1/V`)} passes origin`, bi: `${m(`p`)} 對 ${m(`1/V`)} 通過原點` }],
-              [{ zh: `查理定律`, en: `Charles's Law`, bi: `查理定律 Charles's` }, { zh: `質量與壓強 (${m(`m,  p`)})`, en: `Fixed mass & ${m(`p`)}`, bi: `質量與壓強 (${m(`m,  p`)})` }, { zh: `${m(String.raw`V/T = \text{const}`)} (${m(String.raw`V \propto T`)})`, en: `${m(String.raw`V/T = \text{const}`)} (${m(`T`)} in K)`, bi: `${m(String.raw`V/T = \text{const}`)} (${m(String.raw`V \propto T`)})` }, { zh: `${m(`V`)} 對 ${m(String.raw`T\ (\mathrm{K})`)} 通過原點`, en: `${m(`V`)} vs ${m(String.raw`T\ (\mathrm{K})`)} passes origin`, bi: `${m(`V`)} 對 ${m(String.raw`T\ (\mathrm{K})`)} 通過原點` }],
-              [{ zh: `壓強定律`, en: `Pressure Law`, bi: `壓強定律 Pressure` }, { zh: `質量與體積 (${m(`m,  V`)})`, en: `Fixed mass & ${m(`V`)}`, bi: `質量與體積 (${m(`m,  V`)})` }, { zh: `${m(String.raw`p/T = \text{const}`)} (${m(String.raw`p \propto T`)})`, en: `${m(String.raw`p/T = \text{const}`)} (${m(`T`)} in K)`, bi: `${m(String.raw`p/T = \text{const}`)} (${m(String.raw`p \propto T`)})` }, { zh: `${m(`p`)} 對 ${m(String.raw`T\ (\mathrm{K})`)} 通過原點`, en: `${m(`p`)} vs ${m(String.raw`T\ (\mathrm{K})`)} passes origin`, bi: `${m(`p`)} 對 ${m(String.raw`T\ (\mathrm{K})`)} 通過原點` }]
+              [{ zh: `體積–溫度關係（查理定律）`, en: `V–T Relationship (Charles's)`, bi: `V–T 關係 (查理定律)` }, { zh: `質量與壓強 (${m(`m,  p`)})`, en: `Fixed mass & ${m(`p`)}`, bi: `質量與壓強 (${m(`m,  p`)})` }, { zh: `${m(String.raw`V/T = \text{const}`)} (${m(String.raw`V \propto T`)})`, en: `${m(String.raw`V/T = \text{const}`)} (${m(`T`)} in K)`, bi: `${m(String.raw`V/T = \text{const}`)} (${m(String.raw`V \propto T`)})` }, { zh: `${m(`V`)} 對 ${m(String.raw`T\ (\mathrm{K})`)} 通過原點`, en: `${m(`V`)} vs ${m(String.raw`T\ (\mathrm{K})`)} passes origin`, bi: `${m(`V`)} 對 ${m(String.raw`T\ (\mathrm{K})`)} 通過原點` }],
+              [{ zh: `壓強–溫度關係（氣壓定律）`, en: `p–T Relationship (Pressure)`, bi: `p–T 關係 (氣壓定律)` }, { zh: `質量與體積 (${m(`m,  V`)})`, en: `Fixed mass & ${m(`V`)}`, bi: `質量與體積 (${m(`m,  V`)})` }, { zh: `${m(String.raw`p/T = \text{const}`)} (${m(String.raw`p \propto T`)})`, en: `${m(String.raw`p/T = \text{const}`)} (${m(`T`)} in K)`, bi: `${m(String.raw`p/T = \text{const}`)} (${m(String.raw`p \propto T`)})` }, { zh: `${m(`p`)} 對 ${m(String.raw`T\ (\mathrm{K})`)} 通過原點`, en: `${m(`p`)} vs ${m(String.raw`T\ (\mathrm{K})`)} passes origin`, bi: `${m(`p`)} 對 ${m(String.raw`T\ (\mathrm{K})`)} 通過原點` }]
             ]
           },
           {
@@ -573,7 +627,7 @@ function m(tex, fallback) {
         ],
         experiments: [
           { kind: `lab`, tag: { zh: `必考實驗 · 波義耳定律`, en: `Key Lab · Boyle's Law`, bi: `必考實驗 · Boyle's Law` }, title: { zh: `針筒 + 氣壓計實驗要點`, en: `Syringe + Pressure Gauge Precautions`, bi: `針筒 + 氣壓計實驗 Precautions` }, points: [{ zh: `<strong>緩慢推動活塞</strong>並等待才讀數 ➔ 確保氣體與室溫達成熱平衡（恆溫 ${m(`T`)}）。`, en: `<strong>Move piston slowly</strong> and wait before reading ➔ keeps gas at room temperature (constant ${m(`T`)}).`, bi: `<strong>緩慢推動活塞</strong>並等待讀數 ➔ 確保氣體保持室溫（恆溫 ${m(`T`)}）。` }, { zh: `使用<strong>大針筒</strong>及<strong>短橡膠管</strong> ➔ 減少管內死體積 ${m(`V_0`)} 造成的誤差。`, en: `Use a <strong>large syringe</strong> and <strong>short rubber tubing</strong> to minimise dead volume ${m(`V_0`)}.`, bi: `用<strong>大針筒＋短橡膠管</strong> ➔ 減小死體積 ${m(`V_0`)} 誤差。` }, { zh: `活塞塗潤滑劑 ➔ 減少摩擦與防漏氣。`, en: `Lubricate piston to reduce friction and prevent leakage.`, bi: `塗潤滑劑 ➔ 減少摩擦與防漏氣。` }] },
-          { kind: `lab`, tag: { zh: `必考實驗 · 壓強 / 查理定律`, en: `Key Lab · Pressure / Charles's`, bi: `必考實驗 · Pressure / Charles's` }, title: { zh: `水浴加熱燒瓶 / 毛細管要點`, en: `Water Bath Heating Precautions`, bi: `水浴加熱實驗 Precautions` }, points: [{ zh: `<strong>整個燒瓶 / 空氣柱完全浸入水中</strong>，且不斷<strong>攪拌水</strong>確保水溫均勻。`, en: `<strong>Immerse entire flask / air column</strong> in water and <strong>stir well</strong> for uniform temperature.`, bi: `<strong>燒瓶/空氣柱完全浸水</strong>，且充分<strong>攪拌</strong>確保溫度均勻。` }, { zh: `溫度計<strong>不可觸碰燒杯底部</strong>（避免量度過熱玻璃）。`, en: `Thermometer must <strong>not touch beaker bottom</strong>.`, bi: `溫度計<strong>不可接觸燒杯底</strong>。` }, { zh: `連接氣壓計的橡膠管要短窄 ➔ 減少水浴外不被加熱的空氣體積。`, en: `Use short narrow connecting tube to minimise unheated air outside bath.`, bi: `短窄連接管 ➔ 減少水浴外未被加熱的空氣。` }] },
+          { kind: `lab`, tag: { zh: `必考實驗 · p–T 及 V–T 關係`, en: `Key Lab · Pressure / Charles's`, bi: `必考實驗 · Pressure / Charles's` }, title: { zh: `水浴加熱燒瓶 / 毛細管要點`, en: `Water Bath Heating Precautions`, bi: `水浴加熱實驗 Precautions` }, points: [{ zh: `<strong>整個燒瓶 / 空氣柱完全浸入水中</strong>，且不斷<strong>攪拌水</strong>確保水溫均勻。`, en: `<strong>Immerse entire flask / air column</strong> in water and <strong>stir well</strong> for uniform temperature.`, bi: `<strong>燒瓶/空氣柱完全浸水</strong>，且充分<strong>攪拌</strong>確保溫度均勻。` }, { zh: `溫度計<strong>不可觸碰燒杯底部</strong>（避免量度過熱玻璃）。`, en: `Thermometer must <strong>not touch beaker bottom</strong>.`, bi: `溫度計<strong>不可接觸燒杯底</strong>。` }, { zh: `連接氣壓計的橡膠管要短窄 ➔ 減少水浴外不被加熱的空氣體積。`, en: `Use short narrow connecting tube to minimise unheated air outside bath.`, bi: `短窄連接管 ➔ 減少水浴外未被加熱的空氣。` }] },
           { kind: `bound`, tag: { zh: `適用邊界 · 死體積截距`, en: `Boundary · Dead Volume`, bi: `適用邊界 · 死體積 Dead Volume` }, title: { zh: `${m(`V`)} 對 ${m(`1/p`)} 線圖的負截距`, en: `Negative Intercept on ${m(`V`)} vs ${m(`1/p`)}`, bi: `${m(`V`)} 對 ${m(`1/p`)} 的負截距 (${m(`-V_0`)})` }, points: [{ zh: `總體積 = 針筒讀數 ${m(`V`)} + 膠管死體積 ${m(`V_0`)}，故 ${m(String.raw`(V + V_0)p = k \Rightarrow V = k(1/p) - V_0`)}。`, en: `Total volume is ${m(`V + V_0`)}, so ${m(String.raw`V = k(1/p) - V_0`)}.`, bi: `總體積為 ${m(`V + V_0`)}，故圖線 ${m(`V`)} 對 ${m(`1/p`)} 縱軸截距為 <strong>${m(`-V_0`)}</strong>。` }, { zh: `若改繪 ${m(`p`)} 對 ${m(`1/V`)}，線圖會略為彎曲，不再嚴格通過原點。`, en: `If plotting ${m(`p`)} vs ${m(`1/V`)} ignoring ${m(`V_0`)}, the graph curves slightly.`, bi: `忽略 ${m(`V_0`)} 時，${m(`p`)} 對 ${m(`1/V`)} 圖線會略偏離直線。` }] }
         ],
         traps: [
@@ -582,9 +636,9 @@ function m(tex, fallback) {
           { id: `h4_t3`, q: { zh: `把 ${m(String.raw`100^\circ\mathrm{C}`)} 密閉氣體的氣壓由 ${m(String.raw`100\ \mathrm{kPa}`)} 降溫一半至 ${m(String.raw`50\ \mathrm{kPa}`)}，最後溫度是多少？`, en: `A sealed gas at ${m(String.raw`100^\circ\mathrm{C}`)} and ${m(String.raw`100\ \mathrm{kPa}`)} cools at constant V until pressure halves to ${m(String.raw`50\ \mathrm{kPa}`)}. Final T?`, bi: `${m(String.raw`100^\circ\mathrm{C}`)} 密閉氣體固定體積冷卻，壓強減半，最終溫度是多少？` }, wrong: { zh: `❌ 常犯錯誤：以為 ${m(String.raw`100^\circ\mathrm{C}`)} 的一半就是 ${m(String.raw`50^\circ\mathrm{C}`)}！`, en: `❌ Common Mistake: Thinking half of ${m(String.raw`100^\circ\mathrm{C}`)} is ${m(String.raw`50^\circ\mathrm{C}`)}.`, bi: `❌ 常犯錯誤：誤以為 ${m(String.raw`100^\circ\mathrm{C}`)} 一半是 ${m(String.raw`50^\circ\mathrm{C}`)}！` }, right: { zh: `✅ 防坑指南：${m(String.raw`100^\circ\mathrm{C} = 373\ \mathrm{K}`)}，減半為 ${m(String.raw`186.5\ \mathrm{K}`)}，轉回攝氏 = <strong>${m(String.raw`-86.5^\circ\mathrm{C}`)}</strong>！`, en: `✅ Prevention: ${m(String.raw`100^\circ\mathrm{C} = 373\ \mathrm{K}`)}; half is ${m(String.raw`186.5\ \mathrm{K} = -86.5^\circ\mathrm{C}`)}.`, bi: `✅ 防坑指南：${m(String.raw`373\ \mathrm{K}`)} 減半為 ${m(String.raw`186.5\ \mathrm{K}`)} = <strong>${m(String.raw`-86.5^\circ\mathrm{C}`)}</strong>！` } }
         ],
         formulas: [
-          { title: { zh: `氣壓定義與開爾文溫標`, en: `Gas Pressure & Kelvin Scale`, bi: `氣壓定義 & 開爾文溫標` }, note: { zh: `計算氣體定律必先轉 K`, en: `Always convert to K first`, bi: `必先轉 K` }, eqs: [{ tex: String.raw`p = \dfrac{F}{A}`, fb: `p = F / A` }, { tex: String.raw`T\ (\mathrm{K}) = \theta\ (^\circ\mathrm{C}) + 273`, fb: `T (K) = θ (°C) + 273` }], symbols: [{ s: `p`, d: { zh: `氣體壓強`, en: `Gas pressure`, bi: `氣壓 Pressure` }, u: String.raw`\mathrm{Pa\ (N\ m^{-2})}` }, { s: `F`, d: { zh: `垂直作用力`, en: `Normal force`, bi: `垂直力 Normal force` }, u: String.raw`\mathrm{N}` }, { s: `A`, d: { zh: `接觸面積`, en: `Surface area`, bi: `面積 Area` }, u: String.raw`\mathrm{m^2}` }, { s: `T`, d: { zh: `絕對溫度（開氏）`, en: `Absolute temperature`, bi: `絕對溫度 Absolute T` }, u: String.raw`\mathrm{K}` }] },
-          { title: { zh: `普適氣體定律（固定質量）`, en: `General Gas Law (Fixed Mass)`, bi: `普適氣體定律 General Gas Law` }, note: { zh: `適用於固定摩爾數 n`, en: `Fixed moles n only`, bi: `固定質量 n 不變` }, eqs: [{ tex: String.raw`\dfrac{p_1 V_1}{T_1} = \dfrac{p_2 V_2}{T_2}`, fb: `p₁V₁ / T₁ = p₂V₂ / T₂` }], symbols: [{ s: `p_1,  p_2`, d: { zh: `初／終壓強`, en: `Initial / final pressure`, bi: `初／終壓強` }, u: String.raw`\mathrm{Pa}` }, { s: `V_1,  V_2`, d: { zh: `初／終體積`, en: `Initial / final volume`, bi: `初／終體積` }, u: String.raw`\mathrm{m^3}` }, { s: `T_1,  T_2`, d: { zh: `初／終開氏溫度`, en: `Initial / final Kelvin T`, bi: `初／終開氏溫度` }, u: String.raw`\mathrm{K}` }] },
-          { title: { zh: `理想氣體物態方程`, en: `Ideal Gas Equation`, bi: `理想氣體方程 Ideal Gas Eq.` }, note: { zh: `漏氣／泵氣（n 改變）必用`, en: `Use when moles n change`, bi: `任意狀態 / n 改變必用` }, eqs: [{ tex: String.raw`pV = nRT`, fb: `pV = nRT` }], symbols: [{ s: `n`, d: { zh: `氣體摩爾數`, en: `Number of moles`, bi: `摩爾數 Moles` }, u: String.raw`\mathrm{mol}` }, { s: `R`, d: { zh: `摩爾氣體常數`, en: `Universal gas constant`, bi: `摩爾氣體常數` }, u: String.raw`8.31\ \mathrm{J\ mol^{-1}\ K^{-1}}` }] }
+          { sheet: false, sheetNote: { zh: `🧠 須自行記憶（必先 +273 轉 K！）`, en: `Memorize (Always +273 to K!)`, bi: `🧠 須自行記憶 (T = θ + 273)` }, title: { zh: `氣壓定義與開爾文溫標`, en: `Gas Pressure & Kelvin Scale`, bi: `氣壓定義 & 開爾文溫標` }, note: { zh: `計算氣體定律必先轉 K`, en: `Always convert to K first`, bi: `必先轉 K` }, eqs: [{ tex: String.raw`p = \dfrac{F}{A}`, fb: `p = F / A` }, { tex: String.raw`T\ (\mathrm{K}) = \theta\ (^\circ\mathrm{C}) + 273`, fb: `T (K) = θ (°C) + 273` }], symbols: [{ s: `p`, d: { zh: `氣體壓強`, en: `Gas pressure`, bi: `氣壓 Pressure` }, u: String.raw`\mathrm{Pa\ (N\ m^{-2})}` }, { s: `F`, d: { zh: `垂直作用力`, en: `Normal force`, bi: `垂直力 Normal force` }, u: String.raw`\mathrm{N}` }, { s: `A`, d: { zh: `接觸面積`, en: `Surface area`, bi: `面積 Area` }, u: String.raw`\mathrm{m^2}` }, { s: `T`, d: { zh: `絕對溫度（開氏）`, en: `Absolute temperature`, bi: `絕對溫度 Absolute T` }, u: String.raw`\mathrm{K}` }] },
+          { sheet: false, sheetNote: { zh: `🧠 由 A3 (pV = nRT) 固定 n 推導`, en: `Derived from A3 (pV = nRT)`, bi: `🧠 由公式表 A3 固定 n 推導` }, title: { zh: `普適氣體定律（固定質量）`, en: `General Gas Law (Fixed Mass)`, bi: `普適氣體定律 General Gas Law` }, note: { zh: `適用於固定摩爾數 n`, en: `Fixed moles n only`, bi: `固定質量 n 不變` }, eqs: [{ tex: String.raw`\dfrac{p_1 V_1}{T_1} = \dfrac{p_2 V_2}{T_2}`, fb: `p₁V₁ / T₁ = p₂V₂ / T₂` }], symbols: [{ s: `p_1,  p_2`, d: { zh: `初／終壓強`, en: `Initial / final pressure`, bi: `初／終壓強` }, u: String.raw`\mathrm{Pa}` }, { s: `V_1,  V_2`, d: { zh: `初／終體積`, en: `Initial / final volume`, bi: `初／終體積` }, u: String.raw`\mathrm{m^3}` }, { s: `T_1,  T_2`, d: { zh: `初／終開氏溫度`, en: `Initial / final Kelvin T`, bi: `初／終開氏溫度` }, u: String.raw`\mathrm{K}` }] },
+          { sheet: true, sheetNote: { zh: `📋 考評局公式表有載 (A3: pV = nRT)`, en: `On HKEAA Formula Sheet (A3)`, bi: `📋 考評局公式表有載 (A3)` }, title: { zh: `理想氣體物態方程`, en: `Ideal Gas Equation`, bi: `理想氣體方程 Ideal Gas Eq.` }, note: { zh: `漏氣／泵氣（n 改變）必用`, en: `Use when moles n change`, bi: `任意狀態 / n 改變必用` }, eqs: [{ tex: String.raw`pV = nRT`, fb: `pV = nRT` }], symbols: [{ s: `n`, d: { zh: `氣體摩爾數`, en: `Number of moles`, bi: `摩爾數 Moles` }, u: String.raw`\mathrm{mol}` }, { s: `R`, d: { zh: `摩爾氣體常數`, en: `Universal gas constant`, bi: `摩爾氣體常數` }, u: String.raw`8.31\ \mathrm{J\ mol^{-1}\ K^{-1}}` }] }
         ]
       },
 
@@ -630,9 +684,9 @@ function m(tex, fallback) {
           { id: `h5_t3`, q: { zh: `同溫下，${m(String.raw`1\ \mathrm{mol}`)} 氦氣 (He) 與 ${m(String.raw`1\ \mathrm{mol}`)} 氖氣 (Ne)（均為理想氣體），哪個總內能 ${m(`U`)} 較大？`, en: `At the same ${m(`T`)}, ${m(String.raw`1\ \mathrm{mol}`)} of He vs ${m(String.raw`1\ \mathrm{mol}`)} of Ne (ideal gases): which has greater total internal energy ${m(`U`)}?`, bi: `同溫下 ${m(String.raw`1\ \mathrm{mol}`)} 氦氣 (He) 與 ${m(String.raw`1\ \mathrm{mol}`)} 氖氣 (Ne)，哪個總內能 ${m(`U`)} 較大？` }, wrong: { zh: `❌ 常犯錯誤：以為質量大的 Ne 內能較大，或速率快的 He 內能較大！`, en: `❌ Common Mistake: Picking heavier Ne or faster He.`, bi: `❌ 常犯錯誤：以為重或快的一方內能較大！` }, right: { zh: `✅ 防坑指南：理想氣體無分子勢能，${m(String.raw`U = \frac{3}{2}nRT`)}。兩者 ${m(`n`)} 與 ${m(`T`)} 相同 ➔ <strong>總內能完全相同</strong>！`, en: `✅ Prevention: Ideal gas has zero PE, so ${m(String.raw`U = \frac{3}{2}nRT`)}. Same ${m(`n`)} & ${m(`T`)} ➔ <strong>identical ${m(`U`)}</strong>!`, bi: `✅ 防坑指南：${m(String.raw`U = \frac{3}{2}nRT`)}，只睇 ${m(`n`)} 同 ${m(`T`)} ➔ <strong>兩者內能相等</strong>！` } }
         ],
         formulas: [
-          { title: { zh: `氣體分子運動論方程與方均根速率`, en: `Kinetic Theory Equation & r.m.s. Speed`, bi: `分子運動論方程 Kinetic Theory Eq.` }, note: { zh: `HKDSE 官方符號：均方速率 c² 上劃線`, en: `HKDSE notation: mean square speed`, bi: `HKDSE 官方符號` }, eqs: [{ tex: String.raw`pV = \dfrac{1}{3}Nm\overline{c^2}`, fb: `pV = (1/3) N m c²(avg)` }, { tex: String.raw`c_{\mathrm{rms}} = \sqrt{\overline{c^2}}`, fb: `c_rms = √(c² avg)` }], symbols: [{ s: `N`, d: { zh: `氣體分子總數目`, en: `Total number of molecules`, bi: `分子總數目` }, u: String.raw`\text{無單位}` }, { s: `m`, d: { zh: `單個分子質量`, en: `Mass of one molecule`, bi: `單個分子質量` }, u: String.raw`\mathrm{kg}` }, { s: String.raw`\overline{c^2}`, d: { zh: `分子均方速率`, en: `Mean square speed`, bi: `均方速率` }, u: String.raw`\mathrm{m^2\ s^{-2}}` }, { s: String.raw`c_{\mathrm{rms}}`, d: { zh: `方均根速率`, en: `Root-mean-square speed`, bi: `方均根速率` }, u: String.raw`\mathrm{m\ s^{-1}}` }] },
-          { title: { zh: `單個分子平均動能`, en: `Average Molecular Kinetic Energy`, bi: `單分子平均動能 E_K` }, note: { zh: `以 R 及 N_A 表示（HKDSE 標準式）`, en: `Expressed in R and N_A (HKDSE)`, bi: `HKDSE 標準式` }, eqs: [{ tex: String.raw`E_K = \dfrac{1}{2}m\overline{c^2} = \dfrac{3RT}{2N_A}`, fb: `E_K = (1/2) m c²(avg) = 3RT / (2N_A)` }], symbols: [{ s: `E_K`, d: { zh: `單個分子平均動能`, en: `Average molecular KE`, bi: `單分子平均動能` }, u: String.raw`\mathrm{J}` }, { s: `N_A`, d: { zh: `亞佛加德羅常數`, en: `Avogadro constant`, bi: `亞佛加德羅常數` }, u: String.raw`6.02 \times 10^{23}\ \mathrm{mol^{-1}}` }, { s: `T`, d: { zh: `絕對溫度（開氏）`, en: `Kelvin temperature`, bi: `絕對溫度` }, u: String.raw`\mathrm{K}` }] },
-          { title: { zh: `理想氣體總內能（分子勢能為零）`, en: `Ideal Gas Internal Energy (Zero PE)`, bi: `理想氣體總內能 U` }, note: { zh: `只取決於 n 及 T`, en: `Depends only on n and T`, bi: `無分子勢能` }, eqs: [{ tex: String.raw`U = NE_K = \dfrac{3}{2}nRT`, fb: `U = N E_K = (3/2) nRT` }], symbols: [{ s: `U`, d: { zh: `理想氣體總內能`, en: `Total internal energy`, bi: `總內能 U` }, u: String.raw`\mathrm{J}` }, { s: `n`, d: { zh: `氣體摩爾數`, en: `Number of moles`, bi: `摩爾數` }, u: String.raw`\mathrm{mol}` }, { s: `R`, d: { zh: `摩爾氣體常數`, en: `Universal gas constant`, bi: `摩爾氣體常數` }, u: String.raw`8.31\ \mathrm{J\ mol^{-1}\ K^{-1}}` }] }
+          { sheet: true, sheetNote: { zh: `📋 考評局公式表有載 (A4: pV = ⅓Nmc̄²)`, en: `On HKEAA Formula Sheet (A4)`, bi: `📋 考評局公式表有載 (A4)` }, title: { zh: `氣體分子運動論方程與方均根速率`, en: `Kinetic Theory Equation & r.m.s. Speed`, bi: `分子運動論方程 Kinetic Theory Eq.` }, note: { zh: `HKDSE 官方符號：均方速率 c² 上劃線`, en: `HKDSE notation: mean square speed`, bi: `HKDSE 官方符號` }, eqs: [{ tex: String.raw`pV = \dfrac{1}{3}Nm\overline{c^2}`, fb: `pV = (1/3) N m c²(avg)` }, { tex: String.raw`c_{\mathrm{rms}} = \sqrt{\overline{c^2}}`, fb: `c_rms = √(c² avg)` }], symbols: [{ s: `N`, d: { zh: `氣體分子總數目`, en: `Total number of molecules`, bi: `分子總數目` }, u: String.raw`\text{無單位}` }, { s: `m`, d: { zh: `單個分子質量`, en: `Mass of one molecule`, bi: `單個分子質量` }, u: String.raw`\mathrm{kg}` }, { s: String.raw`\overline{c^2}`, d: { zh: `分子均方速率`, en: `Mean square speed`, bi: `均方速率` }, u: String.raw`\mathrm{m^2\ s^{-2}}` }, { s: String.raw`c_{\mathrm{rms}}`, d: { zh: `方均根速率`, en: `Root-mean-square speed`, bi: `方均根速率` }, u: String.raw`\mathrm{m\ s^{-1}}` }] },
+          { sheet: true, sheetNote: { zh: `📋 考評局公式表有載 (A5: E_K = 3RT / 2N_A)`, en: `On HKEAA Formula Sheet (A5)`, bi: `📋 考評局公式表有載 (A5)` }, title: { zh: `單個分子平均動能`, en: `Average Molecular Kinetic Energy`, bi: `單分子平均動能 E_K` }, note: { zh: `以 R 及 N_A 表示（HKDSE 標準式）`, en: `Expressed in R and N_A (HKDSE)`, bi: `HKDSE 標準式` }, eqs: [{ tex: String.raw`E_K = \dfrac{1}{2}m\overline{c^2} = \dfrac{3RT}{2N_A}`, fb: `E_K = (1/2) m c²(avg) = 3RT / (2N_A)` }], symbols: [{ s: `E_K`, d: { zh: `單個分子平均動能`, en: `Average molecular KE`, bi: `單分子平均動能` }, u: String.raw`\mathrm{J}` }, { s: `N_A`, d: { zh: `亞佛加德羅常數`, en: `Avogadro constant`, bi: `亞佛加德羅常數` }, u: String.raw`6.02 \times 10^{23}\ \mathrm{mol^{-1}}` }, { s: `T`, d: { zh: `絕對溫度（開氏）`, en: `Kelvin temperature`, bi: `絕對溫度` }, u: String.raw`\mathrm{K}` }] },
+          { sheet: false, sheetNote: { zh: `🧠 由 N × A5 推導（U = 3/2 nRT）`, en: `Derive from N × A5 (U = 3/2 nRT)`, bi: `🧠 由 A5 乘 N 推導` }, title: { zh: `理想氣體總內能（分子勢能為零）`, en: `Ideal Gas Internal Energy (Zero PE)`, bi: `理想氣體總內能 U` }, note: { zh: `只取決於 n 及 T`, en: `Depends only on n and T`, bi: `無分子勢能` }, eqs: [{ tex: String.raw`U = NE_K = \dfrac{3}{2}nRT`, fb: `U = N E_K = (3/2) nRT` }], symbols: [{ s: `U`, d: { zh: `理想氣體總內能`, en: `Total internal energy`, bi: `總內能 U` }, u: String.raw`\mathrm{J}` }, { s: `n`, d: { zh: `氣體摩爾數`, en: `Number of moles`, bi: `摩爾數` }, u: String.raw`\mathrm{mol}` }, { s: `R`, d: { zh: `摩爾氣體常數`, en: `Universal gas constant`, bi: `摩爾氣體常數` }, u: String.raw`8.31\ \mathrm{J\ mol^{-1}\ K^{-1}}` }] }
         ]
       },
 
@@ -677,15 +731,15 @@ function m(tex, fallback) {
           { id: `f6_t3`, q: { zh: `斜拋過程中，動能 (KE) 與時間 (${m(`t`)}) 的關係圖會跌落到 ${m(`KE = 0`)} 嗎？`, en: `During oblique projectile motion, does the KE vs ${m(`t`)} graph touch ${m(`KE = 0`)}?`, bi: `斜拋的動能 KE–t 線圖會跌到零嗎？` }, wrong: { zh: `❌ 常犯錯誤：選了在最高點觸底為 0 的拋物線圖！`, en: `❌ Common Mistake: Picking a graph that touches ${m(`KE = 0`)} at peak.`, bi: `❌ 常犯錯誤：選了觸底 ${m(`KE = 0`)} 的線圖！` }, right: { zh: `✅ 防坑指南：最高點仍有水平動能 ${m(String.raw`\frac{1}{2}m(u\cos\theta)^2 > 0`)}，故線圖最低點<strong>大於零</strong>！`, en: `✅ Prevention: At the peak, ${m(String.raw`\mathrm{KE} = \frac{1}{2}m(u\cos\theta)^2 > 0`)}, so the curve never touches zero.`, bi: `✅ 防坑指南：最高點仍有水平速度 ${m(`v_x`)} ➔ 最低點<strong>大於零</strong>！` } }
         ],
         formulas: [
-          { title: { zh: `水平方向運動（勻速）`, en: `Horizontal Motion (Uniform)`, bi: `水平運動 Horizontal (a_x = 0)` }, note: { zh: `無水平淨力，v_x 恆定`, en: `Zero horizontal net force`, bi: `水平等速` }, eqs: [{ tex: String.raw`v_x = u\cos\theta`, fb: `v_x = u cos θ` }, { tex: String.raw`x = (u\cos\theta)\,t`, fb: `x = (u cos θ) t` }], symbols: [{ s: `u`, d: { zh: `拋射初速率`, en: `Initial launch speed`, bi: `初速率` }, u: String.raw`\mathrm{m\ s^{-1}}` }, { s: String.raw`\theta`, d: { zh: `與水平面夾角（仰角）`, en: `Launch angle`, bi: `拋射角` }, u: String.raw`^\circ\ \text{or}\ \mathrm{rad}` }, { s: `x`, d: { zh: `水平位移`, en: `Horizontal displacement`, bi: `水平位移` }, u: String.raw`\mathrm{m}` }] },
-          { title: { zh: `豎直方向運動（以向上為正）`, en: `Vertical Motion (Upward +ve)`, bi: `豎直運動 Vertical (a_y = -g)` }, note: { zh: `平拋時 θ = 0° 故 u sin θ = 0`, en: `u sin θ = 0 for horizontal launch`, bi: `恆定重力加速度` }, eqs: [{ tex: String.raw`v_y = u\sin\theta - gt`, fb: `v_y = u sin θ - gt` }, { tex: String.raw`y = (u\sin\theta)\,t - \dfrac{1}{2}gt^2`, fb: `y = (u sin θ)t - (1/2)gt²` }], symbols: [{ s: `g`, d: { zh: `重力加速度`, en: `Acceleration due to gravity`, bi: `重力加速度` }, u: String.raw`9.81\ \mathrm{m\ s^{-2}}` }, { s: `y`, d: { zh: `豎直位移`, en: `Vertical displacement`, bi: `豎直位移` }, u: String.raw`\mathrm{m}` }, { s: `t`, d: { zh: `飛行時間`, en: `Time of flight`, bi: `時間` }, u: String.raw`\mathrm{s}` }] },
-          { title: { zh: `平拋時間與瞬時合速率`, en: `Horizontal Drop Time & Resultant Speed`, bi: `平拋時間 & 瞬時合速率` }, note: { zh: `由畢氏定理合成兩正交分速度`, en: `Pythagoras of orthogonal velocities`, bi: `正交合成` }, eqs: [{ tex: String.raw`t = \sqrt{\dfrac{2H}{g}}`, fb: `t = √(2H / g)` }, { tex: String.raw`v = \sqrt{v_x^2 + v_y^2}`, fb: `v = √(v_x² + v_y²)` }], symbols: [{ s: `H`, d: { zh: `平拋垂直高度`, en: `Vertical drop height`, bi: `垂直高度` }, u: String.raw`\mathrm{m}` }, { s: `v`, d: { zh: `瞬時合速率`, en: `Instantaneous speed`, bi: `合速率` }, u: String.raw`\mathrm{m\ s^{-1}}` }] }
+          { sheet: false, sheetNote: { zh: `🧠 須自行分解（水平 a_x = 0）`, en: `Memorize (Horizontal a_x = 0)`, bi: `🧠 須自行分解 (a_x = 0)` }, title: { zh: `水平方向運動（勻速）`, en: `Horizontal Motion (Uniform)`, bi: `水平運動 Horizontal (a_x = 0)` }, note: { zh: `無水平淨力，v_x 恆定`, en: `Zero horizontal net force`, bi: `水平等速` }, eqs: [{ tex: String.raw`v_x = u\cos\theta`, fb: `v_x = u cos θ` }, { tex: String.raw`x = (u\cos\theta)\,t`, fb: `x = (u cos θ) t` }], symbols: [{ s: `u`, d: { zh: `拋射初速率`, en: `Initial launch speed`, bi: `初速率` }, u: String.raw`\mathrm{m\ s^{-1}}` }, { s: String.raw`\theta`, d: { zh: `與水平面夾角（仰角）`, en: `Launch angle`, bi: `拋射角` }, u: String.raw`^\circ\ \text{or}\ \mathrm{rad}` }, { s: `x`, d: { zh: `水平位移`, en: `Horizontal displacement`, bi: `水平位移` }, u: String.raw`\mathrm{m}` }] },
+          { sheet: false, sheetNote: { zh: `🧠 須自行記憶（勻加速 SUVAT）`, en: `Memorize (Vertical SUVAT)`, bi: `🧠 須自行記憶 (a_y = −g)` }, title: { zh: `豎直方向運動（以向上為正）`, en: `Vertical Motion (Upward +ve)`, bi: `豎直運動 Vertical (a_y = -g)` }, note: { zh: `平拋時 θ = 0° 故 u sin θ = 0`, en: `u sin θ = 0 for horizontal launch`, bi: `恆定重力加速度` }, eqs: [{ tex: String.raw`v_y = u\sin\theta - gt`, fb: `v_y = u sin θ - gt` }, { tex: String.raw`y = (u\sin\theta)\,t - \dfrac{1}{2}gt^2`, fb: `y = (u sin θ)t - (1/2)gt²` }], symbols: [{ s: `g`, d: { zh: `重力加速度`, en: `Acceleration due to gravity`, bi: `重力加速度` }, u: String.raw`9.81\ \mathrm{m\ s^{-2}}` }, { s: `y`, d: { zh: `豎直位移`, en: `Vertical displacement`, bi: `豎直位移` }, u: String.raw`\mathrm{m}` }, { s: `t`, d: { zh: `飛行時間`, en: `Time of flight`, bi: `時間` }, u: String.raw`\mathrm{s}` }] },
+          { sheet: false, sheetNote: { zh: `🧠 由 H = ½gt² 及畢氏定理推導`, en: `Derive from H = ½gt² & Pythagoras`, bi: `🧠 須自行推導` }, title: { zh: `平拋時間與瞬時合速率`, en: `Horizontal Drop Time & Resultant Speed`, bi: `平拋時間 & 瞬時合速率` }, note: { zh: `由畢氏定理合成兩正交分速度`, en: `Pythagoras of orthogonal velocities`, bi: `正交合成` }, eqs: [{ tex: String.raw`t = \sqrt{\dfrac{2H}{g}}`, fb: `t = √(2H / g)` }, { tex: String.raw`v = \sqrt{v_x^2 + v_y^2}`, fb: `v = √(v_x² + v_y²)` }], symbols: [{ s: `H`, d: { zh: `平拋垂直高度`, en: `Vertical drop height`, bi: `垂直高度` }, u: String.raw`\mathrm{m}` }, { s: `v`, d: { zh: `瞬時合速率`, en: `Instantaneous speed`, bi: `合速率` }, u: String.raw`\mathrm{m\ s^{-1}}` }] }
         ]
       },
 
       force7: {
         intuition: { zh: `勻速圓周運動的速度方向每刻都在轉彎，所以一定有指向圓心的向心力；但它永遠與運動方向垂直 (${m(String.raw`90^\circ`)})，所以「不作功」，速率和動能永不改變！`, en: `In uniform circular motion, direction changes continuously so there MUST be an inward centripetal force; yet it always acts at ${m(String.raw`90^\circ`)} to velocity, so it does ZERO work and never changes speed or KE!`, bi: `向心力永遠<strong>指向圓心</strong>、與速度成 <strong>${m(String.raw`90^\circ`)} 垂直</strong> ➔ <strong>不作功</strong>、不改速率、只改方向！` },
-        mnemonic: { zh: `「向心力是淨力的角色而非額外新力（畫自由體圖切勿多畫一個向心力！），且永遠垂直速度故不作功（速率與動能不變）；同一轉盤各處角速度 ω 相同，由 f = mω²r 知越靠外圈所需靜摩擦力越大，故外圈硬幣先打滑飛出！」`, en: `\"Centripetal force is the net force, NOT an extra force on FBDs, and is perpendicular to velocity so work done = 0! On a rotating turntable (same ω), f = mω²r means outer coins need larger friction and slip first!\"`, bi: `「<strong>向心力不是額外新力、永遠垂直速度不作功</strong>！同轉盤角速度 <strong>ω 相同</strong>，由 f = mω²r 知越外圈需摩擦力越大 ➔ <strong>外圈先打滑</strong>！」` },
+        mnemonic: { zh: `「向心力是淨力的角色而非額外新力（畫孤立物體圖切勿多畫一個向心力！），且永遠垂直速度故不作功（速率與動能不變）；同一轉盤各處角速度 ω 相同，由 f = mω²r 知越靠外圈所需靜摩擦力越大，故外圈硬幣先打滑飛出！」`, en: `\"Centripetal force is the net force, NOT an extra force on FBDs, and is perpendicular to velocity so work done = 0! On a rotating turntable (same ω), f = mω²r means outer coins need larger friction and slip first!\"`, bi: `「<strong>向心力不是額外新力、永遠垂直速度不作功</strong>！同轉盤角速度 <strong>ω 相同</strong>，由 f = mω²r 知越外圈需摩擦力越大 ➔ <strong>外圈先打滑</strong>！」` },
         causalTitle: { zh: `為何「速率不變」卻「有加速度」且「向心力不作功」？`, en: `Why Speed Stays Constant While Accelerating`, bi: `向心力不作功與加速度脈絡 Causal Chain` },
         causalSteps: [
           { title: { zh: `速度是矢量：轉彎即速度改變`, en: `Velocity is a vector: turning = acceleration`, bi: `速度是矢量：方向改變即有加速度` }, detail: { zh: `速率雖不變，但切線速度方向時刻改變 ➔ 必存在指向圓心的向心加速度 ${m(String.raw`a = v^2/r = \omega^2 r`)}。`, en: `Speed is constant, but velocity direction changes continuously ➔ centripetal acceleration ${m(String.raw`a = v^2/r = \omega^2 r`)} points to centre.`, bi: `速率雖不變，但速度方向每刻在變 ➔ 必有指向圓心的向心加速度 ${m(String.raw`a = v^2/r`)}。` } },
@@ -701,17 +755,17 @@ function m(tex, fallback) {
             headers: [{ zh: `情境`, en: `Scenario`, bi: `情境 Scenario` }, { zh: `誰提供向心力`, en: `Source of F_c`, bi: `誰提供向心力` }, { zh: `核心力學方程`, en: `Key Equations`, bi: `核心方程` }],
             rows: [
               [{ zh: `水平彎道汽車`, en: `Flat circular road`, bi: `水平彎道 Flat road` }, { zh: `輪胎靜摩擦力 ${m(`f`)}`, en: `Static friction ${m(`f`)}`, bi: `靜摩擦力 ${m(`f`)}` }, { zh: `${m(String.raw`f = mv^2/r`)}（${m(`r`)} 愈大最高安全速率愈高）`, en: `${m(String.raw`f = mv^2/r`)} (larger ${m(`r`)} → higher max ${m(`v`)})`, bi: `${m(String.raw`f = mv^2/r`)}（半徑 ${m(`r`)} 愈大安全速率愈高）` }],
-              [{ zh: `光滑斜彎道汽車`, en: `Smooth banked road`, bi: `光滑斜彎道 Banked` }, { zh: `法向反作用力水平分量 ${m(String.raw`R\sin\theta`)}`, en: `Horizontal component ${m(String.raw`R\sin\theta`)}`, bi: `支持力水平分量 ${m(String.raw`R\sin\theta`)}` }, { zh: `${m(String.raw`R\cos\theta = mg`)}；${m(String.raw`\tan\theta = v^2/(rg)`)}`, en: `${m(String.raw`R\cos\theta = mg`)}; ${m(String.raw`\tan\theta = v^2/(rg)`)}`, bi: `${m(String.raw`R\cos\theta = mg`)}；${m(String.raw`\tan\theta = v^2/(rg)`)}` }],
+              [{ zh: `光滑斜彎道汽車`, en: `Smooth banked road`, bi: `光滑斜彎道 Banked` }, { zh: `法向反作用力水平分量 ${m(String.raw`R\sin\theta`)}`, en: `Horizontal component ${m(String.raw`R\sin\theta`)}`, bi: `法向反作用力水平分量 ${m(String.raw`R\sin\theta`)}` }, { zh: `${m(String.raw`R\cos\theta = mg`)}；${m(String.raw`\tan\theta = v^2/(rg)`)}`, en: `${m(String.raw`R\cos\theta = mg`)}; ${m(String.raw`\tan\theta = v^2/(rg)`)}`, bi: `${m(String.raw`R\cos\theta = mg`)}；${m(String.raw`\tan\theta = v^2/(rg)`)}` }],
               [{ zh: `圓錐擺`, en: `Conical pendulum`, bi: `圓錐擺 Conical` }, { zh: `繩張力水平分量 ${m(String.raw`T\sin\theta`)}`, en: `Tension component ${m(String.raw`T\sin\theta`)}`, bi: `繩張力水平分量 ${m(String.raw`T\sin\theta`)}` }, { zh: `${m(String.raw`T\cos\theta = mg`)}；${m(String.raw`T\sin\theta = mv^2/r`)}（${m(`T > F_c`)}）`, en: `${m(String.raw`T\cos\theta = mg`)}; ${m(String.raw`T\sin\theta = mv^2/r`)} (${m(`T > F_c`)})`, bi: `${m(String.raw`T\cos\theta = mg`)}；${m(String.raw`T\sin\theta = mv^2/r`)}（${m(`T > F_c`)}）` }],
               [{ zh: `水平轉盤上的物件`, en: `Rotating turntable`, bi: `水平轉盤 Turntable` }, { zh: `靜摩擦力 ${m(`f`)}`, en: `Static friction ${m(`f`)}`, bi: `靜摩擦力 ${m(`f`)}` }, { zh: `同角速度 ${m(String.raw`\omega`)} ➔ ${m(String.raw`f = m\omega^2 r`)}（外側先滑）`, en: `Same ${m(String.raw`\omega`)} → ${m(String.raw`f = m\omega^2 r`)} (outer slips first)`, bi: `同角速度 ${m(String.raw`\omega`)} ➔ ${m(String.raw`f = m\omega^2 r`)}（外側先滑出）` }]
             ]
           },
           {
-            tabTitle: { zh: `垂直圓周頂部 vs 底部`, en: `Vertical Loop Top vs Bottom`, bi: `垂直圓周：過山車頂部 vs 底部` },
+            tabTitle: { zh: `飛機側傾轉彎 vs 拱橋最高點`, en: `Banking Aircraft vs Arch Bridge`, bi: `飛機側傾轉彎 & 拱橋最高點（必修高頻）` },
             type: `cards`,
             cards: [
-              { badge: { zh: `軌道最高點 (頂部)`, en: `Top of Loop`, bi: `最高點 Top` }, title: { zh: `${m(String.raw`R + mg = mv^2/r`)}（可能離座！）`, en: `${m(String.raw`R + mg = mv^2/r`)}`, bi: `重力與支持力齊向下：${m(String.raw`R + mg = mv^2/r`)}` }, body: { zh: `重力 ${m(`mg`)} 與軌道支持力 ${m(`R`)} 皆指向圓心向下。若速率慢至 ${m(`R = 0`)}，剛好維持圓周的臨界最低速率為 ${m(String.raw`v_{\min} = \sqrt{rg}`)}。`, en: `Both ${m(`mg`)} and ${m(`R`)} point down. Minimum speed to stay in contact (${m(`R = 0`)}) is ${m(String.raw`\sqrt{rg}`)}.`, bi: `若 ${m(`R = 0`)}，剛好過頂的最低速率 ${m(String.raw`v_{\min} = \sqrt{rg}`)}。` } },
-              { badge: { zh: `軌道最低點 (底部)`, en: `Bottom of Loop`, bi: `最低點 Bottom` }, title: { zh: `${m(String.raw`R - mg = mv^2/r`)}（感覺超重！）`, en: `${m(String.raw`R - mg = mv^2/r`)}`, bi: `支持力向上減重力：${m(String.raw`R - mg = mv^2/r`)}` }, body: { zh: `${m(`R`)} 指向圓心向上，${m(`mg`)} 向下，所以支持力 ${m(String.raw`R = mg + mv^2/r`)} 大於體重 ${m(`mg`)}，乘客感到特別重。`, en: `${m(`R`)} points up while ${m(`mg`)} points down, so ${m(String.raw`R = mg + mv^2/r > mg`)} (feels heavier).`, bi: `支持力 ${m(String.raw`R = mg + mv^2/r > mg`)}，感覺自己變重！` } }
+              { badge: { zh: `飛機水平盤旋`, en: `Banking Aircraft`, bi: `飛機側傾水平轉彎` }, title: { zh: `機翼升力水平分量 ${m(String.raw`L\sin\theta = mv^2/r`)}`, en: `Lift component ${m(String.raw`L\sin\theta = mv^2/r`)}`, bi: `升力分解：${m(String.raw`L\cos\theta = mg`)}，${m(String.raw`L\sin\theta = mv^2/r`)}` }, body: { zh: `飛機在水平面勻速盤旋時必須側傾角 ${m(String.raw`\theta`)}：機翼升力豎直分量 ${m(String.raw`L\cos\theta = mg`)} 平衡重力，水平分量 ${m(String.raw`L\sin\theta`)} 指向水平圓心提供向心力，故 ${m(String.raw`\tan\theta = v^2/(rg)`)}！（註：考評局訂明必修科無須討論非勻速豎直回環過山車。）`, en: `Vertical lift component ${m(String.raw`L\cos\theta = mg`)} balances weight while horizontal ${m(String.raw`L\sin\theta = mv^2/r`)} provides centripetal force, giving ${m(String.raw`\tan\theta = v^2/(rg)`)}. (Non-uniform vertical roller-coaster loops are excluded from HKDSE Compulsory syllabus.)`, bi: `升力豎直分量平衡重力、水平分量指向水平圓心 ➔ ${m(String.raw`\tan\theta = v^2/(rg)`)}（必修免考非勻速豎直過山車回環）。` } },
+              { badge: { zh: `勻速率越過拱橋頂`, en: `Top of Arch Bridge`, bi: `恆速率通過拱橋最高點` }, title: { zh: `圓心在正下方：${m(String.raw`mg - R = mv^2/r`)}`, en: `Centre below: ${m(String.raw`mg - R = mv^2/r`)}`, bi: `向心向下：${m(String.raw`mg - R = mv^2/r`)}（視重減輕！）` }, body: { zh: `汽車以恆速率越過半徑 ${m(`r`)} 的拱橋頂部瞬間，圓心在正下方，向下淨力提供向心力：${m(String.raw`mg - R = mv^2/r \Rightarrow R = mg - mv^2/r < mg`)}；若車速達 ${m(String.raw`v = \sqrt{rg}`)} 則法向反作用力 ${m(`R = 0`)} 剛要騰空離地！`, en: `At the crest of a circular arch bridge, the centre lies below so ${m(String.raw`mg - R = mv^2/r`)} (${m(`R < mg`)}). If ${m(String.raw`v = \sqrt{rg}`)}, normal reaction ${m(`R = 0`)} and the car loses contact!`, bi: `圓心在下方 ➔ ${m(String.raw`R = mg - mv^2/r < mg`)}；當 ${m(String.raw`v = \sqrt{rg}`)} 時 ${m(`R = 0`)} 離地騰空！` } }
             ]
           }
         ],
@@ -720,25 +774,25 @@ function m(tex, fallback) {
           { kind: `lab`, tag: { zh: `幾何注意 · 圓錐擺半徑`, en: `Geometry Tip · Conical Radius`, bi: `幾何注意 · 圓錐擺的 r ≠ L` }, title: { zh: `別把繩長 ${m(`L`)} 當成圓周半徑 ${m(`r`)}！`, en: `Don't confuse string length ${m(`L`)} with radius ${m(`r`)}!`, bi: `繩長 ${m(`L`)} ≠ 圓周半徑 ${m(`r`)}` }, points: [{ zh: `圓錐擺繞水平圓周轉動，半徑為 <strong>${m(String.raw`r = L\sin\theta`)}</strong>；週期 ${m(String.raw`T = 2\pi\sqrt{L\cos\theta/g}`)}。`, en: `Horizontal radius is <strong>${m(String.raw`r = L\sin\theta`)}</strong>; period ${m(String.raw`T = 2\pi\sqrt{L\cos\theta/g}`)}.`, bi: `圓周半徑 <strong>${m(String.raw`r = L\sin\theta`)}</strong>，代入 ${m(`F_c`)} 時切忌直接代入 ${m(`L`)}！` }] }
         ],
         traps: [
-          { id: `f7_t1`, q: { zh: `畫勻速圓周運動物體的自由體圖 (FBD) 時，除了 ${m(`T`)} 與 ${m(`mg`)}，應否多畫一個向內的 ${m(`F_c`)} 箭嘴？`, en: `When drawing an FBD for circular motion, should you draw an extra inward arrow labelled ${m(`F_c`)}?`, bi: `畫 FBD 時要額外畫多一條向心箭嘴「${m(`F_c`)}」嗎？` }, wrong: { zh: `❌ 常犯錯誤：在張力 ${m(`T`)} 和重力 ${m(`mg`)} 之外多畫一條 ${m(`F_c`)}！`, en: `❌ Common Mistake: Drawing ${m(`F_c`)} as a separate force arrow.`, bi: `❌ 常犯錯誤：多畫了一條獨立的向心力箭嘴！` }, right: { zh: `✅ 防坑指南：<strong>絕對不可以</strong>！${m(`F_c`)} 是真實力的淨合力效果，畫了就是重複計算（會被扣分）。`, en: `✅ Prevention: <strong>NEVER!</strong> ${m(`F_c`)} is the resultant of real forces, not an extra physical force.`, bi: `✅ 防坑指南：<strong>絕不可畫</strong>！${m(`F_c`)} 只是真實力（如 ${m(String.raw`T\sin\theta`)}）合起來的結果。` } },
+          { id: `f7_t1`, q: { zh: `畫勻速圓周運動物體的孤立物體圖 (FBD) 時，除了 ${m(`T`)} 與 ${m(`mg`)}，應否多畫一個向內的 ${m(`F_c`)} 箭嘴？`, en: `When drawing an FBD for circular motion, should you draw an extra inward arrow labelled ${m(`F_c`)}?`, bi: `畫 FBD 時要額外畫多一條向心箭嘴「${m(`F_c`)}」嗎？` }, wrong: { zh: `❌ 常犯錯誤：在張力 ${m(`T`)} 和重力 ${m(`mg`)} 之外多畫一條 ${m(`F_c`)}！`, en: `❌ Common Mistake: Drawing ${m(`F_c`)} as a separate force arrow.`, bi: `❌ 常犯錯誤：多畫了一條獨立的向心力箭嘴！` }, right: { zh: `✅ 防坑指南：<strong>絕對不可以</strong>！${m(`F_c`)} 是真實力的淨合力效果，畫了就是重複計算（會被扣分）。`, en: `✅ Prevention: <strong>NEVER!</strong> ${m(`F_c`)} is the resultant of real forces, not an extra physical force.`, bi: `✅ 防坑指南：<strong>絕不可畫</strong>！${m(`F_c`)} 只是真實力（如 ${m(String.raw`T\sin\theta`)}）合起來的結果。` } },
           { id: `f7_t2`, q: { zh: `水平轉盤慢慢加速轉動，放在內圈 ${m(`r`)} 與外圈 ${m(`2r`)} 的兩個相同硬幣，哪個先滑走？`, en: `Two identical coins sit at ${m(`r`)} and ${m(`2r`)} on a speeding turntable. Which slips first?`, bi: `轉盤加速時，內圈 ${m(`r`)} 與外圈 ${m(`2r`)} 的相同硬幣誰先滑走？` }, wrong: { zh: `❌ 常犯錯誤：誤用 ${m(String.raw`F = mv^2/r`)}，以為 ${m(`r`)} 越大所需向心力越小！`, en: `❌ Common Mistake: Using ${m(String.raw`mv^2/r`)} and thinking larger ${m(`r`)} needs less force.`, bi: `❌ 常犯錯誤：誤用 ${m(String.raw`mv^2/r`)} 以為 ${m(`r`)} 大要較少力！` }, right: { zh: `✅ 防坑指南：兩者共用同一角速度 ${m(String.raw`\omega`)}！用 ${m(String.raw`f = m\omega^2 r`)} ➔ 外圈 ${m(`2r`)} 需要兩倍靜摩擦力，最快超過極限而<strong>外圈先滑</strong>。`, en: `✅ Prevention: Same ${m(String.raw`\omega`)}! Using ${m(String.raw`f = m\omega^2 r`)}, the outer coin at ${m(`2r`)} needs twice the friction and slips first.`, bi: `✅ 防坑指南：兩者 <strong>${m(String.raw`\omega`)} 相同</strong>，用 ${m(String.raw`f = m\omega^2 r`)} ➔ <strong>外圈 ${m(`2r`)} 先滑走</strong>！` } },
-          { id: `f7_t3`, q: { zh: `斜彎道汽車以理想速率無摩擦轉彎，圖示只有重量 ${m(`mg`)} 與支持力 ${m(`R`)}，向心力是多少？`, en: `Car rounds a smooth banked curve at ideal speed with no friction. What represents ${m(`F_c`)}?`, bi: `光滑斜彎道無摩擦轉彎，哪項代表汽車所受的向心力？` }, wrong: { zh: `❌ 常犯錯誤：誤選沿斜面方向的 ${m(String.raw`mg\sin\theta`)}！`, en: `❌ Common Mistake: Picking ${m(String.raw`mg\sin\theta`)} along the slope.`, bi: `❌ 常犯錯誤：誤選沿斜面的 ${m(String.raw`mg\sin\theta`)}！` }, right: { zh: `✅ 防坑指南：水平轉彎的圓心在<strong>水平面內</strong>！所以向心力是水平的 <strong>${m(String.raw`R\sin\theta`)}</strong>（即 ${m(String.raw`mg\tan\theta`)}）。`, en: `✅ Prevention: Centre of the horizontal circle lies horizontally, so ${m(String.raw`F_c = R\sin\theta = mg\tan\theta`)} horizontally!`, bi: `✅ 防坑指南：圓心在水平方向！故向心力是 <strong>${m(String.raw`R\sin\theta`)}</strong>（${m(String.raw`= mg\tan\theta`)}）。` } }
+          { id: `f7_t3`, q: { zh: `斜彎道汽車以理想速率無摩擦轉彎，圖示只有重量 ${m(`mg`)} 與法向反作用力 ${m(`R`)}，向心力是多少？`, en: `Car rounds a smooth banked curve at ideal speed with no friction. What represents ${m(`F_c`)}?`, bi: `光滑斜彎道無摩擦轉彎，哪項代表汽車所受的向心力？` }, wrong: { zh: `❌ 常犯錯誤：誤選沿斜面方向的 ${m(String.raw`mg\sin\theta`)}！`, en: `❌ Common Mistake: Picking ${m(String.raw`mg\sin\theta`)} along the slope.`, bi: `❌ 常犯錯誤：誤選沿斜面的 ${m(String.raw`mg\sin\theta`)}！` }, right: { zh: `✅ 防坑指南：水平轉彎的圓心在<strong>水平面內</strong>！所以向心力是水平的 <strong>${m(String.raw`R\sin\theta`)}</strong>（即 ${m(String.raw`mg\tan\theta`)}）。`, en: `✅ Prevention: Centre of the horizontal circle lies horizontally, so ${m(String.raw`F_c = R\sin\theta = mg\tan\theta`)} horizontally!`, bi: `✅ 防坑指南：圓心在水平方向！故向心力是 <strong>${m(String.raw`R\sin\theta`)}</strong>（${m(String.raw`= mg\tan\theta`)}）。` } }
         ],
         formulas: [
-          { title: { zh: `角速度與線速率關係`, en: `Angular & Linear Speed`, bi: `角速度與線速率 ω & v` }, note: { zh: `1 圈 = 2π rad = 360°`, en: `1 rev = 2π rad = 360°`, bi: `弧度制 Radian` }, eqs: [{ tex: String.raw`\omega = \dfrac{\theta}{t} = \dfrac{2\pi}{T} = 2\pi f`, fb: `ω = θ/t = 2π/T = 2πf` }, { tex: String.raw`v = r\omega`, fb: `v = rω` }], symbols: [{ s: String.raw`\theta`, d: { zh: `角位移`, en: `Angular displacement`, bi: `角位移` }, u: String.raw`\mathrm{rad}` }, { s: String.raw`\omega`, d: { zh: `角速率`, en: `Angular speed`, bi: `角速率` }, u: String.raw`\mathrm{rad\ s^{-1}}` }, { s: `v`, d: { zh: `線速率（沿切線）`, en: `Linear speed (tangential)`, bi: `線速率` }, u: String.raw`\mathrm{m\ s^{-1}}` }, { s: `T,  f`, d: { zh: `週期、頻率`, en: `Period, frequency`, bi: `週期 / 頻率` }, u: String.raw`\mathrm{s},\ \mathrm{Hz}` }] },
-          { title: { zh: `向心加速度與向心力`, en: `Centripetal Acceleration & Force`, bi: `向心加速度 & 向心力` }, note: { zh: `方向永遠指向圓心`, en: `Always directed to centre`, bi: `指向圓心` }, eqs: [{ tex: String.raw`a = \dfrac{v^2}{r} = \omega^2 r`, fb: `a = v²/r = ω²r` }, { tex: String.raw`F_c = \dfrac{mv^2}{r} = m\omega^2 r`, fb: `F_c = mv²/r = mω²r` }], symbols: [{ s: `a`, d: { zh: `向心加速度`, en: `Centripetal acceleration`, bi: `向心加速度` }, u: String.raw`\mathrm{m\ s^{-2}}` }, { s: `F_c`, d: { zh: `向心力（向心淨力）`, en: `Centripetal force (net)`, bi: `向心力` }, u: String.raw`\mathrm{N}` }, { s: `m`, d: { zh: `物體質量`, en: `Mass of object`, bi: `質量` }, u: String.raw`\mathrm{kg}` }, { s: `r`, d: { zh: `圓周軌跡半徑`, en: `Radius of circular path`, bi: `軌道半徑` }, u: String.raw`\mathrm{m}` }] },
-          { title: { zh: `理想光滑斜彎道／圓錐擺角度`, en: `Ideal Banked Curve / Conical Angle`, bi: `斜彎道與錐擺核心方程` }, note: { zh: `與物體質量 m 無關`, en: `Independent of mass m`, bi: `與質量 m 無關` }, eqs: [{ tex: String.raw`\tan\theta = \dfrac{v^2}{rg}`, fb: `tan θ = v² / (rg)` }], symbols: [{ s: String.raw`\theta`, d: { zh: `路面傾角／錐擺半頂角`, en: `Banking / half-cone angle`, bi: `傾角 / 半頂角` }, u: String.raw`^\circ` }, { s: `r`, d: { zh: `水平圓周半徑`, en: `Horizontal circle radius`, bi: `水平圓周半徑` }, u: String.raw`\mathrm{m}` }, { s: `g`, d: { zh: `重力加速度`, en: `Acceleration due to gravity`, bi: `重力加速度` }, u: String.raw`9.81\ \mathrm{m\ s^{-2}}` }] }
+          { sheet: false, sheetNote: { zh: `🧠 須自行記憶（公式表無 v = rω！）`, en: `Memorize (v = rω NOT on sheet!)`, bi: `🧠 須自行記憶 (v = rω, ω = 2π/T)` }, title: { zh: `角速度與線速率關係`, en: `Angular & Linear Speed`, bi: `角速度與線速率 ω & v` }, note: { zh: `1 圈 = 2π rad = 360°`, en: `1 rev = 2π rad = 360°`, bi: `弧度制 Radian` }, eqs: [{ tex: String.raw`\omega = \dfrac{\theta}{t} = \dfrac{2\pi}{T} = 2\pi f`, fb: `ω = θ/t = 2π/T = 2πf` }, { tex: String.raw`v = r\omega`, fb: `v = rω` }], symbols: [{ s: String.raw`\theta`, d: { zh: `角位移`, en: `Angular displacement`, bi: `角位移` }, u: String.raw`\mathrm{rad}` }, { s: String.raw`\omega`, d: { zh: `角速率`, en: `Angular speed`, bi: `角速率` }, u: String.raw`\mathrm{rad\ s^{-1}}` }, { s: `v`, d: { zh: `線速率（沿切線）`, en: `Linear speed (tangential)`, bi: `線速率` }, u: String.raw`\mathrm{m\ s^{-1}}` }, { s: `T,  f`, d: { zh: `週期、頻率`, en: `Period, frequency`, bi: `週期 / 頻率` }, u: String.raw`\mathrm{s},\ \mathrm{Hz}` }] },
+          { sheet: true, sheetNote: { zh: `📋 考評局公式表有載 (B5 / B6)`, en: `On HKEAA Formula Sheet (B5 / B6)`, bi: `📋 考評局公式表有載 (B5, B6)` }, title: { zh: `向心加速度與向心力`, en: `Centripetal Acceleration & Force`, bi: `向心加速度 & 向心力` }, note: { zh: `方向永遠指向圓心`, en: `Always directed to centre`, bi: `指向圓心` }, eqs: [{ tex: String.raw`a = \dfrac{v^2}{r} = \omega^2 r`, fb: `a = v²/r = ω²r` }, { tex: String.raw`F_c = \dfrac{mv^2}{r} = m\omega^2 r`, fb: `F_c = mv²/r = mω²r` }], symbols: [{ s: `a`, d: { zh: `向心加速度`, en: `Centripetal acceleration`, bi: `向心加速度` }, u: String.raw`\mathrm{m\ s^{-2}}` }, { s: `F_c`, d: { zh: `向心力（向心淨力）`, en: `Centripetal force (net)`, bi: `向心力` }, u: String.raw`\mathrm{N}` }, { s: `m`, d: { zh: `物體質量`, en: `Mass of object`, bi: `質量` }, u: String.raw`\mathrm{kg}` }, { s: `r`, d: { zh: `圓周軌跡半徑`, en: `Radius of circular path`, bi: `軌道半徑` }, u: String.raw`\mathrm{m}` }] },
+          { sheet: false, sheetNote: { zh: `🧠 由孤立物體圖兩式相除推導`, en: `Derive by dividing FBD equations`, bi: `🧠 由受力分解兩式相除推導` }, title: { zh: `理想光滑斜彎道／圓錐擺角度`, en: `Ideal Banked Curve / Conical Angle`, bi: `斜彎道與錐擺核心方程` }, note: { zh: `與物體質量 m 無關`, en: `Independent of mass m`, bi: `與質量 m 無關` }, eqs: [{ tex: String.raw`\tan\theta = \dfrac{v^2}{rg}`, fb: `tan θ = v² / (rg)` }], symbols: [{ s: String.raw`\theta`, d: { zh: `路面傾角／錐擺半頂角`, en: `Banking / half-cone angle`, bi: `傾角 / 半頂角` }, u: String.raw`^\circ` }, { s: `r`, d: { zh: `水平圓周半徑`, en: `Horizontal circle radius`, bi: `水平圓周半徑` }, u: String.raw`\mathrm{m}` }, { s: `g`, d: { zh: `重力加速度`, en: `Acceleration due to gravity`, bi: `重力加速度` }, u: String.raw`9.81\ \mathrm{m\ s^{-2}}` }] }
         ]
       },
 
       force8: {
-        intuition: { zh: `萬有引力是宇宙間的免費「向心力」：距離拉遠 2 倍，引力就跌至 ${m(String.raw`\frac{1}{4}`)}；太空人在軌道「失重」不是沒有重力，而是與太空船一起自由下墜！`, en: `Gravity acts as the cosmic centripetal force (inverse-square law: 2× distance → ${m(String.raw`\frac{1}{4}g`)}). Astronauts feel weightless NOT because gravity is zero, but because they free-fall alongside the spacecraft so floor reaction ${m(`R = 0`)}!`, bi: `距離 ${m(`r`)} 加倍 ➔ 引力跌至 <strong>${m(String.raw`\frac{1}{4}`)}</strong>；太空人失重係因為<strong>同太空船齊齊自由落體（支持力 ${m(`R = 0`)}）</strong>，並非無重力！` },
-        mnemonic: { zh: `「所有地球衛星軌道的圓心必為地心！軌道半徑 r 越大，萬有引力越弱，衛星運行速率 v 越慢、繞行週期 T 越長；太空人在艙內失重並非沒有重力，而是與太空船同以重力加速度 g 自由下墜，令接觸支持力 R = 0！」`, en: `\"Every satellite orbit centres at Earth's centre! Larger orbital radius r gives weaker gravity, slower orbital speed v, and longer period T. Weightlessness means free-falling together at g so normal reaction R = 0!\"`, bi: `「<strong>衛星軌道圓心必為地心</strong>；軌道越高則<strong>速率越慢、週期越長</strong>；失重＝人與艙同以加速度 g 自由下墜，<strong>支持力 R = 0</strong>！」` },
+        intuition: { zh: `萬有引力是宇宙間的免費「向心力」：距離拉遠 2 倍，引力就跌至 ${m(String.raw`\frac{1}{4}`)}；太空人在軌道「失重」不是沒有重力，而是與太空船一起自由下墜！`, en: `Gravity acts as the cosmic centripetal force (inverse-square law: 2× distance → ${m(String.raw`\frac{1}{4}g`)}). Astronauts feel weightless NOT because gravity is zero, but because they free-fall alongside the spacecraft so floor reaction ${m(`R = 0`)}!`, bi: `距離 ${m(`r`)} 加倍 ➔ 引力跌至 <strong>${m(String.raw`\frac{1}{4}`)}</strong>；太空人失重係因為<strong>同太空船齊齊自由落體（法向反作用力 ${m(`R = 0`)}）</strong>，並非無重力！` },
+        mnemonic: { zh: `「所有地球衛星軌道的圓心必為地心！軌道半徑 r 越大，萬有引力越弱，衛星運行速率 v 越慢、繞行週期 T 越長；太空人在艙內失重並非沒有重力，而是與太空船同以重力加速度 g 自由下墜，令接觸法向反作用力 R = 0！」`, en: `\"Every satellite orbit centres at Earth's centre! Larger orbital radius r gives weaker gravity, slower orbital speed v, and longer period T. Weightlessness means free-falling together at g so normal reaction R = 0!\"`, bi: `「<strong>衛星軌道圓心必為地心</strong>；軌道越高則<strong>速率越慢、週期越長</strong>；失重＝人與艙同以加速度 g 自由下墜，<strong>法向反作用力 R = 0</strong>！」` },
         causalTitle: { zh: `太空人軌道「表觀失重」本質脈絡`, en: `Nature of Apparent Weightlessness in Orbit`, bi: `太空人失重本質因果鏈 Apparent Weightlessness` },
         causalSteps: [
           { title: { zh: `軌道高度下，地球引力依然強大！`, en: `Gravity is NOT zero in orbit!`, bi: `軌道上地球引力依然存在（約地面 90%）` }, detail: { zh: `低軌太空站距離地心只比地球半徑大少許，該處引力場強度仍達地面約 90%，正是這股引力提供向心力。`, en: `At ISS altitude, gravity is still ~90% of surface g—providing the centripetal force for circular orbit.`, bi: `太空站仍受強大地球引力，正是這份引力提供向心力使它圍繞地球轉！` } },
           { title: { zh: `太空人與太空船具有相同的向心加速度`, en: `Both accelerate towards Earth at the same g`, bi: `太空人與太空船以同一加速度向地心加速` }, detail: { zh: `兩者同時只受重力拉向地心，故加速度均為 ${m(String.raw`a = GM/r^2`)}，處於持續自由下墜狀態。`, en: `Both experience the exact same gravitational acceleration ${m(String.raw`a = GM/r^2`)} towards Earth (continuous free fall).`, bi: `太空人與太空船都以相同加速度 ${m(String.raw`a = GM/r^2`)} 向下墜（持續自由落體）。` } },
-          { title: { zh: `地板支持力 ${m(`R = 0`)} ➔ 感覺失重`, en: `Floor normal reaction ${m(`R = 0`)} ➔ Weightlessness`, bi: `太空船地板支持力 ${m(`R = 0`)} ➔ 感覺失重` }, detail: { zh: `我們平日感覺「有重量」來自地板向上的法向反作用力 ${m(`R`)}。當 ${m(`R = 0`)} 時，人浮在艙內，出現表觀失重。`, en: `Our sensation of weight comes from normal reaction ${m(`R`)}. Since ${m(`R = 0`)} in free fall, the astronaut floats!`, bi: `人類靠地板支持力 ${m(`R`)} 感覺重量；當齊齊下墜至 <strong>${m(`R = 0`)}</strong>，便出現失重！` } }
+          { title: { zh: `地板法向反作用力 ${m(`R = 0`)} ➔ 感覺失重`, en: `Floor normal reaction ${m(`R = 0`)} ➔ Weightlessness`, bi: `太空船地板法向反作用力 ${m(`R = 0`)} ➔ 感覺失重` }, detail: { zh: `我們平日感覺「有重量」來自地板向上的法向反作用力 ${m(`R`)}。當 ${m(`R = 0`)} 時，人浮在艙內，出現表觀失重。`, en: `Our sensation of weight comes from normal reaction ${m(`R`)}. Since ${m(`R = 0`)} in free fall, the astronaut floats!`, bi: `人類靠地板法向反作用力 ${m(`R`)} 感覺重量；當齊齊下墜至 <strong>${m(`R = 0`)}</strong>，便出現失重！` } }
         ],
         simTitle: { zh: `軌道半徑 r、引力 g(r) 與衛星速度模擬器`, en: `Orbital Radius, Gravity & Satellite Explorer`, bi: `軌道半徑與衛星失重模擬器 Orbit Explorer` },
         comparisons: [
@@ -767,12 +821,12 @@ function m(tex, fallback) {
         ],
         traps: [
           { id: `f8_t1`, q: { zh: `DSE 2014 Q12：衛星離地球表面的高度等於地球半徑 ${m(`R`)}，衛星的加速度是多少？`, en: `DSE 2014 Q12: A satellite orbits at height ${m(`h = R`)} above Earth's surface. Find its acceleration.`, bi: `衛星離地表高度等於地球半徑 ${m(`R`)}，其引力加速度是多少？` }, wrong: { zh: `❌ 常犯錯誤：直接把 ${m(`r = R`)} 代入或以為減半成 ${m(`g/2`)}！`, en: `❌ Common Mistake: Picking ${m(`g/2`)} or ${m(`g`)}.`, bi: `❌ 常犯錯誤：忘記加地球半徑，誤選 ${m(`g`)} 或 ${m(`g/2`)}！` }, right: { zh: `✅ 防坑指南：距離地心 ${m(`r = R + h = 2R`)}！由 ${m(String.raw`g \propto 1/r^2`)} ➔ 加速度 = <strong>${m(`g / 4`)}</strong>。`, en: `✅ Prevention: Distance from centre is ${m(`r = R + R = 2R`)}, so ${m(`a = g / 2^2 = g / 4`)}!`, bi: `✅ 防坑指南：地心距 ${m(`r = R + R = 2R`)} ➔ 平方反比得 <strong>${m(`g / 4`)}</strong>！` } },
-          { id: `f8_t2`, q: { zh: `太空船內太空人失重，是因為太空船離地球太遠感受不到地球引力嗎？`, en: `Do astronauts feel weightless because they are too far from Earth to feel gravity?`, bi: `太空人失重係因為「離地球太遠無引力」嗎？` }, wrong: { zh: `❌ 常犯錯誤：誤選「離地球太遠感受不到引力」或「引力被向心力平衡」！`, en: `❌ Common Mistake: Thinking gravity is zero or "balanced by centripetal force".`, bi: `❌ 常犯錯誤：誤以為無引力或「被向心力抵銷」！` }, right: { zh: `✅ 防坑指南：絕不是！太空人與太空船<strong>以向着地球的同一加速度運動</strong>（齊齊自由下墜），令支持力 ${m(`R = 0`)}。`, en: `✅ Prevention: Both astronaut and spacecraft accelerate towards Earth at the same acceleration ${m(`g`)} (continuous free fall), so ${m(`R = 0`)}.`, bi: `✅ 防坑指南：因為太空人與太空船<strong>以向地心的同一加速度運動</strong>，支持力 ${m(`R = 0`)}！` } },
+          { id: `f8_t2`, q: { zh: `太空船內太空人失重，是因為太空船離地球太遠感受不到地球引力嗎？`, en: `Do astronauts feel weightless because they are too far from Earth to feel gravity?`, bi: `太空人失重係因為「離地球太遠無引力」嗎？` }, wrong: { zh: `❌ 常犯錯誤：誤選「離地球太遠感受不到引力」或「引力被向心力平衡」！`, en: `❌ Common Mistake: Thinking gravity is zero or "balanced by centripetal force".`, bi: `❌ 常犯錯誤：誤以為無引力或「被向心力抵銷」！` }, right: { zh: `✅ 防坑指南：絕不是！太空人與太空船<strong>以向着地球的同一加速度運動</strong>（齊齊自由下墜），令法向反作用力 ${m(`R = 0`)}。`, en: `✅ Prevention: Both astronaut and spacecraft accelerate towards Earth at the same acceleration ${m(`g`)} (continuous free fall), so ${m(`R = 0`)}.`, bi: `✅ 防坑指南：因為太空人與太空船<strong>以向地心的同一加速度運動</strong>，法向反作用力 ${m(`R = 0`)}！` } },
           { id: `f8_t3`, q: { zh: `兩顆質量分別為 ${m(String.raw`100\ \mathrm{kg}`)} 和 ${m(String.raw`500\ \mathrm{kg}`)} 的衛星在同一個半徑 ${m(`r`)} 的圓軌運行，哪一顆速率較快？`, en: `Two satellites (${m(String.raw`100\ \mathrm{kg}`)} vs ${m(String.raw`500\ \mathrm{kg}`)}) orbit at the same radius ${m(`r`)}. Which moves faster?`, bi: `同軌道半徑 ${m(`r`)} 的 ${m(String.raw`100\ \mathrm{kg}`)} 與 ${m(String.raw`500\ \mathrm{kg}`)} 衛星，誰跑得較快？` }, wrong: { zh: `❌ 常犯錯誤：以為重的那顆需要跑快點才不會掉下來！`, en: `❌ Common Mistake: Thinking heavier satellite needs higher speed.`, bi: `❌ 常犯錯誤：以為較重的衛星要飛快一點！` }, right: { zh: `✅ 防坑指南：${m(String.raw`GMm/r^2 = mv^2/r`)} 兩邊 ${m(`m`)} 約去！${m(String.raw`v = \sqrt{GM/r}`)} 與衛星質量無關 ➔ <strong>速率完全相同</strong>。`, en: `✅ Prevention: Mass ${m(`m`)} cancels out! ${m(String.raw`v = \sqrt{GM/r}`)} is independent of satellite mass ➔ exact same speed.`, bi: `✅ 防坑指南：公式兩邊 ${m(`m`)} 約走！${m(String.raw`v = \sqrt{GM/r}`)} 與 ${m(`m`)} 無關 ➔ <strong>速率完全相同</strong>！` } }
         ],
         formulas: [
-          { title: { zh: `牛頓萬有引力定律與引力場強度`, en: `Universal Gravitation & Field Strength`, bi: `萬有引力定律 & 引力場強度` }, note: { zh: `r 必須由兩球心量度`, en: `r is centre-to-centre distance`, bi: `球心距 r = R + h` }, eqs: [{ tex: String.raw`F = \dfrac{GMm}{r^2}`, fb: `F = GMm / r²` }, { tex: String.raw`g = \dfrac{GM}{r^2}`, fb: `g = GM / r²` }], symbols: [{ s: `G`, d: { zh: `萬有引力常數`, en: `Gravitational constant`, bi: `萬有引力常數` }, u: String.raw`6.67 \times 10^{-11}\ \mathrm{N\ m^2\ kg^{-2}}` }, { s: `r`, d: { zh: `兩球心距離 (R + h)`, en: `Centre-to-centre distance`, bi: `地心距離 (R + h)` }, u: String.raw`\mathrm{m}` }, { s: `g`, d: { zh: `引力場強度／重力加速度`, en: `Gravitational field strength`, bi: `引力場強度` }, u: String.raw`\mathrm{N\ kg^{-1}\ (m\ s^{-2})}` }] },
-          { title: { zh: `圓形衛星軌道速率與開普勒週期關係`, en: `Satellite Speed & Kepler's 3rd Law`, bi: `衛星速率 & 週期關係 (T² ∝ r³)` }, note: { zh: `由 GMm/r² = mv²/r 推導，與 m 無關`, en: `Independent of satellite mass m`, bi: `與衛星質量 m 無關` }, eqs: [{ tex: String.raw`v = \sqrt{\dfrac{GM}{r}}`, fb: `v = √(GM / r)` }, { tex: String.raw`T^2 = \dfrac{4\pi^2}{GM}\,r^3`, fb: `T² = (4π² / GM) r³` }], symbols: [{ s: `M`, d: { zh: `中心天體（如地球）質量`, en: `Mass of central body`, bi: `中心星體質量` }, u: String.raw`\mathrm{kg}` }, { s: `v`, d: { zh: `衛星軌道速率`, en: `Orbital speed`, bi: `軌道速率` }, u: String.raw`\mathrm{m\ s^{-1}}` }, { s: `T`, d: { zh: `軌道週期`, en: `Orbital period`, bi: `週期` }, u: String.raw`\mathrm{s}` }] }
+          { sheet: true, sheetNote: { zh: `📋 考評局公式表有載 (B8: F = GMm/r²)`, en: `On HKEAA Formula Sheet (B8)`, bi: `📋 考評局公式表有載 (B8)` }, title: { zh: `牛頓萬有引力定律與引力場強度`, en: `Universal Gravitation & Field Strength`, bi: `萬有引力定律 & 引力場強度` }, note: { zh: `r 必須由兩球心量度`, en: `r is centre-to-centre distance`, bi: `球心距 r = R + h` }, eqs: [{ tex: String.raw`F = \dfrac{GMm}{r^2}`, fb: `F = GMm / r²` }, { tex: String.raw`g = \dfrac{GM}{r^2}`, fb: `g = GM / r²` }], symbols: [{ s: `G`, d: { zh: `萬有引力常數`, en: `Gravitational constant`, bi: `萬有引力常數` }, u: String.raw`6.67 \times 10^{-11}\ \mathrm{N\ m^2\ kg^{-2}}` }, { s: `r`, d: { zh: `兩球心距離 (R + h)`, en: `Centre-to-centre distance`, bi: `地心距離 (R + h)` }, u: String.raw`\mathrm{m}` }, { s: `g`, d: { zh: `引力場強度／重力加速度`, en: `Gravitational field strength`, bi: `引力場強度` }, u: String.raw`\mathrm{N\ kg^{-1}\ (m\ s^{-2})}` }] },
+          { sheet: false, sheetNote: { zh: `🧠 由 B8 = B6 (GMm/r² = mv²/r) 推導`, en: `Derive by equating B8 & B6`, bi: `🧠 由 B8 = B6 直接推導` }, title: { zh: `圓形衛星軌道速率與繞行週期推導`, en: `Circular Satellite Speed & Orbital Period`, bi: `圓軌衛星速率 & 週期推導（引力 = 向心力）` }, note: { zh: `由 GMm/r² = mv²/r = mr(2π/T)² 直接推導（必修無須背開普勒定律名稱）`, en: `Derive from GMm/r² = mv²/r = mr(2π/T)²`, bi: `由引力提供向心力直接推導` }, eqs: [{ tex: String.raw`v = \sqrt{\dfrac{GM}{r}}`, fb: `v = √(GM / r)` }, { tex: String.raw`T^2 = \dfrac{4\pi^2}{GM}\,r^3`, fb: `T² = (4π² / GM) r³` }], symbols: [{ s: `M`, d: { zh: `中心天體（如地球）質量`, en: `Mass of central body`, bi: `中心星體質量` }, u: String.raw`\mathrm{kg}` }, { s: `v`, d: { zh: `衛星軌道速率`, en: `Orbital speed`, bi: `軌道速率` }, u: String.raw`\mathrm{m\ s^{-1}}` }, { s: `T`, d: { zh: `軌道週期`, en: `Orbital period`, bi: `週期` }, u: String.raw`\mathrm{s}` }] }
         ]
       },
 
@@ -817,9 +871,9 @@ function m(tex, fallback) {
           { id: `w5_t3`, q: { zh: `為什麼把兩個相同的紅色雷射筆併排照射牆壁，不會看到雙縫干涉條紋？`, en: `Why don't two separate identical red laser pointers produce interference fringes?`, bi: `兩支獨立相同紅光雷射筆照射牆壁，為何沒有干涉條紋？` }, wrong: { zh: `❌ 常犯錯誤：以為只要「同顏色（同頻率）」就足夠干涉！`, en: `❌ Common Mistake: Thinking same colour / frequency alone is enough.`, bi: `❌ 常犯錯誤：以為同色同頻率就足夠相干！` }, right: { zh: `✅ 防坑指南：兩個獨立光源的相位差會不斷隨機改變，並<strong>非相干光源</strong>（相干必須同頻率＋<strong>恆定相位差</strong>）。`, en: `✅ Prevention: Two independent sources lack a <strong>constant phase difference</strong> (incoherent).`, bi: `✅ 防坑指南：獨立光源缺少<strong>恆定相位差</strong>，屬不相干光源！` } }
         ],
         formulas: [
-          { title: { zh: `電磁波波速方程（真空同速）`, en: `EM Wave Speed Equation`, bi: `電磁波方程 Wave Equation` }, note: { zh: `所有電磁波在真空速率相等`, en: `All EM waves travel at c in vacuum`, bi: `真空同速` }, eqs: [{ tex: String.raw`c = f\lambda`, fb: `c = f λ` }], symbols: [{ s: `c`, d: { zh: `真空中光速`, en: `Speed of light in vacuum`, bi: `真空光速` }, u: String.raw`3.00 \times 10^8\ \mathrm{m\ s^{-1}}` }, { s: `f`, d: { zh: `頻率`, en: `Frequency`, bi: `頻率` }, u: String.raw`\mathrm{Hz\ (s^{-1})}` }, { s: String.raw`\lambda`, d: { zh: `波長`, en: `Wavelength`, bi: `波長` }, u: String.raw`\mathrm{m}` }] },
-          { title: { zh: `楊氏雙縫干涉紋距公式`, en: `Double-Slit Fringe Separation`, bi: `楊氏雙縫紋距 Δy` }, note: { zh: `僅適用於 D ≫ a 及小角近似`, en: `Valid only when D ≫ a & small θ`, bi: `小角等距近似` }, eqs: [{ tex: String.raw`\Delta y = \dfrac{\lambda D}{a}`, fb: `Δy = λD / a` }], symbols: [{ s: String.raw`\Delta y`, d: { zh: `相鄰亮紋（或暗紋）間距`, en: `Fringe separation`, bi: `紋距` }, u: String.raw`\mathrm{m}` }, { s: `D`, d: { zh: `雙縫至屏幕距離`, en: `Slit-to-screen distance`, bi: `縫屏距` }, u: String.raw`\mathrm{m}` }, { s: `a`, d: { zh: `兩狹縫中心距離`, en: `Slit separation`, bi: `縫距` }, u: String.raw`\mathrm{m}` }] },
-          { title: { zh: `衍射光柵公式與光柵縫距`, en: `Diffraction Grating Equation`, bi: `衍射光柵公式 Grating Eq.` }, note: { zh: `n_max ≤ d/λ（必須向下取整數）`, en: `n_max = floor(d / λ)`, bi: `n 向下取整` }, eqs: [{ tex: String.raw`d\sin\theta = n\lambda`, fb: `d sin θ = n λ` }, { tex: String.raw`d = \dfrac{1}{N}`, fb: `d = 1 / N` }], symbols: [{ s: `d`, d: { zh: `光柵縫距（相鄰狹縫距離）`, en: `Grating spacing`, bi: `光柵縫距` }, u: String.raw`\mathrm{m}` }, { s: `N`, d: { zh: `每米線數（每 mm 需 ×1000）`, en: `Lines per metre`, bi: `每米線數` }, u: String.raw`\mathrm{m^{-1}}` }, { s: `n`, d: { zh: `級數（0, 1, 2, …）`, en: `Order number`, bi: `級數 (整數)` }, u: String.raw`\text{無單位}` }] }
+          { sheet: true, sheetNote: { zh: `📋 考評局公式表有載 (C1: v = fλ)`, en: `On HKEAA Formula Sheet (C1)`, bi: `📋 考評局公式表有載 (C1)` }, title: { zh: `電磁波波速方程（真空同速）`, en: `EM Wave Speed Equation`, bi: `電磁波方程 Wave Equation` }, note: { zh: `所有電磁波在真空速率相等`, en: `All EM waves travel at c in vacuum`, bi: `真空同速` }, eqs: [{ tex: String.raw`c = f\lambda`, fb: `c = f λ` }], symbols: [{ s: `c`, d: { zh: `真空中光速`, en: `Speed of light in vacuum`, bi: `真空光速` }, u: String.raw`3.00 \times 10^8\ \mathrm{m\ s^{-1}}` }, { s: `f`, d: { zh: `頻率`, en: `Frequency`, bi: `頻率` }, u: String.raw`\mathrm{Hz\ (s^{-1})}` }, { s: String.raw`\lambda`, d: { zh: `波長`, en: `Wavelength`, bi: `波長` }, u: String.raw`\mathrm{m}` }] },
+          { sheet: true, sheetNote: { zh: `📋 考評局公式表有載 (C4: Δy = λD/a)`, en: `On HKEAA Formula Sheet (C4)`, bi: `📋 考評局公式表有載 (C4)` }, title: { zh: `楊氏雙縫干涉紋距公式`, en: `Double-Slit Fringe Separation`, bi: `楊氏雙縫紋距 Δy` }, note: { zh: `僅適用於 D ≫ a 及小角近似`, en: `Valid only when D ≫ a & small θ`, bi: `小角等距近似` }, eqs: [{ tex: String.raw`\Delta y = \dfrac{\lambda D}{a}`, fb: `Δy = λD / a` }], symbols: [{ s: String.raw`\Delta y`, d: { zh: `相鄰亮紋（或暗紋）間距`, en: `Fringe separation`, bi: `紋距` }, u: String.raw`\mathrm{m}` }, { s: `D`, d: { zh: `雙縫至屏幕距離`, en: `Slit-to-screen distance`, bi: `縫屏距` }, u: String.raw`\mathrm{m}` }, { s: `a`, d: { zh: `兩狹縫中心距離`, en: `Slit separation`, bi: `縫距` }, u: String.raw`\mathrm{m}` }] },
+          { sheet: true, sheetNote: { zh: `📋 考評局公式表有載 (C5: d sinθ = nλ)`, en: `On HKEAA Formula Sheet (C5)`, bi: `📋 考評局公式表有載 (C5；d = 1/N 須自記)` }, title: { zh: `衍射光柵公式與光柵縫距`, en: `Diffraction Grating Equation`, bi: `衍射光柵公式 Grating Eq.` }, note: { zh: `n_max ≤ d/λ（必須向下取整數）`, en: `n_max = floor(d / λ)`, bi: `n 向下取整` }, eqs: [{ tex: String.raw`d\sin\theta = n\lambda`, fb: `d sin θ = n λ` }, { tex: String.raw`d = \dfrac{1}{N}`, fb: `d = 1 / N` }], symbols: [{ s: `d`, d: { zh: `光柵縫距（相鄰狹縫距離）`, en: `Grating spacing`, bi: `光柵縫距` }, u: String.raw`\mathrm{m}` }, { s: `N`, d: { zh: `每米線數（每 mm 需 ×1000）`, en: `Lines per metre`, bi: `每米線數` }, u: String.raw`\mathrm{m^{-1}}` }, { s: `n`, d: { zh: `級數（0, 1, 2, …）`, en: `Order number`, bi: `級數 (整數)` }, u: String.raw`\text{無單位}` }] }
         ]
       }
     };
@@ -905,9 +959,9 @@ function m(tex, fallback) {
             <span class="zone-hint">${t(UI_TEXT.zone4Hint)}</span>
           </div>
           <div class="formula-grid">
-            ${ch.formulas.map(f => `<div class="formula-card"><div class="formula-head"><h3 class="formula-title">${t(f.title)}</h3>${f.note ? `<span class="formula-note">${t(f.note)}</span>` : ``}</div><div class="formula-stage">${f.eqs.map(eq => `<div class="formula-eq-pill" role="math" aria-label="${eq.fb}" data-tex="${eq.tex.replace(/"/g, `&quot;`)}">${eq.fb}</div>`).join(``)}</div><div class="si-list">${f.symbols.map(sym => `<div class="si-row"><span class="si-sym" role="math" data-tex="${sym.s.replace(/"/g, `&quot;`)}">${cleanTexFallback(sym.s)}</span>
+            ${ch.formulas.map(f => `<div class="formula-card"><div style="display:grid;gap:6px;"><div class="formula-head"><h3 class="formula-title">${t(f.title)}</h3>${f.note ? `<span class="formula-note">${t(f.note)}</span>` : ``}</div>${f.sheetNote ? `<div class="sheet-badge ${f.sheet ? `on-sheet` : `memorize`}">${t(f.sheetNote)}</div>` : ``}</div><div class="formula-stage">${f.eqs.map(eq => `<div class="formula-eq-pill" role="math" aria-label="${eq.fb}">${texToHtml(eq.tex, true)}</div>`).join(``)}</div><div class="si-list">${f.symbols.map(sym => `<div class="si-row"><span class="si-sym" role="math">${texToHtml(sym.s, false)}</span>
                    <span class="si-desc">${t(sym.d)}</span>
-                   <span class="si-unit" role="math" data-tex="${sym.u.replace(/"/g, `&quot;`)}">${cleanTexFallback(sym.u)}</span></div>`).join(``)}</div></div>`).join(``)}
+                   <span class="si-unit" role="math">${texToHtml(sym.u, false)}</span></div>`).join(``)}</div></div>`).join(``)}
           </div>
         </section>
       `;
@@ -917,34 +971,7 @@ function m(tex, fallback) {
       if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
     }
 
-let katexRetries = 0;
- let katexFallbackInjected = false;
- function renderKaTeXAll() {
-   if (!window.katex || typeof window.katex.render !== `function`) {
-     if (katexRetries === 12 && !katexFallbackInjected) {
-       katexFallbackInjected = true;
-       const l = document.createElement(`link`);
-       l.rel = `stylesheet`;
-       l.href = `https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css`;
-       document.head.appendChild(l);
-       const s = document.createElement(`script`);
-       s.src = `https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js`;
-       document.head.appendChild(s);
-     }
-     if (katexRetries < 60) {
-       katexRetries += 1;
-       setTimeout(renderKaTeXAll, 120);
-     }
-     return;
-   }
-   document.querySelectorAll(`[data-tex]`).forEach(el => {
-     const tex = el.getAttribute(`data-tex`);
-     if (!tex) return;
-     try {
-       window.katex.render(tex, el, { throwOnError: false, displayMode: false, output: `htmlAndMathml` });
-     } catch (e) {}
-   });
- }
+function renderKaTeXAll() { /* Native textbook HTML math active — zero external CDN dependency */ }
 
     function renderComparisonBody(comp) {
       if (!comp) return ``;
@@ -982,7 +1009,10 @@ let katexRetries = 0;
       if (fillEl) fillEl.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
     }
 
+    let __f7AnimId = null;
     function renderSimulator(chapter) {
+      if (__f7AnimId) { cancelAnimationFrame(__f7AnimId); __f7AnimId = null; }
+      if (__h5AnimId && chapter !== `heat5`) { cancelAnimationFrame(__h5AnimId); __h5AnimId = null; }
       const box = document.getElementById(`sim-container`);
       if (!box) return;
       if (chapter === `heat4`) renderHeat4Sim(box);
@@ -996,13 +1026,24 @@ let katexRetries = 0;
 
     function renderHeat4Sim(box) {
       const mode = appState.simState.heat4Mode, val = Number(appState.simState.heat4Val);
+      const scale = appState.simState.heat4Scale || `kelvin`;
       box.innerHTML = `
-        <div class="sim-goal-banner">🎯 ${t({ zh: `觀察任務：切換三大定律並拖動滑桿，觀察左方氣缸活塞內粒子疏密／快慢，以及右方為何必須繪對 1/V 或開氏 T(K) 才會通過原點！`, en: `Goal: Switch between the 3 gas laws and drag the slider to see how piston volume/temperature maps to a straight line through the origin!`, bi: `觀察任務：拖動滑桿觀察活塞變化，並留意右側線圖為何必須用 1/V 或開氏溫度 T(K) 才通過原點！` })}</div>
+        <div class="sim-goal-banner">🎯 ${t({ zh: `觀察任務：切換三大氣體定律並拖動滑桿，對比右方「開氏 T (K) 直線過 0 K 原點」與「攝氏 θ (°C) 不過原點、虛線外推至 −273 °C 絕對零度」的考評局必考差異！`, en: `Goal: Switch gas laws and toggle Kelvin T(K) vs Celsius θ(°C) to see why T(K) passes through (0,0) while θ(°C) misses the origin and extrapolates back to −273 °C!`, bi: `觀察任務：切換三大氣體定律及溫標（K vs °C），驗證 T(K) 直線過原點，而 θ(°C) 必向左外推交於 −273 °C 絕對零度！` })}</div>
         <div class="sim-controls">
-          <button type="button" class="pill-btn ${mode === `boyle` ? `active` : ``}" onclick="setHeat4Mode('boyle')">${t({ zh: `固定 T (波義耳)`, en: `Fixed T (Boyle)`, bi: `固定 T (Boyle's)` })}</button>
-          <button type="button" class="pill-btn ${mode === `charles` ? `active` : ``}" onclick="setHeat4Mode('charles')">${t({ zh: `固定 p (查理)`, en: `Fixed p (Charles)`, bi: `固定 p (Charles's)` })}</button>
-          <button type="button" class="pill-btn ${mode === `pressure` ? `active` : ``}" onclick="setHeat4Mode('pressure')">${t({ zh: `固定 V (壓強)`, en: `Fixed V (Pressure)`, bi: `固定 V (Pressure)` })}</button>
+          <button type="button" class="pill-btn ${mode === `boyle` ? `active` : ``}" onclick="setHeat4Mode('boyle')">${t({ zh: `波義耳 p–V (恆 T)`, en: `Boyle's (Fixed T)`, bi: `波義耳 p–V (恆 T)` })}</button>
+          <button type="button" class="pill-btn ${mode === `charles` ? `active` : ``}" onclick="setHeat4Mode('charles')">${t({ zh: `V–T 查理 (恆 p)`, en: `V–T Charles (Fixed p)`, bi: `V–T 關係 (恆 p)` })}</button>
+          <button type="button" class="pill-btn ${mode === `pressure` ? `active` : ``}" onclick="setHeat4Mode('pressure')">${t({ zh: `p–T 氣壓 (恆 V)`, en: `p–T Pressure (Fixed V)`, bi: `p–T 關係 (恆 V)` })}</button>
         </div>
+        ${mode === `boyle`
+          ? `<div class="sim-controls">
+              <button type="button" class="pill-btn ${(appState.simState.heat4BoyleAxis || 'inv') === 'inv' ? 'active' : ''}" onclick="setHeat4BoyleAxis('inv')">${t({ zh: `繪 p 對 1/V（過原點直線）`, en: `Plot p vs 1/V (Linear)`, bi: `繪 p 對 1/V（過原點直線）` })}</button>
+              <button type="button" class="pill-btn ${appState.simState.heat4BoyleAxis === 'pv' ? 'active' : ''}" onclick="setHeat4BoyleAxis('pv')">${t({ zh: `繪 p 對 V（等溫雙曲線）`, en: `Plot p vs V (Hyperbola)`, bi: `繪 p 對 V（反比曲線）` })}</button>
+             </div>`
+          : `<div class="sim-controls">
+              <button type="button" class="pill-btn ${scale === `kelvin` ? `active` : ``}" onclick="setHeat4Scale('kelvin')">${t({ zh: `開爾文溫標 T (K) — 過 0 K 原點`, en: `Kelvin T (K) — Origin 0 K`, bi: `開氏 T (K) — 過 0 K 原點` })}</button>
+              <button type="button" class="pill-btn ${scale === `celsius` ? `active` : ``}" onclick="setHeat4Scale('celsius')">${t({ zh: `攝氏溫標 θ (°C) — 外推至 −273 °C`, en: `Celsius θ (°C) — −273 °C`, bi: `攝氏 θ (°C) — 外推 −273 °C` })}</button>
+             </div>`
+        }
         <div class="slider-field">
           <div class="slider-label-row"><label for="h4-slider" id="h4-slider-label"></label><span class="slider-val" id="h4-slider-val"></span></div>
           <input type="range" id="h4-slider" min="25" max="100" value="${val}" oninput="updateHeat4Val(this.value)">
@@ -1014,38 +1055,128 @@ let katexRetries = 0;
 
     function updateHeat4Visual() {
       const mode = appState.simState.heat4Mode, val = Number(appState.simState.heat4Val);
+      const scale = appState.simState.heat4Scale || `kelvin`;
+      const boyleAxis = appState.simState.heat4BoyleAxis || `inv`;
       const labelEl = document.getElementById(`h4-slider-label`), valEl = document.getElementById(`h4-slider-val`), stage = document.getElementById(`h4-stage`), readout = document.getElementById(`h4-readout`);
       if (!stage || !readout || !labelEl || !valEl) return;
-      let p = 100, V = 50, T = 300, pistonY = 65, graphPath = ``, xLabel = ``, yLabel = ``;
+      let p = 100, V = 50, T = 300, pistonY = 65, graphSvg = ``;
       if (mode === `boyle`) {
-        labelEl.textContent = t({ zh: `調整體積 V (固定 T = 300 K)`, en: `Adjust Volume V (T = 300 K)`, bi: `調整體積 V (固定 T = 300 K)` });
-        V = val; p = Math.round(5000 / V); valEl.textContent = `V = ${V} cm³`; pistonY = 140 - (V / 100) * 100; xLabel = `1/V`; yLabel = `p`;
-        const frac = (1 / V - 1 / 120) / (1 / 25 - 1 / 120);
-        const gx = 190 + Math.max(0.05, Math.min(0.96, frac)) * 130;
-        const gy = 145 - Math.max(0.05, Math.min(0.96, frac)) * 110;
-        graphPath = `<line x1="190" y1="145" x2="320" y2="35" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="6" fill="var(--secondary)"/>`;
-      } else if (mode === `charles`) {
-        labelEl.textContent = t({ zh: `調整開氏溫度 T (固定 p = 100 kPa)`, en: `Adjust Kelvin T (p = 100 kPa)`, bi: `調整溫度 T (固定 p = 100 kPa)` });
-        T = Math.round(200 + (val - 25) * 4); V = Math.round((T / 300) * 50); valEl.textContent = `T = ${T} K (${T - 273} °C)`; pistonY = 140 - Math.min(100, V); xLabel = `T (K)`; yLabel = `V`;
-        const frac = T / 520;
-        graphPath = `<line x1="190" y1="145" x2="320" y2="35" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><circle cx="${(190 + frac * 130).toFixed(1)}" cy="${(145 - frac * 110).toFixed(1)}" r="6" fill="var(--secondary)"/>`;
+        labelEl.textContent = t({ zh: `調整氣體體積 V（恆溫 T = 300 K，nR T = 5.0 J）`, en: `Adjust Volume V (Fixed T = 300 K)`, bi: `調整體積 V（恆溫 T = 300 K）` });
+        V = val; p = Math.round(5000 / V); valEl.textContent = `V = ${V} cm³ · p = ${p} kPa`;
+        pistonY = 144 - (V / 100) * 98;
+        if (boyleAxis === `inv`) {
+          const invMax = 1 / 25; // 0.04 cm^-3
+          const frac = (1 / V) / invMax;
+          const gx = 175 + frac * 155, gy = 145 - (p / 215) * 112;
+          graphSvg = `
+            <line x1="175" y1="145" x2="342" y2="145" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <line x1="175" y1="145" x2="175" y2="24" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <line x1="175" y1="145" x2="330" y2="${(145 - (200 / 215) * 112).toFixed(1)}" stroke="var(--accent)" stroke-width="3"/>
+            <circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="6" fill="var(--secondary)" stroke="#fff" stroke-width="1.5"/>
+            <text x="170" y="30" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--on-surface)">p (kPa)</text>
+            <text x="170" y="45" text-anchor="end" font-size="9.5" fill="var(--on-surface-variant)">200</text>
+            <text x="170" y="93" text-anchor="end" font-size="9.5" fill="var(--on-surface-variant)">100</text>
+            <text x="171" y="158" text-anchor="end" font-size="10" fill="var(--on-surface-variant)">0</text>
+            <text x="342" y="162" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--on-surface)">1/V (cm⁻³)</text>
+            <text x="${gx.toFixed(1)}" y="${Math.max(22, gy - 9).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--secondary)">(${(1/V).toFixed(3)}, ${p})</text>`;
+        } else {
+          let pts = ``;
+          for (let vv = 25; vv <= 100; vv += 3) {
+            const pp = 5000 / vv;
+            const x = 175 + ((vv - 0) / 108) * 158;
+            const y = 145 - (pp / 215) * 112;
+            pts += `${vv === 25 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)} `;
+          }
+          const gx = 175 + (V / 108) * 158, gy = 145 - (p / 215) * 112;
+          graphSvg = `
+            <line x1="175" y1="145" x2="342" y2="145" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <line x1="175" y1="145" x2="175" y2="24" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <path d="${pts}" fill="none" stroke="var(--accent)" stroke-width="3"/>
+            <circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="6" fill="var(--secondary)" stroke="#fff" stroke-width="1.5"/>
+            <text x="170" y="30" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--on-surface)">p (kPa)</text>
+            <text x="342" y="162" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--on-surface)">V (cm³)</text>
+            <text x="258" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">等溫線 pV = 5000 kPa·cm³</text>`;
+        }
       } else {
-        labelEl.textContent = t({ zh: `調整開氏溫度 T (固定 V = 50 cm³)`, en: `Adjust Kelvin T (V = 50 cm³)`, bi: `調整溫度 T (固定 V = 50 cm³)` });
-        T = Math.round(200 + (val - 25) * 4); p = Math.round((T / 300) * 100); valEl.textContent = `T = ${T} K (${T - 273} °C)`; pistonY = 90; xLabel = `T (K)`; yLabel = `p`;
-        const frac = T / 520;
-        graphPath = `<line x1="190" y1="145" x2="320" y2="35" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><circle cx="${(190 + frac * 130).toFixed(1)}" cy="${(145 - frac * 110).toFixed(1)}" r="6" fill="var(--secondary)"/>`;
+        const isCharles = mode === `charles`;
+        T = Math.round(250 + (val - 25) * 3.2); // 250 K (-23°C) to 490 K (217°C)
+        const theta = T - 273;
+        if (isCharles) {
+          labelEl.textContent = t({ zh: `調整氣體溫度（恆壓 p = 100 kPa）`, en: `Adjust Gas Temperature (Fixed p = 100 kPa)`, bi: `調整溫度（恆壓 p = 100 kPa）` });
+          V = Math.round((T / 300) * 50); p = 100;
+          pistonY = 144 - Math.min(102, (V / 100) * 98);
+        } else {
+          labelEl.textContent = t({ zh: `調整氣體溫度（定容 V = 50 cm³）`, en: `Adjust Gas Temperature (Fixed V = 50 cm³)`, bi: `調整溫度（定容 V = 50 cm³）` });
+          V = 50; p = Math.round((T / 300) * 100);
+          pistonY = 95;
+        }
+        valEl.textContent = `T = ${T} K (θ = ${theta >= 0 ? '+' + theta : theta} °C)`;
+        const yVal = isCharles ? V : p;
+        const yMax = isCharles ? 92 : 185;
+        const yUnit = isCharles ? `V (cm³)` : `p (kPa)`;
+        if (scale === `kelvin`) {
+          const x0 = 175, xMax = 335, Tmax = 520;
+          const gx = x0 + (T / Tmax) * (xMax - x0);
+          const gy = 145 - (yVal / yMax) * 110;
+          const endY = 145 - ((isCharles ? (Tmax / 300) * 50 : (Tmax / 300) * 100) / yMax) * 110;
+          graphSvg = `
+            <line x1="${x0}" y1="145" x2="342" y2="145" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <line x1="${x0}" y1="145" x2="${x0}" y2="24" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <line x1="${x0}" y1="145" x2="${x0 + (250 / Tmax) * (xMax - x0)}" y2="${(145 - ((isCharles ? (250/300)*50 : (250/300)*100)/yMax)*110).toFixed(1)}" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <line x1="${x0 + (250 / Tmax) * (xMax - x0)}" y1="${(145 - ((isCharles ? (250/300)*50 : (250/300)*100)/yMax)*110).toFixed(1)}" x2="${xMax}" y2="${endY.toFixed(1)}" stroke="var(--accent)" stroke-width="3"/>
+            <circle cx="${x0}" cy="145" r="4" fill="var(--error)"/>
+            <circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="6" fill="var(--secondary)" stroke="#fff" stroke-width="1.5"/>
+            <text x="171" y="30" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--on-surface)">${yUnit}</text>
+            <text x="${x0}" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)">0 K</text>
+            <text x="${(x0 + (273/Tmax)*(xMax-x0)).toFixed(1)}" y="160" text-anchor="middle" font-size="9.5" fill="var(--on-surface-variant)">273 K</text>
+            <text x="342" y="160" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--on-surface)">T (K)</text>
+            <text x="${gx.toFixed(1)}" y="${Math.max(22, gy - 9).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--secondary)">(${T} K, ${yVal})</text>`;
+        } else {
+          // Celsius axis: -273°C at x=162, 0°C y-axis at x=250, +250°C at x=338
+          const xAbsZero = 162, xZeroC = 250, pxPerDeg = (338 - 250) / 250;
+          const gx = xZeroC + theta * pxPerDeg;
+          const gy = 145 - (yVal / yMax) * 110;
+          const yAtZeroC = 145 - ((isCharles ? (273 / 300) * 50 : (273 / 300) * 100) / yMax) * 110;
+          const yAt230C = 145 - ((isCharles ? (503 / 300) * 50 : (503 / 300) * 100) / yMax) * 110;
+          graphSvg = `
+            <line x1="154" y1="145" x2="345" y2="145" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <line x1="${xZeroC}" y1="148" x2="${xZeroC}" y2="24" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <line x1="${xAbsZero}" y1="145" x2="${xZeroC}" y2="${yAtZeroC.toFixed(1)}" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <line x1="${xZeroC}" y1="${yAtZeroC.toFixed(1)}" x2="${(xZeroC + 230 * pxPerDeg).toFixed(1)}" y2="${yAt230C.toFixed(1)}" stroke="var(--accent)" stroke-width="3"/>
+            <circle cx="${xAbsZero}" cy="145" r="4.5" fill="var(--error)"/>
+            <circle cx="${xZeroC}" cy="${yAtZeroC.toFixed(1)}" r="3.5" fill="var(--accent)"/>
+            <circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="6" fill="var(--secondary)" stroke="#fff" stroke-width="1.5"/>
+            <text x="${xZeroC - 4}" y="28" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--on-surface)">${yUnit}</text>
+            <text x="${xAbsZero}" y="161" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--error)">−273°C</text>
+            <text x="${xZeroC}" y="161" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-surface)">0°C</text>
+            <text x="344" y="161" text-anchor="end" font-size="10" font-weight="700" fill="var(--on-surface)">θ (°C)</text>
+            <text x="${gx.toFixed(1)}" y="${Math.max(22, gy - 9).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--secondary)">(${theta}°C, ${yVal})</text>`;
+        }
       }
-      // Draw 8 gas particles inside piston [pistonY..146]
       const boxH = Math.max(18, 145 - pistonY);
       const dots = [0.18,0.42,0.68,0.84,0.28,0.58,0.75,0.35].map((rx, idx) => {
-        const dx = 43 + rx * 72;
+        const dx = 35 + rx * 68;
         const dy = pistonY + 6 + ((idx * 29) % 100) / 100 * (boxH - 10);
         return `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="3.5" fill="${T > 360 ? 'var(--error)' : 'var(--accent)'}"/>`;
       }).join('');
-      stage.innerHTML = `<svg viewBox="0 0 360 175" width="100%" style="max-height:195px;"><rect x="35" y="25" width="90" height="125" rx="6" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5"/><rect x="37" y="${pistonY}" width="86" height="${148 - pistonY}" fill="var(--accent-soft)"/>${dots}<rect x="35" y="${pistonY - 10}" width="90" height="10" rx="2" fill="var(--on-surface)"/><line x1="80" y1="${pistonY - 10}" x2="80" y2="10" stroke="var(--on-surface)" stroke-width="4"/><text x="80" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">p=${p} kPa · V=${V} cm³ · T=${T} K</text><line x1="190" y1="145" x2="335" y2="145" stroke="var(--on-surface-variant)" stroke-width="2"/><line x1="190" y1="145" x2="190" y2="25" stroke="var(--on-surface-variant)" stroke-width="2"/>${graphPath}<text x="184" y="28" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">${yLabel}</text><text x="335" y="162" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">${xLabel}</text><text x="186" y="160" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">0</text></svg>`;
-      if (mode === `boyle`) readout.innerHTML = t({ zh: `<strong>波義耳定律 (pV = ${p * V} kPa·cm³)</strong>：恆溫下 V 減半 ➔ p 倍增（p 對 1/V 過原點；注意代 pV = nRT 時必轉 Pa 與 m³！）。`, en: `<strong>Boyle's Law (pV = ${p * V} kPa·cm³)</strong>: Halving V doubles p! Graph of p vs 1/V passes through origin (convert to Pa & m³ for pV = nRT).`, bi: `<strong>波義耳定律 (pV = ${p * V} kPa·cm³)</strong>：V 與 p 成反比；<strong>p 對 1/V</strong> 通過原點（代 pV=nRT 必轉 Pa 及 m³）。` });
-      else if (mode === `charles`) readout.innerHTML = t({ zh: `<strong>查理定律 (V/T ≈ ${(V / T).toFixed(2)} cm³ K⁻¹)</strong>：恆壓下開氏溫度 T 升 ➔ 體積 V 成正比膨脹（V 對 T(K) 通過 0 K 原點）。`, en: `<strong>Charles's Law (V/T ≈ ${(V / T).toFixed(2)} cm³ K⁻¹)</strong>: At constant p, V expands directly proportionally to Kelvin T.`, bi: `<strong>查理定律 (V/T ≈ ${(V / T).toFixed(2)} cm³ K⁻¹)</strong>：V 正比於<strong>開氏溫度 T(K)</strong>，通過 0 K 原點。` });
-      else readout.innerHTML = t({ zh: `<strong>壓強定律 (p/T ≈ ${(p / T).toFixed(2)} kPa K⁻¹)</strong>：定容下開氏溫度 T 升 ➔ 壓強 p 成正比上升（p 對 T(K) 通過 0 K 原點）。`, en: `<strong>Pressure Law (p/T ≈ ${(p / T).toFixed(2)} kPa K⁻¹)</strong>: At constant V, p rises directly proportionally to Kelvin T.`, bi: `<strong>壓強定律 (p/T ≈ ${(p / T).toFixed(2)} kPa K⁻¹)</strong>：p 正比於<strong>開氏溫度 T(K)</strong>，通過 0 K 原點。` });
+      stage.innerHTML = `<svg viewBox="0 0 355 176" width="100%" style="max-height:205px;">
+        <rect x="28" y="25" width="84" height="123" rx="6" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5"/>
+        <rect x="30" y="${pistonY}" width="80" height="${146 - pistonY}" fill="var(--accent-soft)"/>
+        ${dots}
+        <rect x="28" y="${pistonY - 9}" width="84" height="9" rx="2" fill="var(--on-surface)"/>
+        <line x1="70" y1="${pistonY - 9}" x2="70" y2="10" stroke="var(--on-surface)" stroke-width="4"/>
+        <text x="70" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">p=${p} kPa · V=${V} cm³</text>
+        ${graphSvg}
+      </svg>`;
+      if (mode === `boyle`) {
+        readout.innerHTML = t({ zh: `<strong>波義耳定律 (pV = ${p * V} kPa·cm³ = 常數)</strong>：恆溫下 ${boyleAxis === 'inv' ? '<strong>p 對 1/V 為過原點直線</strong>（斜率 = nRT）' : '<strong>p 對 V 為反比雙曲線</strong>'}；代 pV = nRT 時必轉 SI 單位 Pa 與 m³！`, en: `<strong>Boyle's Law (pV = ${p * V} kPa·cm³)</strong>: ${boyleAxis === 'inv' ? '<strong>p vs 1/V is a straight line through the origin</strong>' : '<strong>p vs V is an isothermal hyperbola</strong>'}.`, bi: `<strong>波義耳定律 (pV = ${p * V} kPa·cm³)</strong>：${boyleAxis === 'inv' ? '<strong>p 對 1/V 過原點</strong>' : '<strong>p 對 V 為等溫雙曲線</strong>'}（代 pV=nRT 必轉 Pa 及 m³）。` });
+      } else if (scale === `celsius`) {
+        readout.innerHTML = t({ zh: `<strong>DSE 圖線必考（攝氏 θ 圖）</strong>：因為 <strong>0 °C = 273 K ≠ 0 K</strong>，直線<strong>不通過 (0 °C, 0) 原點</strong>！將直線向左虛線外推，橫軸截距必交於 <strong>−273 °C（絕對零度 0 K）</strong>［1A］。`, en: `<strong>DSE Celsius Graph Trap</strong>: Since <strong>0 °C = 273 K</strong>, the line has a positive y-intercept and extrapolates back to the x-intercept at <strong>−273 °C (absolute zero)</strong>!`, bi: `<strong>攝氏線圖陷阱</strong>：0 °C 已有正截距，<strong>不通過原點</strong>；虛線向左外推必交橫軸於 <strong>−273 °C (0 K 絕對零度)</strong>！` });
+      } else if (mode === `charles`) {
+        readout.innerHTML = t({ zh: `<strong>V–T 關係（查理定律，V/T ≈ ${(V / T).toFixed(2)} cm³ K⁻¹）</strong>：恆壓下體積 V 與<strong>開爾文溫度 T (K)</strong> 成正比，直線通過 0 K 原點（低溫段用虛線表示氣體液化前的外推）。`, en: `<strong>V–T Relationship (V/T ≈ ${(V / T).toFixed(2)} cm³ K⁻¹)</strong>: At constant p, V is directly proportional to <strong>Kelvin T (K)</strong>, passing through 0 K.`, bi: `<strong>V–T 關係 (V/T ≈ ${(V / T).toFixed(2)} cm³ K⁻¹)</strong>：恆壓下 V 正比於<strong>開氏 T (K)</strong>，直線通過 0 K 原點。` });
+      } else {
+        readout.innerHTML = t({ zh: `<strong>p–T 關係（氣壓定律，p/T ≈ ${(p / T).toFixed(2)} kPa K⁻¹）</strong>：定容下壓強 p 與<strong>開爾文溫度 T (K)</strong> 成正比（斜率 = nR/V），直線外推通過 0 K 原點。`, en: `<strong>p–T Relationship (p/T ≈ ${(p / T).toFixed(2)} kPa K⁻¹)</strong>: At constant V, p is directly proportional to <strong>Kelvin T (K)</strong> (slope = nR/V).`, bi: `<strong>p–T 關係 (p/T ≈ ${(p / T).toFixed(2)} kPa K⁻¹)</strong>：定容下 p 正比於<strong>開氏 T (K)</strong>（斜率 = nR/V），通過 0 K 原點。` });
+      }
     }
 
     // REAL 60fps Canvas Bouncing-Molecules Simulator for Heat Ch 5!
@@ -1076,17 +1207,17 @@ let katexRetries = 0;
       } else if (mode === 'compress') {
         readout.innerHTML = t({ zh: `<strong>恆溫壓縮 (V ➔ ½V，溫度 300 K 不變)</strong>：留意兩箱粒子<strong>飛行速率完全相同</strong>！壓強倍增純粹因為單位體積分子密度加倍 ➔ <strong>每秒撞牆次數倍增</strong>。`, en: `<strong>Isothermal Compression (V ➔ ½V, Fixed 300 K)</strong>: Notice both boxes have the <strong>EXACT SAME particle speed</strong>! Pressure doubles purely from 2× wall collision frequency.`, bi: `<strong>恆溫壓縮 (T = 300 K 不變)</strong>：兩箱粒子<strong>速率完全相同</strong>！純因體積減半令<strong>撞牆頻率倍增</strong> ➔ p 變 2 倍。` });
       } else {
-        readout.innerHTML = t({ zh: `<strong>同溫 300 K 輕重氣體對比 (He vs O₂)</strong>：溫度相同 ➔ <strong>單分子平均動能 ½mc̄² 完全相等</strong>！輕的氦原子 (4 g/mol) 速率比氧分子 (32 g/mol) 快 √8 ≈ 2.83 倍。`, en: `<strong>Same T = 300 K (He vs O₂)</strong>: Both have the <strong>EXACT SAME average molecular KE</strong>! Lighter He moves √8 ≈ 2.83× faster than heavier O₂.`, bi: `<strong>同溫對比 (He vs O₂)</strong>：兩者<strong>單分子平均動能完全相等</strong>；較輕的 He 速率快 2.83 倍！` });
+        readout.innerHTML = t({ zh: `<strong>同溫 300 K 輕重氣體對比 (He vs O₂)</strong>：溫度相同 ➔ <strong>單分子平均動能 ½mc̄² 完全相等</strong>！輕的氦原子 (0.004 kg mol⁻¹) 速率比氧分子 (0.032 kg mol⁻¹) 快 √8 ≈ 2.83 倍。`, en: `<strong>Same T = 300 K (He vs O₂)</strong>: Both have the <strong>EXACT SAME average molecular KE</strong>! Lighter He moves √8 ≈ 2.83× faster than heavier O₂.`, bi: `<strong>同溫對比 (He vs O₂)</strong>：兩者<strong>單分子平均動能完全相等</strong>；較輕的 He 速率快 2.83 倍！` });
       }
 
-      const boxL = { x: 22, y: 26, w: 205, h: 140, flash: 0, label: mode === 'gases' ? 'He (4 g/mol · 快 2.83×)' : '300 K · 體積 V (基準 p₀)' };
+      const boxL = { x: 22, y: 26, w: 205, h: 140, flash: 0, label: mode === 'gases' ? 'He (0.004 kg mol⁻¹ · 快 2.83×)' : '300 K · 體積 V (基準 p₀)' };
       const boxR = {
         x: mode === 'compress' ? 325 : 292,
         y: 26,
         w: mode === 'compress' ? 104 : 205,
         h: 140,
         flash: 0,
-        label: mode === 'heat' ? '600 K · V 不變 (p = 2p₀)' : mode === 'compress' ? '300 K · ½V (p = 2p₀)' : 'O₂ (32 g/mol · 動能相同)'
+        label: mode === 'heat' ? '600 K · V 不變 (p = 2p₀)' : mode === 'compress' ? '300 K · ½V (p = 2p₀)' : 'O₂ (0.032 kg mol⁻¹ · 動能相同)'
       };
 
       const spdL = mode === 'gases' ? 3.2 : 1.7;
@@ -1162,16 +1293,20 @@ let katexRetries = 0;
 
     function renderForce6Sim(box) {
       const ang = Number(appState.simState.force6Angle), tPct = Number(appState.simState.force6Time);
+      const showComp = Boolean(appState.simState.force6Overlay);
       box.innerHTML = `
-        <div class="sim-goal-banner">🎯 ${t({ zh: `觀察任務：拖動飛行時間滑桿至 50%（最高點），觀察綠箭咀 v_x 全程等長、最高點只有橙箭咀 v_y = 0，而紅箭咀 g 永遠向下！再比較 35° 與 55° 互補角同射程！`, en: `Goal: Drag flight time to 50% (peak) to verify green v_x stays constant while only orange v_y = 0 and red g still points down! Compare 35° vs 55° equal range.`, bi: `觀察任務：拉時間滑桿至 50% 最高點，確認綠箭咀 v_x 不變、v_y = 0、紅箭咀 g 仍向下；再對比 35° 與 55° 互補角射程！` })}</div>
+        <div class="sim-goal-banner">🎯 ${t({ zh: `觀察任務（真實 g = 9.81 m s⁻²，u = 20 m s⁻¹）：拖動飛行時間至 50% 最高點，確認 v_y = 0 但 v_x ≠ 0（故最高點動能絕不為零！）；開啟「互補角 90°−θ 軌跡」對比相同射程 R 與不同飛行時間！`, en: `Goal (True g = 9.81 m s⁻², u = 20 m s⁻¹): Drag time to 50% (peak) to confirm v_y = 0 while v_x ≠ 0 (non-zero KE at peak!), and overlay the complementary (90°−θ) trajectory!`, bi: `觀察任務（真實 g = 9.81 m s⁻², u = 20 m s⁻¹）：拉時間至 50% 最高點驗證 v_y = 0 但動能非零，並開啟「互補角 (90°−θ) 虛線軌跡」對比射程 R 與最高高度 H！` })}</div>
         <div class="sim-controls">
-          <button type="button" class="pill-btn ${ang === 0 ? `active` : ``}" onclick="setForce6Angle(0)">0° (${t({ zh: `平拋`, en: `Flat`, bi: `平拋` })})</button>
+          <button type="button" class="pill-btn ${ang === 0 ? `active` : ``}" onclick="setForce6Angle(0)">0° (${t({ zh: `高台平拋 h=20m`, en: `Horizontal`, bi: `高台平拋` })})</button>
+          <button type="button" class="pill-btn ${ang === 30 ? `active` : ``}" onclick="setForce6Angle(30)">30°</button>
           <button type="button" class="pill-btn ${ang === 35 ? `active` : ``}" onclick="setForce6Angle(35)">35°</button>
-          <button type="button" class="pill-btn ${ang === 45 ? `active` : ``}" onclick="setForce6Angle(45)">45° (${t({ zh: `最遠`, en: `Max R`, bi: `最遠` })})</button>
-          <button type="button" class="pill-btn ${ang === 55 ? `active` : ``}" onclick="setForce6Angle(55)">55° (${t({ zh: `互補角`, en: `Comp.`, bi: `互補角` })})</button>
+          <button type="button" class="pill-btn ${ang === 45 ? `active` : ``}" onclick="setForce6Angle(45)">45° (${t({ zh: `最遠 R`, en: `Max R`, bi: `最遠射程` })})</button>
+          <button type="button" class="pill-btn ${ang === 55 ? `active` : ``}" onclick="setForce6Angle(55)">55°</button>
+          <button type="button" class="pill-btn ${ang === 60 ? `active` : ``}" onclick="setForce6Angle(60)">60°</button>
+          ${ang > 0 && ang !== 45 ? `<button type="button" class="pill-btn ${showComp ? `active` : ``}" onclick="toggleForce6Overlay()">${showComp ? `✓ 已疊加互補角 ${90 - ang}°` : `+ 疊加互補角 ${90 - ang}°`}</button>` : ``}
         </div>
         <div class="slider-field">
-          <div class="slider-label-row"><label for="f6-slider">${t({ zh: `飛行時間進度 t`, en: `Flight Time Progress`, bi: `飛行進度 Time` })}</label><span class="slider-val" id="f6-time-val">${tPct}%</span></div>
+          <div class="slider-label-row"><label for="f6-slider">${t({ zh: `飛行時間進度 t`, en: `Flight Time Progress t`, bi: `飛行時間進度 t` })}</label><span class="slider-val" id="f6-time-val">${tPct}%</span></div>
           <input type="range" id="f6-slider" min="0" max="100" value="${tPct}" oninput="updateForce6Time(this.value)">
         </div>
         <div class="sim-stage" id="f6-stage"></div>
@@ -1181,62 +1316,184 @@ let katexRetries = 0;
 
     function updateForce6Visual() {
       const ang = Number(appState.simState.force6Angle), tPct = Number(appState.simState.force6Time);
+      const showComp = Boolean(appState.simState.force6Overlay);
       const valEl = document.getElementById(`f6-time-val`), stage = document.getElementById(`f6-stage`), readout = document.getElementById(`f6-readout`);
       if (!stage || !readout || !valEl) return;
-      valEl.textContent = `${tPct}%`;
+      const g = 9.81, u = 20; // m s^-1, mass m = 1.0 kg for KE display
       const f = tPct / 100;
-      let pathPts = ``, px = 40, py = 145, vxLen = 40, vyLen = 0;
+      const xOrigin = 34, yGround = 152, scalePx = 6.6; // 41 m max range * 6.6 ≈ 270 px
+      let Ttot = 0, tNow = 0, vx = 0, uy = 0, vy = 0, xM = 0, yM = 0, Rmax = 0, Hmax = 0;
+      let pathPts = ``, compPts = ``, compLabel = ``;
+
       if (ang === 0) {
-        for (let i = 0; i <= 20; i++) { const s = i / 20; pathPts += `${i === 0 ? `M` : `L`}${(40 + s * 250).toFixed(1)},${(35 + (s * s) * 110).toFixed(1)} `; }
-        px = 40 + f * 250; py = 35 + (f * f) * 110; vxLen = 44; vyLen = f * 48;
+        const h0 = 18; // 18 m cliff
+        Ttot = Math.sqrt((2 * h0) / g);
+        tNow = f * Ttot;
+        vx = u; uy = 0; vy = -g * tNow;
+        xM = vx * tNow; yM = Math.max(0, h0 - 0.5 * g * tNow * tNow);
+        Rmax = vx * Ttot; Hmax = h0;
+        for (let i = 0; i <= 28; i++) {
+          const ti = (i / 28) * Ttot;
+          const sx = xOrigin + (vx * ti) * scalePx;
+          const sy = yGround - (h0 - 0.5 * g * ti * ti) * scalePx;
+          pathPts += `${i === 0 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)} `;
+        }
       } else {
-        const rangeScale = ang === 45 ? 270 : 254, peakH = ang === 35 ? 55 : (ang === 45 ? 82 : 108);
-        for (let i = 0; i <= 24; i++) { const s = i / 24; pathPts += `${i === 0 ? `M` : `L`}${(40 + s * rangeScale).toFixed(1)},${(145 - 4 * peakH * s * (1 - s)).toFixed(1)} `; }
-        px = 40 + f * rangeScale; py = 145 - 4 * peakH * f * (1 - f); vxLen = ang === 35 ? 46 : (ang === 45 ? 38 : 30); vyLen = (f - 0.5) * 2 * (ang === 35 ? 28 : (ang === 45 ? 40 : 50));
+        const rad = (ang * Math.PI) / 180;
+        vx = u * Math.cos(rad); uy = u * Math.sin(rad);
+        Ttot = (2 * uy) / g;
+        tNow = f * Ttot;
+        vy = uy - g * tNow;
+        xM = vx * tNow; yM = Math.max(0, uy * tNow - 0.5 * g * tNow * tNow);
+        Rmax = (u * u * Math.sin(2 * rad)) / g;
+        Hmax = (uy * uy) / (2 * g);
+        for (let i = 0; i <= 32; i++) {
+          const ti = (i / 32) * Ttot;
+          const sx = xOrigin + (vx * ti) * scalePx;
+          const sy = yGround - (uy * ti - 0.5 * g * ti * ti) * scalePx;
+          pathPts += `${i === 0 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)} `;
+        }
+        if (showComp && ang !== 45) {
+          const cAng = 90 - ang, cRad = (cAng * Math.PI) / 180;
+          const cvx = u * Math.cos(cRad), cuy = u * Math.sin(cRad), cT = (2 * cuy) / g;
+          for (let i = 0; i <= 32; i++) {
+            const ti = (i / 32) * cT;
+            const sx = xOrigin + (cvx * ti) * scalePx;
+            const sy = yGround - (cuy * ti - 0.5 * g * ti * ti) * scalePx;
+            compPts += `${i === 0 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)} `;
+          }
+          const cPeakX = xOrigin + (Rmax / 2) * scalePx;
+          const cPeakY = yGround - ((cuy * cuy) / (2 * g)) * scalePx;
+          compLabel = `<path d="${compPts}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/><text x="${cPeakX.toFixed(1)}" y="${Math.max(15, cPeakY - 5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">互補角 ${cAng}° (同射程 R=${Rmax.toFixed(1)} m, T=${cT.toFixed(2)} s)</text>`;
+        }
       }
-      const isPeak = ang > 0 && Math.abs(tPct - 50) <= 4;
-      stage.innerHTML = `<svg viewBox="0 0 360 175" width="100%" style="max-height:195px;"><defs><marker id="arr-vx" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--data-3)"/></marker><marker id="arr-vy" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--secondary)"/></marker><marker id="arr-g" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--error)"/></marker></defs><line x1="20" y1="145" x2="340" y2="145" stroke="var(--on-surface-variant)" stroke-width="2"/><path d="${pathPts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="var(--accent)"/><line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${(px + vxLen).toFixed(1)}" y2="${py.toFixed(1)}" stroke="var(--data-3)" stroke-width="3" marker-end="url(#arr-vx)"/>${Math.abs(vyLen) > 3 ? `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${(py + vyLen).toFixed(1)}" stroke="var(--secondary)" stroke-width="3" marker-end="url(#arr-vy)"/>` : ``}<line x1="${(px - 14).toFixed(1)}" y1="${py.toFixed(1)}" x2="${(px - 14).toFixed(1)}" y2="${(py + 26).toFixed(1)}" stroke="var(--error)" stroke-width="2.5" marker-end="url(#arr-g)"/><text x="26" y="22" font-size="11" font-weight="700" fill="var(--data-3)">綠：v_x 恆定</text><text x="115" y="22" font-size="11" font-weight="700" fill="var(--secondary)">橙：v_y</text><text x="178" y="22" font-size="11" font-weight="700" fill="var(--error)">紅：g 恆向下</text></svg>`;
-      if (isPeak) readout.innerHTML = t({ zh: `<strong>最高點 (t = 50%)</strong>：豎直速度 v_y = 0，但水平速度 <strong>v_x 保持不變 (非零)</strong>，加速度 <strong>g 仍為 9.81 m s⁻² 向下</strong>！`, en: `<strong>At Peak (t = 50%)</strong>: v_y = 0, BUT <strong>v_x is non-zero</strong> and acceleration is STILL <strong>9.81 m s⁻² downwards</strong>!`, bi: `<strong>最高點</strong>：只有 v_y = 0；<strong>v_x ≠ 0</strong> 且重力加速度 <strong>g 依然向下</strong>！` });
-      else if (ang === 35 || ang === 55) readout.innerHTML = t({ zh: `<strong>互補角 (${ang}°)</strong>：35° 與 55° 水平射程 R 完全相等；但 35° 飛得較矮，飛行時間更短！綠箭咀 v_x 全程等長。`, en: `<strong>Complementary Angle (${ang}°)</strong>: 35° and 55° give the exact same horizontal range R; 35° flies lower and lands earlier!`, bi: `<strong>互補角 (${ang}°)</strong>：35° 與 55° 射程相等；35° 高度較低、飛行時間較短！` });
-      else readout.innerHTML = t({ zh: `綠箭咀 <strong>v_x 恆定不變</strong>；橙箭咀 <strong>v_y 隨時間受重力 g 改變</strong>；紅箭咀 <strong>g 永遠向下</strong>。`, en: `Green <strong>v_x stays constant</strong>; Orange <strong>v_y changes under gravity</strong>; Red <strong>g always points down</strong>.`, bi: `綠箭咀 <strong>v_x 全程不變</strong>；橙箭咀 <strong>v_y 受重力改變</strong>；紅箭咀 <strong>g 恆向下</strong>。` });
+
+      valEl.textContent = `t = ${tNow.toFixed(2)} s / ${Ttot.toFixed(2)} s (${tPct}%)`;
+      const px = xOrigin + xM * scalePx, py = yGround - yM * scalePx;
+      const vScale = 2.1;
+      const vxPx = vx * vScale, vyPx = -vy * vScale; // SVG y down
+      const speedNow = Math.hypot(vx, vy);
+      const kePct = Math.round(((speedNow * speedNow) / (u * u)) * 100);
+      const isPeak = ang > 0 && Math.abs(tPct - 50) <= 3;
+
+      stage.innerHTML = `<svg viewBox="0 0 360 182" width="100%" style="max-height:210px;">
+        <defs>
+          <marker id="arr-vx" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--data-3)"/></marker>
+          <marker id="arr-vy" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--secondary)"/></marker>
+          <marker id="arr-g" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--error)"/></marker>
+        </defs>
+        <line x1="18" y1="${yGround}" x2="345" y2="${yGround}" stroke="var(--on-surface-variant)" stroke-width="2"/>
+        ${ang === 0 ? `<rect x="18" y="${(yGround - 18 * scalePx).toFixed(1)}" width="16" height="${(18 * scalePx).toFixed(1)}" fill="var(--surface-container-high)" stroke="var(--on-surface-variant)"/>` : ``}
+        ${compLabel}
+        <path d="${pathPts}" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-dasharray="5 4"/>
+        <circle cx="${(xOrigin + Rmax * scalePx).toFixed(1)}" cy="${yGround}" r="3.5" fill="var(--accent)"/>
+        <text x="${(xOrigin + Rmax * scalePx).toFixed(1)}" y="${yGround + 14}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent)">R = ${Rmax.toFixed(1)} m</text>
+        <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6.5" fill="var(--accent)"/>
+        <line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${(px + vxPx).toFixed(1)}" y2="${py.toFixed(1)}" stroke="var(--data-3)" stroke-width="2.8" marker-end="url(#arr-vx)"/>
+        ${Math.abs(vyPx) > 2.5 ? `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${(py + vyPx).toFixed(1)}" stroke="var(--secondary)" stroke-width="2.8" marker-end="url(#arr-vy)"/>` : ``}
+        <line x1="${(px - 12).toFixed(1)}" y1="${py.toFixed(1)}" x2="${(px - 12).toFixed(1)}" y2="${(py + 24).toFixed(1)}" stroke="var(--error)" stroke-width="2.3" marker-end="url(#arr-g)"/>
+        <text x="20" y="16" font-size="10.5" font-weight="700" fill="var(--data-3)">綠 v_x = ${vx.toFixed(1)} m s⁻¹ (恆定)</text>
+        <text x="152" y="16" font-size="10.5" font-weight="700" fill="var(--secondary)">橙 v_y = ${vy.toFixed(1)} m s⁻¹</text>
+        <text x="266" y="16" font-size="10.5" font-weight="700" fill="var(--error)">紅 a = g ↓</text>
+        <text x="20" y="${yGround + 24}" font-size="10" font-weight="700" fill="var(--on-surface-variant)">最高高度 H = ${Hmax.toFixed(1)} m · 總飛行時間 T = ${Ttot.toFixed(2)} s · 瞬時動能 = 初動能之 ${kePct}%</text>
+      </svg>`;
+
+      if (isPeak) {
+        readout.innerHTML = t({ zh: `<strong>最高點 (t = ${(Ttot/2).toFixed(2)} s, H = ${Hmax.toFixed(1)} m)</strong>：豎直分量 <strong>v_y = 0</strong>，但水平分量 <strong>v_x = ${vx.toFixed(1)} m s⁻¹ ≠ 0</strong>（動能仍保留初動能的 <strong>${kePct}% = cos²${ang}°</strong>，絕不為零！），且加速度仍為 <strong>g = 9.81 m s⁻² 向下</strong>！`, en: `<strong>At Peak (t = ${(Ttot/2).toFixed(2)} s)</strong>: <strong>v_y = 0</strong>, while <strong>v_x = ${vx.toFixed(1)} m s⁻¹ ≠ 0</strong> (KE is still <strong>${kePct}% = cos²${ang}°</strong> of initial KE!) and acceleration is STILL <strong>9.81 m s⁻² downwards</strong>!`, bi: `<strong>最高點 (H = ${Hmax.toFixed(1)} m)</strong>：只有 v_y = 0；<strong>v_x = ${vx.toFixed(1)} m s⁻¹ ≠ 0</strong>（動能 = 初動能 × <strong>${kePct}%</strong>，絕非零！）且 <strong>g = 9.81 m s⁻² 依然向下</strong>！` });
+      } else {
+        readout.innerHTML = t({ zh: `<strong>瞬時狀態 (x = ${xM.toFixed(1)} m, y = ${yM.toFixed(1)} m)</strong>：合速率 v = √(v_x² + v_y²) = <strong>${speedNow.toFixed(1)} m s⁻¹</strong>；水平射程 R = <strong>${Rmax.toFixed(1)} m</strong>（45° 時達最大 ${(u*u/g).toFixed(1)} m）。`, en: `<strong>Instantaneous State (x = ${xM.toFixed(1)} m, y = ${yM.toFixed(1)} m)</strong>: Speed v = <strong>${speedNow.toFixed(1)} m s⁻¹</strong>; Horizontal Range R = <strong>${Rmax.toFixed(1)} m</strong>.`, bi: `<strong>位置 (${xM.toFixed(1)} m, ${yM.toFixed(1)} m)</strong>：合速率 v = <strong>${speedNow.toFixed(1)} m s⁻¹</strong> · 射程 R = <strong>${Rmax.toFixed(1)} m</strong> · 總時間 T = <strong>${Ttot.toFixed(2)} s</strong>。` });
+      }
     }
 
     function renderForce7Sim(box) {
+      if (__f7AnimId) { cancelAnimationFrame(__f7AnimId); __f7AnimId = null; }
       const mode = appState.simState.force7Mode, scen = appState.simState.force7Scenario;
       box.innerHTML = `
-        <div class="sim-goal-banner">🎯 ${t({ zh: `觀察任務：先看俯視圖理解為何 F_c ⊥ v 永遠不作功；再切換三大必考情境自由體圖 (FBD)，留意圖上絕不會多畫一個叫「向心力」的箭咀！`, en: `Goal: Verify why F_c ⊥ v does zero work, then switch across the 3 classic FBDs—notice we NEVER draw an extra arrow labelled 'centripetal force'!`, bi: `觀察任務：確認 F_c ⊥ v 不作功，再切換三大 FBD，緊記只畫真實接觸力與重力，絕不多畫「向心力」箭咀！` })}</div>
+        <div class="sim-goal-banner">🎯 ${t({ zh: `觀察任務：先看動態俯視圖驗證切線速度 v 與向心力 F_c 永遠保持 90°（故 W = 0 不作功）；再切換四大必考孤立物體圖 (FBD)，緊記向心力必指向「水平圓心」（絕非沿斜面向上），且圖上絕不多畫一個叫 F_c 的箭咀！`, en: `Goal: Watch the live rotating top-view proving F_c ⊥ v (zero work done), then inspect the 4 HKDSE FBDs—never draw an extra arrow labelled 'centripetal force', and note F_c points horizontally to the circle centre!`, bi: `觀察任務：先看動態俯視圖驗證 F_c ⊥ v 恆成 90° 不作功，再切換四大 DSE 孤立物體圖（向心力必指向水平圓心，且絕不多畫「向心力」箭咀）！` })}</div>
         <div class="sim-controls">
-          <button type="button" class="pill-btn ${mode === `work` ? `active` : ``}" onclick="setForce7Mode('work')">${t({ zh: `為何 F_c 不作功 (俯視)`, en: `Why Zero Work (Top)`, bi: `為何不作功 (90° 垂直)` })}</button>
-          <button type="button" class="pill-btn ${mode === `fbd` ? `active` : ``}" onclick="setForce7Mode('fbd')">${t({ zh: `三大情境真實受力圖 FBD`, en: `3 Classic FBDs`, bi: `三大情境 FBD` })}</button>
+          <button type="button" class="pill-btn ${mode === `work` ? `active` : ``}" onclick="setForce7Mode('work')">${t({ zh: `動態俯視：F_c ⊥ v 不作功`, en: `Live Top-View: Zero Work`, bi: `動態俯視 (F_c ⊥ v 不作功)` })}</button>
+          <button type="button" class="pill-btn ${mode === `fbd` ? `active` : ``}" onclick="setForce7Mode('fbd')">${t({ zh: `四大必考孤立物體圖 (FBD)`, en: `4 Classic HKDSE FBDs`, bi: `四大必考孤立物體圖 FBD` })}</button>
         </div>
-        ${mode === `fbd` ? `<div class="sim-controls"><button type="button" class="pill-btn ${scen === `flat` ? `active` : ``}" onclick="setForce7Scen('flat')">${t({ zh: `水平轉彎車`, en: `Flat Turn`, bi: `水平彎道` })}</button><button type="button" class="pill-btn ${scen === `banked` ? `active` : ``}" onclick="setForce7Scen('banked')">${t({ zh: `光滑斜彎道`, en: `Banked Road`, bi: `斜彎道` })}</button><button type="button" class="pill-btn ${scen === `conical` ? `active` : ``}" onclick="setForce7Scen('conical')">${t({ zh: `圓錐擺`, en: `Conical Pendulum`, bi: `圓錐擺` })}</button></div>` : ``}
+        ${mode === `fbd` ? `<div class="sim-controls">
+          <button type="button" class="pill-btn ${scen === `flat` ? `active` : ``}" onclick="setForce7Scen('flat')">${t({ zh: `水平彎道`, en: `Flat Turn`, bi: `水平彎道` })}</button>
+          <button type="button" class="pill-btn ${scen === `banked` ? `active` : ``}" onclick="setForce7Scen('banked')">${t({ zh: `光滑斜彎道／側傾飛機`, en: `Banked Turn / Aircraft`, bi: `斜彎道／側傾飛機` })}</button>
+          <button type="button" class="pill-btn ${scen === `conical` ? `active` : ``}" onclick="setForce7Scen('conical')">${t({ zh: `圓錐擺`, en: `Conical Pendulum`, bi: `圓錐擺` })}</button>
+          <button type="button" class="pill-btn ${scen === `arch` ? `active` : ``}" onclick="setForce7Scen('arch')">${t({ zh: `拱橋最高點`, en: `Arch Bridge Crest`, bi: `拱橋最高點` })}</button>
+        </div>` : ``}
         <div class="sim-stage" id="f7-stage"></div>
         <div class="sim-readout" id="f7-readout"></div>`;
       updateForce7Visual();
     }
 
     function updateForce7Visual() {
+      if (__f7AnimId) { cancelAnimationFrame(__f7AnimId); __f7AnimId = null; }
       const mode = appState.simState.force7Mode, scen = appState.simState.force7Scenario, stage = document.getElementById(`f7-stage`), readout = document.getElementById(`f7-readout`);
       if (!stage || !readout) return;
       if (mode === `work`) {
-        stage.innerHTML = `<svg viewBox="0 0 360 175" width="100%" style="max-height:195px;"><defs><marker id="arr-f7v" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--data-3)"/></marker><marker id="arr-f7f" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--error)"/></marker></defs><circle cx="180" cy="90" r="62" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/><circle cx="180" cy="90" r="4" fill="var(--on-surface)"/><circle cx="242" cy="90" r="8" fill="var(--accent)"/><line x1="242" y1="90" x2="194" y2="90" stroke="var(--error)" stroke-width="3" marker-end="url(#arr-f7f)"/><line x1="242" y1="90" x2="242" y2="34" stroke="var(--data-3)" stroke-width="3" marker-end="url(#arr-f7v)"/><rect x="232" y="80" width="10" height="10" fill="none" stroke="var(--on-surface)" stroke-width="1.5"/><text x="215" y="108" font-size="11" font-weight="700" fill="var(--error)">F_c 指向圓心</text><text x="252" y="45" font-size="11" font-weight="700" fill="var(--data-3)">切線速度 v</text></svg>`;
-        readout.innerHTML = t({ zh: `<strong>F_c ⊥ v (夾角恆為 90°)</strong>：向心力<strong>不作功 (W = F s cos 90° = 0)</strong> ➔ 速率與動能恆定不變，只改變速度方向！`, en: `<strong>F_c ⊥ v (always 90°)</strong>: Zero work done (W = 0) ➔ speed & KE stay constant; only direction changes!`, bi: `<strong>F_c ⊥ v (90°)</strong> ➔ <strong>W = 0 不作功</strong> ➔ 速率與動能不變！` });
+        stage.innerHTML = `<svg id="f7-live-svg" viewBox="0 0 360 175" width="100%" style="max-height:195px;">
+          <defs>
+            <marker id="arr-f7v" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--data-3)"/></marker>
+            <marker id="arr-f7f" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--error)"/></marker>
+          </defs>
+          <circle cx="180" cy="88" r="58" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="180" cy="88" r="4" fill="var(--on-surface)"/>
+          <text x="180" y="103" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">圓心 O</text>
+          <path id="f7-right-angle" d="" fill="none" stroke="var(--on-surface)" stroke-width="1.6"/>
+          <line id="f7-fc-line" x1="238" y1="88" x2="192" y2="88" stroke="var(--error)" stroke-width="3" marker-end="url(#arr-f7f)"/>
+          <line id="f7-v-line" x1="238" y1="88" x2="238" y2="36" stroke="var(--data-3)" stroke-width="3" marker-end="url(#arr-f7v)"/>
+          <circle id="f7-ball" cx="238" cy="88" r="7.5" fill="var(--accent)"/>
+          <text x="16" y="20" font-size="11" font-weight="700" fill="var(--data-3)">綠：瞬時切線速度 v</text>
+          <text x="16" y="36" font-size="11" font-weight="700" fill="var(--error)">紅：向心力 F_c (恆指圓心)</text>
+          <text x="16" y="164" font-size="10.5" font-weight="700" fill="var(--on-surface-variant)">夾角恆為 90° ➔ W = F_c s cos 90° = 0 (動能不變，動量方向時刻改變！)</text>
+        </svg>`;
+        readout.innerHTML = t({ zh: `<strong>F_c ⊥ v (夾角時刻保持 90°)</strong>：向心力<strong>永遠不作功 (W = 0)</strong> ➔ 速率與動能恆定不變；但因<strong>速度方向時刻改變</strong>，故速度 v 與動量 mv 並非恆量（存在向心加速度 a = v²/r）！`, en: `<strong>F_c ⊥ v (always 90°)</strong>: Zero work done (W = 0) ➔ speed & KE stay constant, while velocity & momentum continuously change direction!`, bi: `<strong>F_c ⊥ v (恆成 90°)</strong> ➔ <strong>W = 0 不作功</strong> ➔ 速率與動能不變，但速度與動量方向時刻改變！` });
+        let theta = 0;
+        const stepAnim = () => {
+          const svg = document.getElementById('f7-live-svg');
+          if (!svg || appState.chapter !== 'force7' || appState.simState.force7Mode !== 'work') return;
+          theta -= 0.022;
+          const cx = 180, cy = 88, R = 58;
+          const bx = cx + R * Math.cos(theta), by = cy + R * Math.sin(theta);
+          const ux = -Math.cos(theta), uy = -Math.sin(theta); // inward unit
+          const tx = Math.sin(theta), ty = -Math.cos(theta); // CCW tangent in SVG y-down
+          const ball = document.getElementById('f7-ball');
+          const fc = document.getElementById('f7-fc-line');
+          const vl = document.getElementById('f7-v-line');
+          const ra = document.getElementById('f7-right-angle');
+          if (ball && fc && vl && ra) {
+            ball.setAttribute('cx', bx.toFixed(1)); ball.setAttribute('cy', by.toFixed(1));
+            fc.setAttribute('x1', bx.toFixed(1)); fc.setAttribute('y1', by.toFixed(1));
+            fc.setAttribute('x2', (bx + ux * 42).toFixed(1)); fc.setAttribute('y2', (by + uy * 42).toFixed(1));
+            vl.setAttribute('x1', bx.toFixed(1)); vl.setAttribute('y1', by.toFixed(1));
+            vl.setAttribute('x2', (bx + tx * 46).toFixed(1)); vl.setAttribute('y2', (by + ty * 46).toFixed(1));
+            const s = 9;
+            const p1x = bx + ux * s, p1y = by + uy * s;
+            const p2x = p1x + tx * s, p2y = p1y + ty * s;
+            const p3x = bx + tx * s, p3y = by + ty * s;
+            ra.setAttribute('d', `M${p1x.toFixed(1)},${p1y.toFixed(1)} L${p2x.toFixed(1)},${p2y.toFixed(1)} L${p3x.toFixed(1)},${p3y.toFixed(1)}`);
+          }
+          __f7AnimId = requestAnimationFrame(stepAnim);
+        };
+        stepAnim();
       } else if (scen === `flat`) {
-        stage.innerHTML = `<svg viewBox="0 0 360 175" width="100%" style="max-height:195px;"><line x1="40" y1="130" x2="320" y2="130" stroke="var(--on-surface)" stroke-width="3"/><rect x="150" y="95" width="60" height="35" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><line x1="180" y1="95" x2="180" y2="45" stroke="var(--data-3)" stroke-width="3"/><text x="188" y="55" font-size="12" font-weight="700" fill="var(--data-3)">R</text><line x1="180" y1="130" x2="180" y2="168" stroke="var(--secondary)" stroke-width="3"/><text x="188" y="164" font-size="12" font-weight="700" fill="var(--secondary)">mg</text><line x1="150" y1="126" x2="90" y2="126" stroke="var(--error)" stroke-width="3.5"/><text x="85" y="116" font-size="12" font-weight="700" fill="var(--error)">靜摩擦力 f (= F_c)</text></svg>`;
-        readout.innerHTML = t({ zh: `<strong>水平彎道 (只畫 3 個真實力)</strong>：R = mg（豎直平衡），由輪胎與路面的<strong>靜摩擦力 f</strong> 提供向心力：f = mv²/r。`, en: `<strong>Flat Road (3 real forces only)</strong>: R = mg vertically; <strong>static friction f</strong> provides centripetal force: f = mv²/r.`, bi: `<strong>水平彎道</strong>：R = mg；由<strong>靜摩擦力 f</strong> 提供向心力 f = mv²/r。` });
+        stage.innerHTML = `<svg viewBox="0 0 360 175" width="100%" style="max-height:195px;"><defs><marker id="f7a1" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--data-3)"/></marker><marker id="f7a2" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--secondary)"/></marker><marker id="f7a3" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--error)"/></marker></defs><line x1="35" y1="130" x2="325" y2="130" stroke="var(--on-surface)" stroke-width="3"/><rect x="160" y="95" width="60" height="35" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><line x1="190" y1="95" x2="190" y2="44" stroke="var(--data-3)" stroke-width="3" marker-end="url(#f7a1)"/><text x="198" y="54" font-size="11.5" font-weight="700" fill="var(--data-3)">法向反作用力 R</text><line x1="190" y1="130" x2="190" y2="168" stroke="var(--secondary)" stroke-width="3" marker-end="url(#f7a2)"/><text x="198" y="164" font-size="11.5" font-weight="700" fill="var(--secondary)">重力 mg</text><line x1="160" y1="126" x2="92" y2="126" stroke="var(--error)" stroke-width="3.5" marker-end="url(#f7a3)"/><text x="48" y="114" font-size="11" font-weight="700" fill="var(--error)">← 指向水平圓心：靜摩擦力 f (= mv²/r)</text></svg>`;
+        readout.innerHTML = t({ zh: `<strong>水平彎道（孤立物體圖只畫 3 個真實力）</strong>：豎直 R = mg；由輪胎側向<strong>靜摩擦力 f</strong> 提供向心力：<strong>f = mv²/r ≤ f_max</strong>（超速即向外打滑！）。`, en: `<strong>Flat Turn (3 real forces only)</strong>: R = mg vertically; sideways <strong>static friction f</strong> provides centripetal force: f = mv²/r ≤ f_max.`, bi: `<strong>水平彎道</strong>：R = mg；由側向<strong>靜摩擦力 f</strong> 提供向心力 f = mv²/r。` });
       } else if (scen === `banked`) {
-        stage.innerHTML = `<svg viewBox="0 0 360 175" width="100%" style="max-height:195px;"><polygon points="70,145 290,145 290,85" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/><circle cx="195" cy="103" r="13" fill="var(--accent)"/><line x1="195" y1="103" x2="195" y2="160" stroke="var(--secondary)" stroke-width="3"/><text x="204" y="158" font-size="12" font-weight="700" fill="var(--secondary)">mg</text><line x1="195" y1="103" x2="175" y2="36" stroke="var(--data-3)" stroke-width="3"/><text x="155" y="42" font-size="12" font-weight="700" fill="var(--data-3)">法向力 R</text><line x1="195" y1="103" x2="125" y2="103" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="4 3"/><text x="115" y="94" font-size="11" font-weight="700" fill="var(--error)">R sin θ = F_c</text></svg>`;
-        readout.innerHTML = t({ zh: `<strong>光滑斜彎道 (只畫 R 與 mg 兩力)</strong>：R cos θ = mg；法向力水平分量 <strong>R sin θ</strong> 提供向心力（tan θ = v²/rg）。`, en: `<strong>Smooth Banked Road (only R and mg)</strong>: Horizontal component <strong>R sin θ</strong> provides F_c (tan θ = v²/rg).`, bi: `<strong>光滑斜彎道</strong>：<strong>R sin θ</strong> 提供向心力 ➔ tan θ = v²/(rg)。` });
+        stage.innerHTML = `<svg viewBox="0 0 360 175" width="100%" style="max-height:195px;"><defs><marker id="f7b1" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--data-3)"/></marker><marker id="f7b2" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--secondary)"/></marker><marker id="f7b3" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--error)"/></marker></defs><polygon points="75,148 300,148 300,84" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/><circle cx="205" cy="102" r="12" fill="var(--accent)"/><line x1="205" y1="102" x2="205" y2="162" stroke="var(--secondary)" stroke-width="3" marker-end="url(#f7b2)"/><text x="213" y="160" font-size="11.5" font-weight="700" fill="var(--secondary)">mg</text><line x1="205" y1="102" x2="184" y2="32" stroke="var(--data-3)" stroke-width="3" marker-end="url(#f7b1)"/><text x="192" y="36" font-size="11.5" font-weight="700" fill="var(--data-3)">R (或升力 L)</text><line x1="205" y1="102" x2="112" y2="102" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#f7b3)"/><text x="40" y="93" font-size="10.5" font-weight="700" fill="var(--error)">← 指向水平圓心 (非沿斜面!)：R sin θ = mv²/r</text><text x="108" y="143" font-size="11" font-weight="700" fill="var(--on-surface)">θ</text></svg>`;
+        readout.innerHTML = t({ zh: `<strong>光滑斜彎道／側傾盤旋飛機（只畫 R/L 與 mg 兩力）</strong>：圓周平面是<strong>水平面</strong>！豎直 <strong>R cos θ = mg</strong>（故 R > mg！），水平分量 <strong>R sin θ = mv²/r</strong> ➔ <strong>tan θ = v²/(rg)</strong>。`, en: `<strong>Banked Turn / Aircraft (only R/L and mg)</strong>: The circle is HORIZONTAL! R cos θ = mg (so R > mg!) and horizontal <strong>R sin θ = mv²/r</strong> ➔ tan θ = v²/(rg).`, bi: `<strong>斜彎道／側傾飛機</strong>：圓心在<strong>水平方向</strong>！R cos θ = mg 且 <strong>R sin θ = mv²/r</strong> ➔ tan θ = v²/(rg)。` });
+      } else if (scen === `conical`) {
+        stage.innerHTML = `<svg viewBox="0 0 360 175" width="100%" style="max-height:195px;"><defs><marker id="f7c1" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--data-3)"/></marker><marker id="f7c2" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--secondary)"/></marker><marker id="f7c3" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--error)"/></marker></defs><circle cx="170" cy="18" r="4" fill="var(--on-surface)"/><line x1="170" y1="18" x2="170" y2="125" stroke="var(--outline)" stroke-dasharray="4 4" stroke-width="2"/><ellipse cx="170" cy="115" rx="75" ry="14" fill="none" stroke="var(--accent)" stroke-dasharray="3 3" stroke-width="1.5"/><line x1="170" y1="18" x2="245" y2="115" stroke="var(--on-surface)" stroke-width="2.2"/><circle cx="245" cy="115" r="9.5" fill="var(--accent)"/><line x1="245" y1="115" x2="208" y2="67" stroke="var(--data-3)" stroke-width="3.2" marker-end="url(#f7c1)"/><text x="222" y="66" font-size="11.5" font-weight="700" fill="var(--data-3)">繩張力 T</text><line x1="245" y1="115" x2="245" y2="162" stroke="var(--secondary)" stroke-width="3" marker-end="url(#f7c2)"/><text x="253" y="158" font-size="11.5" font-weight="700" fill="var(--secondary)">mg</text><line x1="245" y1="115" x2="176" y2="115" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#f7c3)"/><text x="174" y="52" font-size="10.5" font-weight="700" fill="var(--on-surface)">θ</text><text x="175" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--error)">水平圓半徑 r = L sin θ · T sin θ = m r ω²</text></svg>`;
+        readout.innerHTML = t({ zh: `<strong>圓錐擺（只畫 T 與 mg 兩力）</strong>：豎直 T cos θ = mg，水平分量 <strong>T sin θ = mv²/r = m(L sin θ)ω²</strong>（消去 sin θ 得 cos θ = g/(Lω²)；切記圓半徑是 <strong>r = L sin θ</strong> 而非繩長 L！）。`, en: `<strong>Conical Pendulum (only T and mg)</strong>: T cos θ = mg; horizontal <strong>T sin θ = mv²/r</strong> where radius <strong>r = L sin θ</strong> (NOT string length L!).`, bi: `<strong>圓錐擺</strong>：T cos θ = mg 且 <strong>T sin θ = mv²/r</strong>（圓周半徑 <strong>r = L sin θ</strong>，T 必同時大於 mg 與 F_c）。` });
       } else {
-        stage.innerHTML = `<svg viewBox="0 0 360 175" width="100%" style="max-height:195px;"><circle cx="180" cy="20" r="4" fill="var(--on-surface)"/><line x1="180" y1="20" x2="180" y2="125" stroke="var(--outline)" stroke-dasharray="4 4" stroke-width="2"/><line x1="180" y1="20" x2="245" y2="115" stroke="var(--on-surface)" stroke-width="2.5"/><circle cx="245" cy="115" r="10" fill="var(--accent)"/><line x1="245" y1="115" x2="212" y2="67" stroke="var(--data-3)" stroke-width="3.5"/><text x="224" y="68" font-size="12" font-weight="700" fill="var(--data-3)">張力 T</text><line x1="245" y1="115" x2="245" y2="162" stroke="var(--secondary)" stroke-width="3"/><text x="254" y="158" font-size="12" font-weight="700" fill="var(--secondary)">mg</text><line x1="245" y1="115" x2="180" y2="115" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="4 3"/><text x="195" y="132" font-size="11" font-weight="700" fill="var(--error)">r = L sin θ</text></svg>`;
-        readout.innerHTML = t({ zh: `<strong>圓錐擺 (只畫 T 與 mg 兩力)</strong>：T cos θ = mg；水平分量 <strong>T sin θ</strong> 提供向心力（切記圓周半徑 r = L sin θ，且 T 必大於 mg 與 F_c）。`, en: `<strong>Conical Pendulum</strong>: T cos θ = mg; <strong>T sin θ</strong> provides F_c with radius r = L sin θ (T > mg and T > F_c).`, bi: `<strong>圓錐擺</strong>：<strong>T sin θ</strong> 提供向心力，圓半徑 r = L sin θ，T 永遠大於 F_c！` });
+        stage.innerHTML = `<svg viewBox="0 0 360 175" width="100%" style="max-height:195px;"><defs><marker id="f7d1" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--data-3)"/></marker><marker id="f7d2" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--secondary)"/></marker></defs><path d="M 45 155 Q 180 65 315 155" fill="none" stroke="var(--on-surface)" stroke-width="3"/><rect x="154" y="83" width="52" height="26" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><line x1="180" y1="83" x2="180" y2="46" stroke="var(--data-3)" stroke-width="3" marker-end="url(#f7d1)"/><text x="188" y="52" font-size="11.5" font-weight="700" fill="var(--data-3)">法向反作用力 R (較小)</text><line x1="180" y1="109" x2="180" y2="164" stroke="var(--secondary)" stroke-width="3.2" marker-end="url(#f7d2)"/><text x="188" y="156" font-size="11.5" font-weight="700" fill="var(--secondary)">重力 mg (較大，指向下方圓心)</text><circle cx="180" cy="170" r="3" fill="var(--error)"/><text x="24" y="24" font-size="10.5" font-weight="700" fill="var(--error)">圓心在橋下方 ➔ mg − R = mv²/r (R &lt; mg；當 v = √(rg) 時 R = 0 離地!)</text></svg>`;
+        readout.innerHTML = t({ zh: `<strong>勻速過拱橋最高點（只畫向上 R 與向下 mg）</strong>：因圓心在橋正下方，合力必須向下指向圓心 ➔ <strong>mg − R = mv²/r</strong>（故 R = mg − mv²/r < mg；當車速達 <strong>v_max = √(rg)</strong> 時 R = 0 即將騰空離地！）。`, en: `<strong>Arch Bridge Crest (only R up & mg down)</strong>: Circle centre is BELOW, so net force points down: <strong>mg − R = mv²/r</strong> (R < mg; car loses contact R = 0 when v = √(rg)!).`, bi: `<strong>拱橋最高點</strong>：圓心在下方 ➔ <strong>mg − R = mv²/r</strong>（R < mg；若 v ≥ √(rg) 則 R = 0 騰空離地！）。` });
       }
     }
 
     function renderForce8Sim(box) {
       const r = Number(appState.simState.force8R);
       box.innerHTML = `
-        <div class="sim-goal-banner">🎯 ${t({ zh: `觀察任務：切換軌道半徑 r（注意是由地心起計，非離地高度 h！），驗證引力平方反比律 g ∝ 1/r²、高軌速率變慢，以及艙內為何支持力 R = 0 失重！`, en: `Goal: Switch orbital radius r (measured from Earth's CENTRE, r = R + h!) to verify inverse-square gravity g ∝ 1/r², slower high-orbit speed, and R = 0 free-fall weightlessness!`, bi: `觀察任務：切換由地心算起的軌道半徑 r = R + h，觀察 g 平方反比下降、高軌速率變慢及艙內 R = 0 失重！` })}</div>
+        <div class="sim-goal-banner">🎯 ${t({ zh: `觀察任務：切換軌道半徑 r（注意是由地心起計，非離地高度 h！），驗證引力平方反比律 g ∝ 1/r²、高軌速率變慢，以及艙內為何法向反作用力 R = 0 失重！`, en: `Goal: Switch orbital radius r (measured from Earth's CENTRE, r = R + h!) to verify inverse-square gravity g ∝ 1/r², slower high-orbit speed, and R = 0 free-fall weightlessness!`, bi: `觀察任務：切換由地心算起的軌道半徑 r = R + h，觀察 g 平方反比下降、高軌速率變慢及艙內 R = 0 失重！` })}</div>
         <div class="sim-controls">
           <button type="button" class="pill-btn ${r === 1 ? `active` : ``}" onclick="setForce8R(1)">r = 1R (${t({ zh: `地表`, en: `Surface`, bi: `地表` })})</button>
           <button type="button" class="pill-btn ${r === 2 ? `active` : ``}" onclick="setForce8R(2)">r = 2R (h = R)</button>
@@ -1253,7 +1510,7 @@ let katexRetries = 0;
       if (!stage || !readout) return;
       const gVal = (9.81 / (r * r)).toFixed(2), vRatio = (1 / Math.sqrt(r)).toFixed(2), orbitPx = r === 1 ? 30 : (r === 2 ? 48 : (r === 3 ? 64 : 80));
       stage.innerHTML = `<svg viewBox="0 0 360 175" width="100%" style="max-height:195px;"><defs><marker id="arr-f8" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="var(--error)"/></marker></defs><circle cx="105" cy="88" r="${orbitPx}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/><circle cx="105" cy="88" r="24" fill="var(--primary-container)" stroke="var(--data-1)" stroke-width="2"/><text x="105" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">Earth R</text><circle cx="${105 + orbitPx}" cy="88" r="6" fill="var(--accent)"/><line x1="${105 + orbitPx}" y1="88" x2="${105 + orbitPx - 20}" y2="88" stroke="var(--error)" stroke-width="2.5" marker-end="url(#arr-f8)"/><text x="105" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">r=${r}R · g=${gVal} m s⁻²</text><rect x="220" y="25" width="120" height="115" rx="12" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5"/><text x="280" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">艙內 (齊齊自由下墜)</text><circle cx="280" cy="78" r="10" fill="var(--accent)"/><line x1="280" y1="88" x2="280" y2="112" stroke="var(--error)" stroke-width="2.5" marker-end="url(#arr-f8)"/><text x="280" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">a = g ↓ (R = 0!)</text><text x="280" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">速率比 v ≈ ${vRatio} v₀</text></svg>`;
-      readout.innerHTML = t({ zh: `<strong>r = ${r}R (離地表高度 h = ${(r - 1).toFixed(1)}R)</strong>：引力場強度跌至 <strong>1/${(r * r).toFixed(1)} 倍 (${gVal} m s⁻²)</strong>；太空人與太空船同以加速度 g 下墜，支持力 <strong>R = 0</strong>！`, en: `<strong>r = ${r}R (altitude h = ${(r - 1).toFixed(1)}R)</strong>: Gravity drops to <strong>1/${(r * r).toFixed(1)}× (${gVal} m s⁻²)</strong>; astronaut & ship free-fall together so <strong>R = 0</strong>!`, bi: `<strong>r = ${r}R</strong> ➔ g = <strong>${gVal} m s⁻²</strong>（平方反比！）；艙內與太空船同速下墜 ➔ <strong>支持力 R = 0</strong> 失重。` });
+      readout.innerHTML = t({ zh: `<strong>r = ${r}R (離地表高度 h = ${(r - 1).toFixed(1)}R)</strong>：引力場強度跌至 <strong>1/${(r * r).toFixed(1)} 倍 (${gVal} m s⁻²)</strong>；太空人與太空船同以加速度 g 下墜，法向反作用力 <strong>R = 0</strong>！`, en: `<strong>r = ${r}R (altitude h = ${(r - 1).toFixed(1)}R)</strong>: Gravity drops to <strong>1/${(r * r).toFixed(1)}× (${gVal} m s⁻²)</strong>; astronaut & ship free-fall together so <strong>R = 0</strong>!`, bi: `<strong>r = ${r}R</strong> ➔ g = <strong>${gVal} m s⁻²</strong>（平方反比！）；艙內與太空船同速下墜 ➔ <strong>法向反作用力 R = 0</strong> 失重。` });
     }
 
     const EM_BANDS = [
@@ -1269,24 +1526,39 @@ let katexRetries = 0;
     function renderWave5Sim(box) {
       const mode = appState.simState.wave5Mode, col = appState.simState.wave5Color;
       const emIdx = Number(appState.simState.wave5EmIdx ?? 3);
+      const lam = Number(appState.simState.wave5Lambda || 650);
+      const linesMm = Number(appState.simState.wave5LinesMm || 500);
       box.innerHTML = `
-        <div class="sim-goal-banner">🎯 ${t({ zh: `觀察任務：比較「雙縫（闊而暗、等距）」與「光柵（極尖銳光亮）」，並切換紅光／紫光／白光，確認波長越長（紅光 700 nm）偏折越大（白光紅在外、紫在內）！`, en: `Goal: Contrast Double-Slit (broad equal fringes) vs Diffraction Grating (razor-sharp bright peaks), and verify Red (700 nm) bends MORE than Violet (400 nm)!`, bi: `觀察任務：對比雙縫與光柵亮紋粗幼，並切換紅光／紫光／白光，驗證紅光波長較長故偏折更大（白光紅在外、紫在內）！` })}</div>
+        <div class="sim-goal-banner">🎯 ${t({ zh: `觀察任務：在衍射光柵模式調校波長 λ (400–700 nm) 與每毫米線數，即時計算衍射角 θ_n、最高級數 n_max = ⌊d/λ⌋（向下取整！）與總亮紋數 2n_max + 1；或切換白光觀察「紅外紫內」！`, en: `Goal: Adjust wavelength λ (400–700 nm) and lines/mm in Grating mode to verify exact diffraction angles θ_n, max order n_max = floor(d/λ), and total fringes 2n_max + 1!`, bi: `觀察任務：調校波長 λ 與光柵線數，即時驗證 d sinθ = nλ、最高可見級數 n_max = ⌊d/λ⌋（不可四捨五入！）及總亮紋數 2n_max + 1！` })}</div>
         <div class="sim-controls">
-          <button type="button" class="pill-btn ${mode === `grating` ? `active` : ``}" onclick="setWave5Mode('grating')">${t({ zh: `衍射光柵 d sinθ=nλ`, en: `Grating`, bi: `衍射光柵` })}</button>
-          <button type="button" class="pill-btn ${mode === `slit` ? `active` : ``}" onclick="setWave5Mode('slit')">${t({ zh: `楊氏雙縫 Δy=λD/a`, en: `Double-Slit`, bi: `雙縫干涉` })}</button>
-          <button type="button" class="pill-btn ${mode === `em` ? `active` : ``}" onclick="setWave5Mode('em')">${t({ zh: `互動電磁波譜 (點選波段)`, en: `Interactive EM Spectrum`, bi: `互動電磁波譜` })}</button>
+          <button type="button" class="pill-btn ${mode === `grating` ? `active` : ``}" onclick="setWave5Mode('grating')">${t({ zh: `衍射光柵 d sinθ=nλ`, en: `Grating d sinθ=nλ`, bi: `衍射光柵 d sinθ=nλ` })}</button>
+          <button type="button" class="pill-btn ${mode === `slit` ? `active` : ``}" onclick="setWave5Mode('slit')">${t({ zh: `楊氏雙縫 Δy=λD/a`, en: `Double-Slit Δy=λD/a`, bi: `楊氏雙縫 Δy=λD/a` })}</button>
+          <button type="button" class="pill-btn ${mode === `em` ? `active` : ``}" onclick="setWave5Mode('em')">${t({ zh: `互動電磁波譜`, en: `EM Spectrum`, bi: `互動電磁波譜` })}</button>
         </div>
-        ${mode !== `em`
-          ? `<div class="sim-controls">
-              <button type="button" class="pill-btn ${col === `red` ? `active` : ``}" onclick="setWave5Color('red')">${t({ zh: `紅光 700 nm`, en: `Red 700 nm`, bi: `紅光 700 nm` })}</button>
-              <button type="button" class="pill-btn ${col === `violet` ? `active` : ``}" onclick="setWave5Color('violet')">${t({ zh: `紫光 400 nm`, en: `Violet 400 nm`, bi: `紫光 400 nm` })}</button>
-              <button type="button" class="pill-btn ${col === `white` ? `active` : ``}" onclick="setWave5Color('white')">${t({ zh: `白光色散光譜`, en: `White Light`, bi: `白光色散` })}</button>
-             </div>`
-          : `<div class="sim-controls">${EM_BANDS.map((b, i) => `<button type="button" class="pill-btn ${i === emIdx ? 'active' : ''}" onclick="setWave5Em(${i})">${b.short}</button>`).join('')}</div>`
+        ${mode === `em`
+          ? `<div class="sim-controls">${EM_BANDS.map((b, i) => `<button type="button" class="pill-btn ${i === emIdx ? 'active' : ''}" onclick="setWave5Em(${i})">${b.short}</button>`).join('')}</div>`
+          : `<div class="sim-controls">
+              <button type="button" class="pill-btn ${col === `mono` || col === `red` || col === `violet` ? `active` : ``}" onclick="setWave5Color('mono')">${t({ zh: `單色激光 (自訂 λ)`, en: `Monochromatic Laser`, bi: `單色激光 (自訂 λ)` })}</button>
+              <button type="button" class="pill-btn ${col === `white` ? `active` : ``}" onclick="setWave5Color('white')">${t({ zh: `白光色散光譜`, en: `White Light Spectrum`, bi: `白光色散光譜` })}</button>
+              ${mode === `grating` ? [300, 500, 600].map(L => `<button type="button" class="pill-btn ${linesMm === L ? 'active' : ''}" onclick="setWave5Lines(${L})">${L} lines/mm</button>`).join('') : ``}
+             </div>
+             ${col !== `white` ? `<div class="slider-field">
+               <div class="slider-label-row"><label for="w5-lam-slider">${t({ zh: `單色光波長 λ`, en: `Wavelength λ`, bi: `單色光波長 λ` })}</label><span class="slider-val" id="w5-lam-val">${lam} nm</span></div>
+               <input type="range" id="w5-lam-slider" min="400" max="700" step="10" value="${lam}" oninput="updateWave5Lambda(this.value)">
+             </div>` : ``}`
         }
         <div class="sim-stage" id="w5-stage"></div>
         <div class="sim-readout" id="w5-readout"></div>`;
       updateWave5Visual();
+    }
+
+    function lambdaToColor(nm) {
+      if (nm < 450) return '#7c3aed';
+      if (nm < 495) return '#2563eb';
+      if (nm < 560) return '#16a34a';
+      if (nm < 595) return '#ca8a04';
+      if (nm < 625) return '#ea580c';
+      return '#dc2626';
     }
 
     function updateWave5Visual() {
@@ -1308,14 +1580,96 @@ let katexRetries = 0;
           <text x="180" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-surface-variant)">全部均為橫波 · 真空速率相等 c = 3.00 × 10⁸ m s⁻¹</text>
         </svg>`;
         readout.innerHTML = `<strong>${b.name}（${b.wl}）</strong>：${b.app}`;
+        return;
+      }
+
+      const lam = Number(appState.simState.wave5Lambda || 650);
+      const linesMm = Number(appState.simState.wave5LinesMm || 500);
+      const lamEl = document.getElementById('w5-lam-val');
+      if (lamEl) lamEl.textContent = `${lam} nm`;
+
+      if (col === `white`) {
+        const isGrating = mode === `grating`;
+        stage.innerHTML = `<svg viewBox="0 0 360 170" width="100%" style="max-height:195px;">
+          <line x1="85" y1="20" x2="85" y2="150" stroke="var(--on-surface)" stroke-width="5" stroke-dasharray="${isGrating ? '4 5' : '35 12 35 12'}"/>
+          <text x="85" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface-variant)">${isGrating ? `光柵 (${linesMm} lines/mm)` : `雙縫`}</text>
+          <line x1="20" y1="84" x2="85" y2="84" stroke="#475569" stroke-width="3"/>
+          <line x1="85" y1="84" x2="268" y2="84" stroke="#475569" stroke-width="2"/>
+          <line x1="85" y1="84" x2="268" y2="33" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <line x1="85" y1="84" x2="268" y2="49" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <line x1="85" y1="84" x2="268" y2="119" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <line x1="85" y1="84" x2="268" y2="135" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <rect x="268" y="16" width="26" height="136" rx="4" fill="#1e293b"/>
+          <rect x="271" y="79" width="20" height="10" rx="2" fill="#ffffff"/>
+          <text x="300" y="88" font-size="10.5" font-weight="700" fill="var(--on-surface)">n = 0 (中央白紋)</text>
+          <rect x="271" y="45" width="20" height="6" fill="#7c3aed"/><rect x="271" y="38" width="20" height="7" fill="#16a34a"/><rect x="271" y="30" width="20" height="8" fill="#dc2626"/>
+          <text x="300" y="36" font-size="10" font-weight="700" fill="#dc2626">紅外 (λ長 θ大)</text>
+          <text x="300" y="51" font-size="10" font-weight="700" fill="#7c3aed">紫內 (λ短 θ小)</text>
+          <rect x="271" y="117" width="20" height="6" fill="#7c3aed"/><rect x="271" y="123" width="20" height="7" fill="#16a34a"/><rect x="271" y="130" width="20" height="8" fill="#dc2626"/>
+        </svg>`;
+        readout.innerHTML = t({ zh: `<strong>白光色散光譜</strong>：中央 <strong>n = 0</strong> 各色光程差皆為 0 故永遠為<strong>白色</strong>；n ≥ 1 展開成彩色光譜，因 d sin θ = nλ，波長較長的<strong>紅光偏折角較大排外側、紫光排內側</strong>（次序與三稜鏡折射相反！）［1A］。`, en: `<strong>White Light Spectrum</strong>: Central n = 0 is <strong>White</strong>; higher orders disperse with <strong>Red outer (larger θ) & Violet inner</strong>—opposite to a glass prism!`, bi: `<strong>白光色散</strong>：中央 n = 0 永遠白色；兩側光譜<strong>紅光偏折角大排外側、紫光排內側</strong>（與三稜鏡相反！）。` });
+        return;
+      }
+
+      const beamCol = lambdaToColor(lam);
+      if (mode === `grating`) {
+        const dNm = 1e6 / linesMm; // e.g. 500 lines/mm -> d = 2000 nm
+        const ratio = dNm / lam;
+        const nMax = Math.floor(ratio);
+        const totalBright = 2 * nMax + 1;
+        let raysSvg = ``, spotsSvg = ``;
+        const orders = [];
+        for (let n = 1; n <= nMax; n++) {
+          const sinT = (n * lam) / dNm;
+          if (sinT <= 1) {
+            const deg = (Math.asin(sinT) * 180) / Math.PI;
+            orders.push(`n=${n}: ${deg.toFixed(1)}°`);
+            const dy = (deg / 90) * 66;
+            raysSvg += `<line x1="85" y1="86" x2="268" y2="${(86 - dy).toFixed(1)}" stroke="${beamCol}" stroke-width="1.7" stroke-dasharray="4 3"/>`;
+            raysSvg += `<line x1="85" y1="86" x2="268" y2="${(86 + dy).toFixed(1)}" stroke="${beamCol}" stroke-width="1.7" stroke-dasharray="4 3"/>`;
+            spotsSvg += `<rect x="270" y="${(84.5 - dy).toFixed(1)}" width="22" height="3.2" rx="1" fill="${beamCol}"/>`;
+            spotsSvg += `<rect x="270" y="${(84.5 + dy).toFixed(1)}" width="22" height="3.2" rx="1" fill="${beamCol}"/>`;
+            if (n <= 3) {
+              spotsSvg += `<text x="298" y="${(88 - dy).toFixed(1)}" font-size="9.5" font-weight="700" fill="${beamCol}">n=${n} (${deg.toFixed(1)}°)</text>`;
+            }
+          }
+        }
+        stage.innerHTML = `<svg viewBox="0 0 360 176" width="100%" style="max-height:200px;">
+          <line x1="85" y1="18" x2="85" y2="154" stroke="var(--on-surface)" stroke-width="5" stroke-dasharray="3.5 4.5"/>
+          <text x="85" y="169" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">光柵 d = ${(dNm/1000).toFixed(2)} μm</text>
+          <line x1="18" y1="86" x2="85" y2="86" stroke="${beamCol}" stroke-width="3.2"/>
+          <line x1="85" y1="86" x2="268" y2="86" stroke="${beamCol}" stroke-width="2.4"/>
+          ${raysSvg}
+          <rect x="268" y="14" width="26" height="144" rx="4" fill="#0f172a"/>
+          <rect x="270" y="84" width="22" height="4" rx="1" fill="${beamCol}"/>
+          <text x="298" y="89" font-size="9.5" font-weight="700" fill="var(--on-surface)">n=0 (0°)</text>
+          ${spotsSvg}
+          <text x="16" y="20" font-size="10.5" font-weight="700" fill="${beamCol}">d/λ = ${ratio.toFixed(2)} ➔ n_max = ${nMax} · 總亮紋 = 2(${nMax})+1 = ${totalBright} 條</text>
+        </svg>`;
+        readout.innerHTML = t({ zh: `<strong>衍射光柵 (${linesMm} lines/mm ➔ d = ${(dNm/1000).toFixed(2)} × 10⁻⁶ m，λ = ${lam} nm)</strong>：d/λ = <strong>${ratio.toFixed(2)}</strong>，向下取整得最高級數 <strong>n_max = ${nMax}</strong>，屏幕共見 <strong>2n_max + 1 = ${totalBright} 條尖銳亮紋</strong>（${orders.slice(0, 3).join(' · ')}；注意不可用小角等距近似！）。`, en: `<strong>Diffraction Grating (d = ${(dNm/1000).toFixed(2)} μm, λ = ${lam} nm)</strong>: d/λ = ${ratio.toFixed(2)} ➔ <strong>n_max = ${nMax}</strong>, total bright orders = <strong>2n_max + 1 = ${totalBright}</strong> (${orders.slice(0, 3).join(', ')}).`, bi: `<strong>衍射光柵 (d = ${(dNm/1000).toFixed(2)} μm, λ = ${lam} nm)</strong>：d/λ = ${ratio.toFixed(2)} ➔ 向下取整 <strong>n_max = ${nMax}</strong> ➔ 共 <strong>${totalBright} 條尖銳亮紋</strong>（${orders.slice(0, 3).join(' · ')}）。` });
       } else {
-        const isGrating = mode === `grating`, strokeC = col === `red` ? `var(--error)` : (col === `violet` ? `var(--theme-force7)` : `var(--on-surface)`), spread = col === `red` ? 52 : (col === `violet` ? 30 : 45), w = isGrating ? 4 : 16;
-        const fringes = col === `white`
-          ? `<rect x="278" y="79" width="22" height="10" rx="2" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/><text x="308" y="88" font-size="11" font-weight="700" fill="var(--on-surface)">n=0 (白)</text><rect x="278" y="45" width="22" height="7" fill="var(--theme-force7)"/><rect x="278" y="37" width="22" height="8" fill="var(--data-3)"/><rect x="278" y="29" width="22" height="8" fill="var(--error)"/><text x="308" y="36" font-size="10" font-weight="700" fill="var(--error)">紅在外</text><text x="308" y="51" font-size="10" font-weight="700" fill="var(--theme-force7)">紫在內</text><rect x="278" y="116" width="22" height="7" fill="var(--theme-force7)"/><rect x="278" y="123" width="22" height="8" fill="var(--data-3)"/><rect x="278" y="131" width="22" height="8" fill="var(--error)"/>`
-          : `<rect x="278" y="${84 - w / 2}" width="22" height="${w}" rx="2" fill="${strokeC}"/><rect x="278" y="${84 - spread - w / 2}" width="22" height="${w}" rx="2" fill="${strokeC}"/><rect x="278" y="${84 + spread - w / 2}" width="22" height="${w}" rx="2" fill="${strokeC}"/><text x="308" y="88" font-size="11" font-weight="700" fill="var(--on-surface)">n=0</text><text x="308" y="${88 - spread}" font-size="11" font-weight="700" fill="${strokeC}">n=1</text><text x="308" y="${88 + spread}" font-size="11" font-weight="700" fill="${strokeC}">n=1</text>`;
-        stage.innerHTML = `<svg viewBox="0 0 360 170" width="100%" style="max-height:190px;"><line x1="90" y1="20" x2="90" y2="150" stroke="var(--on-surface)" stroke-width="5" stroke-dasharray="${isGrating ? `4 5` : `35 12 35 12`}"/><text x="90" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">${isGrating ? `光柵 (數千窄縫)` : `雙縫 (2 窄縫)`}</text><line x1="25" y1="84" x2="90" y2="84" stroke="${strokeC}" stroke-width="3"/><line x1="90" y1="84" x2="275" y2="84" stroke="${strokeC}" stroke-width="2"/><line x1="90" y1="84" x2="275" y2="${84 - spread}" stroke="${strokeC}" stroke-width="2" stroke-dasharray="4 3"/><line x1="90" y1="84" x2="275" y2="${84 + spread}" stroke="${strokeC}" stroke-width="2" stroke-dasharray="4 3"/><rect x="275" y="18" width="28" height="134" rx="4" fill="var(--surface-container-high)"/>${fringes}</svg>`;
-        if (col === `white`) readout.innerHTML = t({ zh: `<strong>白光色散</strong>：中央 n = 0 各色程差皆為 0 故永遠為<strong>白色</strong>；第 1 級起出現彩色光譜，<strong>紅光偏折較大排外側、紫光排內側</strong>（與三稜鏡相反！）。`, en: `<strong>White Light</strong>: Central n = 0 is <strong>White</strong>; higher orders show spectra with <strong>Red outer & Violet inner</strong> (opposite to prism)!`, bi: `<strong>白光色散</strong>：中央 n=0 永遠白色；兩側光譜<strong>紅光偏折大排外側、紫光排內側</strong>（與三稜鏡相反）。` });
-        else readout.innerHTML = t({ zh: `<strong>${isGrating ? `衍射光柵` : `楊氏雙縫`} (${col === `red` ? `紅光 700 nm` : `紫光 400 nm`})</strong>：${isGrating ? `亮紋極尖銳光亮、間距大` : `亮紋較闊較暗且等距`}；波長愈長（紅光）偏折角或紋距愈大！`, en: `<strong>${isGrating ? `Grating` : `Double-Slit`} (${col === `red` ? `Red 700 nm` : `Violet 400 nm`})</strong>: ${isGrating ? `Sharp & bright peaks` : `Broader equal-spaced fringes`}; longer λ spreads wider!`, bi: `<strong>${isGrating ? `光柵：尖銳光亮` : `雙縫：較闊等距`}</strong> · ${col === `red` ? `紅光 λ 長 ➔ 偏折較大！` : `紫光 λ 短 ➔ 偏折較小！`}` });
+        // Double-slit: D = 1.5 m, a = 0.25 mm -> Δy = λ D / a in mm
+        const D = 1.5, aMm = 0.25;
+        const dyMm = ((lam * 1e-9 * D) / (aMm * 1e-3)) * 1000; // mm
+        const dyPx = dyMm * 6.2; // ~24 px for 650 nm
+        let spots = ``;
+        for (let k = -2; k <= 2; k++) {
+          const cy = 86 + k * dyPx;
+          spots += `<rect x="270" y="${(cy - 6.5).toFixed(1)}" width="22" height="13" rx="3" fill="${beamCol}" opacity="${k === 0 ? '0.95' : '0.78'}"/>`;
+        }
+        stage.innerHTML = `<svg viewBox="0 0 360 176" width="100%" style="max-height:200px;">
+          <line x1="85" y1="20" x2="85" y2="152" stroke="var(--on-surface)" stroke-width="5" stroke-dasharray="36 10 36 10"/>
+          <text x="85" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">雙縫 a = 0.25 mm (屏距 D = 1.5 m)</text>
+          <line x1="18" y1="86" x2="85" y2="86" stroke="${beamCol}" stroke-width="3.2"/>
+          <line x1="85" y1="86" x2="268" y2="86" stroke="${beamCol}" stroke-width="2"/>
+          <line x1="85" y1="86" x2="268" y2="${(86 - dyPx).toFixed(1)}" stroke="${beamCol}" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <line x1="85" y1="86" x2="268" y2="${(86 + dyPx).toFixed(1)}" stroke="${beamCol}" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <rect x="268" y="14" width="26" height="144" rx="4" fill="#0f172a"/>
+          ${spots}
+          <text x="300" y="90" font-size="10" font-weight="700" fill="var(--on-surface)">等距闊亮紋</text>
+          <text x="300" y="${(90 - dyPx).toFixed(1)}" font-size="9.5" font-weight="700" fill="${beamCol}">Δy = ${dyMm.toFixed(2)} mm</text>
+        </svg>`;
+        readout.innerHTML = t({ zh: `<strong>楊氏雙縫干涉 (a = 0.25 mm, D = 1.5 m, λ = ${lam} nm)</strong>：滿足小角條件 D ≫ a，亮紋較闊較暗且<strong>等距分佈</strong>，紋距 <strong>Δy = λD/a = ${dyMm.toFixed(2)} mm</strong>（波長 λ 愈長，紋距 Δy 成正比增大）。`, en: `<strong>Young's Double-Slit (a = 0.25 mm, D = 1.5 m, λ = ${lam} nm)</strong>: Broad, equally spaced fringes with separation <strong>Δy = λD/a = ${dyMm.toFixed(2)} mm</strong>.`, bi: `<strong>楊氏雙縫 (D ≫ a)</strong>：闊而等距亮紋，紋距 <strong>Δy = λD/a = ${dyMm.toFixed(2)} mm</strong>（正比於波長 λ）。` });
       }
     }
 
@@ -1345,15 +1699,20 @@ let katexRetries = 0;
       updateProgressUI(); persistState();
     }
     function setHeat4Mode(mode) { appState.simState.heat4Mode = mode; renderSimulator(`heat4`); }
+    function setHeat4Scale(sc) { appState.simState.heat4Scale = sc; renderSimulator(`heat4`); }
+    function setHeat4BoyleAxis(ax) { appState.simState.heat4BoyleAxis = ax; renderSimulator(`heat4`); }
     function updateHeat4Val(val) { appState.simState.heat4Val = Number(val); updateHeat4Visual(); }
     function setHeat5Mode(mode) { appState.simState.heat5Mode = mode; renderSimulator(`heat5`); }
     function setForce6Angle(ang) { appState.simState.force6Angle = Number(ang); renderSimulator(`force6`); }
+    function toggleForce6Overlay() { appState.simState.force6Overlay = !appState.simState.force6Overlay; renderSimulator(`force6`); }
     function updateForce6Time(val) { appState.simState.force6Time = Number(val); updateForce6Visual(); }
     function setForce7Mode(mode) { appState.simState.force7Mode = mode; renderSimulator(`force7`); }
     function setForce7Scen(scen) { appState.simState.force7Scenario = scen; renderSimulator(`force7`); }
     function setForce8R(r) { appState.simState.force8R = Number(r); renderSimulator(`force8`); }
     function setWave5Mode(mode) { appState.simState.wave5Mode = mode; renderSimulator(`wave5`); }
     function setWave5Color(col) { appState.simState.wave5Color = col; renderSimulator(`wave5`); }
+    function setWave5Lines(lines) { appState.simState.wave5LinesMm = Number(lines); renderSimulator(`wave5`); }
+    function updateWave5Lambda(val) { appState.simState.wave5Lambda = Number(val); updateWave5Visual(); }
     function setWave5Em(idx) { appState.simState.wave5EmIdx = Number(idx); updateWave5Visual(); renderWave5Sim(document.getElementById('sim-container')); }
 
     // F5_1 AI Tutor, Cornell Note & Offline Download helpers

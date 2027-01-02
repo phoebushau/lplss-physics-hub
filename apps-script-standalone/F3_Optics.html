@@ -496,6 +496,36 @@
     .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 4px 2px; }
     .frac .den { padding: 2px 4px 0; }
 
+    .sheet-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      margin-top: 0.28rem;
+    }
+    .sheet-badge.on-sheet {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .sheet-badge.memorize {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+    .kw-mark {
+      background: #fef08a;
+      color: #713f12;
+      padding: 0.04rem 0.3rem;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
     .en-sub { display: block; font-size: var(--text-sm); color: var(--ink-muted); font-weight: 400; margin-top: 2px; }
     .en-inline { font-size: var(--text-sm); color: var(--ink-muted); font-weight: 500; }
 
@@ -697,9 +727,9 @@
     <!-- Controls Deck -->
     <nav class="control-deck" aria-label="課題切換與搜尋">
       <div class="topic-tabs" role="tablist">
-        <button type="button" role="tab" class="topic-tab active" data-topic="opt1" onclick="selectTopic('opt1')" id="tab-opt1">Optics Ch 1：光的反射與平面鏡</button>
-        <button type="button" role="tab" class="topic-tab" data-topic="opt2" onclick="selectTopic('opt2')" id="tab-opt2">Optics Ch 2：折射、視深與全內反射</button>
-        <button type="button" role="tab" class="topic-tab" data-topic="opt3" onclick="selectTopic('opt3')" id="tab-opt3">Optics Ch 3：凸透鏡與凹透鏡成像</button>
+        <button type="button" role="tab" class="topic-tab active" data-topic="opt1" onclick="selectTopic('opt1')" id="tab-opt1">Book 3A Ch 1：光的反射與平面鏡</button>
+        <button type="button" role="tab" class="topic-tab" data-topic="opt2" onclick="selectTopic('opt2')" id="tab-opt2">Book 3A Ch 2：折射、色散與全內反射</button>
+        <button type="button" role="tab" class="topic-tab" data-topic="opt3" onclick="selectTopic('opt3')" id="tab-opt3">Book 3A Ch 3：會聚與發散透鏡</button>
       </div>
 
       <div class="toolbar-grid">
@@ -748,75 +778,76 @@
         // opt1: plane mirror
         objDist: 110,
         mirrorHalfMode: false,
-        // opt2: Snell & TIR
-        dir: 'dense_to_air', // 'air_to_dense' | 'dense_to_air' | 'depth'
+        // opt2: Snell & TIR & Prism Dispersion
+        dir: 'dense_to_air', // 'air_to_dense' | 'dense_to_air' | 'depth' | 'prism'
         nMed: 1.50,
         incDeg: 35,
         // opt3: Lens ray tracer
         lensType: 'convex', // 'convex' | 'concave'
         uVal: 180,          // focal length f = 80 px
-        halfCovered: false
+        halfCovered: false,
+        showRay3: true
       }
     };
 
     const TOPICS = {
       opt1: {
         theme: 'theme-ch1',
-        tabZh: 'Optics Ch 1：光的反射與平面鏡',
-        tabEn: 'Optics Ch 1: Reflection & Plane Mirrors',
+        tabZh: 'Book 3A Ch 1：光的反射與平面鏡',
+        tabEn: 'Book 3A Ch 1: Reflection & Plane Mirrors',
         titleZh: '光的反射定律與平面鏡成像 (Book 3A Ch 1)',
         titleEn: 'Laws of Reflection & Plane Mirror Images',
-        descZh: '釐清入射角與法線的定義、平面鏡虛像五大性質、漫反射本質及全身鏡最小長度與物距無關的幾何證明。',
-        descEn: 'Master angle measurement from the normal, 5 properties of plane mirror virtual images, diffuse reflection, and minimum full-body mirror height.',
-        hookZh: '入射角與反射角永遠量度「光線與法線」的夾角（切勿用鏡面夾角！）；平面鏡必成「正立、等大、虛像、橫向倒置、物距等於像距且連線垂直鏡面」。',
-        hookEn: 'Always measure angles from the NORMAL (never from the mirror surface!). Plane mirrors always form virtual, erect, same-size, laterally inverted images at equal distance behind the mirror.',
+        descZh: '釐清入射角與法線的定義、平面鏡虛像五大性質、單向反射與漫反射本質，以及全身鏡最小長度（H/2）與鏡底離地高度（眼高一半）的幾何證明。',
+        descEn: 'Master angle measurement from the normal, 5 properties of plane mirror virtual images, regular vs diffuse reflection, and minimum full-body mirror length & mounting height.',
+        hookZh: '入射角與反射角永遠量度「<span class="kw-mark">光線與法線</span>」的夾角（切勿用鏡面夾角！）；平面鏡必成「<span class="kw-mark">正立、等大、虛像、橫向倒置、物距等於像距且連線垂直鏡面</span>」；作圖漏畫<span class="kw-mark">光線方向箭嘴</span>或鏡後虛線必扣分！',
+        hookEn: 'Always measure angles from the NORMAL (never from the mirror surface!). Plane mirrors always form virtual, erect, same-size, laterally inverted images at equal distance behind the mirror. Always draw ray arrowheads!',
         presetQs: [
           '點解人行離平面鏡越遠，覺得自己個像細咗，但物理上話像嘅大小永遠不變？',
-          '點解想照到全身，塊平面鏡最少只需要身高嘅一半，而且同企幾遠無關？',
+          '點解想照到全身，塊平面鏡最少只需要身高嘅一半，而且鏡底離地高度必須係眼高嘅一半？',
           '粗糙牆壁發生漫反射時，仲有冇遵守反射定律 i = r？'
         ],
         causal: [
           {
-            zh: '發光體或不發光物體表面向四周射出光線，遇到平滑鏡面時發生規則反射，嚴格遵守反射角等於入射角（r = i）。',
+            zh: '發光體或不發光物體表面向四周射出光線，遇到平滑鏡面時發生單向反射（規則反射），嚴格遵守反射角等於入射角（r = i）。',
             en: 'Light rays from an object strike a smooth mirror and undergo regular reflection obeying r = i (measured from the normal).'
           },
           {
-            zh: '反射光束呈發散狀進入觀察者眼睛；人腦預設光沿直線傳播，將進入眼睛的反射光線向鏡後反向延長（作圖必須畫虛線！）。',
-            en: 'Diverging reflected rays enter the eye; the brain traces them backward in straight dashed lines behind the mirror.'
+            zh: '反射光束呈發散狀進入觀察者眼睛；人腦預設光沿直線傳播，將進入眼睛的反射光線向鏡後反向延長（作圖必須畫虛線，鏡前實線必加指向眼睛的箭嘴！）。',
+            en: 'Diverging reflected rays enter the eye; the brain traces them backward in straight dashed lines behind the mirror (solid rays in front must carry arrowheads!).'
           },
           {
-            zh: '反向延長線在鏡後交會成虛像 I：由全等三角形幾何可證物距等於像距（u = v）、像高與物高完全相等（m = 1），且物像連線必垂直鏡面。',
-            en: 'By congruent triangles, the virtual image I sits at u = v behind the mirror with equal height (m = 1) and OI perpendicular to the mirror.'
+            zh: '反向延長線在鏡後交會成虛像 I：由全等三角形幾何可證物距等於像距（u = v）、像高與物高完全相等（橫向放大率 m = 1），且物像連線必垂直鏡面。',
+            en: 'By congruent triangles, the virtual image I sits at u = v behind the mirror with equal height (linear magnification m = 1) and OI perpendicular to the mirror.'
           },
           {
-            zh: '因為不是真實光線會聚而成，把白紙光屏放在鏡後像的位置上完全不能承接影像（虛像定義），且左右與鏡面對稱形成「橫向倒置」。',
+            zh: '因為不是真實光線會聚而成，把白紙光屏放在鏡後像的位置上完全不能承接影像（虛像定義），且左右與鏡面對稱形成「橫向倒置 (lateral inversion)」。',
             en: 'Because no real rays converge behind the mirror, the image cannot be captured on a screen (virtual) and is laterally inverted.'
           }
         ],
         traps: [
           {
-            titleZh: '把「光線與鏡面夾角」誤當成入射角 i',
-            titleEn: 'Mistaking the glancing angle with the mirror for angle of incidence i',
-            wrongZh: '❌ 「光線與平面鏡成 30° 入射，所以入射角 i = 30°，反射角 r = 30°。」',
-            wrongEn: '❌ "Ray makes 30° with mirror, so i = 30° and r = 30°."',
-            rightZh: '✅ 法線垂直於鏡面（90°）！入射角 i = 90° − 30° = 60°，反射角亦為 60°；入射線與反射線夾角 = 120°，光線偏轉角 = 180° − 120° = 60°。',
-            rightEn: '✅ Measure from the normal! i = 90° − 30° = 60°, r = 60°; angle between rays = 120° and deviation = 60°.'
+            titleZh: '把「光線與鏡面夾角」誤當成入射角 i，或作圖漏畫箭嘴',
+            titleEn: 'Mistaking the glancing angle with the mirror for i, or omitting ray arrowheads',
+            wrongZh: '❌ 「光線與平面鏡成 30° 入射，所以入射角 i = 30°；光線圖只畫直線唔使畫箭嘴。」',
+            wrongEn: '❌ "Ray makes 30° with mirror, so i = 30°; straight lines without arrows are enough."',
+            rightZh: '✅ 法線垂直於鏡面（90°）！入射角 i = 90° − 30° = 60°，反射角 r = 60°；Paper 1B 作圖鐵律：鏡前真實光線必須為「實線＋由物指向鏡再入眼的箭嘴」，鏡後延長線及法線必須為「虛線（不加箭嘴）」！',
+            rightEn: '✅ Measure from the normal (i = 60°)! In Paper 1B ray diagrams: solid lines with arrowheads for real rays in front, dashed lines without arrows behind the mirror!'
           },
           {
             titleZh: '誤以為人退後遠離平面鏡，鏡中虛像會變小或所需全身鏡變短',
             titleEn: 'Thinking backing away shrinks the virtual image or changes minimum full-body mirror length',
             wrongZh: '❌ 「人離鏡愈遠像看起來愈小，所以退後兩步就能在更短的鏡子裡看到全身。」',
             wrongEn: '❌ "Stepping back makes the image smaller, so a shorter mirror can show the full body."',
-            rightZh: '✅ 平面鏡虛像大小永遠等於實物身高！退後只是視角變小；由相似三角形中位線定理，照見全身所需最小鏡長恆為身高一半（H / 2），與人離鏡距離完全無關！',
-            rightEn: '✅ Image height always equals object height H! By similar triangles, minimum mirror length for a full-body view is always H/2, independent of distance!'
+            rightZh: '✅ 平面鏡虛像大小永遠等於實物身高 H！退後只是視角變小；由相似三角形中位線定理，照見全身所需最小鏡長恆為 H / 2，且鏡底離地最高不得超過眼高的一半（h_eye / 2），兩者均與人離鏡距離完全無關！',
+            rightEn: '✅ Image height always equals object height H! Minimum mirror length is always H/2 and bottom edge must be at ≤ h_eye/2, completely independent of distance!'
           },
           {
             titleZh: '誤以為粗糙表面的「漫反射」不遵守反射定律',
             titleEn: 'Thinking diffuse reflection on rough surfaces violates the Law of Reflection',
             wrongZh: '❌ 「紙張表面粗糙向四方八面散射光線，因此不遵守 i = r。」',
             wrongEn: '❌ "Rough paper scatters light everywhere, so it does not obey i = r."',
-            rightZh: '✅ 粗糙表面由無數微細不同傾角的平面組成，每一條微觀光線在接觸點依然 100% 遵守反射定律 i = r，只是各處法線方向不同才令平行光向各方散開！',
-            rightEn: '✅ Every individual ray obeys i = r locally; parallel rays scatter only because surface micro-normals point in different directions.'
+            rightZh: '✅ 粗糙表面由無數微細不同傾角的平面組成，每一條微觀光線在接觸點依然 100% 遵守反射定律 i = r，只是各處局部法線方向不同才令平行入射光向各方散開（使我們從不同角度都看到書頁，但不會結成鏡像）！',
+            rightEn: '✅ Every individual ray obeys i = r locally; parallel rays scatter only because micro-normals point in different directions.'
           }
         ],
         comparisons: [
@@ -826,51 +857,51 @@
             headersZh: ['比較項目', '實像 (Real Image)', '虛像 (Virtual Image)'],
             headersEn: ['Feature', 'Real Image', 'Virtual Image'],
             rows: [
-              [{ zh: '形成光學機制', en: 'Formation' }, { zh: '真實光線實際會聚相交而成', en: 'Actual convergence of real light rays' }, { zh: '發散光線的反向延長虛線相交而成', en: 'Apparent intersection of backward extensions' }],
-              [{ zh: '能否用光屏承接', en: 'Screen Capture' }, { zh: '可以顯示於光屏／底片／視網膜上', en: 'Can be projected onto a screen' }, { zh: '不能在光屏上承接（只能用眼／相機透過光學元件觀看）', en: 'Cannot be captured on a screen' }],
-              [{ zh: '單鏡正倒立規律', en: 'Orientation (Single mirror/lens)' }, { zh: '必為倒立 (Inverted)', en: 'Always inverted' }, { zh: '必為正立 (Erect)', en: 'Always erect' }],
-              [{ zh: '典型例子', en: 'Examples' }, { zh: '投影機銀幕像、相機感光元件像（凸透鏡 u > f）', en: 'Projector & camera images (convex lens u > f)' }, { zh: '平面鏡像、放大鏡像（凸透鏡 u < f）、凹透鏡像', en: 'Plane mirror, magnifying glass, all concave lens images' }]
+              [{ zh: '形成光學機制 [1A]', en: 'Formation [1A]' }, { zh: '真實光線實際會聚相交而成', en: 'Actual convergence of real light rays' }, { zh: '發散光線的反向延長虛線相交而成（無真實光線到達像點）', en: 'Apparent intersection of backward extensions' }],
+              [{ zh: '能否用光屏承接 [1A]', en: 'Screen Capture [1A]' }, { zh: '可以投射並顯示於光屏／感光元件／視網膜上', en: 'Can be captured on a screen' }, { zh: '不能在光屏上承接（只能用眼／相機透過光學元件觀看）', en: 'Cannot be captured on a screen' }],
+              [{ zh: '單一元件正倒立規律', en: 'Orientation (Single mirror/lens)' }, { zh: '必為倒立 (Inverted)', en: 'Always inverted' }, { zh: '必為正立 (Erect)', en: 'Always erect' }],
+              [{ zh: '典型例子', en: 'Examples' }, { zh: '投影機銀幕像、相機像（會聚透鏡 u > f）', en: 'Projector & camera images (converging lens u > f)' }, { zh: '平面鏡像、放大鏡像（會聚透鏡 u < f）、所有發散透鏡像', en: 'Plane mirror, magnifying glass, all diverging lens images' }]
             ]
           },
           {
-            labelZh: '規則反射 vs 漫反射',
+            labelZh: '單向反射（規則反射）vs 漫反射',
             labelEn: 'Regular vs Diffuse Reflection',
-            headersZh: ['比較項目', '規則反射 (Regular Reflection)', '漫反射 (Diffuse Reflection)'],
+            headersZh: ['比較項目', '單向反射／規則反射 (Regular Reflection)', '漫反射 (Diffuse Reflection)'],
             headersEn: ['Aspect', 'Regular Reflection', 'Diffuse Reflection'],
             rows: [
-              [{ zh: '反射表面', en: 'Surface' }, { zh: '光滑平整（平面鏡、平靜水面）', en: 'Smooth (mirror, calm water)' }, { zh: '凹凸粗糙（書頁紙張、牆壁、衣服）', en: 'Rough (paper, walls, clothing)' }],
-              [{ zh: '平行光入射結果', en: 'Parallel Beam Output' }, { zh: '反射光保持平行射向單一方向', en: 'Reflected rays stay parallel' }, { zh: '各點法線方向不同，反射光向四面八方散開', en: 'Local normals vary, rays scatter widely' }],
-              [{ zh: '是否遵守 i = r', en: 'Obeys i = r?' }, { zh: '嚴格遵守', en: 'Strictly obeys i = r' }, { zh: '每一條光線同樣嚴格遵守！', en: 'Every single ray STILL strictly obeys i = r!' }]
+              [{ zh: '反射表面', en: 'Surface' }, { zh: '光滑平整（平面鏡、平靜水面）', en: 'Smooth (mirror, calm water)' }, { zh: '凹凸粗糙（書頁紙張、牆壁、銀幕布）', en: 'Rough (paper, walls, projection screen)' }],
+              [{ zh: '平行光入射結果', en: 'Parallel Beam Output' }, { zh: '各處法線平行，反射光保持平行射向單一方向（可結清晰鏡像）', en: 'Normals parallel; reflected rays stay parallel (forms mirror image)' }, { zh: '各點法線方向不同，反射光向四面八方散開（各方向皆可見物體但不結鏡像）', en: 'Local normals vary; rays scatter widely (visible from all angles)' }],
+              [{ zh: '是否遵守 i = r', en: 'Obeys i = r?' }, { zh: '嚴格遵守', en: 'Strictly obeys i = r' }, { zh: '每一條光線同樣嚴格遵守 i = r！', en: 'Every single ray STILL strictly obeys i = r!' }]
             ]
           }
         ],
         apps: [
           {
             id: 'opt1-a1',
-            titleZh: '平面鏡作圖四步標準得分法（Paper 1B 必考）',
+            titleZh: '平面鏡作圖四步標準得分法（Paper 1B 必考 [3 分]）',
             titleEn: '4-Step Plane Mirror Ray Diagram Protocol',
             pointsZh: [
-              '第一步（先定像點）：由物點 O 向鏡面作垂直虛線並等距延長至鏡後，標出虛像 I（切記先定像、後畫線，最準確！）。',
-              '第二步（連像至眼）：用直尺連接虛像 I 與眼睛上下邊緣：鏡後部分必須畫「虛線」，鏡前進入眼睛部分畫「實線」並補上指向眼睛的箭咀！',
-              '第三步（補入射線）：由真實物點 O 畫實線連至鏡面反射點，補上指向鏡面的光線箭咀（切勿把箭咀畫成由眼睛射出！）。'
+              '第一步（先定像點）：由物點 O 向鏡面作垂直虛線並等距延長至鏡後，標出虛像 I（切記「先定像、後畫線」，避免量角器誤差！）。',
+              '第二步（連像至眼）：用直尺由虛像 I 連兩條直線至眼睛瞳孔上下邊緣（形成光錐）：鏡後必須畫「虛線」，鏡前進入眼睛畫「實線」並加上指向眼睛的箭嘴 [1M]。',
+              '第三步（補入射線）：由真實物點 O 畫兩條實線連至鏡面兩個反射點，補上由 O 指向鏡面的箭嘴 [1A]（嚴禁把箭嘴畫成由眼睛射出視線！）。'
             ],
             pointsEn: [
               'Step 1 (Locate Image First): Drop a perpendicular from O to the mirror and mark I at equal distance behind.',
-              'Step 2 (Connect I to Eye): Dashed lines behind mirror, solid lines with arrows entering the eye in front.',
-              'Step 3 (Incident Rays): Connect O to reflection points with solid rays pointing from O to mirror (never out of the eye!).'
+              'Step 2 (Two-Ray Cone to Eye): Connect I to top & bottom of pupil—dashed behind mirror, solid with arrows entering eye in front.',
+              'Step 3 (Incident Rays): Connect O to the two reflection points with solid rays and arrows pointing from O to mirror.'
             ]
           },
           {
             id: 'opt1-a2',
-            titleZh: '潛望鏡 (Periscope)：雙平面鏡 vs 全反射稜鏡',
+            titleZh: '潛望鏡 (Periscope)：雙平面鏡 vs 45°–90°–45° 全反射稜鏡',
             titleEn: 'Periscope: Two Plane Mirrors vs Total Reflecting Prisms',
             pointsZh: [
-              '兩塊平行且與水平成 45° 的平面鏡經過兩次橫向倒置後，最終觀察者看到「正立且左右正常（不倒置）」的虛像。',
-              '高級潛望鏡改用兩塊 45°–90°–45° 玻璃稜鏡取代鍍銀平面鏡：因玻璃厚鏡前後表面多次反射會產生模糊重影（Ghost images），全內反射則 100% 反射且無鍍銀剝落問題。'
+              '兩塊平行且與水平成 45° 的平面鏡經過兩次反射後，最終觀察者看到「正立且上下左右正常（不倒置）」的虛像。',
+              'SBA／Paper 1B 常問為何厚玻璃鍍銀平面鏡會有重影（Ghost images）：因玻璃前表面有部分反射、後鍍銀面有主反射，多次反射產生重影；改用 45°–90°–45° 玻璃稜鏡（入射角 45° > c ≈ 41.8°）可達 100% 全內反射，影像更亮且無重影！'
             ],
             pointsEn: [
-              'Two parallel 45° mirrors invert laterally twice, producing an upright, non-reversed virtual image.',
-              '45°-90°-45° prisms avoid multiple-surface ghost images of thick silvered mirrors and reflect ~100% of light.'
+              'Two parallel 45° mirrors reflect twice, producing an upright, non-inverted virtual image.',
+              'Thick silvered glass mirrors suffer from multiple-surface ghost images; 45°-90°-45° prisms (i = 45° > 41.8°) give bright 100% TIR without ghosting.'
             ]
           },
           {
@@ -879,62 +910,62 @@
             titleEn: 'AMBULANCE Lateral Inversion & Optometrist Room Trick',
             pointsZh: [
               '救護車車頭印上左右反轉字樣，前車司機從倒後鏡（平面鏡橫向倒置）觀看時便能瞬間讀出正常正向字母。',
-              '視力檢查室深僅 3 m：視力表掛在病人頭頂後方牆上，病人在前方 3 m 平面鏡中觀看視力表虛像，視距 = 鏡前 3 m + 鏡後像距 3 m = 6 m 標準測試距離！'
+              '視力檢查室深僅 3 m：視力表掛在病人頭頂後方牆上，病人在前方 3 m 平面鏡中觀看視力表虛像，視距 = 鏡前 3 m + 鏡後像距 3 m = 6 m 標準測試距離（注意：若病人向鏡走近 v，他與自己鏡中虛像的相對接近速率為 2v）！'
             ],
             pointsEn: [
               'Reversed lettering on ambulances reads normally after lateral inversion in a driver\'s rear-view mirror.',
-              'In a 3 m room, viewing a chart behind you via a mirror 3 m ahead gives total viewing distance = 3 + 3 = 6 m!'
+              'In a 3 m room, viewing a chart on the back wall via a mirror 3 m ahead gives total distance 3 + 3 = 6 m (walking toward a mirror at speed v approaches your image at relative speed 2v).'
             ]
           }
         ],
         formulas: [
-          { nameZh: '反射定律', nameEn: 'Law of Reflection', html: `<span class="eq-line"><i>i</i> = <i>r</i></span>`, defZh: 'i：入射線與法線夾角；r：反射線與法線夾角', defEn: 'Angles measured strictly from normal', unit: '° (度)' },
-          { nameZh: '平面鏡物像距與放大率', nameEn: 'Plane Mirror Distance & Magnification', html: `<span class="eq-line"><i>u</i> = |<i>v</i>| , &nbsp; <i>m</i> = <span class="frac"><span class="num"><i>h</i><sub>i</sub></span><span class="den"><i>h</i><sub>o</sub></span></span> = 1</span>`, defZh: '物距等於像距，像高恆等於物高', defEn: 'Image distance equals object distance; same size', unit: 'm (無量綱 m=1)' },
-          { nameZh: '照見全身最小平面鏡高度', nameEn: 'Minimum Full-Body Mirror Height', html: `<span class="eq-line"><i>L</i><sub>min</sub> = <span class="frac"><span class="num"><i>H</i></span><span class="den">2</span></span></span>`, defZh: 'H 為人的身高（與人離鏡距離 d 完全無關）', defEn: 'Half of person height H, independent of distance', unit: 'm' }
+          { nameZh: '反射定律', nameEn: 'Law of Reflection', sheet: false, sheetNoteZh: '🧠 須自行記憶（必由法線量度）', sheetNoteEn: 'Memorize (measure from normal)', html: `<span class="eq-line"><i>i</i> = <i>r</i></span>`, defZh: 'i：入射角（入射線與法線夾角）；r：反射角（反射線與法線夾角）', defEn: 'Angles measured strictly from normal', unit: '° (度)' },
+          { nameZh: '平面鏡物像距與橫向放大率', nameEn: 'Plane Mirror Distance & Linear Magnification', sheet: false, sheetNoteZh: '🧠 須自行記憶（幾何性質）', sheetNoteEn: 'Memorize (plane mirror geometry)', html: `<span class="eq-line"><i>u</i> = |<i>v</i>| , &nbsp; <i>m</i> = <span class="frac"><span class="num"><i>h</i><sub>i</sub></span><span class="den"><i>h</i><sub>o</sub></span></span> = 1</span>`, defZh: '物距等於像距，像高恆等於物高（正立虛像）', defEn: 'Image distance equals object distance; same size', unit: 'm（m 無量綱）' },
+          { nameZh: '照見全身最小鏡長與裝設高度', nameEn: 'Min Full-Body Mirror Length & Bottom Height', sheet: false, sheetNoteZh: '🧠 須自行推導（相似三角形）', sheetNoteEn: 'Derive by similar triangles', html: `<span class="eq-line"><i>L</i><sub>min</sub> = <span class="frac"><span class="num"><i>H</i></span><span class="den">2</span></span> , &nbsp; <i>h</i><sub>bottom</sub> = <span class="frac"><span class="num"><i>h</i><sub>eye</sub></span><span class="den">2</span></span></span>`, defZh: 'H：身高；h_eye：眼睛離地高度（均與人離鏡距離無關！）', defEn: 'H: body height; h_eye: eye height above ground (independent of u)', unit: 'm' }
         ]
       },
 
       opt2: {
         theme: 'theme-ch2',
-        tabZh: 'Optics Ch 2：折射、視深與全內反射',
-        tabEn: 'Optics Ch 2: Refraction & TIR',
-        titleZh: '光的折射、視深與全內反射 (Book 3A Ch 2)',
-        titleEn: 'Refraction of Light, Apparent Depth & Total Internal Reflection',
-        descZh: '貫通折射率與光速關係 n = c/v、斯涅爾定律 n₁ sin θ₁ = n₂ sin θ₂、視深變淺機制及全內反射兩大必要條件與光纖應用。',
-        descEn: 'Connect refractive index n = c/v, Snell\'s Law, apparent depth, and the two mandatory conditions for Total Internal Reflection & optical fibres.',
-        hookZh: '跨介質折射「頻率 f 永不變，光密減速波長短、光線偏向法線」；全內反射兩大鐵律缺一不可：① 光密射向光疏（n₁ > n₂），② 入射角大於臨界角（i > c，sin c = 1/n）！',
-        hookEn: 'Across media, frequency f NEVER changes; denser medium slows speed & shortens λ, bending toward normal. TIR requires BOTH: (1) denser → less dense, and (2) i > c (sin c = 1/n)!',
+        tabZh: 'Book 3A Ch 2：折射、色散與全內反射',
+        tabEn: 'Book 3A Ch 2: Refraction, Dispersion & TIR',
+        titleZh: '光的折射、三稜鏡色散、視深與全內反射 (Book 3A Ch 2)',
+        titleEn: 'Refraction, Prism Dispersion, Apparent Depth & Total Internal Reflection',
+        descZh: '貫通折射率與光速關係 n = c / v、斯涅爾定律、三稜鏡白光色散（紫偏大紅偏小）、視深變淺機制、全內反射兩大條件及 SBA 半圓玻璃磚斜率實驗。',
+        descEn: 'Connect refractive index n = c/v, Snell\'s Law, prism dispersion, apparent depth, mandatory TIR conditions, and SBA semi-circular block sin i vs sin r slope analysis.',
+        hookZh: '跨介質折射「<span class="kw-mark">頻率 f 永不變</span>，光密減速波長短、光線偏向法線」；三稜鏡色散「<span class="kw-mark">紫光折射率較大偏折最多（臨界角較小）</span>」；全內反射兩大鐵律缺一不可：① <span class="kw-mark">光密射向光疏</span>（n₁ > n₂），② <span class="kw-mark">入射角大於臨界角</span>（i > c，sin c = 1/n）！',
+        hookEn: 'Across media, frequency f NEVER changes; denser medium slows speed & shortens λ. In glass prisms, n_violet > n_red (violet bends most, smaller c). TIR requires BOTH: (1) optically denser → less dense, and (2) i > c!',
         presetQs: [
           '點解光由空氣射入水，無論入射角幾大都永遠唔會發生全內反射？',
           '【2016 DSE Q17】平行玻璃片隔開水同空氣，點解擦面出射入空氣嘅臨界角同玻璃折射率無關？',
-          '點解光纖內層纖芯 (Core) 嘅折射率一定要大過外層包層 (Cladding)？'
+          '三稜鏡白光色散點解紫光偏折多過紅光？同中五衍射光柵有咩相反？'
         ],
         causal: [
           {
-            zh: '光由真空／空氣進入透明介質（如水或玻璃）時，傳播速率由 c 減慢至 v = c / n；折射率 n 愈大（光密介質），光速愈慢。',
+            zh: '光由真空／空氣進入透明介質（如水或玻璃）時，傳播速率由 c 減慢至 v = c / n；折射率 n 愈大（光密介質 optically denser medium），光速愈慢。',
             en: 'Entering a medium of refractive index n slows light from c to v = c/n; higher n (optically denser) means slower light speed.'
           },
           {
-            zh: '光波頻率 f 只由光源決定而恆定不變；由 v = fλ 可知，光速減慢時波長 λ 按相同比例縮短（λ_med = λ_0 / n），波陣面斜向入水時便偏向法線彎折。',
-            en: 'Frequency f stays constant; by v = fλ, slower speed shortens wavelength λ proportionally, causing oblique wavefronts to bend toward the normal.'
+            zh: '光波頻率 f 只由光源決定而恆定不變；由 v = fλ 可知，光速減慢時波長 λ 按相同比例縮短（λ_med = λ₀ / n），波陣面斜向入水時便偏向法線彎折。同一玻璃對紫光減速較紅光多（n_紫 > n_紅），故三稜鏡令白光色散成紅至紫光譜。',
+            en: 'Frequency f stays constant; slower speed shortens λ proportionally, bending rays toward the normal. Since n_violet > n_red in glass, a prism disperses white light with violet bending most.'
           },
           {
-            zh: '反之當光由「光密介質射向光疏介質」（如玻璃射向空氣）時，光速加快、光線偏離法線（折射角 θ_air > 入射角 θ_med），同時伴隨微弱部分內反射。',
-            en: 'Going from denser to less dense medium speeds light up and bends it AWAY from the normal (θ_air > θ_med) alongside weak partial internal reflection.'
+            zh: '反之當光由「光密介質射向光疏介質」（如玻璃射向空氣）時，光速加快、光線偏離法線（折射角 θ_air > 入射角 θ_med），同時界面上一直伴隨微弱的部分內反射（切勿以為 i < c 時完全無反射！）。',
+            en: 'Going from denser to less dense medium speeds light up and bends it AWAY from the normal (θ_air > θ_med) alongside weak partial internal reflection even when i < c.'
           },
           {
-            zh: '當入射角增大至折射角剛好達到 90°（擦界面出射）時，該入射角稱為臨界角 c（sin c = 1/n）；一旦 i > c，折射線完全消失，100% 光能發生全內反射！',
+            zh: '當入射角增大至折射角剛好達到 90°（擦界面出射）時，該入射角稱為臨界角 c（sin c = 1/n）；一旦 i > c，折射線完全消失，100% 光能發生全內反射 (Total Internal Reflection)！',
             en: 'At the critical angle c (sin c = 1/n), the refracted ray grazes the boundary at 90°. Once i > c, refraction vanishes completely and 100% Total Internal Reflection occurs!'
           }
         ],
         traps: [
           {
-            titleZh: '誤以為光由空氣射入水／玻璃只要角度夠大就會全內反射',
-            titleEn: 'Thinking light from air into water/glass can undergo TIR at large angles',
-            wrongZh: '❌ 「當空氣入射角大於 42° 射向玻璃（c = 42°）時，光線會在玻璃表面全內反射。」',
-            wrongEn: '❌ "Light in air hitting glass at 50° (> 42°) undergoes Total Internal Reflection."',
-            rightZh: '✅ 絕對錯！空氣射入玻璃屬「光疏射向光密」，光線偏向法線（折射角永遠小於 42° < 90°），無論入射角多大都絕不可能發生全內反射！',
-            rightEn: '✅ False! Air → glass bends TOWARD the normal (r < 42° always). TIR ONLY happens from optically denser to less dense media!'
+            titleZh: '誤以為光由空氣射入水／玻璃只要角度夠大就會全內反射，或以為 i < c 時無反射',
+            titleEn: 'Thinking Air → Glass can undergo TIR, or thinking zero reflection exists when i < c',
+            wrongZh: '❌ 「空氣射向玻璃角度大過 42° 就會全內反射；而玻璃射向空氣在 i < 42° 時只有折射、完全無反射線。」',
+            wrongEn: '❌ "Air → glass above 42° gives TIR; glass → air below 42° has refraction only with zero reflection."',
+            rightZh: '✅ 雙重陷阱！① 空氣入玻璃屬光疏入光密（r < 42°），永無全內反射；② 玻璃射向空氣在 i < c 時「同時有強折射線＋弱部分內反射線」（Paper 1B 作圖常考畫齊兩條線！），當 i > c 時折射線消失，反射線才變為 100% 強全內反射！',
+            rightEn: '✅ (1) Air → glass NEVER undergoes TIR; (2) For glass → air at i < c, BOTH a strong refracted ray AND a weak partially reflected ray coexist!'
           },
           {
             titleZh: '【2016 DSE Q17 真題陷阱】平行多層介質以為臨界角受中間玻璃影響',
@@ -945,12 +976,12 @@
             rightEn: '✅ By parallel boundaries, n_water sin θ = n_glass sin θ_g = 1·sin 90° = 1. n_glass cancels out completely (θ = 48.8°)!'
           },
           {
-            titleZh: '光纖纖芯 (Core) 與包層 (Cladding) 折射率高低顛倒',
-            titleEn: 'Reversing refractive indices of optical fibre Core vs Cladding',
-            wrongZh: '❌ 「外層包層折射率必須比內層纖芯大，才能把光擋在裡面。」',
-            wrongEn: '❌ "Cladding must have higher refractive index than core to trap light."',
-            rightZh: '✅ 全內反射必須由光密射向光疏！因此內層纖芯折射率必須大於外層包層（n_core > n_cladding），且彎曲不可過急以免入射角跌破臨界角漏光。',
-            rightEn: '✅ TIR requires denser → less dense, so n_core MUST be greater than n_cladding; sharp bends reduce i below c and cause leakage.'
+            titleZh: '混淆三稜鏡色散次序（紫偏最多）與中五衍射光柵次序（紅偏最多）',
+            titleEn: 'Confusing prism dispersion order (violet bends most) with diffraction grating (red bends most)',
+            wrongZh: '❌ 「紅光波長較長，所以通過玻璃三稜鏡時偏折角度比紫光更大，臨界角也更小。」',
+            wrongEn: '❌ "Red has longer wavelength so a glass prism bends red more than violet and gives red a smaller critical angle."',
+            rightZh: '✅ 剛好相反！在玻璃中 n_紫 > n_紅，因此三稜鏡兩次折射令「紫光偏折最大、紅光偏折最小」，且由 sin c = 1/n 知紫光臨界角較小（c_紫 < c_紅，同角度入射時紫光比紅光更易先發生全內反射）！',
+            rightEn: '✅ In glass, n_violet > n_red: a prism bends VIOLET most and gives violet a smaller critical angle (c_violet < c_red)!'
           }
         ],
         comparisons: [
@@ -960,145 +991,145 @@
             headersZh: ['物理量', '空氣進入玻璃 (光疏 → 光密)', '玻璃進入空氣 (光密 → 光疏)'],
             headersEn: ['Quantity', 'Air → Glass (Less → Denser)', 'Glass → Air (Denser → Less)'],
             rows: [
-              [{ zh: '頻率 f 及顏色', en: 'Frequency f & Colour' }, { zh: '完全不變（只取決於光源）', en: 'UNCHANGED (set by source)' }, { zh: '完全不變', en: 'UNCHANGED' }],
-              [{ zh: '光速 v (= c/n)', en: 'Wave Speed v' }, { zh: '減慢 (v < c)', en: 'Decreases' }, { zh: '加快 (回到 c)', en: 'Increases' }],
-              [{ zh: '波長 λ (= v/f)', en: 'Wavelength λ' }, { zh: '按比例縮短 (λ = λ₀/n)', en: 'Shortens proportionally' }, { zh: '按比例增長', en: 'Lengthens proportionally' }],
-              [{ zh: '偏折方向（斜射）', en: 'Bending Direction' }, { zh: '偏向法線 (r < i)，永無全內反射', en: 'Toward normal (r < i), never TIR' }, { zh: '偏離法線 (r > i)；當 i > c 時發生全內反射', en: 'Away from normal; TIR when i > c' }]
+              [{ zh: '頻率 f 及顏色 [1A]', en: 'Frequency f & Colour' }, { zh: '完全不變（只取決於光源）', en: 'UNCHANGED (set by source)' }, { zh: '完全不變', en: 'UNCHANGED' }],
+              [{ zh: '光速 v (= c / n)', en: 'Light Speed v' }, { zh: '減慢 (v < c)', en: 'Decreases' }, { zh: '加快 (回到 3.00 × 10⁸ m s⁻¹)', en: 'Increases back to c' }],
+              [{ zh: '波長 λ (= v / f)', en: 'Wavelength λ' }, { zh: '按比例縮短 (λ = λ₀ / n)', en: 'Shortens proportionally' }, { zh: '按比例增長', en: 'Lengthens proportionally' }],
+              [{ zh: '偏折方向（斜射）', en: 'Bending Direction' }, { zh: '偏向法線 (r < i)，永無全內反射', en: 'Toward normal (r < i), never TIR' }, { zh: '偏離法線 (r > i) 伴隨弱反射；當 i > c 時 100% 全內反射', en: 'Away from normal + weak reflection; 100% TIR when i > c' }]
             ]
           },
           {
-            labelZh: '鑽石閃耀 vs 海市蜃樓 vs 光纖內窺鏡',
+            labelZh: '鑽石閃耀 vs 海市蜃樓 vs 光纖通訊／內窺鏡',
             labelEn: 'Diamond Sparkle vs Mirage vs Optical Fibre',
             headersZh: ['現象／裝置', '折射率分佈', '核心物理機制'],
             headersEn: ['Application', 'Refractive Index Profile', 'Core Physics Mechanism'],
             rows: [
-              [{ zh: '鑽石璀璨閃爍', en: 'Sparkling Diamond' }, { zh: 'n ≈ 2.42 極高 → 臨界角 c ≈ 24.4° 極小', en: 'Very high n ≈ 2.42 → tiny c ≈ 24.4°' }, { zh: '進入鑽石的光極易大於 24.4° 在底面多次全內反射，從頂面集中射出並伴隨色散', en: 'Rays easily exceed 24.4°, undergoing multiple TIRs and dispersion out the top' }],
-              [{ zh: '炎夏海市蜃樓 (Mirage)', en: 'Hot-Road Mirage' }, { zh: '貼近熱地面空氣稀薄 n 較小；上層冷空氣 n 較大', en: 'Cool upper air (higher n) → hot ground air (lower n)' }, { zh: '天空／遠物下行光線由光密冷空氣漸次偏離法線，近地面超過臨界角向上全內反射入眼，形成地面倒影', en: 'Downward rays bend away from normal and undergo upward TIR near hot ground' }],
-              [{ zh: '光纖通訊／內窺鏡', en: 'Optical Fibre / Endoscope' }, { zh: '內芯 n_core > 外包層 n_cladding', en: 'n_core > n_cladding' }, { zh: '光脈衝在纖芯內壁連續全內反射高速低損耗傳輸（內窺鏡需「相干光纖束」傳像）', en: 'Repeated TIR guides light along curved fibre bundles with minimal loss' }]
+              [{ zh: '鑽石璀璨閃爍', en: 'Sparkling Diamond' }, { zh: 'n ≈ 2.42 極高 → 臨界角 c ≈ 24.4° 極小', en: 'Very high n ≈ 2.42 → tiny c ≈ 24.4°' }, { zh: '進入鑽石的光極易大於 24.4° 在底面多次全內反射，從頂面集中射出並伴隨強烈色散火彩', en: 'Rays easily exceed 24.4°, undergoing multiple TIRs and dispersion out the top' }],
+              [{ zh: '炎夏海市蜃樓 (Mirage)', en: 'Hot-Road Mirage' }, { zh: '貼近熱地面空氣密度低 n 較小；上層冷空氣 n 較大', en: 'Cool upper air (higher n) → hot ground air (lower n)' }, { zh: '天空下行光線由光密冷空氣漸次偏離法線，近地面超過臨界角向上彎折入眼，形成地面水影虛像', en: 'Downward rays bend progressively away from normal and curve upward near hot ground' }],
+              [{ zh: '光纖通訊／醫學內窺鏡', en: 'Optical Fibre / Endoscope' }, { zh: '內層纖芯 n_core > 外層包層 n_cladding', en: 'n_core > n_cladding' }, { zh: '光脈衝在纖芯–包層界面（c = sin⁻¹(n_clad / n_core)）連續全內反射低損耗傳輸；不可過度急彎以免 i < c 漏光', en: 'Repeated TIR at core-cladding boundary; sharp bends reduce i below c causing leakage' }]
             ]
           }
         ],
         apps: [
           {
             id: 'opt2-a1',
-            titleZh: '視深現象：岸上看魚 vs 水中魚看岸上人',
+            titleZh: '視深現象：岸上看水底硬幣 vs 水中魚看岸上人',
             titleEn: 'Apparent Depth: Viewing Underwater vs From Underwater',
             pointsZh: [
-              '岸上看水底硬幣：水底發出的光出水面時「偏離法線」，人眼反向延長見到較淺的虛像（n = 實深 / 視深 → 視深 = 實深 / n，池底看來變淺！）。',
-              '水中魚看岸上人：空氣光線入水「偏向法線」，魚眼反向延長會覺得岸上的人比實際位置「更高、更遠」！'
+              '岸上看水底硬幣：硬幣射出兩條發散光線出水面時「偏離法線」，人眼反向延長見到較淺的虛像（n = 實深 / 視深 → 視深 = 實深 / n，池底看來變淺！作圖記得在出水點畫垂直法線及箭嘴）。',
+              '水中魚看岸上人：空氣光線入水「偏向法線」，魚眼反向延長會覺得岸上的人或飛鳥比實際位置「更高、更遠」；而且魚向上看整個水面上方 180° 天空會被壓縮在頂角 2c（水約 97.6°）的圓錐視野（斯涅爾窗）內！'
             ],
             pointsEn: [
-              'Looking into water: rays bend away from normal leaving water, making the bottom look shallower (Apparent depth = Real depth / n).',
-              'Fish looking up into air: rays bend toward normal entering water, making people ashore appear taller/farther away!'
+              'Looking into water: rays bend away from normal leaving water, elevating the virtual image (Apparent depth = Real depth / n).',
+              'Fish looking up into air: rays bend toward normal entering water, making objects ashore appear higher/farther within Snell\'s window (cone half-angle c ≈ 48.8°).'
             ]
           },
           {
             id: 'opt2-a2',
-            titleZh: '白光色散規律：三稜鏡「紫偏大、紅偏小」（與光柵相反！）',
-            titleEn: 'Prism Dispersion: Violet Bends Most, Red Least',
+            titleZh: '三稜鏡折射光路與白光色散（Paper 1A/1B 高頻考點）',
+            titleEn: 'Prism Ray Path & Dispersion of White Light',
             pointsZh: [
-              '玻璃對不同顏色光有微細折射率差異：紫光波長短，在玻璃中減速更多、折射率較大（n_紫 > n_紅），故穿過三稜鏡時「紫光偏折最大、紅光偏折最小」！',
-              '同時因 sin c = 1/n，紫光在玻璃中的臨界角亦比紅光略小（c_紫 < c_紅）。切記：三稜鏡色散次序與中五「衍射光柵（紅偏大）」剛好相反！'
+              '單色光穿過三稜鏡（n_玻 > n_空）：第一次在左斜面「空氣入玻璃 → 偏向左面法線」，第二次在右斜面「玻璃出空氣 → 偏離右面法線」——兩次彎折均令光線向三稜鏡較厚的「底邊 (Base)」偏折！',
+              '白光穿過三稜鏡發生色散 (Dispersion)：因玻璃對紫光的折射率大於紅光（n_紫 > n_紅，v_紫 < v_紅），紫光在兩個界面偏折均最大、紅光偏折最小；同時 sin c = 1/n 令 c_紫 < c_紅。'
             ],
             pointsEn: [
-              'In glass, n_violet > n_red: violet slows down more, bends MORE through a prism, and has a slightly smaller critical angle c.',
-              'Exam contrast: Prism bends violet more; diffraction grating bends red more (d sin θ = nλ)!'
+              'Through a glass prism, a ray bends toward normal on entry and away from normal on exit—both deflections bend the ray toward the thicker BASE of the prism!',
+              'Since n_violet > n_red in glass (v_violet < v_red), violet bends MOST and has a smaller critical angle (c_violet < c_red).'
             ]
           },
           {
             id: 'opt2-a3',
-            titleZh: '半圓形玻璃磚測折射率與臨界角實驗要點',
-            titleEn: 'Semi-Circular Glass Block Lab Precautions',
+            titleZh: '🧪 SBA 必做實驗：半圓形玻璃磚測折射率（sin θ_air 對 sin θ_glass 線圖與誤差防伏）',
+            titleEn: 'SBA Lab: Semi-Circular Block sin i vs sin r Slope & Error Analysis',
             pointsZh: [
-              '將窄光束對準半圓磚的「圓心 O」射入：若從弧面射入，光線沿半徑垂直界面（i = 0°）不偏折直達直邊圓心，即可直接在直邊測試玻璃射向空氣的折射與臨界角！',
-              '使用窄光束並取多組 sin i 與 sin r 繪圖求斜率，可顯著減小單次量角器讀數誤差。'
+              '實驗設計：用窄光束對準半圓形玻璃磚直邊的「圓心 O」射入（出射至弧面時沿半徑方向垂直界面 i = 0° 不偏折！）；若測臨界角則改由弧面對準圓心 O 射入，在直邊觀察折射角達 90° 的瞬間。',
+              '線性化圖表：繪畫 sin θ_air（縱軸）對 sin θ_glass（橫軸）必為通過原點的直線，斜率 Slope = n！防誤差技巧：若光束未準確射中圓心 O，在弧面會產生額外折射令讀數出現系統誤差；採用窄光束及取多組角度求最佳擬合直線斜率可減小隨機讀數誤差。'
             ],
             pointsEn: [
-              'Aim the ray directly at the centre O of the semi-circular block: entering along a radius hits the curved face at 0° without bending.',
-              'Plot sin i against sin r over multiple angles to find n accurately from the best-fit slope.'
+              'Aim a narrow ray strictly at centre O of the flat edge so rays travel along a radius (hitting the curved surface at 0° undeviated); reverse direction (enter curved side aimed at O) to measure critical angle c.',
+              'Graph linearization: Plot sin θ_air against sin θ_glass → straight line through origin with gradient = n. Missing centre O causes extra refraction at the curved face (systematic error).'
             ]
           }
         ],
         formulas: [
-          { nameZh: '絕對折射率與光速／波長', nameEn: 'Refractive Index & Speed', html: `<span class="eq-line"><i>n</i> = <span class="frac"><span class="num"><i>c</i></span><span class="den"><i>v</i></span></span> = <span class="frac"><span class="num"><i>λ</i><sub>0</sub></span><span class="den"><i>λ</i></span></span></span>`, defZh: 'c = 3.00×10⁸ m s⁻¹；介質內 f 不變，v 與 λ 同步除 n', defEn: 'f stays constant; speed & wavelength divide by n', unit: '無量綱 (n ≥ 1)' },
-          { nameZh: '斯涅爾折射定律', nameEn: 'Snell\'s Law', html: `<span class="eq-line"><i>n</i><sub>1</sub> sin <i>θ</i><sub>1</sub> = <i>n</i><sub>2</sub> sin <i>θ</i><sub>2</sub></span>`, defZh: 'θ₁、θ₂ 必須是兩介質中光線與「法線」的夾角', defEn: 'Angles always measured from the normal', unit: '無量綱' },
-          { nameZh: '臨界角公式（射向空氣）', nameEn: 'Critical Angle (to Air)', html: `<span class="eq-line">sin <i>c</i> = <span class="frac"><span class="num">1</span><span class="den"><i>n</i></span></span> &nbsp; (一般介質：<span class="frac"><span class="num"><i>n</i><sub>2</sub></span><span class="den"><i>n</i><sub>1</sub></span></span>)</span>`, defZh: '僅適用於 n₁ > n₂；當 i > c 時發生全內反射', defEn: 'Valid only when n₁ > n₂; TIR occurs for i > c', unit: '° (度)' },
-          { nameZh: '近軸視深公式', nameEn: 'Apparent Depth', html: `<span class="eq-line"><i>n</i> = <span class="frac"><span class="num">真實深度 Real depth</span><span class="den">視深 Apparent depth</span></span></span>`, defZh: '由空氣近乎垂直向下觀察水／玻璃底物體', defEn: 'Viewing nearly normally from air into medium n', unit: 'm / cm' }
+          { nameZh: '斯涅爾折射定律', nameEn: 'Snell\'s Law', sheet: true, sheetCode: 'C2', sheetNoteZh: '📋 考評局公式表有載 (C2)', sheetNoteEn: 'On HKEAA Formula Sheet (C2)', html: `<span class="eq-line"><i>n</i><sub>1</sub> sin <i>θ</i><sub>1</sub> = <i>n</i><sub>2</sub> sin <i>θ</i><sub>2</sub></span>`, defZh: 'θ₁、θ₂ 必須是兩介質中光線與「法線」的夾角（空氣 n ≈ 1.00）', defEn: 'Angles always measured from the normal', unit: '無量綱' },
+          { nameZh: '絕對折射率與光速／波長關係', nameEn: 'Refractive Index, Speed & Wavelength', sheet: false, sheetNoteZh: '🧠 須自行記憶（極常考！）', sheetNoteEn: 'Memorize (tested frequently!)', html: `<span class="eq-line"><i>n</i> = <span class="frac"><span class="num"><i>c</i></span><span class="den"><i>v</i></span></span> = <span class="frac"><span class="num"><i>λ</i><sub>0</sub></span><span class="den"><i>λ</i></span></span></span>`, defZh: 'c = 3.00 × 10⁸ m s⁻¹；跨介質頻率 f 不變，故 v 與 λ 同步除以 n', defEn: 'c = 3.00 × 10⁸ m s⁻¹; f is unchanged so v and λ divide by n', unit: '無量綱 (n ≥ 1)' },
+          { nameZh: '臨界角公式', nameEn: 'Critical Angle Formula', sheet: false, sheetNoteZh: '🧠 由 C2 代 θ₂ = 90° 推導', sheetNoteEn: 'Derive from C2 with θ₂ = 90°', html: `<span class="eq-line">sin <i>c</i> = <span class="frac"><span class="num">1</span><span class="den"><i>n</i></span></span> &nbsp; (一般雙介質：<span class="frac"><span class="num"><i>n</i><sub>2</sub></span><span class="den"><i>n</i><sub>1</sub></span></span>)</span>`, defZh: '僅適用於光密射向光疏 (n₁ > n₂)；當 i > c 時發生全內反射', defEn: 'Valid only when n₁ > n₂; TIR occurs for i > c', unit: '° (度)' },
+          { nameZh: '近軸視深公式', nameEn: 'Apparent Depth Formula', sheet: false, sheetNoteZh: '🧠 須自行記憶（公式表無載！）', sheetNoteEn: 'Memorize (NOT on formula sheet)', html: `<span class="eq-line"><i>n</i> = <span class="frac"><span class="num">真實深度 Real depth</span><span class="den">視深 Apparent depth</span></span></span>`, defZh: '由空氣近乎垂直向下觀察折射率 n 液體／玻璃底部的物體', defEn: 'Viewing nearly normally from air into medium n', unit: 'm' }
         ]
       },
 
       opt3: {
         theme: 'theme-ch3',
-        tabZh: 'Optics Ch 3：凸透鏡與凹透鏡成像',
-        tabEn: 'Optics Ch 3: Convex & Concave Lenses',
-        titleZh: '凸透鏡與凹透鏡作圖、成像規律與透鏡公式 (Book 3A Ch 3)',
-        titleEn: 'Convex & Concave Lenses, Ray Construction & Lens Formula',
-        descZh: '掌握三條標準作圖光線、凸透鏡五區段實虛縮放切換、凹透鏡唯一成像性質、實正虛負透鏡公式及 1/v 對 1/u 直線圖分析。',
-        descEn: 'Master the 3 construction rules, convex lens regimes across F and 2F, concave lens uniqueness, real-is-positive lens formula, and 1/v vs 1/u graphs.',
-        hookZh: '凸透鏡「一倍焦距 F 分虛實、二倍焦距 2F 分大小」；凹透鏡無論物放何處永遠「正立、縮小、虛像（落在鏡與 F 之間）」；代 1/f = 1/u + 1/v 緊記「實正虛負」！',
-        hookEn: 'Convex lens: F separates real/virtual, 2F separates magnified/diminished. Concave lens: ALWAYS virtual, erect & diminished (inside F). Real-is-positive for 1/f = 1/u + 1/v!',
+        tabZh: 'Book 3A Ch 3：會聚與發散透鏡',
+        tabEn: 'Book 3A Ch 3: Converging & Diverging Lenses',
+        titleZh: '會聚透鏡（凸透鏡）與發散透鏡（凹透鏡）作圖及公式 (Book 3A Ch 3)',
+        titleEn: 'Converging (Convex) & Diverging (Concave) Lenses, Ray Rules & Lens Formula',
+        descZh: '掌握考評局標準三條作圖光線與焦平面法、會聚透鏡五區段實虛縮放切換、發散透鏡唯一成像性質、實正虛負透鏡公式及 SBA 1/v 對 1/u 線圖分析。',
+        descEn: 'Master the 3 standard construction rays & focal-plane method, converging lens regimes, diverging lens uniqueness, Real-is-Positive lens formula, and SBA 1/v vs 1/u graphs.',
+        hookZh: '會聚透鏡（凸透鏡）「<span class="kw-mark">一倍焦距 F 分虛實、二倍焦距 2F 分大小</span>」；發散透鏡（凹透鏡）無論實物放何處永遠成「<span class="kw-mark">正立、縮小、虛像（落在光心與 F 之間）</span>」；代 1/f = 1/u + 1/v 緊記「<span class="kw-mark">實正虛負</span>」！',
+        hookEn: 'Converging (convex) lens: F separates real/virtual, 2F separates magnified/diminished. Diverging (concave) lens: ALWAYS virtual, erect & diminished (inside F). Use Real-is-Positive for 1/u + 1/v = 1/f!',
         presetQs: [
           '點解用黑卡紙遮住凸透鏡上半部，光屏上個實像唔會少咗上半截，只係變暗咗？',
-          '【2015 DSE Q16】畫 1/v 對 1/u 直線圖時，如果換塊焦距長啲嘅凸透鏡，條線斜率同截距會點變？',
-          '【2017 DSE Q19】點樣用「實正虛負」法則避免代凹透鏡同虛像公式時計錯正負號？'
+          '【2015 DSE Q16】畫 1/v 對 1/u 直線圖時，如果換塊焦距長啲嘅會聚透鏡，條線斜率同截距會點變？',
+          '【2017 DSE Q19】點樣用「實正虛負」法則避免代發散透鏡（凹透鏡）同虛像公式時計錯正負號？'
         ],
         causal: [
           {
-            zh: '平行於主軸的光線穿過薄凸透鏡後折射會聚於實焦點 F（穿過凹透鏡則向外發散，反向延長線通過同側虛焦點 F）；通過光心 C 的光線方向完全不偏折！',
-            en: 'Rays parallel to the principal axis refract through F (convex) or diverge from virtual F (concave); rays through optical centre C pass undeviated!'
+            zh: '三條標準作圖規則：① 平行主軸光線穿過會聚透鏡（凸透鏡）後通過異側實焦點 F（穿過發散／凹透鏡則向外發散，反向延長虛線過同側虛焦點 F）；② 過光心 C 的光線方向不偏折；③ 過近側焦點 F\'（或指向遠側虛焦點）的光線折射後平行於主軸。',
+            en: '3 construction rules: (1) Parallel ray refracts through F (converging) or diverges from same-side F (diverging); (2) Ray through optical centre C is undeviated; (3) Ray through F\' emerges parallel to axis.'
           },
           {
-            zh: '凸透鏡當物距 u > f 時，折射光線在鏡另一側真實相交成「倒立實像」：u > 2f 縮小（相機）、u = 2f 等大、f < u < 2f 放大（投影機）；物愈推近 F，實像愈退遠且愈大。',
-            en: 'For convex lens with u > f, rays converge to an inverted REAL image: diminished if u > 2F, equal at 2F, magnified if F < u < 2F.'
+            zh: '會聚透鏡（凸透鏡）當物距 u > f 時，折射光線在鏡另一側真實相交成「倒立實像」：u > 2f 縮小（相機）、u = 2f 等大、f < u < 2f 放大（投影機）；物愈推近 F，實像愈退遠且橫向放大率 m 愈大。',
+            en: 'For a converging lens with u > f, rays converge to an inverted REAL image: diminished if u > 2f, equal at 2f, magnified if f < u < 2f.'
           },
           {
-            zh: '當物體推入凸透鏡焦點內（u < f，放大鏡）時，折射光線仍呈發散，人眼從鏡另一側反向延長，在物體同側更遠處（|v| > u）看到「正立、放大、虛像」。',
+            zh: '當物體推入會聚透鏡焦點內（u < f，放大鏡）時，折射光線仍呈發散，人眼從鏡另一側反向延長，在物體同側更遠處（|v| > u）看到「正立、放大、虛像」。',
             en: 'Inside F (u < f, magnifying glass), exiting rays still diverge; tracing backward forms an erect, magnified VIRTUAL image on the same side (|v| > u).'
           },
           {
-            zh: '凹透鏡對任何位置的實物都使光線更發散，反向延長線必然落在同側「光心 C 與焦點 F 之間（|v| < |f|）」，因此永遠只成「正立、縮小、虛像（m < 1）」！',
-            en: 'A concave lens always diverges rays further, so backward extensions always meet between C and F: ALWAYS erect, diminished, and virtual (m < 1).'
+            zh: '發散透鏡（凹透鏡）對任何位置的實物都使光線更發散，反向延長線必然落在同側「光心 C 與焦點 F 之間（|v| < |f| 及 |v| < u）」，因此永遠只成「正立、縮小、虛像（m < 1）」！',
+            en: 'A diverging (concave) lens always diverges rays further, so backward extensions always meet between C and F: ALWAYS erect, diminished, and virtual (m < 1).'
           }
         ],
         traps: [
           {
             titleZh: '誤以為遮住透鏡上半部會令光屏上的像「少了一半」',
             titleEn: 'Thinking covering the top half of a lens cuts off half the image',
-            wrongZh: '❌ 「用黑卡遮住凸透鏡上半部，物體頭頂的光過不去，所以像會失去上半截。」',
-            wrongEn: '❌ "Blocking the upper half of a convex lens removes the upper half of the image."',
-            rightZh: '✅ 物體每一點都是向四面八方發射光錐的！物體頂端與底部射向透鏡「下半部」的光線依然會折射會聚成「100% 完整的像」，只是通過光能減半令整個像變暗（Dimmer）！',
-            rightEn: '✅ Every point on the object sends rays across the ENTIRE lens face! The uncovered lower half still forms a COMPLETE image, just dimmer (less light flux).'
+            wrongZh: '❌ 「用黑卡遮住會聚透鏡上半部，物體頭頂平行光過不去，所以像會失去上半截。」',
+            wrongEn: '❌ "Blocking the upper half of a converging lens removes the upper half of the image."',
+            rightZh: '✅ 物體每一點都是向整個鏡面發射無數光線（光錐）的！物體頂端射向透鏡「下半部」的所有光線依然會折射會聚於同一像點，結成「100% 完整的像」，只是通過透鏡的光能減半令整個像變暗（Dimmer）！',
+            rightEn: '✅ Every point on the object sends a cone of rays across the ENTIRE lens! The uncovered lower half still forms a 100% COMPLETE image, just dimmer.'
           },
           {
             titleZh: '【2015 DSE Q16 真題陷阱】換長焦距透鏡時畫錯 1/v 對 1/u 圖斜率與平移方向',
             titleEn: '[2015 DSE Q16] Wrong slope or shift direction on 1/v vs 1/u graph for longer focal length',
-            wrongZh: '❌ 「改用焦距 f 較大的凸透鏡，1/v 對 1/u 直線會向外移或斜率改變。」',
+            wrongZh: '❌ 「改用焦距 f 較大的會聚透鏡，1/v 對 1/u 直線會向外移或斜率改變。」',
             wrongEn: '❌ "Using a longer focal length f shifts the 1/v vs 1/u line outward or changes its slope."',
             rightZh: '✅ 由 1/v = −(1/u) + 1/f，斜率永遠固定為 −1（與 f 無關）！當焦距 f 較長時，兩軸截距 1/f 變小，因此整條直線保持斜率 −1 平行「向原點內移」！',
             rightEn: '✅ Since 1/v = −(1/u) + 1/f, gradient is ALWAYS −1! Larger f means smaller intercept 1/f, shifting the line parallel INWARD toward the origin.'
           },
           {
-            titleZh: '誤以為凹透鏡在 u < f 時也能成放大虛像，或代公式漏負號',
-            titleEn: 'Thinking a concave lens can magnify when u < f, or dropping minus signs in 1/f = 1/u + 1/v',
+            titleZh: '誤以為發散透鏡（凹透鏡）在 u < f 時也能放大，或忽略橫向放大率公式不在公式表上',
+            titleEn: 'Thinking a diverging lens can magnify when u < f, or dropping minus signs in 1/u + 1/v = 1/f',
             wrongZh: '❌ 「凹透鏡把物體放進焦點內也能放大；代公式時 f 和虛像 v 全代正數。」',
             wrongEn: '❌ "Concave lens magnifies inside F; plug positive f and v into lens equation."',
-            rightZh: '✅ 只有凸透鏡（u < f）才能成放大虛像；凹透鏡永遠縮小（m < 1）！用「實正虛負」代 1/f = 1/u + 1/v 時，凹透鏡 f 必代負數，所有虛像 v 必代負數！',
-            rightEn: '✅ Concave lenses NEVER magnify (always m < 1). Under Real-is-Positive, concave f is NEGATIVE and every virtual image distance v is NEGATIVE!'
+            rightZh: '✅ 只有會聚透鏡（u < f）才能成放大虛像；發散透鏡永遠縮小（m < 1）！用「實正虛負」代 1/u + 1/v = 1/f 時，發散透鏡 f 必代負數，所有虛像 v 必代負數；且記緊橫向放大率 m = h_i / h_o = |v| / u 須自行記憶！',
+            rightEn: '✅ Diverging lenses NEVER magnify (always m < 1). Under Real-is-Positive, diverging f < 0 and every virtual v < 0; also memorize m = h_i/h_o = |v|/u!'
           }
         ],
         comparisons: [
           {
-            labelZh: '凸透鏡五區段 vs 凹透鏡成像全總表',
-            labelEn: 'Complete Convex & Concave Lens Image Matrix',
+            labelZh: '會聚透鏡（凸）五區段 vs 發散透鏡（凹）成像全總表',
+            labelEn: 'Complete Converging & Diverging Lens Image Matrix',
             headersZh: ['透鏡與物距 u', '像的性質（正倒・大小・實虛）', '像的位置 v', '日常／光學儀器應用'],
             headersEn: ['Lens & Object u', 'Image Nature', 'Image Position v', 'Application'],
             rows: [
-              [{ zh: '凸透鏡：u > 2f', en: 'Convex: u > 2f' }, { zh: '倒立、縮小、實像', en: 'Inverted, diminished, REAL' }, { zh: '異側 f < v < 2f', en: 'Opposite side, f < v < 2f' }, { zh: '照相機、人眼眼球晶狀體', en: 'Camera, human eye' }],
-              [{ zh: '凸透鏡：u = 2f', en: 'Convex: u = 2f' }, { zh: '倒立、等大 (m=1)、實像', en: 'Inverted, same size, REAL' }, { zh: '異側 v = 2f', en: 'Opposite side, v = 2f' }, { zh: '等倍影印機／測焦距對稱點', en: 'Photocopier (1:1)' }],
-              [{ zh: '凸透鏡：f < u < 2f', en: 'Convex: f < u < 2f' }, { zh: '倒立、放大、實像', en: 'Inverted, magnified, REAL' }, { zh: '異側 v > 2f', en: 'Opposite side, v > 2f' }, { zh: '投影機 (Projector)、幻燈機', en: 'Projector' }],
-              [{ zh: '凸透鏡：u = f', en: 'Convex: u = f' }, { zh: '折射光平行，不成像（像在無窮遠）', en: 'Parallel rays (image at ∞)' }, { zh: 'v → ∞', en: 'At infinity' }, { zh: '探射燈產生平行光束／平行光管', en: 'Searchlight collimator' }],
-              [{ zh: '凸透鏡：u < f', en: 'Convex: u < f' }, { zh: '正立、放大、虛像', en: 'Erect, magnified, VIRTUAL' }, { zh: '同側且更遠 (|v| > u)', en: 'Same side, |v| > u' }, { zh: '放大鏡 (Magnifying glass)', en: 'Magnifying glass' }],
-              [{ zh: '凹透鏡：任何物距 u', en: 'Concave: ANY u > 0' }, { zh: '永遠正立、縮小、虛像', en: 'ALWAYS erect, diminished, VIRTUAL' }, { zh: '同側鏡與 F 之間 (|v| < |f|)', en: 'Same side, inside F' }, { zh: '近視眼鏡、大門防盜貓眼', en: 'Short-sightedness glasses, peephole' }]
+              [{ zh: '會聚透鏡 (凸)：u > 2f', en: 'Converging: u > 2f' }, { zh: '倒立、縮小、實像', en: 'Inverted, diminished, REAL' }, { zh: '異側 f < v < 2f', en: 'Opposite side, f < v < 2f' }, { zh: '照相機、人眼晶狀體', en: 'Camera, human eye' }],
+              [{ zh: '會聚透鏡 (凸)：u = 2f', en: 'Converging: u = 2f' }, { zh: '倒立、等大 (m = 1)、實像', en: 'Inverted, same size, REAL' }, { zh: '異側 v = 2f', en: 'Opposite side, v = 2f' }, { zh: '等倍影印／測焦距對稱點', en: '1:1 imaging / symmetry point' }],
+              [{ zh: '會聚透鏡 (凸)：f < u < 2f', en: 'Converging: f < u < 2f' }, { zh: '倒立、放大、實像', en: 'Inverted, magnified, REAL' }, { zh: '異側 v > 2f', en: 'Opposite side, v > 2f' }, { zh: '投影機 (Projector)、幻燈機', en: 'Projector' }],
+              [{ zh: '會聚透鏡 (凸)：u = f', en: 'Converging: u = f' }, { zh: '折射光平行，不成像（像在無窮遠）', en: 'Parallel rays (image at ∞)' }, { zh: 'v → ∞', en: 'At infinity' }, { zh: '探射燈／平行光管產生平行光束', en: 'Searchlight collimator' }],
+              [{ zh: '會聚透鏡 (凸)：u < f', en: 'Converging: u < f' }, { zh: '正立、放大、虛像', en: 'Erect, magnified, VIRTUAL' }, { zh: '同側且更遠 (|v| > u)', en: 'Same side, |v| > u' }, { zh: '放大鏡 (Magnifying glass)、遠視眼鏡', en: 'Magnifying glass' }],
+              [{ zh: '發散透鏡 (凹)：任何物距 u', en: 'Diverging: ANY u > 0' }, { zh: '永遠正立、縮小、虛像', en: 'ALWAYS erect, diminished, VIRTUAL' }, { zh: '同側光心與 F 之間 (|v| < |f|)', en: 'Same side, inside F' }, { zh: '近視眼鏡、大門防盜防窺孔（貓眼）', en: 'Short-sightedness glasses, peephole' }]
             ]
           },
           {
@@ -1107,23 +1138,23 @@
             headersZh: ['透鏡種類', '已知條件：任意斜射光線', 'DSE 作圖兩步秒殺法'],
             headersEn: ['Lens Type', 'Given Arbitrary Ray', '2-Step Focal Plane Rule'],
             rows: [
-              [{ zh: '凸透鏡 (會聚)', en: 'Convex Lens' }, { zh: '不平行主軸、也不過光心 C 的任意斜射光線', en: 'Oblique ray missing C and F' }, { zh: '① 過光心 C 畫一條與該入射線「平行」的輔助虛線（此線不偏折）；② 在鏡後焦點 F 畫垂直焦平面，兩線交點 P 即為該平行光束的會聚點，折射線必通過 P！', en: '1. Draw parallel auxiliary ray through C; 2. Meet it at the back focal plane (vertical line at F)—refracted ray passes through that intersection!' }],
-              [{ zh: '凹透鏡 (發散)', en: 'Concave Lens' }, { zh: '任意方向入射光線', en: 'Arbitrary incident ray' }, { zh: '① 過光心 C 畫平行輔助虛線；② 與「入射側虛焦點 F」上的焦平面交於點 Q，折射線在鏡後向外發散，其反向延長虛線必通過 Q！', en: '1. Draw parallel auxiliary ray through C; 2. Intersect the FRONT focal plane at Q—refracted ray diverges as if coming from Q!' }]
+              [{ zh: '會聚透鏡 (凸透鏡)', en: 'Converging Lens' }, { zh: '不平行主軸、也不過光心 C 的任意斜射光線', en: 'Oblique ray missing C and F' }, { zh: '① 過光心 C 畫一條與該入射線「平行」的輔助虛線（此線不偏折）；② 在鏡後焦點 F 畫垂直主軸的焦平面虛線，兩線交點 P 即為該組平行光束的會聚點，折射實線必通過 P（記得加箭嘴）！', en: '1. Draw parallel auxiliary ray through C; 2. Meet it at the back focal plane (vertical line at F)—refracted ray passes through P with arrowhead!' }],
+              [{ zh: '發散透鏡 (凹透鏡)', en: 'Diverging Lens' }, { zh: '任意方向入射光線', en: 'Arbitrary incident ray' }, { zh: '① 過光心 C 畫平行輔助虛線；② 與「入射側虛焦點 F」上的焦平面交於點 Q，折射實線在鏡後向外發散（加箭嘴），其鏡前反向延長虛線必通過 Q！', en: '1. Draw parallel auxiliary ray through C; 2. Intersect the FRONT focal plane at Q—refracted ray diverges as if coming from Q!' }]
             ]
           }
         ],
         apps: [
           {
             id: 'opt3-a1',
-            titleZh: '實驗室快速估測凸透鏡焦距 f 兩大方法',
-            titleEn: '2 Standard Lab Methods to Measure Convex Focal Length f',
+            titleZh: '🧪 SBA 必做實驗：估測會聚透鏡焦距 f 兩法與誤差方向分析',
+            titleEn: 'SBA Lab: 2 Methods to Measure Focal Length f & Systematic Error Direction',
             pointsZh: [
-              '方法一（遠物成像法）：將凸透鏡對準窗外極遠處景物（u → ∞，入射光近似平行），前後移動半透明光屏直至出現最清晰倒立縮小實像，鏡至光屏距離即等於焦距 f。',
-              '方法二（平面鏡自準直法）：凸透鏡後緊貼平面鏡，移動透鏡前帶十字線的照明物屏，直至清晰的倒立等大實像剛好與物屏並排重合，此時物至透鏡距離即精確等於 f！'
+              '方法一（遠處物體粗略估計法）：把會聚透鏡對準窗外極遠景物（u → ∞，1/u ≈ 0），在暗處移動半透明光屏至出現最清晰倒立縮小實像，鏡心至屏距離 ≈ f。誤差防伏：若窗外景物並非真正無窮遠（u 有限），由 1/v = 1/f − 1/u < 1/f 可知測得像距 v 會比真實焦距 f「略為偏大（Overestimated）」！',
+              '方法二（平面鏡自準直精確法）：會聚透鏡後緊貼平面鏡，移動透鏡前十字線照明物屏，直至清晰的倒立等大實像剛好與物屏並排重合（光線穿透鏡成平行光垂直射向平面鏡原路折返），此時物屏至鏡心距離精確等於 f（與平面鏡離透鏡遠近完全無關）！'
             ],
             pointsEn: [
-              'Distant-object method: Focus a distant building (u ≈ ∞) sharply onto a screen; lens-to-screen distance ≈ f.',
-              'Plane-mirror autocollimation: Place a plane mirror behind the lens; adjust illuminated object until sharp inverted image forms right beside it—distance = f!'
+              'Distant-object method: Focus a distant building onto a screen (v ≈ f). Systematic error: if the object is not truly at ∞ (finite u > 0), 1/v = 1/f − 1/u gives v > f (slightly OVERESTIMATES f)!',
+              'Plane-mirror autocollimation: Place a plane mirror behind the lens; adjust illuminated cross-wire object until sharp inverted same-size image forms right beside it—distance equals f regardless of mirror spacing!'
             ]
           },
           {
@@ -1131,20 +1162,20 @@
             titleZh: '光路可逆性與共軛位置（2013 DSE Q22 核心技巧）',
             titleEn: 'Optical Reversibility & Conjugate Positions (2013 DSE Q22)',
             pointsZh: [
-              '若物體放在離鏡 20 cm 處，光屏在 60 cm 處成清晰放大實像（m = 60/20 = 3）；保持物與屏總距 80 cm 不變，把透鏡移至離物 60 cm 處，必可在屏上再成清晰縮小實像（v = 20 cm, m = 1/3）！',
-              '兩個清晰成像位置的放大率乘積恆等於 1（m₁ × m₂ = 1）。'
+              '若物體放在離會聚透鏡 20 cm 處，光屏在異側 60 cm 處成清晰放大實像（m₁ = 60 / 20 = 3）；保持物與屏總距 D = 80 cm > 4f 不變，把透鏡移至離物 60 cm 處，必可在同一光屏上再成清晰縮小實像（v = 20 cm，m₂ = 1 / 3）！',
+              '兩個清晰成像位置的橫向放大率乘積恆等於 1（m₁ × m₂ = 1）。'
             ],
             pointsEn: [
-              'If u = 20 cm gives a sharp real image at v = 60 cm (m = 3), swapping to u = 60 cm gives a sharp diminished real image at v = 20 cm (m = 1/3)!',
-              'By reversibility of light, m₁ × m₂ = 1.'
+              'If u = 20 cm gives a sharp real image at v = 60 cm (m₁ = 3), moving the lens to u = 60 cm gives a sharp diminished real image at v = 20 cm (m₂ = 1/3)!',
+              'By reversibility of light, m₁ × m₂ = 1 (requires total object-to-screen distance D ≥ 4f).'
             ]
           },
           {
             id: 'opt3-a3',
-            titleZh: '放大鏡（凸透鏡 u < f）如何調校令虛像進一步放大？',
+            titleZh: '放大鏡（會聚透鏡 u < f）如何移動令虛像進一步放大？',
             titleEn: 'How to Move a Magnifying Glass for Larger Virtual Image',
             pointsZh: [
-              '使用放大鏡看郵票時 u < f，由 1/v = 1/f − 1/u（實正虛負下 v 為負）得放大率 m = |v|/u = f / (f − u)。',
+              '使用放大鏡看郵票時 u < f，由 1/v = 1/f − 1/u（實正虛負下 v 為負）得橫向放大率 m = |v| / u = f / (f − u)。',
               '只要在仍未越過焦點 F 的前提下（保持 u < f），將放大鏡「稍微遠離郵票」（令 u 增大並迫近 f），分母 (f − u) 變小，虛像及放大率 m 便會顯著變大！'
             ],
             pointsEn: [
@@ -1154,9 +1185,9 @@
           }
         ],
         formulas: [
-          { nameZh: '薄透鏡公式（實正虛負）', nameEn: 'Thin Lens Formula (Real-is-Positive)', html: `<span class="eq-line"><span class="frac"><span class="num">1</span><span class="den"><i>f</i></span></span> = <span class="frac"><span class="num">1</span><span class="den"><i>u</i></span></span> + <span class="frac"><span class="num">1</span><span class="den"><i>v</i></span></span></span>`, defZh: '凸透鏡 f > 0，凹透鏡 f < 0；實像 v > 0，虛像 v < 0', defEn: 'Convex f > 0, concave f < 0; real v > 0, virtual v < 0', unit: 'm⁻¹ 或 cm⁻¹' },
-          { nameZh: '線性放大率公式', nameEn: 'Linear Magnification', html: `<span class="eq-line"><i>m</i> = <span class="frac"><span class="num"><i>h</i><sub>i</sub></span><span class="den"><i>h</i><sub>o</sub></span></span> = <span class="frac"><span class="num">|<i>v</i>|</span><span class="den"><i>u</i></span></span></span>`, defZh: 'h_i：像高；h_o：物高（m > 1 放大，m < 1 縮小）', defEn: 'Ratio of image height to object height', unit: '無量綱' },
-          { nameZh: '1/v 對 1/u 線性圖方程', nameEn: 'Linearized Graph Equation', html: `<span class="eq-line"><span class="frac"><span class="num">1</span><span class="den"><i>v</i></span></span> = −<span class="frac"><span class="num">1</span><span class="den"><i>u</i></span></span> + <span class="frac"><span class="num">1</span><span class="den"><i>f</i></span></span></span>`, defZh: '斜率恆等於 −1；兩座標軸截距均等於 1 / f', defEn: 'Gradient = −1 always; both intercepts = 1/f', unit: 'cm⁻¹ / m⁻¹' }
+          { nameZh: '薄透鏡公式（實正虛負法則）', nameEn: 'Thin Lens Formula (Real-is-Positive)', sheet: true, sheetCode: 'C3', sheetNoteZh: '📋 考評局公式表有載 (C3)', sheetNoteEn: 'On HKEAA Formula Sheet (C3)', html: `<span class="eq-line"><span class="frac"><span class="num">1</span><span class="den"><i>u</i></span></span> + <span class="frac"><span class="num">1</span><span class="den"><i>v</i></span></span> = <span class="frac"><span class="num">1</span><span class="den"><i>f</i></span></span></span>`, defZh: '會聚（凸）透鏡 f > 0，發散（凹）透鏡 f < 0；實像 v > 0，虛像 v < 0', defEn: 'Converging f > 0, diverging f < 0; real v > 0, virtual v < 0', unit: 'm⁻¹' },
+          { nameZh: '橫向放大率公式', nameEn: 'Linear Magnification', sheet: false, sheetNoteZh: '🧠 須自行記憶（公式表無載！）', sheetNoteEn: 'Memorize (NOT on formula sheet!)', html: `<span class="eq-line"><i>m</i> = <span class="frac"><span class="num"><i>h</i><sub>i</sub></span><span class="den"><i>h</i><sub>o</sub></span></span> = <span class="frac"><span class="num">|<i>v</i>|</span><span class="den"><i>u</i></span></span></span>`, defZh: 'h_i：像高；h_o：物高（m > 1 放大，m = 1 等大，m < 1 縮小）', defEn: 'Ratio of image height to object height', unit: '無量綱' },
+          { nameZh: '1/v 對 1/u 線性化圖方程', nameEn: '1/v against 1/u Linearized Graph', sheet: false, sheetNoteZh: '🧠 由 C3 移項推導（必考斜率 −1）', sheetNoteEn: 'Rearranged from C3 (slope = −1)', html: `<span class="eq-line"><span class="frac"><span class="num">1</span><span class="den"><i>v</i></span></span> = −<span class="frac"><span class="num">1</span><span class="den"><i>u</i></span></span> + <span class="frac"><span class="num">1</span><span class="den"><i>f</i></span></span></span>`, defZh: '斜率恆等於 −1；縱軸與橫軸截距均等於 1 / f', defEn: 'Gradient = −1 always; both intercepts = 1/f', unit: 'm⁻¹' }
         ]
       }
     };
@@ -1239,18 +1270,26 @@
     // =========================================================================
     // PURPOSEFUL, SMOOTHLY-UPDATED SIMULATORS (NO FULL-PAGE RE-RENDER ON SLIDER)
     // =========================================================================
+    function svgRayWithArrow(x1, y1, x2, y2, color, width = 2.1, opacity = 1, arrowPos = 0.54) {
+      const mx = x1 + (x2 - x1) * arrowPos;
+      const my = y1 + (y2 - y1) * arrowPos;
+      const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${width}" stroke-opacity="${opacity}" stroke-linecap="round"/>` +
+             `<polygon points="0,0 -8,-3.7 -8,3.7" fill="${color}" fill-opacity="${opacity}" transform="translate(${mx.toFixed(1)},${my.toFixed(1)}) rotate(${ang.toFixed(1)})"/>`;
+    }
+
     function buildSimShell(key) {
       const s = state.sim;
       if (key === 'opt1') {
         return `
           <div class="panel non-trap-item">
-            <h3>${t('互動光線台：平面鏡成像與「半身高全身鏡」驗證', 'Interactive Ray Bench: Plane Mirror & Half-Height Full-Body Proof')}</h3>
+            <h3>${t('互動光線台：平面鏡成像、「H/2 最小鏡長」與鏡底高度驗證', 'Interactive Ray Bench: Plane Mirror, H/2 Length & Mounting Height')}</h3>
             <div class="sim-goal-banner">
-              🎯 ${tPlain('觀察任務：拖動「人離鏡距離」，留意虛像大小與「照見全身所需最小鏡長（綠段）」有否隨距離改變！', 'Goal: Drag distance u and verify that both image height and required green mirror segment (H/2) stay completely unchanged!')}
+              🎯 ${tPlain('觀察任務：拖動「人離鏡距離 u」，留意所有實線光線的方向箭嘴、鏡後虛線，以及所需最小鏡長（綠段 = H/2）與鏡底離地高度（= h_eye/2）有否隨距離改變！', 'Goal: Drag distance u and verify ray arrowheads, dashed virtual extensions, and that both mirror length (H/2) & bottom height (h_eye/2) stay completely unchanged!')}
             </div>
             <div class="sim-controls">
               <div class="slider-group">
-                <label for="sl-opt1-u"><span>${tPlain('人離平面鏡物距 u', 'Object distance u')}</span><span id="lbl-opt1-u">${(s.objDist / 50).toFixed(1)} m</span></label>
+                <label for="sl-opt1-u"><span>${tPlain('人離平面鏡物距 u', 'Object distance u')}</span><span id="lbl-opt1-u">${(s.objDist / 50).toFixed(2)} m</span></label>
                 <input type="range" id="sl-opt1-u" min="55" max="175" step="5" value="${s.objDist}" oninput="updateOpt1Sim(this.value)">
               </div>
               <button type="button" class="btn ${s.mirrorHalfMode ? 'btn-primary' : 'btn-surface'}" id="btn-opt1-half" onclick="toggleOpt1Half()">
@@ -1265,27 +1304,30 @@
       if (key === 'opt2') {
         return `
           <div class="panel non-trap-item">
-            <h3>${t('互動雷射台：斯涅爾折射、臨界角與全內反射 / 視深', 'Interactive Laser Bench: Snell\'s Law, Critical Angle & TIR')}</h3>
+            <h3>${t('互動雷射台：斯涅爾折射、全內反射、視深與三稜鏡白光色散', 'Interactive Laser Bench: Snell\'s Law, TIR, Apparent Depth & Prism Dispersion')}</h3>
             <div class="sim-goal-banner">
-              🎯 ${tPlain('觀察任務：比較「空氣射入介質（永無全內反射）」與「介質射向空氣」，慢慢推高入射角 θ₁ 越過臨界角 c，觀察折射線何時變成 100% 全內反射！', 'Goal: Compare Air→Medium (never TIR) vs Medium→Air, and drag θ₁ past critical angle c to see refraction snap into 100% TIR!')}
+              🎯 ${tPlain('觀察任務：比較「光密→空氣（i < c 有弱反射＋強折射；i > c 變 100% 全內反射）」、「空氣→光密（永無 TIR）」、「視深變淺」及「三稜鏡色散（紫偏折大過紅）」！', 'Goal: Compare Denser→Air (partial reflection + refraction vs 100% TIR), Air→Denser, Apparent Depth, and Prism White-Light Dispersion!')}
             </div>
             <div class="sim-controls">
-              <div class="segmented" role="group">
-                <button type="button" class="seg-btn ${s.dir === 'dense_to_air' ? 'active' : ''}" onclick="setOpt2Mode('dense_to_air')">${tPlain('光密 → 空氣 (可 TIR)', 'Denser → Air (TIR)')}</button>
+              <div class="segmented" role="group" style="flex-wrap:wrap;">
+                <button type="button" class="seg-btn ${s.dir === 'dense_to_air' ? 'active' : ''}" onclick="setOpt2Mode('dense_to_air')">${tPlain('光密 → 空氣 (TIR)', 'Denser → Air (TIR)')}</button>
                 <button type="button" class="seg-btn ${s.dir === 'air_to_dense' ? 'active' : ''}" onclick="setOpt2Mode('air_to_dense')">${tPlain('空氣 → 光密', 'Air → Denser')}</button>
                 <button type="button" class="seg-btn ${s.dir === 'depth' ? 'active' : ''}" onclick="setOpt2Mode('depth')">${tPlain('視深變淺圖解', 'Apparent Depth')}</button>
+                <button type="button" class="seg-btn ${s.dir === 'prism' ? 'active' : ''}" onclick="setOpt2Mode('prism')">${tPlain('三稜鏡色散', 'Prism Dispersion')}</button>
               </div>
-              <div class="segmented" role="group">
-                <button type="button" class="seg-btn ${s.nMed === 1.33 ? 'active' : ''}" onclick="setOpt2N(1.33)">${tPlain('水 1.33', 'Water 1.33')}</button>
-                <button type="button" class="seg-btn ${s.nMed === 1.50 ? 'active' : ''}" onclick="setOpt2N(1.50)">${tPlain('玻璃 1.50', 'Glass 1.50')}</button>
-                <button type="button" class="seg-btn ${s.nMed === 2.42 ? 'active' : ''}" onclick="setOpt2N(2.42)">${tPlain('鑽石 2.42', 'Diamond 2.42')}</button>
-              </div>
+              ${s.dir !== 'prism' ? `
+                <div class="segmented" role="group">
+                  <button type="button" class="seg-btn ${s.nMed === 1.33 ? 'active' : ''}" onclick="setOpt2N(1.33)">${tPlain('水 1.33', 'Water 1.33')}</button>
+                  <button type="button" class="seg-btn ${s.nMed === 1.50 ? 'active' : ''}" onclick="setOpt2N(1.50)">${tPlain('玻璃 1.50', 'Glass 1.50')}</button>
+                  <button type="button" class="seg-btn ${s.nMed === 2.42 ? 'active' : ''}" onclick="setOpt2N(2.42)">${tPlain('鑽石 2.42', 'Diamond 2.42')}</button>
+                </div>
+              ` : ''}
             </div>
-            ${s.dir !== 'depth' ? `
+            ${(s.dir === 'dense_to_air' || s.dir === 'air_to_dense' || s.dir === 'prism') ? `
               <div class="sim-controls">
                 <div class="slider-group">
-                  <label for="sl-opt2-ang"><span>${tPlain('入射角 θ₁（與法線夾角！）', 'Incident angle θ₁ (from normal)')}</span><span id="lbl-opt2-ang">${s.incDeg}°</span></label>
-                  <input type="range" id="sl-opt2-ang" min="0" max="82" step="1" value="${s.incDeg}" oninput="updateOpt2Ang(this.value)">
+                  <label for="sl-opt2-ang"><span>${tPlain('入射角 θ₁（與法線夾角！）', 'Incident angle θ₁ (from normal)')}</span><span id="lbl-opt2-ang">${s.dir === 'prism' ? Math.max(28, Math.min(72, s.incDeg)) : s.incDeg}°</span></label>
+                  <input type="range" id="sl-opt2-ang" min="${s.dir === 'prism' ? '28' : '0'}" max="${s.dir === 'prism' ? '72' : '82'}" step="1" value="${s.dir === 'prism' ? Math.max(28, Math.min(72, s.incDeg)) : s.incDeg}" oninput="updateOpt2Ang(this.value)">
                 </div>
               </div>
             ` : ''}
@@ -1296,22 +1338,25 @@
       }
       return `
         <div class="panel non-trap-item">
-          <h3>${t('互動光學台：三條特殊光線追蹤與遮半鏡測試', 'Interactive Optical Bench: 3-Ray Tracer & Half-Covered Lens Test')}</h3>
+          <h3>${t('互動光學台：三條標準作圖光線（連箭嘴）與遮半鏡測試', 'Interactive Optical Bench: 3 Standard Construction Rays & Half-Covered Lens')}</h3>
           <div class="sim-goal-banner">
-            🎯 ${tPlain('觀察任務：拖動物距 u 跨過 2F 與 F 觀察實虛像切換；再按「遮住上半塊透鏡」，驗證像為何依然完整只是變暗！', 'Goal: Drag object u across 2F and F to watch real/virtual transitions, then toggle Half-Cover Card to verify the image stays complete but dimmer!')}
+            🎯 ${tPlain('觀察任務：拖動物距 u 跨過 2F 與 F 觀察三條標準光線（連方向箭嘴與虛像延線）；再按「黑卡遮住上半塊透鏡」，親眼驗證下半鏡光線仍會聚成完整但較暗的像！', 'Goal: Drag object u across 2F and F to inspect all 3 construction rays with arrowheads, then toggle Half-Cover Card to verify the image stays complete!')}
           </div>
           <div class="sim-controls">
             <div class="segmented" role="group">
-              <button type="button" class="seg-btn ${s.lensType === 'convex' ? 'active' : ''}" onclick="setOpt3Lens('convex')">${tPlain('凸透鏡 (+f)', 'Convex (+f)')}</button>
-              <button type="button" class="seg-btn ${s.lensType === 'concave' ? 'active' : ''}" onclick="setOpt3Lens('concave')">${tPlain('凹透鏡 (−f)', 'Concave (−f)')}</button>
+              <button type="button" class="seg-btn ${s.lensType === 'convex' ? 'active' : ''}" onclick="setOpt3Lens('convex')">${tPlain('會聚／凸透鏡 (+f)', 'Converging (+f)')}</button>
+              <button type="button" class="seg-btn ${s.lensType === 'concave' ? 'active' : ''}" onclick="setOpt3Lens('concave')">${tPlain('發散／凹透鏡 (−f)', 'Diverging (−f)')}</button>
             </div>
+            <button type="button" class="btn ${s.showRay3 ? 'btn-primary' : 'btn-surface'}" onclick="toggleOpt3Ray3()">
+              ${tPlain('顯示第 3 條主光線 (過 F\')', 'Show 3rd Principal Ray')}
+            </button>
             <button type="button" class="btn ${s.halfCovered ? 'btn-primary' : 'btn-surface'}" onclick="toggleOpt3Cover()">
               ${tPlain('黑卡遮住上半塊透鏡', 'Block Top Half of Lens')}
             </button>
           </div>
           <div class="sim-controls">
             <div class="slider-group">
-              <label for="sl-opt3-u"><span>${tPlain('物距 u（焦距 f = 10 cm）', 'Object distance u (f = 10 cm)')}</span><span id="lbl-opt3-u">${(s.uVal / 8).toFixed(1)} cm</span></label>
+              <label for="sl-opt3-u"><span>${tPlain('物距 u（焦距 |f| = 10.0 cm）', 'Object distance u (|f| = 10.0 cm)')}</span><span id="lbl-opt3-u">${(s.uVal / 8).toFixed(1)} cm</span></label>
               <input type="range" id="sl-opt3-u" min="36" max="220" step="4" value="${s.uVal}" oninput="updateOpt3U(this.value)">
             </div>
           </div>
@@ -1334,41 +1379,51 @@
         const ix = mx + u;
         const headY = 54, eyeY = 64, footY = 174;
         const hitTopY = (headY + eyeY) / 2;   // 59
-        const hitBotY = (footY + eyeY) / 2;   // 119 -> span = 60 px = exactly half of 120 px height!
+        const hitBotY = (footY + eyeY) / 2;   // 119 -> span = 60 px = H/2
         const lbl = document.getElementById('lbl-opt1-u');
         if (lbl) lbl.textContent = `${(u / 50).toFixed(2)} m`;
 
         box.innerHTML = `
-          <svg viewBox="0 0 520 205" role="img" aria-label="平面鏡光線圖">
+          <svg viewBox="0 0 520 212" role="img" aria-label="平面鏡光線圖（含標準方向箭嘴）">
             <line x1="20" y1="${footY}" x2="500" y2="${footY}" stroke="#a1a1aa" stroke-width="1.5"/>
-            ${!s.mirrorHalfMode ? `<line x1="${mx}" y1="24" x2="${mx}" y2="182" stroke="#94a3b8" stroke-width="4" stroke-dasharray="3 3"/>` : ''}
-            <!-- Required H/2 mirror active zone -->
+            ${!s.mirrorHalfMode ? `<line x1="${mx}" y1="24" x2="${mx}" y2="${footY}" stroke="#94a3b8" stroke-width="4" stroke-dasharray="3 3"/>` : ''}
+            <!-- Mirror back hatching + Required H/2 mirror active zone -->
             <line x1="${mx}" y1="${hitTopY}" x2="${mx}" y2="${hitBotY}" stroke="#0f766e" stroke-width="6"/>
-            <text x="${mx}" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Mirror (有效區 = H/2)</text>
+            <text x="${mx}" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">平面鏡有效區 L = H/2 = 0.80 m</text>
 
-            <!-- Real Object Person/Arrow (Height 120px = 1.60m) -->
+            <!-- Mounting height dimension: mirror bottom to floor = h_eye / 2 -->
+            <line x1="${mx + 14}" y1="${hitBotY}" x2="${mx + 14}" y2="${footY}" stroke="#0f766e" stroke-width="1.5"/>
+            <line x1="${mx + 10}" y1="${hitBotY}" x2="${mx + 18}" y2="${hitBotY}" stroke="#0f766e" stroke-width="1.5"/>
+            <line x1="${mx + 10}" y1="${footY}" x2="${mx + 18}" y2="${footY}" stroke="#0f766e" stroke-width="1.5"/>
+            <text x="${mx + 22}" y="${(hitBotY + footY) / 2 + 3}" font-size="9.5" font-weight="700" fill="#0f766e">鏡底 ≤ 0.73 m (= h_eye/2)</text>
+
+            <!-- Normals at reflection points (dashed) -->
+            <line x1="${mx - 26}" y1="${hitTopY}" x2="${mx}" y2="${hitTopY}" stroke="#71717a" stroke-width="1" stroke-dasharray="2 2"/>
+            <line x1="${mx - 26}" y1="${hitBotY}" x2="${mx}" y2="${hitBotY}" stroke="#71717a" stroke-width="1" stroke-dasharray="2 2"/>
+
+            <!-- Real Object Person (H = 1.60 m, Eye = 1.47 m) -->
             <line x1="${ox}" y1="${footY}" x2="${ox}" y2="${headY}" stroke="#18181b" stroke-width="4"/>
-            <circle cx="${ox}" cy="${eyeY}" r="4" fill="#0369a1"/>
-            <text x="${ox}" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#18181b">實物 O (u=${(u/50).toFixed(1)}m)</text>
+            <circle cx="${ox}" cy="${eyeY}" r="4.2" fill="#0369a1"/>
+            <text x="${ox}" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#18181b">實物 O (u = ${(u/50).toFixed(2)} m)</text>
 
             <!-- Virtual Image (Equal distance behind mirror, dashed) -->
             <line x1="${ix}" y1="${footY}" x2="${ix}" y2="${headY}" stroke="#0f766e" stroke-width="4" stroke-dasharray="5 4"/>
-            <text x="${ix}" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">虛像 I (v=${(u/50).toFixed(1)}m)</text>
+            <text x="${ix}" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">虛像 I (v = ${(u/50).toFixed(2)} m)</text>
 
-            <!-- Top ray: Head -> mirror -> Eye + dashed extension from I_head -->
-            <line x1="${ix}" y1="${headY}" x2="${mx}" y2="${hitTopY}" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4 4"/>
-            <line x1="${ox}" y1="${headY}" x2="${mx}" y2="${hitTopY}" stroke="#0284c7" stroke-width="2"/>
-            <line x1="${mx}" y1="${hitTopY}" x2="${ox}" y2="${eyeY}" stroke="#0284c7" stroke-width="2.2"/>
+            <!-- Top ray: Head -> mirror -> Eye (with arrowheads!) + dashed extension from I_head (NO arrow behind mirror!) -->
+            <line x1="${ix}" y1="${headY}" x2="${mx}" y2="${hitTopY}" stroke="#0284c7" stroke-width="1.7" stroke-dasharray="4 4"/>
+            ${svgRayWithArrow(ox, headY, mx, hitTopY, '#0284c7', 2.0, 1, 0.52)}
+            ${svgRayWithArrow(mx, hitTopY, ox, eyeY, '#0284c7', 2.2, 1, 0.56)}
 
-            <!-- Bottom ray: Foot -> mirror -> Eye + dashed extension from I_foot -->
-            <line x1="${ix}" y1="${footY}" x2="${mx}" y2="${hitBotY}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 4"/>
-            <line x1="${ox}" y1="${footY}" x2="${mx}" y2="${hitBotY}" stroke="#d97706" stroke-width="2"/>
-            <line x1="${mx}" y1="${hitBotY}" x2="${ox}" y2="${eyeY}" stroke="#d97706" stroke-width="2.2"/>
+            <!-- Bottom ray: Foot -> mirror -> Eye (with arrowheads!) + dashed extension from I_foot -->
+            <line x1="${ix}" y1="${footY}" x2="${mx}" y2="${hitBotY}" stroke="#d97706" stroke-width="1.7" stroke-dasharray="4 4"/>
+            ${svgRayWithArrow(ox, footY, mx, hitBotY, '#d97706', 2.0, 1, 0.52)}
+            ${svgRayWithArrow(mx, hitBotY, ox, eyeY, '#d97706', 2.2, 1, 0.56)}
           </svg>
         `;
         read.innerHTML = tPlain(
-          `身高 H = 1.60 m，不論你站在 u = ${(u/50).toFixed(2)} m 任何位置：鏡後虛像高度恆為 1.60 m（v = ${(u/50).toFixed(2)} m），且頭頂與腳尖反射入眼所需的綠色鏡段長度恆為 0.80 m (= H / 2)！`,
-          `For person height H = 1.60 m at u = ${(u/50).toFixed(2)} m: virtual image stays 1.60 m tall at v = ${(u/50).toFixed(2)} m behind, and the green mirror segment needed is ALWAYS 0.80 m (= H/2)!`
+          `身高 H = 1.60 m（眼高 h_eye = 1.47 m）：不論站在 u = ${(u/50).toFixed(2)} m 何處，虛像恆高 1.60 m（鏡後 v = ${(u/50).toFixed(2)} m），所需最小鏡長恆為 H/2 = 0.80 m，且鏡底離地最高為 h_eye/2 = 0.73 m！注意鏡前實線必加箭嘴、鏡後必畫虛線無箭嘴。`,
+          `Height H = 1.60 m (h_eye = 1.47 m): At u = ${(u/50).toFixed(2)} m, virtual image stays 1.60 m tall at v = ${(u/50).toFixed(2)} m, required mirror length is ALWAYS H/2 = 0.80 m, and bottom edge is at h_eye/2 = 0.73 m!`
         );
         return;
       }
@@ -1376,6 +1431,96 @@
       if (state.topic === 'opt2') {
         const n = Number(s.nMed);
         const critDeg = Math.asin(1 / n) * 180 / Math.PI;
+
+        if (s.dir === 'prism') {
+          const inc = Math.max(28, Math.min(72, Number(s.incDeg)));
+          const lbl = document.getElementById('lbl-opt2-ang');
+          if (lbl) lbl.textContent = `${inc}°`;
+          // 60-deg equilateral glass prism: apex (250, 26), left base (168, 168), right base (332, 168)
+          // Left face outward normal angle = 150 deg (-sqrt(3)/2, -1/2); inward normal angle = -30 deg (+cos30, +sin30)
+          const A = 60 * Math.PI / 180;
+          const hitX = 205, hitY = 104;
+          // Left face normal tilts 30 deg above horizontal-left: outward normal angle = 210 deg? Wait:
+          // Left face goes from (168,168) up-right to (250,26): dx=82, dy=-142 (~60 deg). Outward normal points top-left (-142, -82) => angle -150 deg (or 210 deg). Inward normal points bottom-right (+142, +82) => +30 deg!
+          const inNormAng = 30 * Math.PI / 180;
+          const outNormLeft = inNormAng + Math.PI;
+          // Incident ray approaches from lower-left below outward normal by inc deg:
+          const incFromAng = outNormLeft + (inc * Math.PI / 180);
+          const srcX = hitX + 125 * Math.cos(incFromAng);
+          const srcY = hitY + 125 * Math.sin(incFromAng);
+
+          function traceColour(nCol) {
+            const r1 = Math.asin(Math.sin(inc * Math.PI / 180) / nCol);
+            // Ray inside prism bends toward inward normal (+30 deg), moving slightly up-right: angle = inNormAng - r1?
+            // Wait: incident ray comes from bottom-left (angle outNormLeft + inc = 210 + inc, so propagation direction is 30 + inc? No: from src to hit is outNormLeft + inc + 180 = 30 + inc! No: if src is at 210 - inc? Let's verify!)
+            // If src is at bottom-left (say x=95, y=155 -> dx=+110, dy=-51, propagation angle = -25 deg).
+            // Outward normal is (-cos30, -sin30) = (-0.866, -0.5) [top-left, -150 deg]. Opposite of propagation is (-110, +51) [bottom-left, +155 deg]. Angle between (-0.866,-0.5) [-150 deg] and (-0.90,+0.42) [+155 deg] is 55 deg!
+            // Then propagation is +30 deg - 55 deg? Wait: inward normal is (+0.866, +0.5) [+30 deg]. If ray goes at (-25 deg), angle with inward normal (+30 deg) is 55 deg! Refracted ray bends TOWARD inward normal (+30 deg), so its propagation angle becomes (30 deg - r1_deg)!
+            const r1Deg = r1 * 180 / Math.PI;
+            const insideAng = (30 - r1Deg) * Math.PI / 180;
+            // Intersect right face: line through (250,26) and (332,168): (x - 250)*142 - (y - 26)*82 = 0
+            // x = hitX + t*cos(insideAng), y = hitY + t*sin(insideAng)
+            const denom = 142 * Math.cos(insideAng) - 82 * Math.sin(insideAng);
+            const tHit = ((hitY - 26) * 82 - (hitX - 250) * 142) / denom;
+            const exX = hitX + tHit * Math.cos(insideAng);
+            const exY = hitY + tHit * Math.sin(insideAng);
+            // Right face outward normal points top-right: (+142, -82) => -30 deg!
+            // Inside angle of incidence r2 = A - r1 (standard prism identity: r1 + r2 = 60 deg!)
+            const r2 = A - r1;
+            const sinE = nCol * Math.sin(r2);
+            if (sinE >= 1) {
+              return { exX, exY, tir: true, devDeg: 0, endX: exX - 65, endY: exY + 65 };
+            }
+            const e2 = Math.asin(sinE); // emergence angle from right outward normal (-30 deg), bending DOWNWARD (+e2 from -30 deg!)
+            const outAng = -30 * Math.PI / 180 + e2;
+            const endX = 485;
+            const endY = exY + Math.tan(outAng) * (endX - exX);
+            const devDeg = inc + (e2 * 180 / Math.PI) - 60;
+            return { exX, exY, tir: false, e2Deg: e2 * 180 / Math.PI, devDeg, endX, endY };
+          }
+
+          // Correct src coordinates so incoming propagation angle = (30 - inc) deg!
+          const propIn = (30 - inc) * Math.PI / 180;
+          const realSrcX = hitX - 135 * Math.cos(propIn);
+          const realSrcY = hitY - 135 * Math.sin(propIn);
+          const red = traceColour(1.51);
+          const grn = traceColour(1.53);
+          const vio = traceColour(1.56);
+
+          box.innerHTML = `
+            <svg viewBox="0 0 520 212" role="img" aria-label="三稜鏡折射與白光色散光路圖">
+              <rect x="12" y="10" width="496" height="192" rx="6" fill="#18181b"/>
+              <!-- 60 deg Glass Prism -->
+              <polygon points="250,24 166,170 334,170" fill="#e0f2fe" fill-opacity="0.22" stroke="#7dd3fc" stroke-width="2.2"/>
+              <text x="250" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#bae6fd">玻璃三稜鏡 (n_紫 1.56 &gt; n_紅 1.51)</text>
+              <!-- Left & Right Face Normals -->
+              <line x1="${(hitX - 38*Math.cos(inNormAng)).toFixed(1)}" y1="${(hitY - 38*Math.sin(inNormAng)).toFixed(1)}" x2="${(hitX + 38*Math.cos(inNormAng)).toFixed(1)}" y2="${(hitY + 38*Math.sin(inNormAng)).toFixed(1)}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <line x1="${(red.exX - 32*Math.cos(-Math.PI/6)).toFixed(1)}" y1="${(red.exY - 32*Math.sin(-Math.PI/6)).toFixed(1)}" x2="${(red.exX + 38*Math.cos(-Math.PI/6)).toFixed(1)}" y2="${(red.exY + 38*Math.sin(-Math.PI/6)).toFixed(1)}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+              <!-- Incoming White Light Beam -->
+              ${svgRayWithArrow(realSrcX, realSrcY, hitX, hitY, '#f8fafc', 3.0, 1, 0.55)}
+              <text x="${Math.max(24, realSrcX + 4).toFixed(0)}" y="${Math.min(194, realSrcY - 8).toFixed(0)}" font-size="10.5" font-weight="700" fill="#f8fafc">白光 White (θ₁=${inc}°)</text>
+
+              <!-- Dispersed Rays Inside & Emerging -->
+              <line x1="${hitX}" y1="${hitY}" x2="${red.exX.toFixed(1)}" y2="${red.exY.toFixed(1)}" stroke="#ef4444" stroke-width="2.1"/>
+              <line x1="${hitX}" y1="${hitY}" x2="${grn.exX.toFixed(1)}" y2="${grn.exY.toFixed(1)}" stroke="#22c55e" stroke-width="1.9"/>
+              <line x1="${hitX}" y1="${hitY}" x2="${vio.exX.toFixed(1)}" y2="${vio.exY.toFixed(1)}" stroke="#a855f7" stroke-width="2.1"/>
+
+              ${!red.tir ? svgRayWithArrow(red.exX, red.exY, red.endX, red.endY, '#ef4444', 2.4, 1, 0.55) : ''}
+              ${!grn.tir ? svgRayWithArrow(grn.exX, grn.exY, grn.endX, grn.endY, '#22c55e', 2.0, 1, 0.55) : ''}
+              ${!vio.tir ? svgRayWithArrow(vio.exX, vio.exY, vio.endX, vio.endY, '#a855f7', 2.4, 1, 0.55) : svgRayWithArrow(vio.exX, vio.exY, vio.exX - 48, 168, '#a855f7', 2.2, 1, 0.6)}
+
+              ${!red.tir ? `<text x="480" y="${Math.max(24, Math.min(176, red.endY - 5)).toFixed(0)}" text-anchor="end" font-size="10.5" font-weight="700" fill="#fca5a5">紅光 Red（偏折最小 ${red.devDeg.toFixed(1)}°）</text>` : ''}
+              ${!vio.tir ? `<text x="480" y="${Math.max(38, Math.min(194, vio.endY + 13)).toFixed(0)}" text-anchor="end" font-size="10.5" font-weight="700" fill="#d8b4fe">紫光 Violet（偏折最大 ${vio.devDeg.toFixed(1)}°）</text>` : `<text x="490" y="190" text-anchor="end" font-size="10.5" font-weight="700" fill="#d8b4fe">紫光 c 較小，率先在右面發生全內反射！</text>`}
+            </svg>
+          `;
+          read.innerHTML = tPlain(
+            `三稜鏡色散（入射角 θ₁ = ${inc}°）：兩次折射均向厚底邊彎折！因玻璃對紫光折射率較大（n_紫 ≈ 1.56 > n_紅 ≈ 1.51），紫光減速較多、偏折角最大${!vio.tir ? `（${vio.devDeg.toFixed(1)}° > 紅光 ${red.devDeg.toFixed(1)}°）` : '（更因臨界角較小而率先全內反射！）'}。記緊：三稜鏡「紫偏最多」，與中五衍射光柵「紅偏最多」相反！`,
+            `Prism dispersion at θ₁ = ${inc}°: Both refractions bend light toward the prism base. Since n_violet > n_red in glass, violet slows more, bends MOST, and has a smaller critical angle c!`
+          );
+          return;
+        }
+
         if (s.dir === 'depth') {
           const realD = 120;
           const appD = realD / n;
@@ -1383,27 +1528,31 @@
           const coinY = waterY + realD;
           const imgY = waterY + appD;
           box.innerHTML = `
-            <svg viewBox="0 0 520 205" role="img" aria-label="視深光線圖">
+            <svg viewBox="0 0 520 205" role="img" aria-label="視深光線圖（含出水點法線與方向箭嘴）">
               <rect x="20" y="${waterY}" width="480" height="132" rx="6" fill="#e0f2fe"/>
               <line x1="20" y1="${waterY}" x2="500" y2="${waterY}" stroke="#0284c7" stroke-width="2"/>
-              <text x="485" y="${waterY + 18}" text-anchor="end" font-size="11" font-weight="700" fill="#0369a1">n = ${n.toFixed(2)}</text>
+              <text x="485" y="${waterY + 18}" text-anchor="end" font-size="11" font-weight="700" fill="#0369a1">介質 n = ${n.toFixed(2)}</text>
+              <!-- Normal at exit point x=254 -->
+              <line x1="254" y1="24" x2="254" y2="${waterY + 46}" stroke="#71717a" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <text x="260" y="${waterY + 15}" font-size="9.5" fill="#52525b">法線 Normal</text>
               <!-- Real coin -->
               <ellipse cx="220" cy="${coinY}" rx="14" ry="5" fill="#d97706"/>
-              <text x="200" y="${coinY + 4}" text-anchor="end" font-size="11" font-weight="700" fill="#92400e">真實位置 (實深 2.00 m)</text>
+              <text x="200" y="${coinY + 4}" text-anchor="end" font-size="11" font-weight="700" fill="#92400e">真實位置 O (實深 2.00 m)</text>
               <!-- Virtual image coin -->
               <ellipse cx="220" cy="${imgY.toFixed(1)}" rx="14" ry="5" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
               <text x="200" y="${imgY.toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">虛像 I (視深 ${(2/n).toFixed(2)} m)</text>
-              <!-- Rays bending away from normal -->
-              <line x1="220" y1="${coinY}" x2="250" y2="${waterY}" stroke="#0284c7" stroke-width="2.2"/>
-              <line x1="250" y1="${waterY}" x2="295" y2="18" stroke="#0284c7" stroke-width="2.2"/>
-              <line x1="250" y1="${waterY}" x2="220" y2="${imgY.toFixed(1)}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
-              <line x1="220" y1="${coinY}" x2="220" y2="18" stroke="#0284c7" stroke-width="2"/>
-              <text x="302" y="22" font-size="11" font-weight="700" fill="#18181b">👁 觀察者眼睛</text>
+              <!-- Rays bending away from normal with arrowheads + dashed backward extension -->
+              ${svgRayWithArrow(220, coinY, 254, waterY, '#0284c7', 2.2, 1, 0.55)}
+              ${svgRayWithArrow(254, waterY, 302, 18, '#0284c7', 2.2, 1, 0.55)}
+              <line x1="254" y1="${waterY}" x2="220" y2="${imgY.toFixed(1)}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+              ${svgRayWithArrow(220, coinY, 220, waterY, '#0284c7', 2.0, 1, 0.55)}
+              ${svgRayWithArrow(220, waterY, 220, 18, '#0284c7', 2.0, 1, 0.55)}
+              <text x="308" y="24" font-size="11" font-weight="700" fill="#18181b">👁 觀察者眼睛（雙光線入眼）</text>
             </svg>
           `;
           read.innerHTML = tPlain(
-            `介質折射率 n = ${n.toFixed(2)}：真實水深 2.00 m，光線出界面時偏離法線，人眼反向延長看到視深 = 2.00 / ${n.toFixed(2)} = ${(2/n).toFixed(2)} m（比實際更淺！）。`,
-            `Medium n = ${n.toFixed(2)}: Real depth 2.00 m appears elevated to Apparent depth = 2.00 / ${n.toFixed(2)} = ${(2/n).toFixed(2)} m.`
+            `介質折射率 n = ${n.toFixed(2)}：真實深度 2.00 m，斜射光線出界面時偏離法線（r > i），與垂直出射光線的反向延長虛線交於視深 = 2.00 / ${n.toFixed(2)} = ${(2/n).toFixed(2)} m（比實際淺！此公式須自行記憶）。`,
+            `Medium n = ${n.toFixed(2)}: Real depth 2.00 m appears elevated to Apparent depth = 2.00 / ${n.toFixed(2)} = ${(2/n).toFixed(2)} m (memorize n = real depth / apparent depth).`
           );
           return;
         }
@@ -1413,11 +1562,9 @@
         if (lbl) lbl.textContent = `${th1}°`;
         const rad1 = th1 * Math.PI / 180;
         const cx = 260, cy = 104, R = 86;
-        const isDenseTop = false; // Keep Air on top, Medium (n) on bottom for intuitive water/glass tank!
         let incX, incY, refX, refY, refrX, refrY, isTIR = false, th2Deg = 0;
 
         if (s.dir === 'air_to_dense') {
-          // Ray comes from top-left in Air -> hits (cx, cy) -> bends toward normal in bottom Medium
           incX = cx - R * Math.sin(rad1);
           incY = cy - R * Math.cos(rad1);
           refX = cx + R * Math.sin(rad1);
@@ -1428,7 +1575,6 @@
           refrX = cx + R * Math.sin(rad2);
           refrY = cy + R * Math.cos(rad2);
         } else {
-          // Ray comes from bottom-left in Denser Medium -> hits (cx, cy) -> goes to top Air (or TIR back down-right!)
           incX = cx - R * Math.sin(rad1);
           incY = cy + R * Math.cos(rad1);
           refX = cx + R * Math.sin(rad1);
@@ -1445,49 +1591,49 @@
         }
 
         box.innerHTML = `
-          <svg viewBox="0 0 520 208" role="img" aria-label="斯涅爾定律與全內反射模擬">
-            <!-- Top: Air (n=1.00), Bottom: Medium (n) -->
+          <svg viewBox="0 0 520 208" role="img" aria-label="斯涅爾定律與全內反射模擬（含箭嘴）">
             <rect x="16" y="12" width="488" height="92" rx="4" fill="#ffffff"/>
             <rect x="16" y="104" width="488" height="92" rx="4" fill="#e0f2fe"/>
             <line x1="16" y1="104" x2="504" y2="104" stroke="#0284c7" stroke-width="2"/>
             <!-- Normal -->
             <line x1="${cx}" y1="16" x2="${cx}" y2="192" stroke="#71717a" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="${cx + 6}" y="24" font-size="10" fill="#71717a">法線 Normal</text>
             <text x="28" y="32" font-size="11" font-weight="700" fill="#52525b">空氣 Air (n = 1.00)</text>
-            <text x="28" y="184" font-size="11" font-weight="700" fill="#0369a1">介質 Medium (n = ${n.toFixed(2)}, 臨界角 c = ${critDeg.toFixed(1)}°)</text>
+            <text x="28" y="184" font-size="11" font-weight="700" fill="#0369a1">光密介質 Medium (n = ${n.toFixed(2)}, 臨界角 c = ${critDeg.toFixed(1)}°)</text>
 
-            <!-- Incident Ray -->
-            <line x1="${incX.toFixed(1)}" y1="${incY.toFixed(1)}" x2="${cx}" y2="${cy}" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
-            <!-- Reflected Ray (weak partial reflection, or 100% strong TIR!) -->
-            <line x1="${cx}" y1="${cy}" x2="${refX.toFixed(1)}" y2="${refY.toFixed(1)}" stroke="#dc2626" stroke-width="${isTIR ? '3.4' : '1.4'}" stroke-opacity="${isTIR ? '1' : '0.42'}" stroke-linecap="round"/>
-            ${!isTIR ? `<line x1="${cx}" y1="${cy}" x2="${refrX.toFixed(1)}" y2="${refrY.toFixed(1)}" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round"/>` : ''}
+            <!-- Incident Ray with Arrowhead -->
+            ${svgRayWithArrow(incX, incY, cx, cy, '#dc2626', 3.0, 1, 0.55)}
+            <!-- Reflected Ray (weak partial reflection when i < c, or 100% strong TIR when i > c!) -->
+            ${th1 > 0 ? svgRayWithArrow(cx, cy, refX, refY, '#dc2626', isTIR ? 3.2 : 1.6, isTIR ? 1 : 0.45, 0.58) : ''}
+            ${!isTIR ? svgRayWithArrow(cx, cy, refrX, refrY, '#0284c7', 3.0, 1, 0.58) : ''}
 
             <circle cx="${cx}" cy="${cy}" r="3.5" fill="#18181b"/>
             <text x="492" y="32" text-anchor="end" font-size="12" font-weight="700" fill="${isTIR ? '#b91c1c' : '#0369a1'}">
-              ${isTIR ? '🔥 100% 全內反射 (TIR)！折射線消失' : `折射角 θ₂ = ${th2Deg.toFixed(1)}°`}
+              ${isTIR ? '🔥 100% 全內反射 (TIR)！折射線消失' : `折射角 θ₂ = ${th2Deg.toFixed(1)}°（兼有弱部分反射）`}
             </text>
           </svg>
         `;
 
         if (s.dir === 'air_to_dense') {
           read.innerHTML = tPlain(
-            `空氣 → 介質 (n=${n.toFixed(2)})：光疏入光密偏向法線（θ₁=${th1}° → θ₂=${th2Deg.toFixed(1)}° < ${critDeg.toFixed(1)}°），無論 θ₁ 多大都永遠有折射線，絕不會發生全內反射！`,
-            `Air → Medium (n=${n.toFixed(2)}): Bends toward normal (θ₁=${th1}° → θ₂=${th2Deg.toFixed(1)}°). Never undergoes TIR at any angle!`
+            `空氣 → 光密介質 (n = ${n.toFixed(2)})：光疏入光密偏向法線（θ₁ = ${th1}° → θ₂ = ${th2Deg.toFixed(1)}° < ${critDeg.toFixed(1)}°），無論入射角多大都永遠有折射線，絕不會發生全內反射！`,
+            `Air → Medium (n = ${n.toFixed(2)}): Bends toward normal (θ₁ = ${th1}° → θ₂ = ${th2Deg.toFixed(1)}°). Never undergoes TIR at any angle!`
           );
         } else if (isTIR) {
           read.innerHTML = tPlain(
-            `已滿足全內反射兩大條件：① 光密 (n=${n.toFixed(2)}) 射向空氣，② 入射角 θ₁ = ${th1}° > 臨界角 c = ${critDeg.toFixed(1)}°！折射線完全消失，100% 光能以反射角 ${th1}° 全內反射！`,
-            `Both TIR conditions met: Denser (n=${n.toFixed(2)}) → Air AND θ₁ = ${th1}° > c = ${critDeg.toFixed(1)}°! 100% Total Internal Reflection at ${th1}°.`
+            `已滿足全內反射兩大條件：① 光密 (n = ${n.toFixed(2)}) 射向光疏空氣，② 入射角 θ₁ = ${th1}° > 臨界角 c = ${critDeg.toFixed(1)}°！折射線完全消失，100% 光能遵守反射定律以 r = ${th1}° 全內反射！`,
+            `Both TIR conditions met: Denser (n = ${n.toFixed(2)}) → Air AND θ₁ = ${th1}° > c = ${critDeg.toFixed(1)}°! 100% Total Internal Reflection at ${th1}°.`
           );
         } else {
           read.innerHTML = tPlain(
-            `光密 (n=${n.toFixed(2)}) → 空氣：偏離法線（θ₁=${th1}° < c=${critDeg.toFixed(1)}° → 折射角 θ₂=${th2Deg.toFixed(1)}°），同時伴隨微弱部分內反射。試將滑桿推過 ${critDeg.toFixed(1)}°！`,
-            `Denser → Air: Bends away from normal (θ₁=${th1}° < c=${critDeg.toFixed(1)}° → θ₂=${th2Deg.toFixed(1)}°) with weak partial internal reflection.`
+            `光密 (n = ${n.toFixed(2)}) → 空氣：偏離法線（θ₁ = ${th1}° < c = ${critDeg.toFixed(1)}° → 折射角 θ₂ = ${th2Deg.toFixed(1)}°），注意界面同時存在一條淡紅色「部分內反射線」（r = ${th1}°）！試推過 ${critDeg.toFixed(1)}°！`,
+            `Denser → Air: Bends away from normal (θ₁ = ${th1}° < c = ${critDeg.toFixed(1)}° → θ₂ = ${th2Deg.toFixed(1)}°) alongside a weak partially reflected ray at ${th1}°.`
           );
         }
         return;
       }
 
-      // opt3: Interactive Convex & Concave Lens 3-Ray Tracer (f = 80 px => 10.0 cm)
+      // opt3: Interactive Converging & Diverging Lens 3-Ray Tracer (f = 80 px => 10.0 cm)
       const cx = 260, cy = 108, fPx = 80;
       const uPx = Number(s.uVal);
       const uCm = uPx / 8;
@@ -1495,58 +1641,63 @@
       const lbl = document.getElementById('lbl-opt3-u');
       if (lbl) lbl.textContent = `${uCm.toFixed(1)} cm`;
 
-      const ho = 44; // object height upward
+      const ho = 42;
       const ox = cx - uPx;
       const oy = cy - ho;
       const fSign = s.lensType === 'convex' ? fPx : -fPx;
       const atFocus = s.lensType === 'convex' && Math.abs(uPx - fPx) < 3;
-      let vPx = atFocus ? 9999 : (uPx * fSign) / (uPx - fSign); // positive = right side (real), negative = left side (virtual)
-      let mSigned = atFocus ? 0 : -vPx / uPx; // negative = inverted, positive = erect
+      let vPx = atFocus ? 9999 : (uPx * fSign) / (uPx - fSign);
+      let mSigned = atFocus ? 0 : -vPx / uPx;
       let ix = cx + vPx;
       let iy = cy - ho * mSigned;
-
-      // Clamp extreme off-canvas rendering cleanly while preserving exact ray slopes
-      const rayOpacity = s.halfCovered ? '0.48' : '0.95';
-      const imgStrokeWidth = s.halfCovered ? '2.6' : '4';
-
-      // Ray 1: Parallel to axis -> hits lens at (cx, oy) -> passes through F_right (convex: cx+fPx, cy) or diverges from F_left (concave: cx-fPx, cy)
-      const r1Slope = s.lensType === 'convex' ? (cy - oy) / fPx : (oy - cy) / fPx;
-      const r1EndX = 505;
-      const r1EndY = oy + r1Slope * (r1EndX - cx);
-
-      // Ray 2: Undeviated straight through Optical Centre (cx, cy)
-      const r2Slope = (cy - oy) / (cx - ox);
-      const r2EndX = 505;
-      const r2EndY = cy + r2Slope * (r2EndX - cx);
 
       const isReal = vPx > 0 && !atFocus;
       const vCm = vPx / 8;
       const mag = Math.abs(vPx / uPx);
+      const imgStrokeWidth = s.halfCovered ? '2.6' : '4';
+
+      // Ray 1: Parallel to axis -> hits lens at (cx, oy) -> through F_right (convex) or diverges from F_left (concave)
+      const r1Slope = s.lensType === 'convex' ? (cy - oy) / fPx : (oy - cy) / fPx;
+      const r1EndX = 505;
+      const r1EndY = oy + r1Slope * (r1EndX - cx);
+
+      // Ray 2: Undeviated straight through Optical Centre C (cx, cy)
+      const r2Slope = (cy - oy) / (cx - ox);
+      const r2EndX = 505;
+      const r2EndY = cy + r2Slope * (r2EndX - cx);
+
+      // Ray 3 (Standard 3rd Principal Ray!):
+      // For convex: passes through near focus F' (cx - fPx, cy) [or from F' through O if u < f] to lens at y = iy, then emerges PARALLEL to axis (y = iy)!
+      // For concave: aims toward far focus F_right (cx + fPx, cy), hits lens at y = iy, then emerges PARALLEL to axis (y = iy)!
+      const r3LensY = iy;
+      const r3OnLens = !atFocus && r3LensY > 18 && r3LensY < 198;
+      const r3BlockedByCard = s.halfCovered && r3LensY < cy;
 
       box.innerHTML = `
-        <svg viewBox="0 0 520 216" role="img" aria-label="薄透鏡三光線追蹤圖">
+        <svg viewBox="0 0 520 220" role="img" aria-label="薄透鏡三條標準主光線追蹤圖（含方向箭嘴）">
           <!-- Principal Axis -->
           <line x1="12" y1="${cy}" x2="508" y2="${cy}" stroke="#71717a" stroke-width="1.4"/>
+          <text x="266" y="${cy + 14}" font-size="9.5" font-weight="700" fill="#52525b">C</text>
           <!-- F and 2F markers -->
           ${[-2, -1, 1, 2].map(k => {
             const x = cx + k * fPx;
-            const label = Math.abs(k) === 1 ? 'F' : '2F';
+            const label = k === -1 ? (s.lensType === 'convex' ? "F'" : 'F') : (k === 1 ? (s.lensType === 'convex' ? 'F' : "F'") : '2F');
             return `<circle cx="${x}" cy="${cy}" r="3" fill="#52525b"/><text x="${x}" y="${cy + 16}" text-anchor="middle" font-size="10" font-weight="700" fill="#52525b">${label}</text>`;
           }).join('')}
 
           <!-- Thin Lens Symbol -->
-          <line x1="${cx}" y1="22" x2="${cx}" y2="194" stroke="#6d28d9" stroke-width="3"/>
+          <line x1="${cx}" y1="18" x2="${cx}" y2="198" stroke="#6d28d9" stroke-width="3"/>
           ${s.lensType === 'convex'
-            ? `<polyline points="${cx-7},30 ${cx},20 ${cx+7},30" fill="none" stroke="#6d28d9" stroke-width="2.5"/>
-               <polyline points="${cx-7},186 ${cx},196 ${cx+7},186" fill="none" stroke="#6d28d9" stroke-width="2.5"/>`
-            : `<polyline points="${cx-7},20 ${cx},30 ${cx+7},20" fill="none" stroke="#6d28d9" stroke-width="2.5"/>
-               <polyline points="${cx-7},196 ${cx},186 ${cx+7},196" fill="none" stroke="#6d28d9" stroke-width="2.5"/>`
+            ? `<polyline points="${cx-7},26 ${cx},16 ${cx+7},26" fill="none" stroke="#6d28d9" stroke-width="2.5"/>
+               <polyline points="${cx-7},190 ${cx},200 ${cx+7},190" fill="none" stroke="#6d28d9" stroke-width="2.5"/>`
+            : `<polyline points="${cx-7},16 ${cx},26 ${cx+7},16" fill="none" stroke="#6d28d9" stroke-width="2.5"/>
+               <polyline points="${cx-7},200 ${cx},190 ${cx+7},200" fill="none" stroke="#6d28d9" stroke-width="2.5"/>`
           }
 
-          <!-- Optional Half-Cover Opaque Black Card (blocks top half y: 20..108) -->
+          <!-- Optional Half-Cover Opaque Black Card (blocks top half y: 16..108) -->
           ${s.halfCovered ? `
-            <rect x="${cx - 10}" y="18" width="20" height="${cy - 18}" rx="2" fill="#18181b"/>
-            <text x="${cx + 16}" y="34" font-size="10" font-weight="700" fill="#18181b">黑卡遮上半鏡（下半鏡光線仍成完整像！）</text>
+            <rect x="${cx - 10}" y="16" width="20" height="${cy - 16}" rx="2" fill="#18181b"/>
+            <text x="${cx + 16}" y="30" font-size="10" font-weight="700" fill="#18181b">黑卡遮上半鏡（過 C 及下半鏡光線仍會聚成完整像！）</text>
           ` : ''}
 
           <!-- Object Arrow O -->
@@ -1554,37 +1705,48 @@
           <polygon points="${ox},${oy-5} ${ox-5},${oy+5} ${ox+5},${oy+5}" fill="#18181b"/>
           <text x="${ox}" y="${oy - 9}" text-anchor="middle" font-size="11" font-weight="700" fill="#18181b">物 O</text>
 
-          <!-- Ray 1 (Top parallel ray — blocked if halfCovered!) -->
+          <!-- Ray 1 (Blue: Parallel to axis -> through F; blocked if halfCovered) -->
           ${!s.halfCovered ? `
-            <line x1="${ox}" y1="${oy}" x2="${cx}" y2="${oy}" stroke="#0284c7" stroke-width="2"/>
-            <line x1="${cx}" y1="${oy}" x2="${r1EndX}" y2="${r1EndY.toFixed(1)}" stroke="#0284c7" stroke-width="2"/>
+            ${svgRayWithArrow(ox, oy, cx, oy, '#0284c7', 2.0, 1, 0.52)}
+            ${svgRayWithArrow(cx, oy, r1EndX, r1EndY, '#0284c7', 2.0, 1, 0.35)}
             ${!isReal && !atFocus ? `<line x1="${cx}" y1="${oy}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>` : ''}
           ` : `
-            <line x1="${ox}" y1="${oy}" x2="${cx - 10}" y2="${oy}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3 3"/>
+            ${svgRayWithArrow(ox, oy, cx - 10, oy, '#94a3b8', 1.6, 0.7, 0.55)}
           `}
 
-          <!-- Ray 2 (Optical centre ray — ALWAYS passes unhindered!) -->
-          <line x1="${ox}" y1="${oy}" x2="${r2EndX}" y2="${r2EndY.toFixed(1)}" stroke="#d97706" stroke-width="2"/>
+          <!-- Ray 2 (Orange: Through Optical Centre C undeviated — ALWAYS passes!) -->
+          ${svgRayWithArrow(ox, oy, cx, cy, '#d97706', 2.0, 1, 0.52)}
+          ${svgRayWithArrow(cx, cy, r2EndX, r2EndY, '#d97706', 2.0, 1, 0.38)}
           ${!isReal && !atFocus ? `<line x1="${cx}" y1="${cy}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>` : ''}
 
-          <!-- Extra Lower-Half Cone Ray (hits lens at cy + 36 so students SEE how the uncovered bottom half still forms the tip!) -->
-          ${!atFocus ? `
-            <line x1="${ox}" y1="${oy}" x2="${cx}" y2="${cy + 34}" stroke="#16a34a" stroke-width="1.8" stroke-opacity="${rayOpacity}"/>
+          <!-- Ray 3 (Green: Standard 3rd Principal Ray through near F' [convex] or aimed at far F' [concave] -> emerges parallel to axis!) -->
+          ${s.showRay3 && r3OnLens && !r3BlockedByCard ? `
+            ${svgRayWithArrow(ox, oy, cx, r3LensY, '#16a34a', 1.9, 0.95, 0.54)}
+            ${svgRayWithArrow(cx, r3LensY, 505, r3LensY, '#16a34a', 1.9, 0.95, 0.38)}
+            ${s.lensType === 'concave' ? `<line x1="${cx}" y1="${r3LensY.toFixed(1)}" x2="${cx + fPx}" y2="${cy}" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3 3"/>` : ''}
+            ${!isReal ? `<line x1="${cx}" y1="${r3LensY.toFixed(1)}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4 3"/>` : ''}
+          ` : ''}
+
+          <!-- Extra Lower-Half Cone Ray when halfCovered (so even when Ray 3 is in upper half or off-scale, students see 2 rays forming image!) -->
+          ${s.halfCovered && (!r3OnLens || r3BlockedByCard) && !atFocus ? `
+            ${svgRayWithArrow(ox, oy, cx, cy + 36, '#16a34a', 1.9, 0.9, 0.54)}
             ${isReal
-              ? `<line x1="${cx}" y1="${cy + 34}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" stroke="#16a34a" stroke-width="1.8" stroke-opacity="${rayOpacity}"/>`
-              : `<line x1="${cx}" y1="${cy + 34}" x2="505" y2="${(cy + 34 + ((cy + 34 - iy) / (cx - ix)) * (505 - cx)).toFixed(1)}" stroke="#16a34a" stroke-width="1.8"/>
-                 <line x1="${cx}" y1="${cy + 34}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4 3"/>`
+              ? svgRayWithArrow(cx, cy + 36, ix, iy, '#16a34a', 1.9, 0.9, 0.52)
+              : `${svgRayWithArrow(cx, cy + 36, 505, cy + 36 + ((cy + 36 - iy) / (cx - ix)) * (505 - cx), '#16a34a', 1.9, 0.9, 0.35)}
+                 <line x1="${cx}" y1="${cy + 36}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4 3"/>`
             }
           ` : ''}
 
           <!-- Image Arrow I -->
           ${!atFocus && ix > 8 && ix < 512 ? `
-            <line x1="${ix.toFixed(1)}" y1="${cy}" x2="${ix.toFixed(1)}" y2="${Math.max(14, Math.min(202, iy)).toFixed(1)}"
+            <line x1="${ix.toFixed(1)}" y1="${cy}" x2="${ix.toFixed(1)}" y2="${Math.max(14, Math.min(204, iy)).toFixed(1)}"
                   stroke="${isReal ? '#dc2626' : '#6d28d9'}" stroke-width="${imgStrokeWidth}"
                   stroke-opacity="${s.halfCovered ? '0.52' : '1'}" ${!isReal ? 'stroke-dasharray="5 3"' : ''}/>
-            <text x="${ix.toFixed(1)}" y="${iy > cy ? Math.min(211, iy + 14).toFixed(1) : Math.max(14, iy - 7).toFixed(1)}"
+            <polygon points="${ix.toFixed(1)},${(iy > cy ? Math.min(208, iy + 4) : Math.max(10, iy - 4)).toFixed(1)} ${(ix - 4.5).toFixed(1)},${(iy > cy ? Math.min(200, iy - 5) : Math.max(18, iy + 5)).toFixed(1)} ${(ix + 4.5).toFixed(1)},${(iy > cy ? Math.min(200, iy - 5) : Math.max(18, iy + 5)).toFixed(1)}"
+                     fill="${isReal ? '#dc2626' : '#6d28d9'}" fill-opacity="${s.halfCovered ? '0.55' : '1'}"/>
+            <text x="${ix.toFixed(1)}" y="${iy > cy ? Math.min(216, iy + 15).toFixed(1) : Math.max(13, iy - 8).toFixed(1)}"
                   text-anchor="middle" font-size="11" font-weight="700" fill="${isReal ? '#b91c1c' : '#5b21b6'}">
-              ${isReal ? '實像 I' : '虛像 I'}
+              ${isReal ? '實像 I (Real)' : '虛像 I (Virtual)'}
             </text>
           ` : ''}
         </svg>
@@ -1592,17 +1754,17 @@
 
       if (atFocus) {
         read.innerHTML = tPlain(
-          `物距 u = 10.0 cm = f（恰在凸透鏡焦點上）：折射光束完全平行射出（v → ∞），在有限距離內不成像（探射燈原理）。`,
+          `物距 u = 10.0 cm = f（恰在會聚透鏡焦點上）：折射光束完全平行射出（v → ∞），在有限距離內不成像（探射燈／平行光管原理）。`,
           `u = 10.0 cm = f: Refracted rays emerge parallel (v → ∞); no image formed at finite distance.`
         );
       } else {
-        const natureZh = `${isReal ? '倒立、' : '正立、'}${Math.abs(mag - 1) < 0.04 ? '等大' : mag > 1 ? '放大' : '縮小'}、${isReal ? '實像（可投射光屏）' : '虛像（物像同側，不可上屏）'}`;
+        const natureZh = `${isReal ? '倒立、' : '正立、'}${Math.abs(mag - 1) < 0.04 ? '等大' : mag > 1 ? '放大' : '縮小'}、${isReal ? '實像（可投射光屏）' : '虛像（物像同側，不可上屏，作圖畫虛線）'}`;
         const natureEn = `${isReal ? 'Inverted' : 'Erect'}, ${Math.abs(mag - 1) < 0.04 ? 'same-size' : mag > 1 ? 'magnified' : 'diminished'}, ${isReal ? 'REAL' : 'VIRTUAL'} image`;
-        const coverNoteZh = s.halfCovered ? '【遮半鏡啟用：上方藍光線被擋，但通過光心與下半鏡的橙、綠光線依然交會成完整像，只是亮度變暗！】' : '';
-        const coverNoteEn = s.halfCovered ? ' [Top half blocked: orange & green rays through lower lens STILL form the complete image, just dimmer!]' : '';
+        const coverNoteZh = s.halfCovered ? '【遮半鏡啟用：上方平行藍光線被擋，但通過光心 C 與下半鏡的光線依然交會於同一像點成 100% 完整像，只是亮度變暗！】' : '';
+        const coverNoteEn = s.halfCovered ? ' [Top half blocked: rays through C & lower lens STILL form the 100% complete image, just dimmer!]' : '';
         read.innerHTML = tPlain(
-          `透鏡公式計算（f = ${fCm > 0 ? '+10.0' : '−10.0'} cm, u = +${uCm.toFixed(1)} cm）：v = ${vCm > 0 ? '+' : ''}${vCm.toFixed(1)} cm，放大率 m = ${mag.toFixed(2)} → ${natureZh}。${coverNoteZh}`,
-          `Formula (f = ${fCm} cm, u = +${uCm.toFixed(1)} cm): v = ${vCm > 0 ? '+' : ''}${vCm.toFixed(1)} cm, m = ${mag.toFixed(2)} → ${natureEn}.${coverNoteEn}`
+          `實正虛負計算（f = ${fCm > 0 ? '+10.0' : '−10.0'} cm, u = +${uCm.toFixed(1)} cm）：v = ${vCm > 0 ? '+' : ''}${vCm.toFixed(1)} cm，橫向放大率 m = ${mag.toFixed(2)} → ${natureZh}。${coverNoteZh}`,
+          `Real-is-Positive (f = ${fCm} cm, u = +${uCm.toFixed(1)} cm): v = ${vCm > 0 ? '+' : ''}${vCm.toFixed(1)} cm, m = ${mag.toFixed(2)} → ${natureEn}.${coverNoteEn}`
         );
       }
     }
@@ -1615,6 +1777,7 @@
     function updateOpt2Ang(val) { state.sim.incDeg = Number(val); paintSimCanvas(); }
     function setOpt3Lens(lt) { state.sim.lensType = lt; renderStage(); }
     function toggleOpt3Cover() { state.sim.halfCovered = !state.sim.halfCovered; renderStage(); }
+    function toggleOpt3Ray3() { state.sim.showRay3 = !state.sim.showRay3; renderStage(); }
     function updateOpt3U(val) { state.sim.uVal = Number(val); paintSimCanvas(); }
 
     // =========================================================================
@@ -1685,10 +1848,11 @@
       }).join('');
 
       const formRows = d.formulas.map(f => {
-        const hit = textMatches(f.nameZh + f.nameEn + f.defZh + f.defEn + f.unit, q);
+        const hit = textMatches(f.nameZh + f.nameEn + f.defZh + f.defEn + f.unit + (f.sheetNoteZh || ''), q);
+        const badgeHtml = `<div class="sheet-badge ${f.sheet ? 'on-sheet' : 'memorize'}">${tPlain(f.sheetNoteZh || (f.sheet ? '📋 考評局公式表有載' : '🧠 須自行記憶'), f.sheetNoteEn || (f.sheet ? 'On HKEAA Formula Sheet' : 'Memorize'))}</div>`;
         return `
           <tr class="${q && !hit ? 'search-hidden' : ''}">
-            <td class="row-head">${t(f.nameZh, f.nameEn)}</td>
+            <td class="row-head">${t(f.nameZh, f.nameEn)}${badgeHtml}</td>
             <td>${f.html}</td>
             <td>${t(f.defZh, f.defEn)}</td>
             <td><strong>${f.unit}</strong></td>

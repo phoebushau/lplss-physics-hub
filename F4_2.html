@@ -740,6 +740,20 @@
     }
 
     /* Pure Native HTML + CSS Textbook Math Formatting (Zero External CDN) */
+    .sheet-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+    .sheet-badge.on-sheet { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .sheet-badge.memorize { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
     .math-expr {
       display: inline-flex;
       align-items: center;
@@ -1057,23 +1071,23 @@
     <section class="toolbar-tile" aria-label="Chapter navigation and study tools">
       <nav class="chapter-tabs" role="tablist" aria-label="Force and Motion Chapters">
         <button class="chapter-tab" role="tab" id="tab-ch1" aria-selected="true" onclick="selectChapter('ch1')">
-          <span id="tab-label-ch1">Ch 1 位置與移動</span>
+          <span id="tab-label-ch1">Book 2 Ch 1–2 位置與移動</span>
           <span class="tab-badge" id="badge-ch1"></span>
         </button>
         <button class="chapter-tab" role="tab" id="tab-ch2" aria-selected="false" onclick="selectChapter('ch2')">
-          <span id="tab-label-ch2">Ch 2 力與運動</span>
+          <span id="tab-label-ch2">Book 2 Ch 3–4 力與運動</span>
           <span class="tab-badge" id="badge-ch2"></span>
         </button>
         <button class="chapter-tab" role="tab" id="tab-ch3" aria-selected="false" onclick="selectChapter('ch3')">
-          <span id="tab-label-ch3">Ch 3 力矩</span>
+          <span id="tab-label-ch3">Book 2 Ch 5 力矩</span>
           <span class="tab-badge" id="badge-ch3"></span>
         </button>
         <button class="chapter-tab" role="tab" id="tab-ch4" aria-selected="false" onclick="selectChapter('ch4')">
-          <span id="tab-label-ch4">Ch 4 功、能量與功率</span>
+          <span id="tab-label-ch4">Book 2 Ch 6 功、能量與功率</span>
           <span class="tab-badge" id="badge-ch4"></span>
         </button>
         <button class="chapter-tab" role="tab" id="tab-ch5" aria-selected="false" onclick="selectChapter('ch5')">
-          <span id="tab-label-ch5">Ch 5 動量</span>
+          <span id="tab-label-ch5">Book 2 Ch 7 動量</span>
           <span class="tab-badge" id="badge-ch5"></span>
         </button>
       </nav>
@@ -1135,7 +1149,7 @@
         </div>
         <textarea id="f42-ai-q" rows="3" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--outline);font-family:inherit;" placeholder="輸入力學問題或 DSE 題目（例如：點解升降機向上減速時，體重計讀數 R 會細過真實體重 mg？）…"></textarea>
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-          <span style="font-size:0.82rem;color:var(--on-surface-variant);">自動附上「先畫自由體圖 FBD＋正負方向約定＋g = 9.81 m s⁻²」護欄提示詞。</span>
+          <span style="font-size:0.82rem;color:var(--on-surface-variant);">自動附上「先畫孤立物體圖 FBD＋正負方向約定＋g = 9.81 m s⁻²」護欄提示詞。</span>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" onclick="launchF42Gemini()">💬 複製提問並打開 Gemini 對話 ↗</button>
           </div>
@@ -1228,6 +1242,8 @@
         ch2_liftMode: 'up',
         ch2_theta: 30,
         ch2_mass: 4,
+        ch2_mA: 3.0,
+        ch2_mB: 2.0,
         ch3_theta: 55,
         ch3_force: 40,
         ch3_personX: 2.2,
@@ -1307,8 +1323,8 @@
     const CHAPTERS = {
       ch1: {
         id: 'ch1',
-        tabZh: 'Ch 1 位置與移動',
-        tabEn: 'Ch 1 Position & Movement',
+        tabZh: 'Book 2 Ch 1–2 位置與移動',
+        tabEn: 'Book 2 Ch 1–2 Position & Movement',
         titleZh: '課題 1：位置與移動 (Position and Movement)',
         titleEn: 'Ch 1: Position and Movement',
         subtitleZh: '運動學描述物體如何運動：先定正方向，善用線圖斜率與面積，精準掌握勻加速公式與停車安全距離。',
@@ -1441,23 +1457,23 @@
           }
         ],
         formulas: [
-          { nameZh: '平均速度', nameEn: 'Average velocity', expr: `<i>v</i><sub>avg</sub> = ${frac('Δ<i>s</i>', 'Δ<i>t</i>')}`, symbolsZh: 'Δs: 位移 (m)，Δt: 時距 (s)', symbolsEn: 'Δs: displacement, Δt: time interval', unit: 'm s⁻¹' },
-          { nameZh: '平均加速度', nameEn: 'Average acceleration', expr: `<i>a</i> = ${frac('<i>v</i> − <i>u</i>', '<i>t</i>')}`, symbolsZh: 'u: 初速，v: 末速，t: 時間', symbolsEn: 'u: initial vel., v: final vel., t: time', unit: 'm s⁻²' },
-          { nameZh: '勻加速公式 (1)', nameEn: 'SUVAT (1)', expr: '<i>v</i> = <i>u</i> + <i>at</i>', symbolsZh: '無 s 時首選（a 必須恆定）', symbolsEn: 'Constant a, no s', unit: 'm s⁻¹' },
-          { nameZh: '勻加速公式 (2)', nameEn: 'SUVAT (2)', expr: `<i>s</i> = <i>ut</i> + ${frac('1', '2')} <i>at</i><sup>2</sup>`, symbolsZh: '無末速 v 時使用', symbolsEn: 'Constant a, no v', unit: 'm' },
-          { nameZh: '勻加速公式 (3)', nameEn: 'SUVAT (3)', expr: '<i>v</i><sup>2</sup> = <i>u</i><sup>2</sup> + 2<i>as</i>', symbolsZh: '無時間 t 時使用（含制動距離）', symbolsEn: 'Constant a, no t', unit: 'm² s⁻²' },
-          { nameZh: '勻加速公式 (4)', nameEn: 'SUVAT (4)', expr: `<i>s</i> = ${frac('1', '2')}(<i>u</i> + <i>v</i>)<i>t</i>`, symbolsZh: '無加速度 a 時使用（梯形面積）', symbolsEn: 'Constant a, no a', unit: 'm' },
-          { nameZh: '總停車距離', nameEn: 'Stopping distance', expr: `<i>s</i><sub>total</sub> = <i>ut</i><sub>r</sub> + ${frac('<i>u</i><sup>2</sup>', '2<i>a</i>')}`, symbolsZh: 't<sub>r</sub>: 反應時間，a: 制動減速度量值', symbolsEn: 't_r: reaction time, a: deceleration', unit: 'm' }
+          { sheet: false, sheetNoteZh: '🧠 須自行記憶（矢量定義）', sheetNoteEn: 'Memorize (vector definition)', nameZh: '平均速度', nameEn: 'Average velocity', expr: `<i>v</i><sub>avg</sub> = ${frac('Δ<i>s</i>', 'Δ<i>t</i>')}`, symbolsZh: 'Δs: 位移 (m)，Δt: 時距 (s)', symbolsEn: 'Δs: displacement, Δt: time interval', unit: 'm s⁻¹' },
+          { sheet: false, sheetNoteZh: '🧠 由 B1 移項推導', sheetNoteEn: 'Rearranged from B1', nameZh: '平均加速度', nameEn: 'Average acceleration', expr: `<i>a</i> = ${frac('<i>v</i> − <i>u</i>', '<i>t</i>')}`, symbolsZh: 'u: 初速，v: 末速，t: 時間', symbolsEn: 'u: initial vel., v: final vel., t: time', unit: 'm s⁻²' },
+          { sheet: false, sheetNoteZh: '🧠 須自行記憶（勻加速必背！）', sheetNoteEn: 'Memorize (uniform a)', nameZh: '勻加速公式 (1)', nameEn: 'SUVAT (1)', expr: '<i>v</i> = <i>u</i> + <i>at</i>', symbolsZh: '無 s 時首選（a 必須恆定）', symbolsEn: 'Constant a, no s', unit: 'm s⁻¹' },
+          { sheet: false, sheetNoteZh: '🧠 須自行記憶（勻加速必背！）', sheetNoteEn: 'Memorize (uniform a)', nameZh: '勻加速公式 (2)', nameEn: 'SUVAT (2)', expr: `<i>s</i> = <i>ut</i> + ${frac('1', '2')} <i>at</i><sup>2</sup>`, symbolsZh: '無末速 v 時使用', symbolsEn: 'Constant a, no v', unit: 'm' },
+          { sheet: false, sheetNoteZh: '🧠 須自行記憶（公式表無 SUVAT！）', sheetNoteEn: 'Memorize (NOT on formula sheet!)', nameZh: '勻加速公式 (3)', nameEn: 'SUVAT (3)', expr: '<i>v</i><sup>2</sup> = <i>u</i><sup>2</sup> + 2<i>as</i>', symbolsZh: '無時間 t 時使用（含制動距離）', symbolsEn: 'Constant a, no t', unit: 'm² s⁻²' },
+          { sheet: false, sheetNoteZh: '🧠 須自行記憶（v–t 梯形面積）', sheetNoteEn: 'Memorize (v–t area)', nameZh: '勻加速公式 (4)', nameEn: 'SUVAT (4)', expr: `<i>s</i> = ${frac('1', '2')}(<i>u</i> + <i>v</i>)<i>t</i>`, symbolsZh: '無加速度 a 時使用（梯形面積）', symbolsEn: 'Constant a, no a', unit: 'm' },
+          { sheet: false, sheetNoteZh: '🧠 須自行列式（反應 + 制動）', sheetNoteEn: 'Derive (thinking + braking)', nameZh: '總停車距離', nameEn: 'Stopping distance', expr: `<i>s</i><sub>total</sub> = <i>ut</i><sub>r</sub> + ${frac('<i>u</i><sup>2</sup>', '2<i>a</i>')}`, symbolsZh: 't<sub>r</sub>: 反應時間，a: 制動減速度量值', symbolsEn: 't_r: reaction time, a: deceleration', unit: 'm' }
         ]
       },
 
       ch2: {
         id: 'ch2',
-        tabZh: 'Ch 2 力與運動',
-        tabEn: 'Ch 2 Force & Motion',
+        tabZh: 'Book 2 Ch 3–4 力與運動',
+        tabEn: 'Book 2 Ch 3–4 Force & Motion',
         titleZh: '課題 2：力與運動 (Force and Motion)',
         titleEn: 'Ch 2: Force and Motion (Newton’s Laws)',
-        subtitleZh: '掌握牛頓三大定律、自由體圖繪製、斜面重力分解、升降機視重、跳傘終端速度及滑輪連接體兩步法。',
+        subtitleZh: '掌握牛頓三大定律、孤立物體圖繪製、斜面重力分解、升降機視重、跳傘終端速度及滑輪連接體兩步法。',
         subtitleEn: 'Master Newton’s 3 Laws, Free-Body Diagrams, incline resolution, apparent weight in lifts, terminal velocity, and pulley systems.',
         keyConcepts: [
           { zh: '慣性與牛頓第一定律', en: 'Inertia & Newton’s 1st Law' },
@@ -1469,7 +1485,7 @@
           { zh: '跳傘五階段與終端速度', en: 'Skydiving 5 stages & terminal velocity' },
           { zh: '滑輪連接體兩步法 (T < mg)', en: 'Two-step pulley method (T < mg)' }
         ],
-        intuitionZh: '淨力決定加速度（F_net = ma），而非決定速度！畫出正確的自由體圖，升降機視重只看「加速度方向」，作用力與反作用力必屬「兩物、成對、反向、不抵消」！',
+        intuitionZh: '淨力決定加速度（F_net = ma），而非決定速度！畫出正確的孤立物體圖，升降機視重只看「加速度方向」，作用力與反作用力必屬「兩物、成對、反向、不抵消」！',
         intuitionEn: 'Net force determines acceleration (F_net = ma), NOT velocity! Lift apparent weight depends solely on acceleration direction; action–reaction pairs act on two different bodies.',
         causalSteps: [
           {
@@ -1493,12 +1509,12 @@
           {
             labelZh: '4. 滑輪連接體兩步法',
             labelEn: '4. Two-Step Pulley Method',
-            bodyZh: '第一步「整體法」：將 A 與 B 視為整體求共同加速度 a = F_net / (m_A + m_B)。第二步「隔離體圖」：單獨分析其中一物體（如懸垂物 B：m_B g − T = m_B a），即可求出繩張力 T（向下加速時 T < m_B g）。',
+            bodyZh: '第一步「整體法」：將 A 與 B 視為整體求共同加速度 a = F_net / (m_A + m_B)。第二步「孤立物體圖」：單獨分析其中一物體（如懸垂物 B：m_B g − T = m_B a），即可求出繩張力 T（向下加速時 T < m_B g）。',
             bodyEn: 'Step 1 (System): find common acceleration a = F_net / (m_A + m_B). Step 2 (Isolate one body): e.g. m_B g − T = m_B a to solve tension T (T < m_B g when accelerating downward).'
           }
         ],
         labs: [
-          { titleZh: '互動實驗 A：3 大自由體圖（斜面／升降機／滑輪）', titleEn: 'Lab A: 3 Classic Free-Body Diagrams' },
+          { titleZh: '互動實驗 A：3 大孤立物體圖（斜面／升降機／滑輪）', titleEn: 'Lab A: 3 Classic Free-Body Diagrams' },
           { titleZh: '互動實驗 B：斜面受力分解器（傾角 θ 調控）', titleEn: 'Lab B: Incline Force Resolver (Angle θ)' }
         ],
         traps: [
@@ -1517,9 +1533,9 @@
             ref: 'DSE 升降機視重陷阱'
           },
           {
-            titleZh: '將書本重力與桌面支持力當成作用力與反作用力',
+            titleZh: '將書本重力與桌面法向反作用力當成作用力與反作用力',
             titleEn: 'Confusing balanced forces with 3rd Law pairs',
-            detailZh: '書受地球重力 W 與桌面支持力 R 皆作用於「同一本書」，屬於「平衡力」；書的重力的反作用力是「書吸引地球的引力」。',
+            detailZh: '書受地球重力 W 與桌面法向反作用力 R 皆作用於「同一本書」，屬於「平衡力」；書的重力的反作用力是「書吸引地球的引力」。',
             detailEn: 'Weight W and normal reaction R act on the SAME book (balanced forces). The 3rd-Law partner of Earth pulling the book is the book pulling Earth.',
             ref: 'DSE 牛頓第三定律必考'
           },
@@ -1539,7 +1555,7 @@
             headersEn: ['Feature', 'Balanced Forces', 'Action–Reaction Pair'],
             rows: [
               { c1Zh: '受力物體數量', c1En: 'Number of Bodies', c2Zh: '作用於「同一個」物體', c2En: 'Act on the SAME single body', c3Zh: '分別作用於「兩個不同」物體', c3En: 'Act on TWO different bodies' },
-              { c1Zh: '力的性質', c1En: 'Nature of Forces', c2Zh: '可屬不同性質（如重力 vs 靜電力/支持力）', c2En: 'Can be different natures (gravity vs normal)', c3Zh: '必須屬完全相同性質（同為重力或同為接觸力）', c3En: 'MUST be the exact same nature' },
+              { c1Zh: '力的性質', c1En: 'Nature of Forces', c2Zh: '可屬不同性質（如重力 vs 靜電力/法向反作用力）', c2En: 'Can be different natures (gravity vs normal)', c3Zh: '必須屬完全相同性質（同為重力或同為接觸力）', c3En: 'MUST be the exact same nature' },
               { c1Zh: '是否互相抵消', c1En: 'Cancellation', c2Zh: '合力為零，互相抵消', c2En: 'Cancel each other (F_net = 0)', c3Zh: '永不抵消（因在不同物體上）', c3En: 'NEVER cancel (different bodies)' },
               { c1Zh: '加速時成立否', c1En: 'During Acceleration', c2Zh: '若物體加速，該方向受力不再平衡', c2En: 'Not equal when accelerating', c3Zh: '任何時刻（靜止、勻速或碰撞加速）永遠相等', c3En: 'ALWAYS equal even during acceleration' }
             ]
@@ -1587,19 +1603,19 @@
           }
         ],
         formulas: [
-          { nameZh: '牛頓第二定律', nameEn: 'Newton’s 2nd Law', expr: '<i>F</i><sub>net</sub> = <i>ma</i>', symbolsZh: 'F<sub>net</sub>: 淨力，m: 質量 (kg)', symbolsEn: 'F_net: net force, m: mass (kg)', unit: 'N (= kg m s⁻²)' },
-          { nameZh: '物體重量', nameEn: 'Weight', expr: '<i>W</i> = <i>mg</i>', symbolsZh: 'g = 9.81 m s⁻²（近地面）', symbolsEn: 'g = 9.81 m s⁻² near Earth', unit: 'N' },
-          { nameZh: '斜面重力平行分量', nameEn: 'Incline parallel component', expr: '<i>W</i><sub>∥</sub> = <i>mg</i> sin <i>θ</i>', symbolsZh: 'θ: 斜面傾角', symbolsEn: 'θ: angle of inclination', unit: 'N' },
-          { nameZh: '斜面法向反作用力', nameEn: 'Normal reaction on slope', expr: '<i>R</i> = <i>mg</i> cos <i>θ</i>', symbolsZh: '無其他垂直外力時成立', symbolsEn: 'When no other normal force acts', unit: 'N' },
-          { nameZh: '升降機視重', nameEn: 'Apparent weight in lift', expr: '<i>R</i> = <i>m</i>(<i>g</i> ± <i>a</i>)', symbolsZh: 'a 向上取 (+)，a 向下取 (−)', symbolsEn: '(+) for upward a, (−) for downward a', unit: 'N' },
-          { nameZh: '雙物滑輪加速度', nameEn: 'Pulley acceleration', expr: `<i>a</i> = ${frac('<i>m</i><sub>B</sub><i>g</i> − <i>f</i>', '<i>m</i><sub>A</sub> + <i>m</i><sub>B</sub>')}`, symbolsZh: 'A 在水平面，B 懸垂下落', symbolsEn: 'A on table, B hanging', unit: 'm s⁻²' }
+          { sheet: true, sheetNoteZh: '📋 考評局公式表有載 (B1)', sheetNoteEn: 'On HKEAA Formula Sheet (B1)', nameZh: '牛頓第二定律', nameEn: 'Newton’s 2nd Law', expr: '<i>F</i><sub>net</sub> = <i>ma</i>', symbolsZh: 'F<sub>net</sub>: 淨力，m: 質量 (kg)', symbolsEn: 'F_net: net force, m: mass (kg)', unit: 'N (= kg m s⁻²)' },
+          { sheet: false, sheetNoteZh: '🧠 須自行記憶（g = 9.81 m s⁻²）', sheetNoteEn: 'Memorize (g = 9.81 m s⁻²)', nameZh: '物體重量', nameEn: 'Weight', expr: '<i>W</i> = <i>mg</i>', symbolsZh: 'g = 9.81 m s⁻²（近地面）', symbolsEn: 'g = 9.81 m s⁻² near Earth', unit: 'N' },
+          { sheet: false, sheetNoteZh: '🧠 須自行分解（孤立物體圖）', sheetNoteEn: 'Resolve from FBD', nameZh: '斜面重力平行分量', nameEn: 'Incline parallel component', expr: '<i>W</i><sub>∥</sub> = <i>mg</i> sin <i>θ</i>', symbolsZh: 'θ: 斜面傾角', symbolsEn: 'θ: angle of inclination', unit: 'N' },
+          { sheet: false, sheetNoteZh: '🧠 須自行分解（垂直斜面平衡）', sheetNoteEn: 'Resolve perpendicular to slope', nameZh: '斜面法向反作用力', nameEn: 'Normal reaction on slope', expr: '<i>R</i> = <i>mg</i> cos <i>θ</i>', symbolsZh: '無其他垂直外力時成立', symbolsEn: 'When no other normal force acts', unit: 'N' },
+          { sheet: false, sheetNoteZh: '🧠 由 R − mg = ±ma 列式推導', sheetNoteEn: 'Derive via F_net = ma', nameZh: '升降機視重', nameEn: 'Apparent weight in lift', expr: '<i>R</i> = <i>m</i>(<i>g</i> ± <i>a</i>)', symbolsZh: 'a 向上取 (+)，a 向下取 (−)', symbolsEn: '(+) for upward a, (−) for downward a', unit: 'N' },
+          { sheet: false, sheetNoteZh: '🧠 兩步法列式（切勿死背！）', sheetNoteEn: 'Derive by 2-step FBD', nameZh: '雙物滑輪加速度', nameEn: 'Pulley acceleration', expr: `<i>a</i> = ${frac('<i>m</i><sub>B</sub><i>g</i> − <i>f</i>', '<i>m</i><sub>A</sub> + <i>m</i><sub>B</sub>')}`, symbolsZh: 'A 在水平面，B 懸垂下落', symbolsEn: 'A on table, B hanging', unit: 'm s⁻²' }
         ]
       },
 
       ch3: {
         id: 'ch3',
-        tabZh: 'Ch 3 力矩',
-        tabEn: 'Ch 3 Moment of a Force',
+        tabZh: 'Book 2 Ch 5 力矩',
+        tabEn: 'Book 2 Ch 5 Moment of a Force',
         titleZh: '課題 3：力矩 (Moment of a Force)',
         titleEn: 'Ch 3: Moment of a Force & Equilibrium',
         subtitleZh: '力矩量度力的轉動效果；掌握垂直距離 d_⊥ 判斷、剛體平衡兩大條件、力偶特性與木板傾倒臨界點。',
@@ -1638,7 +1654,7 @@
           {
             labelZh: '4. 臨界傾倒條件 (R = 0)',
             labelEn: '4. Critical Tipping Point',
-            bodyZh: '當人沿雙支點木板向外行過支點 Y 時，另一支點 X 的支持力 R_X 逐步下降。當人走至令 R_X 恰好降至 0 N 的位置，即為木板開始繞 Y 翻轉傾倒的臨界極限！',
+            bodyZh: '當人沿雙支點木板向外行過支點 Y 時，另一支點 X 的法向反作用力 R_X 逐步下降。當人走至令 R_X 恰好降至 0 N 的位置，即為木板開始繞 Y 翻轉傾倒的臨界極限！',
             bodyEn: 'As a person walks past support Y on a two-support plank, reaction R_X decreases linearly. Tipping begins the exact instant R_X drops to 0 N and the plank pivots about Y.'
           }
         ],
@@ -1722,26 +1738,26 @@
           },
           {
             id: 'ch3_exp3',
-            tagZh: '工程與穩定性',
-            tagEn: 'Stability',
-            titleZh: '重心高低、支撐底面積與防傾倒設計',
+            tagZh: '力矩防傾倒分析',
+            tagEn: 'Anti-Toppling Moments',
+            titleZh: '以力矩判別傾倒臨界點（支點轉移至底邊緣）',
             titleEn: 'CG Height, Base Area & Anti-Tipping Design',
             bodyZh: '降低重心（如賽車底盤、不倒翁底部配重）及擴大支撐底面積（如天秤底座、起重機伸出支腳），皆可令重力作用線在更大傾斜角下仍落於底面積內，產生回復力矩而非傾倒力矩。',
             bodyEn: 'Lowering the CG and widening the base area ensure the weight’s line of action stays inside the base over larger tilt angles, producing a restoring moment rather than a toppling one.'
           }
         ],
         formulas: [
-          { nameZh: '力矩定義', nameEn: 'Moment of a force', expr: 'Moment = <i>F</i><i>d</i><sub>⊥</sub> = <i>Fd</i> sin <i>θ</i>', symbolsZh: 'd<sub>⊥</sub>: 支點到力作用線的垂直距離', symbolsEn: 'd_⊥: perpendicular distance to line of action', unit: 'N m' },
-          { nameZh: '力矩平衡原理', nameEn: 'Principle of moments', expr: 'Σ<i>τ</i><sub>CW</sub> = Σ<i>τ</i><sub>ACW</sub>', symbolsZh: '總順時針力矩 = 總逆時針力矩', symbolsEn: 'Total clockwise = Total anticlockwise moment', unit: 'N m' },
-          { nameZh: '力偶矩', nameEn: 'Moment of a couple', expr: '<i>τ</i><sub>couple</sub> = <i>Fd</i>', symbolsZh: 'd: 兩平行反向力之間的垂直距離', symbolsEn: 'd: perpendicular separation between forces', unit: 'N m' },
-          { nameZh: '剛體靜止雙條件', nameEn: 'Equilibrium conditions', expr: 'Σ<i>F</i> = 0 , &nbsp; Σ<i>τ</i> = 0', symbolsZh: '平移平衡與轉動平衡同時成立', symbolsEn: 'Both translational & rotational equilibrium', unit: 'N / N m' }
+          { sheet: true, sheetNoteZh: '📋 考評局公式表有載 (B2: moment = F × d)', sheetNoteEn: 'On HKEAA Formula Sheet (B2)', nameZh: '力矩定義', nameEn: 'Moment of a force', expr: 'Moment = <i>F</i><i>d</i><sub>⊥</sub> = <i>Fd</i> sin <i>θ</i>', symbolsZh: 'd<sub>⊥</sub>: 支點到力作用線的垂直距離', symbolsEn: 'd_⊥: perpendicular distance to line of action', unit: 'N m' },
+          { sheet: false, sheetNoteZh: '🧠 須自行記憶（轉動平衡條件）', sheetNoteEn: 'Memorize (rotational equilibrium)', nameZh: '力矩平衡原理', nameEn: 'Principle of moments', expr: 'Σ<i>τ</i><sub>CW</sub> = Σ<i>τ</i><sub>ACW</sub>', symbolsZh: '總順時針力矩 = 總逆時針力矩', symbolsEn: 'Total clockwise = Total anticlockwise moment', unit: 'N m' },
+          { sheet: false, sheetNoteZh: '🧠 由 B2 推導', sheetNoteEn: 'From B2', nameZh: '力偶矩', nameEn: 'Moment of a couple', expr: '<i>τ</i><sub>couple</sub> = <i>Fd</i>', symbolsZh: 'd: 兩平行反向力之間的垂直距離', symbolsEn: 'd: perpendicular separation between forces', unit: 'N m' },
+          { sheet: false, sheetNoteZh: '🧠 必考兩大平衡條件', sheetNoteEn: '2 Equilibrium Conditions', nameZh: '剛體靜止雙條件', nameEn: 'Equilibrium conditions', expr: 'Σ<i>F</i> = 0 , &nbsp; Σ<i>τ</i> = 0', symbolsZh: '平移平衡與轉動平衡同時成立', symbolsEn: 'Both translational & rotational equilibrium', unit: 'N / N m' }
         ]
       },
 
       ch4: {
         id: 'ch4',
-        tabZh: 'Ch 4 功、能量與功率',
-        tabEn: 'Ch 4 Work, Energy & Power',
+        tabZh: 'Book 2 Ch 6 功、能量與功率',
+        tabEn: 'Book 2 Ch 6 Work, Energy & Power',
         titleZh: '課題 4：功、能量和功率 (Work, Energy and Power)',
         titleEn: 'Ch 4: Work, Energy and Power',
         subtitleZh: '深入理解作功定義、無作功三種情境、機械能守恆與阻力耗散之區別，以及驅動系統功率 P = Fv。',
@@ -1872,28 +1888,28 @@
           }
         ],
         formulas: [
-          { nameZh: '力所作的功', nameEn: 'Work done', expr: '<i>W</i> = <i>Fs</i> cos <i>θ</i>', symbolsZh: 'θ: 力與位移夾角（平行時 cos0°=1）', symbolsEn: 'θ: angle between F and s', unit: 'J (= N m)' },
-          { nameZh: '動能', nameEn: 'Kinetic energy', expr: `KE = ${frac('1', '2')}<i>mv</i><sup>2</sup>`, symbolsZh: 'm: 質量，v: 速率', symbolsEn: 'm: mass, v: speed', unit: 'J' },
-          { nameZh: '重力勢能變化', nameEn: 'Gravitational PE change', expr: 'ΔPE = <i>mg</i>Δ<i>h</i>', symbolsZh: 'Δh: 垂直高度變化（g = 9.81 m s⁻²）', symbolsEn: 'Δh: vertical height change', unit: 'J' },
-          { nameZh: '含阻力能量方程', nameEn: 'Energy conservation with friction', expr: 'ME<sub>i</sub> + <i>W</i><sub>ext</sub> = ME<sub>f</sub> + <i>fs</i>', symbolsZh: 'f s: 克服阻力作功（轉化為內能）', symbolsEn: 'f s: work done against friction', unit: 'J' },
-          { nameZh: '平均功率', nameEn: 'Average power', expr: `<i>P</i> = ${frac('<i>W</i>', '<i>t</i>')} = ${frac('Δ<i>E</i>', '<i>t</i>')}`, symbolsZh: '作功或能量轉移速率', symbolsEn: 'Rate of work or energy transfer', unit: 'W (= J s⁻¹)' },
-          { nameZh: '瞬時驅動功率', nameEn: 'Instantaneous power', expr: '<i>P</i> = <i>Fv</i>', symbolsZh: 'F: 沿運動方向的驅動力，v: 瞬時速率', symbolsEn: 'F: driving force along v, v: speed', unit: 'W' }
+          { sheet: false, sheetNoteZh: '🧠 須自行記憶（留意 cos θ！）', sheetNoteEn: 'Memorize (include cos θ!)', nameZh: '力所作的功', nameEn: 'Work done', expr: '<i>W</i> = <i>Fs</i> cos <i>θ</i>', symbolsZh: 'θ: 力與位移夾角（平行時 cos0°=1）', symbolsEn: 'θ: angle between F and s', unit: 'J (= N m)' },
+          { sheet: true, sheetNoteZh: '📋 考評局公式表有載 (B4: E_k = ½mv²)', sheetNoteEn: 'On HKEAA Formula Sheet (B4)', nameZh: '動能', nameEn: 'Kinetic energy', expr: `KE = ${frac('1', '2')}<i>mv</i><sup>2</sup>`, symbolsZh: 'm: 質量，v: 速率', symbolsEn: 'm: mass, v: speed', unit: 'J' },
+          { sheet: true, sheetNoteZh: '📋 考評局公式表有載 (B3: E_P = mgh)', sheetNoteEn: 'On HKEAA Formula Sheet (B3)', nameZh: '重力勢能變化', nameEn: 'Gravitational PE change', expr: 'ΔPE = <i>mg</i>Δ<i>h</i>', symbolsZh: 'Δh: 垂直高度變化（g = 9.81 m s⁻²）', symbolsEn: 'Δh: vertical height change', unit: 'J' },
+          { sheet: false, sheetNoteZh: '🧠 能量守恆列式（必扣 fs！）', sheetNoteEn: 'Energy accounting (include fs)', nameZh: '含阻力能量方程', nameEn: 'Energy conservation with friction', expr: 'ME<sub>i</sub> + <i>W</i><sub>ext</sub> = ME<sub>f</sub> + <i>fs</i>', symbolsZh: 'f s: 克服阻力作功（轉化為內能）', symbolsEn: 'f s: work done against friction', unit: 'J' },
+          { sheet: true, sheetNoteZh: '📋 考評局公式表有載 (B7: P = W / t)', sheetNoteEn: 'On HKEAA Formula Sheet (B7)', nameZh: '平均功率', nameEn: 'Average power', expr: `<i>P</i> = ${frac('<i>W</i>', '<i>t</i>')} = ${frac('Δ<i>E</i>', '<i>t</i>')}`, symbolsZh: '作功或能量轉移速率', symbolsEn: 'Rate of work or energy transfer', unit: 'W (= J s⁻¹)' },
+          { sheet: true, sheetNoteZh: '📋 考評局公式表有載 (B7: P = Fv)', sheetNoteEn: 'On HKEAA Formula Sheet (B7)', nameZh: '瞬時驅動功率', nameEn: 'Instantaneous power', expr: '<i>P</i> = <i>Fv</i>', symbolsZh: 'F: 沿運動方向的驅動力，v: 瞬時速率', symbolsEn: 'F: driving force along v, v: speed', unit: 'W' }
         ]
       },
 
       ch5: {
         id: 'ch5',
-        tabZh: 'Ch 5 動量',
-        tabEn: 'Ch 5 Momentum',
+        tabZh: 'Book 2 Ch 7 動量',
+        tabEn: 'Book 2 Ch 7 Momentum',
         titleZh: '課題 5：動量 (Momentum)',
         titleEn: 'Ch 5: Momentum & Collisions',
-        subtitleZh: '動量是有正負號的矢量！掌握衝量 F = Δp/Δt 與緩衝保護原理、連續流體推力、動量守恆及三大碰撞類型。',
+        subtitleZh: '動量是有正負號的矢量！掌握動量改變率 F = (mv − mu)/t 與緩衝保護原理、連續流體推力、動量守恆及三大碰撞類型。',
         subtitleEn: 'Momentum is a signed vector! Master impulse F = Δp/Δt, impact cushioning, continuous fluid force, momentum conservation, and collisions.',
         keyConcepts: [
           { zh: '動量定義 p = mv（矢量正負號，單位 kg m s⁻¹ = N s）', en: 'Momentum p = mv (signed vector, N s)' },
           { zh: '動量改變 Δp = mv − mu（反彈速度相加）', en: 'Change in momentum Δp = mv − mu' },
           { zh: '牛頓第二定律動量式 F = Δp / Δt', en: 'Newton’s 2nd Law: F = Δp / Δt' },
-          { zh: 'p–t 圖斜率 = 淨力；F–t 圖面積 = 衝量', en: 'p–t slope = F_net; F–t area = Impulse' },
+          { zh: 'p–t 圖斜率 = 淨力；F–t 圖面積 = 動量的改變 Δp', en: 'p–t slope = F_net; F–t area = Change in momentum Δp' },
           { zh: '緩衝原理（延長撞擊時間 t 減小衝力 F）', en: 'Cushioning (increase t to reduce F)' },
           { zh: '連續流體作用力 F = (m/t)(v − u) 與火箭推力', en: 'Fluid stream force & rocket thrust' },
           { zh: '動量守恆定律 m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂', en: 'Conservation of linear momentum' },
@@ -1905,11 +1921,11 @@
           {
             labelZh: '1. 動量改變與反彈變號',
             labelEn: '1. Rebound Sign Flip',
-            bodyZh: '設向右為正：球以 +u 撞牆並以 −v 反彈，動量改變 Δp = m(−v) − m(+u) = −m(v + u)，量值為速率相加而非相減！反彈得越快，對牆壁的衝量越大。',
+            bodyZh: '設向右為正：球以 +u 撞牆並以 −v 反彈，動量改變 Δp = m(−v) − m(+u) = −m(v + u)，量值為速率相加而非相減！反彈得越快，動量的改變量值 |Δp| 及牆壁所受平均作用力越大。',
             bodyEn: 'Taking right as positive: hitting at +u and rebounding at −v gives Δp = m(−v) − m(+u) = −m(v+u). Rebounding adds speeds, creating greater impulse than stopping dead.'
           },
           {
-            labelZh: '2. 衝量定理與緩衝護具',
+            labelZh: '2. 動量的改變與緩衝護具',
             labelEn: '2. Impulse & Safety Cushioning',
             bodyZh: '由 F_avg = Δp / Δt，同一跌落過程中總動量改變 Δp 固定（由 m 與著地前速率決定）。安全氣袋、泡泡足球、氣墊鞋或跳下時屈膝，皆是「延長撞擊時間 Δt」從而大幅降低平均衝力 F！',
             bodyEn: 'Since Δp is fixed for a given fall speed, F_avg = Δp / Δt. Airbags, bubble suits, foam mats, and bending knees all lengthen impact time Δt to slash the impact force F.'
@@ -1917,7 +1933,7 @@
           {
             labelZh: '3. 系統總動量守恆',
             labelEn: '3. System Momentum Conservation',
-            bodyZh: '碰撞或爆開瞬間，兩物體間的內力屬作用力與反作用力（等大反向且歷時相等），故雙物系統總衝量為零：m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂。爆開後較輕碎片速度與動能均較大！',
+            bodyZh: '碰撞或爆開瞬間，兩物體間的內力屬作用力與反作用力（等大反向且歷時相等），故雙物系統總動量改變為零：m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂。爆開後較輕碎片速度與動能均較大！',
             bodyEn: 'Internal collision forces are equal and opposite over identical Δt, so total momentum is conserved if no net external force acts. After an explosion, the lighter piece gains greater speed and KE!'
           },
           {
@@ -1963,13 +1979,13 @@
         ],
         tables: [
           {
-            labelZh: '① 動量 (p) vs 衝量 (J = Δp) vs 衝力 (F)',
+            labelZh: '① 動量 (p) vs 動量的改變 (Δp) vs 平均作用力 (F)',
             labelEn: '① Momentum vs Impulse vs Impact Force',
             headersZh: ['物理量', '公式與線圖意義', 'SI 單位與性質'],
             headersEn: ['Quantity', 'Formula & Graph Meaning', 'SI Unit & Nature'],
             rows: [
               { c1Zh: '線性動量 p', c1En: 'Linear Momentum p', c2Zh: 'p = m v（描寫物體當刻運動狀態）', c2En: 'p = mv (instantaneous state)', c3Zh: 'kg m s⁻¹（或 N s），矢量', c3En: 'kg m s⁻¹ (or N s), vector' },
-              { c1Zh: '衝量 J / 動量改變 Δp', c1En: 'Impulse / Δp', c2Zh: 'Δp = mv − mu = F_avg Δt（F–t 圖線下面積）', c2En: 'Δp = F_avg Δt (area under F–t)', c3Zh: 'N s（或 kg m s⁻¹），矢量', c3En: 'N s (or kg m s⁻¹), vector' },
+              { c1Zh: '動量的改變 Δp（衝量）', c1En: 'Change in Momentum Δp', c2Zh: 'Δp = mv − mu = F_avg Δt（F–t 圖線下面積）', c2En: 'Δp = F_avg Δt (area under F–t)', c3Zh: 'N s（或 kg m s⁻¹），矢量', c3En: 'N s (or kg m s⁻¹), vector' },
               { c1Zh: '平均衝力 F_avg', c1En: 'Average Force F', c2Zh: 'F_avg = Δp / Δt（p–t 圖線的斜率）', c2En: 'F_avg = Δp / Δt (slope of p–t)', c3Zh: 'N（牛頓），方向與 Δp 相同', c3En: 'N (Newton), along Δp' }
             ]
           },
@@ -1993,7 +2009,7 @@
             tagEn: 'Core Experiment',
             titleZh: '氣墊導軌 (Air Track) 驗證動量守恆',
             titleEn: 'Air Track Conservation of Momentum Lab',
-            bodyZh: '利用氣墊消除導軌摩擦（確保水平方向無外淨力），以兩組光電門 (Light Gates) 配合遮光片量度滑車 A 與 B 碰撞前後的瞬時速度（含黏合膠泥或彈性彈簧片對比）。',
+            bodyZh: '利用氣墊消除導軌摩擦（確保水平方向無外淨力），以兩組光電門 (Light Gates) 配合遮光片量度滑車 A 與 B 碰撞前後的瞬時速度（含黏合膠泥或彈性彈簧片對比）。【二維延伸必記】若質量相等的運動粒子與靜止粒子發生「二維完全彈性斜碰」（如雲室中 α 粒子撞擊靜止氦核），撞後兩粒子動能守恆且動量矢量成直角三角形，兩徑跡夾角必為 90°！',
             bodyEn: 'An air track removes track friction so horizontal F_net ≈ 0. Light gates with interrupter cards measure glider speeds before and after elastic (spring) or sticking (plasticine) collisions.'
           },
           {
@@ -2016,12 +2032,12 @@
           }
         ],
         formulas: [
-          { nameZh: '線性動量', nameEn: 'Linear momentum', expr: '<i>p</i> = <i>mv</i>', symbolsZh: '矢量（注意正負號方向）', symbolsEn: 'Vector (signed direction)', unit: 'kg m s⁻¹ (= N s)' },
-          { nameZh: '動量改變 / 衝量', nameEn: 'Impulse / Δp', expr: 'Δ<i>p</i> = <i>mv</i> − <i>mu</i> = <i>F</i><sub>avg</sub>Δ<i>t</i>', symbolsZh: '反彈時 v 與 u 異號（量值相加）', symbolsEn: 'Opposite signs on rebound', unit: 'N s' },
-          { nameZh: '牛頓第二定律 (動量式)', nameEn: 'Newton’s 2nd Law (Momentum)', expr: `<i>F</i><sub>net</sub> = ${frac('Δ<i>p</i>', 'Δ<i>t</i>')}`, symbolsZh: '淨力 = 動量改變速率（p–t 圖斜率）', symbolsEn: 'Rate of change of momentum', unit: 'N' },
-          { nameZh: '動量守恆定律', nameEn: 'Momentum conservation', expr: '<i>m</i><sub>1</sub><i>u</i><sub>1</sub> + <i>m</i><sub>2</sub><i>u</i><sub>2</sub> = <i>m</i><sub>1</sub><i>v</i><sub>1</sub> + <i>m</i><sub>2</sub><i>v</i><sub>2</sub>', symbolsZh: '無外淨力作用於系統時成立', symbolsEn: 'When net external force = 0', unit: 'kg m s⁻¹' },
-          { nameZh: '完全非彈性黏合', nameEn: 'Sticking collision', expr: '<i>m</i><sub>1</sub><i>u</i><sub>1</sub> + <i>m</i><sub>2</sub><i>u</i><sub>2</sub> = (<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)<i>v</i>', symbolsZh: '撞後合為一體共速 v 運動', symbolsEn: 'Common final velocity v', unit: 'kg m s⁻¹' },
-          { nameZh: '連續流體作用力', nameEn: 'Fluid jet force', expr: `<i>F</i> = (${frac('<i>m</i>', '<i>t</i>')})(<i>v</i> − <i>u</i>)`, symbolsZh: 'm/t: 每秒流過之質量流率 (kg s⁻¹)', symbolsEn: 'm/t: mass flow rate (kg s⁻¹)', unit: 'N' }
+          { sheet: false, sheetNoteZh: '🧠 須自行記憶（矢量必設正方向！）', sheetNoteEn: 'Memorize (signed vector!)', nameZh: '線性動量', nameEn: 'Linear momentum', expr: '<i>p</i> = <i>mv</i>', symbolsZh: '矢量（注意正負號方向）', symbolsEn: 'Vector (signed direction)', unit: 'kg m s⁻¹ (= N s)' },
+          { sheet: true, sheetNoteZh: '📋 考評局公式表有載 (B1: F = (mv − mu)/t)', sheetNoteEn: 'On HKEAA Formula Sheet (B1)', nameZh: '動量的改變', nameEn: 'Impulse / Δp', expr: 'Δ<i>p</i> = <i>mv</i> − <i>mu</i> = <i>F</i><sub>avg</sub>Δ<i>t</i>', symbolsZh: '反彈時 v 與 u 異號（量值相加）', symbolsEn: 'Opposite signs on rebound', unit: 'N s' },
+          { sheet: true, sheetNoteZh: '📋 考評局公式表有載 (B1)', sheetNoteEn: 'On HKEAA Formula Sheet (B1)', nameZh: '牛頓第二定律 (動量式)', nameEn: 'Newton’s 2nd Law (Momentum)', expr: `<i>F</i><sub>net</sub> = ${frac('Δ<i>p</i>', 'Δ<i>t</i>')}`, symbolsZh: '淨力 = 動量改變速率（p–t 圖斜率）', symbolsEn: 'Rate of change of momentum', unit: 'N' },
+          { sheet: false, sheetNoteZh: '🧠 須自行記憶（無外淨力時成立）', sheetNoteEn: 'Memorize (when net ext. F = 0)', nameZh: '動量守恆定律', nameEn: 'Momentum conservation', expr: '<i>m</i><sub>1</sub><i>u</i><sub>1</sub> + <i>m</i><sub>2</sub><i>u</i><sub>2</sub> = <i>m</i><sub>1</sub><i>v</i><sub>1</sub> + <i>m</i><sub>2</sub><i>v</i><sub>2</sub>', symbolsZh: '無外淨力作用於系統時成立', symbolsEn: 'When net external force = 0', unit: 'kg m s⁻¹' },
+          { sheet: false, sheetNoteZh: '🧠 動量守恆特例（動能損耗最大）', sheetNoteEn: 'Special case (max KE loss)', nameZh: '完全非彈性黏合', nameEn: 'Sticking collision', expr: '<i>m</i><sub>1</sub><i>u</i><sub>1</sub> + <i>m</i><sub>2</sub><i>u</i><sub>2</sub> = (<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)<i>v</i>', symbolsZh: '撞後合為一體共速 v 運動', symbolsEn: 'Common final velocity v', unit: 'kg m s⁻¹' },
+          { sheet: false, sheetNoteZh: '🧠 由 B1 質量流率 m/t 推導', sheetNoteEn: 'From B1 mass flow rate m/t', nameZh: '連續流體作用力', nameEn: 'Fluid jet force', expr: `<i>F</i> = (${frac('<i>m</i>', '<i>t</i>')})(<i>v</i> − <i>u</i>)`, symbolsZh: 'm/t: 每秒流過之質量流率 (kg s⁻¹)', symbolsEn: 'm/t: mass flow rate (kg s⁻¹)', unit: 'N' }
         ]
       }
     };
@@ -2101,7 +2117,7 @@
         ch: 'ch3',
         qZh: '一塊均勻木板橫跨於支點 X 與 Y 之上。當一名學生從中央向右走過支點 Y 時，木板剛開始繞 Y 傾倒的臨界條件是什麼？',
         qEn: 'A uniform plank rests on supports X and Y. When a student walks right past Y, what is the critical condition when tipping just begins?',
-        optsZh: ['A. 支點 Y 的支持力 R_Y = 0', 'B. 支點 X 的支持力 R_X = 0', 'C. 學生重量等於木板重量', 'D. R_X = R_Y'],
+        optsZh: ['A. 支點 Y 的法向反作用力 R_Y = 0', 'B. 支點 X 的法向反作用力 R_X = 0', 'C. 學生重量等於木板重量', 'D. R_X = R_Y'],
         optsEn: ['A. Reaction at Y, R_Y = 0', 'B. Reaction at X, R_X = 0', 'C. Student weight equals plank weight', 'D. R_X = R_Y'],
         ans: 1,
         expZh: '當木板剛要繞 Y 向上翹起離地時，木板剛好離開支點 X，故 R_X 跌至 0 N。',
@@ -2495,7 +2511,7 @@
               <tbody>
                 ${filteredFormulas.length ? filteredFormulas.map((f) => `
                   <tr>
-                    <td><strong>${t(f.nameZh, f.nameEn)}</strong></td>
+                    <td><strong>${t(f.nameZh, f.nameEn)}</strong><div><span class="sheet-badge ${f.sheet ? 'on-sheet' : 'memorize'}">${tPlain(f.sheetNoteZh || '', f.sheetNoteEn || '')}</span></div></td>
                     <td><span class="math-expr">${f.expr}</span></td>
                     <td>${t(f.symbolsZh, f.symbolsEn)}</td>
                     <td><strong>${formatMathHTML(f.unit)}</strong></td>
@@ -2520,10 +2536,10 @@
       'ch2_0': '🎯 觀察任務：切換斜面、升降機與滑輪三大必考情境，特別留意升降機視重 R 只看「加速度方向（向上加速或向下減速皆 R > mg）」！',
       'ch2_1': '🎯 觀察任務：拉高斜面傾角 θ，觀察下滑分力 mg sin θ 增大而垂直壓面分力 R = mg cos θ 減小！',
       'ch3_0': '🎯 觀察任務：改變斜拉角度 θ，確認力矩 τ = F × (d sin θ) 只取決於支點到力作用線的「垂直距離 d_⊥」！',
-      'ch3_1': '🎯 觀察任務：讓人向右走越過支點 Y，觀察左支點支持力 R_X 如何遞減至 0（剛要離地傾倒的臨界條件：R_X = 0）！',
+      'ch3_1': '🎯 觀察任務：讓人向右走越過支點 Y，觀察左支點法向反作用力 R_X 如何遞減至 0（剛要離地傾倒的臨界條件：R_X = 0）！',
       'ch4_0': '🎯 觀察任務：切換「光滑」與「有摩擦」，觀察粗糙軌道上機械能 (KE+PE) 如何轉為內能（發熱），但四柱總能量永遠守恆！',
       'ch4_1': '🎯 觀察任務：按「▶ 同時放手滑下比較」，親眼驗證同高度兩光滑斜面的球「到底速率完全相同 v=√(2gh)，但陡坡加速度大故先到底」！',
-      'ch5_0': '🎯 觀察任務：拉長軟墊撞擊時間 Δt，觀察 F–t 鐘形曲線下方面積（衝量 Δp）保持不變，而峰值衝力 F_peak 大幅下降！',
+      'ch5_0': '🎯 觀察任務：拉長軟墊撞擊時間 Δt，觀察 F–t 鐘形曲線下方面積（動量的改變 Δp）保持不變，而峰值衝力 F_peak 大幅下降！',
       'ch5_1': '🎯 觀察任務：設 u₂ 為負數（迎面相撞）並按「▶ 播放碰撞」，比較彈性與黏合碰撞：兩者總動量皆守恆，唯黏合會損失最多動能！'
     };
 
@@ -2561,7 +2577,7 @@
     function launchF42Gemini() {
       const ch = CHAPTERS.find(c => c.id === appState.activeChapter) || CHAPTERS[0];
       const q = (document.getElementById('f42-ai-q').value || '').trim() || `請用三步鷹架幫我複習「${ch.titleZh}」的受力分析與常犯陷阱，並出一題 DSE MC 考我！`;
-      const prompt = `${GEMINI_SKILL_HANDLE}\n【LPLSS HKDSE 物理導師｜嚴格只限 HKDSE 物理課程範圍】\n當前課題：中四物理下學期（力和運動）— ${ch.titleZh}\n教學模式：${__f42Tier} Mode\n學生提問：${q}\n（請先引導畫自由體圖 FBD 及選定正方向，使用 g = 9.81 m s⁻² 及考評局中英術語。）`;
+      const prompt = `${GEMINI_SKILL_HANDLE}\n【LPLSS HKDSE 物理導師｜嚴格只限 HKDSE 物理課程範圍】\n當前課題：中四物理下學期（力和運動）— ${ch.titleZh}\n教學模式：${__f42Tier} Mode\n學生提問：${q}\n（請先引導畫孤立物體圖 FBD 及選定正方向，使用 g = 9.81 m s⁻² 及考評局中英術語。）`;
       if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(()=>{});
       showToast('已複製專屬提問！正在開啟 Gemini Skill…');
       setTimeout(() => window.open(GEMINI_SKILL_URL, '_blank', 'noopener'), 350);
@@ -2653,84 +2669,112 @@
       const disp = ch1DispAt(tVal);
       const dist = ch1DistAt(tVal);
 
-      // Map t in [0,8] to x in [60, 540], v in [-10, +10] to y in [230, 30] (y0 = 130)
-      const mapX = (ts) => 60 + (ts / 8) * 480;
-      const mapY = (vs) => 130 - (vs / 10) * 100;
+      // Map t in [0,8] to x in [64, 554]
+      const mapX = (ts) => 64 + (ts / 8) * 490;
+      // Top mini s-t graph: s in [0, 34] -> y in [82, 16]
+      const mapYs = (ss) => 82 - (ss / 34) * 62;
+      // Middle main v-t graph: v in [-10, +10] -> y in [226, 106] (y0 = 166)
+      const mapYv = (vs) => 166 - (vs / 10) * 56;
+      // Bottom mini a-t graph: a in [-5, +5] -> y in [306, 246] (y0 = 276)
+      const mapYa = (as) => 276 - (as / 5) * 28;
 
       const curX = mapX(tVal);
-      const curY = mapY(vVal);
+      const curYs = mapYs(disp);
+      const curYv = mapYv(vVal);
+      const curYa = mapYa(aVal);
 
-      // Build positive shaded polygon up to min(tVal, 6)
-      let posPts = `${mapX(0)},130 `;
-      const tPosEnd = Math.min(tVal, 6);
-      if (tPosEnd <= 2) {
-        posPts += `${mapX(tPosEnd)},${mapY(ch1VelAt(tPosEnd))} ${mapX(tPosEnd)},130`;
-      } else if (tPosEnd <= 4) {
-        posPts += `${mapX(2)},${mapY(8)} ${mapX(tPosEnd)},${mapY(8)} ${mapX(tPosEnd)},130`;
-      } else {
-        posPts += `${mapX(2)},${mapY(8)} ${mapX(4)},${mapY(8)} ${mapX(tPosEnd)},${mapY(ch1VelAt(tPosEnd))} ${mapX(tPosEnd)},130`;
+      // Smooth s-t polyline (80 samples)
+      const sPts = [];
+      for (let i = 0; i <= 80; i++) {
+        const ts = (i / 80) * 8;
+        sPts.push(`${mapX(ts).toFixed(1)},${mapYs(ch1DispAt(ts)).toFixed(1)}`);
       }
 
-      // Build negative shaded polygon if tVal > 6
+      // Shaded positive & negative v-t areas
+      let posPts = `${mapX(0)},166 `;
+      const tPosEnd = Math.min(tVal, 6);
+      if (tPosEnd <= 2) {
+        posPts += `${mapX(tPosEnd)},${mapYv(ch1VelAt(tPosEnd))} ${mapX(tPosEnd)},166`;
+      } else if (tPosEnd <= 4) {
+        posPts += `${mapX(2)},${mapYv(8)} ${mapX(tPosEnd)},${mapYv(8)} ${mapX(tPosEnd)},166`;
+      } else {
+        posPts += `${mapX(2)},${mapYv(8)} ${mapX(4)},${mapYv(8)} ${mapX(tPosEnd)},${mapYv(ch1VelAt(tPosEnd))} ${mapX(tPosEnd)},166`;
+      }
       let negPoly = '';
       if (tVal > 6) {
-        negPoly = `<polygon points="${mapX(6)},130 ${mapX(tVal)},${mapY(vVal)} ${mapX(tVal)},130" class="svg-error-fill" opacity="0.22"></polygon>`;
+        negPoly = `<polygon points="${mapX(6)},166 ${mapX(tVal)},${mapYv(vVal)} ${mapX(tVal)},166" class="svg-error-fill" opacity="0.22"></polygon>`;
       }
 
       const dirText = tVal < 6
-        ? tPlain('向前運動 (+v)', 'Moving Forward (+v)')
-        : (Math.abs(tVal - 6) < 0.05 ? tPlain('⚡ 過軸反轉點 (v=0)', '⚡ Reversal Instant (v=0)') : tPlain('已反轉向後 (−v)', 'Reversed Backward (−v)'));
+        ? tPlain('向前運動 (+v，s 遞增)', 'Moving Forward (+v)')
+        : (Math.abs(tVal - 6) < 0.05 ? tPlain('⚡ t=6s 最高位移反轉點 (v=0, a≠0!)', '⚡ t=6s Max s Reversal (v=0, a≠0!)') : tPlain('已反轉向後 (−v，s 回落)', 'Reversed Backward (−v)'));
 
       host.innerHTML = `
         <div class="svg-canvas-box">
-          <svg viewBox="0 0 600 265" aria-label="Interactive velocity-time graph">
-            <rect x="0" y="0" width="600" height="265" rx="12" class="svg-bg"></rect>
-            <!-- Gridlines -->
-            <line x1="60" y1="50" x2="540" y2="50" class="svg-grid"></line>
-            <line x1="60" y1="90" x2="540" y2="90" class="svg-grid"></line>
-            <line x1="60" y1="170" x2="540" y2="170" class="svg-grid"></line>
-            <line x1="60" y1="210" x2="540" y2="210" class="svg-grid"></line>
-            <!-- Shaded displacement areas -->
+          <svg viewBox="0 0 600 322" aria-label="Synchronized s-t, v-t, and a-t motion graphs">
+            <rect x="0" y="0" width="600" height="322" rx="12" class="svg-bg"></rect>
+
+            <!-- 1. Top Panel: s-t Graph -->
+            <line x1="64" y1="14" x2="64" y2="86" class="svg-axis"></line>
+            <line x1="60" y1="82" x2="562" y2="82" class="svg-axis"></line>
+            <text x="12" y="28" class="svg-ink">s / m</text>
+            <text x="32" y="26" class="svg-muted">32</text>
+            <text x="40" y="85" class="svg-muted">0</text>
+            <polyline points="${sPts.join(' ')}" fill="none" stroke="#16a34a" stroke-width="2.6"></polyline>
+            <text x="380" y="26" class="svg-ink">${dirText}</text>
+
+            <!-- 2. Middle Panel: v-t Graph -->
+            <line x1="64" y1="110" x2="554" y2="110" class="svg-grid"></line>
+            <line x1="64" y1="222" x2="554" y2="222" class="svg-grid"></line>
             <polygon points="${posPts}" class="svg-primary-fill" opacity="0.22"></polygon>
             ${negPoly}
-            <!-- Axes -->
-            <line x1="60" y1="20" x2="60" y2="240" class="svg-axis"></line>
-            <line x1="55" y1="130" x2="555" y2="130" class="svg-axis"></line>
-            <!-- Axis Labels -->
-            <text x="16" y="34" class="svg-ink">v / m s⁻¹</text>
-            <text x="28" y="54" class="svg-muted">+8</text>
-            <text x="36" y="134" class="svg-muted">0</text>
-            <text x="28" y="214" class="svg-muted">−8</text>
-            <text x="546" y="148" class="svg-ink">t / s</text>
-            <text x="176" y="146" class="svg-muted">2</text>
-            <text x="296" y="146" class="svg-muted">4</text>
-            <text x="416" y="146" class="svg-muted">6</text>
-            <text x="536" y="146" class="svg-muted">8</text>
-            <!-- v-t polyline -->
-            <polyline points="${mapX(0)},${mapY(0)} ${mapX(2)},${mapY(8)} ${mapX(4)},${mapY(8)} ${mapX(6)},${mapY(0)} ${mapX(8)},${mapY(-8)}" class="svg-primary"></polyline>
-            <!-- Reversal point marker at t=6 -->
-            <circle cx="${mapX(6)}" cy="130" r="6" class="svg-secondary-fill"></circle>
-            <text x="${mapX(6) - 42}" y="114" class="svg-muted">${tPlain('t=6s 反轉方向', 't=6s Reversal')}</text>
-            <!-- Current time cursor -->
-            <line x1="${curX}" y1="28" x2="${curX}" y2="232" class="svg-secondary" stroke-dasharray="4 4" stroke-width="2"></line>
-            <circle cx="${curX}" cy="${curY}" r="7" class="svg-primary-fill"></circle>
-            <text x="370" y="38" class="svg-ink">${dirText}</text>
+            <line x1="64" y1="102" x2="64" y2="230" class="svg-axis"></line>
+            <line x1="60" y1="166" x2="562" y2="166" class="svg-axis"></line>
+            <text x="10" y="116" class="svg-ink">v / m s⁻¹</text>
+            <text x="34" y="124" class="svg-muted">+8</text>
+            <text x="40" y="170" class="svg-muted">0</text>
+            <text x="34" y="216" class="svg-muted">−8</text>
+            <polyline points="${mapX(0)},${mapYv(0)} ${mapX(2)},${mapYv(8)} ${mapX(4)},${mapYv(8)} ${mapX(6)},${mapYv(0)} ${mapX(8)},${mapYv(-8)}" class="svg-primary"></polyline>
+            <circle cx="${mapX(6)}" cy="166" r="5" class="svg-secondary-fill"></circle>
+
+            <!-- 3. Bottom Panel: a-t Step Graph -->
+            <line x1="64" y1="244" x2="64" y2="308" class="svg-axis"></line>
+            <line x1="60" y1="276" x2="562" y2="276" class="svg-axis"></line>
+            <text x="10" y="256" class="svg-ink">a / m s⁻²</text>
+            <text x="34" y="256" class="svg-muted">+4</text>
+            <text x="40" y="280" class="svg-muted">0</text>
+            <text x="34" y="304" class="svg-muted">−4</text>
+            <line x1="${mapX(0)}" y1="${mapYa(4)}" x2="${mapX(2)}" y2="${mapYa(4)}" stroke="#dc2626" stroke-width="3"></line>
+            <line x1="${mapX(2)}" y1="${mapYa(0)}" x2="${mapX(4)}" y2="${mapYa(0)}" stroke="#dc2626" stroke-width="3"></line>
+            <line x1="${mapX(4)}" y1="${mapYa(-4)}" x2="${mapX(8)}" y2="${mapYa(-4)}" stroke="#dc2626" stroke-width="3"></line>
+            <line x1="${mapX(2)}" y1="${mapYa(4)}" x2="${mapX(2)}" y2="${mapYa(0)}" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 3"></line>
+            <line x1="${mapX(4)}" y1="${mapYa(0)}" x2="${mapX(4)}" y2="${mapYa(-4)}" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 3"></line>
+
+            <!-- Shared Time Ticks & Synchronized Vertical Cursor across all 3 graphs -->
+            <text x="${mapX(2)}" y="318" text-anchor="middle" class="svg-muted">2 s</text>
+            <text x="${mapX(4)}" y="318" text-anchor="middle" class="svg-muted">4 s</text>
+            <text x="${mapX(6)}" y="318" text-anchor="middle" class="svg-muted">6 s (掉頭)</text>
+            <text x="${mapX(8)}" y="318" text-anchor="middle" class="svg-muted">8 s</text>
+            <line x1="${curX}" y1="14" x2="${curX}" y2="306" class="svg-secondary" stroke-dasharray="4 4" stroke-width="2"></line>
+            <circle cx="${curX}" cy="${curYs}" r="5.5" fill="#16a34a"></circle>
+            <circle cx="${curX}" cy="${curYv}" r="6.5" class="svg-primary-fill"></circle>
+            <circle cx="${curX}" cy="${curYa}" r="5.5" fill="#dc2626"></circle>
           </svg>
         </div>
         <div class="sim-controls">
           <div class="slider-field">
             <div class="slider-header">
-              <label for="slider-ch1-t">${tPlain('拖動時刻 t', 'Scrub Time t')}</label>
+              <label for="slider-ch1-t">${tPlain('拖動時刻 t（觀察 s–t 斜率 ➔ v–t ➔ 斜率 a–t 三圖同步！）', 'Scrub Time t (Synced s–t, v–t, a–t)')}</label>
               <span>${tVal.toFixed(1)} s</span>
             </div>
             <input type="range" id="slider-ch1-t" min="0" max="8" step="0.2" value="${tVal}" oninput="updateCh1Time(this.value)">
           </div>
         </div>
         <div class="sim-readout-grid">
-          <div class="readout-card"><div class="r-label">${tPlain('瞬時速度 v', 'Velocity v')}</div><div class="r-val">${vVal.toFixed(2)} m s<sup>−1</sup></div></div>
-          <div class="readout-card"><div class="r-label">${tPlain('斜率 = 加速度 a', 'Slope = a')}</div><div class="r-val">${aVal.toFixed(2)} m s<sup>−2</sup></div></div>
-          <div class="readout-card"><div class="r-label">${tPlain('淨面積 = 位移 Δs', 'Net Area = Δs')}</div><div class="r-val">${disp.toFixed(1)} m</div></div>
-          <div class="readout-card"><div class="r-label">${tPlain('總路程 d', 'Total Distance d')}</div><div class="r-val">${dist.toFixed(1)} m</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('瞬時速度 v (s–t 斜率)', 'Velocity v (s–t slope)')}</div><div class="r-val">${vVal.toFixed(2)} m s<sup>−1</sup></div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('加速度 a (v–t 斜率)', 'Accel a (v–t slope)')}</div><div class="r-val">${aVal.toFixed(2)} m s<sup>−2</sup></div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('位移 s (v–t 有號面積)', 'Displacement s')}</div><div class="r-val">${disp.toFixed(1)} m</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('總路程 d (面積絕對值)', 'Total Distance d')}</div><div class="r-val">${dist.toFixed(1)} m</div></div>
         </div>
       `;
     }
@@ -2763,10 +2807,10 @@
             <rect x="44" y="54" width="52" height="26" rx="7" class="svg-primary-fill"></rect>
             <circle cx="56" cy="82" r="6" class="svg-ink"></circle>
             <circle cx="84" cy="82" r="6" class="svg-ink"></circle>
-            <text x="108" y="72" class="svg-ink">u = ${u.toFixed(1)} m s<sup>−1</sup> (${(u * 3.6).toFixed(0)} km h⁻¹)</text>
+            <text x="108" y="72" class="svg-ink">u = ${u.toFixed(1)} m s⁻¹ (${(u * 3.6).toFixed(0)} km h⁻¹)</text>
             <!-- Legends -->
             <rect x="70" y="160" width="14" height="14" rx="3" class="svg-secondary-fill"></rect>
-            <text x="90" y="172" class="svg-muted">${tPlain('思考反應距離 s<tspan baseline-shift="sub" font-size="80%">1</tspan> = u·t<tspan baseline-shift="sub" font-size="80%">r</tspan>', 'Thinking s<tspan baseline-shift="sub" font-size="80%">1</tspan> = u·t<tspan baseline-shift="sub" font-size="80%">r</tspan>')} (${sThink.toFixed(1)} m)</text>
+            <text x="90" y="172" class="svg-muted">${tPlain('思考反應距離 s₁ = u·t_r', 'Thinking s₁ = u·t_r')} (${sThink.toFixed(1)} m)</text>
             <rect x="300" y="160" width="14" height="14" rx="3" class="svg-primary-fill"></rect>
             <text x="320" y="172" class="svg-muted">${tPlain('煞車制動距離 s₂ = u²/(2a)', 'Braking s₂ = u²/(2a)')} (${sBrake.toFixed(1)} m)</text>
             <text x="70" y="198" class="svg-ink">${tPlain(`若初速加倍 (2u)：制動距離暴增 4 倍 → ${sBrake2x.toFixed(1)} m！`, `Doubling u → 4× braking distance = ${sBrake2x.toFixed(1)} m!`)}</text>
@@ -2795,10 +2839,22 @@
     }
 
     // --- Ch 2 Lab A: 3 Classic Free-Body Diagrams ---
+    function updateCh2Pulley(key, val) {
+      appState.simParams[key] = Number(val);
+      renderActiveSvgLab('ch2', 0);
+    }
+
     function renderLabCh2Fbd(host) {
       const mode = appState.simParams.ch2_fbd;
       const dir = appState.simParams.ch2_inclineDir;
       const lift = appState.simParams.ch2_liftMode;
+      const mA = Number(appState.simParams.ch2_mA || 3.0);
+      const mB = Number(appState.simParams.ch2_mB || 2.0);
+      const fTable = 4.0; // N friction on table
+      const gVal = 9.81;
+      const wB = mB * gVal;
+      const accP = Math.max(0, (wB - fTable) / (mA + mB));
+      const tensP = accP > 0 ? (mB * (gVal - accP)) : wB;
 
       let svgHtml = '';
       let noteHtml = '';
@@ -2808,89 +2864,77 @@
         svgHtml = `
           <svg viewBox="0 0 600 260" aria-label="Rough incline free-body diagram">
             <rect x="0" y="0" width="600" height="260" rx="12" class="svg-bg"></rect>
-            <!-- Slope -->
             <polygon points="100,220 500,220 500,60" class="svg-card"></polygon>
-            <!-- Block on slope at midpoint (320, 132) rotated -21.8 deg -->
             <g transform="translate(320,132) rotate(-21.8)">
               <rect x="-32" y="-40" width="64" height="40" rx="6" class="svg-primary-soft" stroke="var(--primary)" stroke-width="2"></rect>
-              <!-- R perpendicular up -->
               <line x1="0" y1="-20" x2="0" y2="-95" class="svg-green"></line>
               <polygon points="0,-102 -5,-90 5,-90" class="svg-green-fill"></polygon>
-              <text x="8" y="-85" class="svg-ink">R (${tPlain('法向反作用力', 'Normal')})</text>
-              <!-- Friction f -->
+              <text x="8" y="-85" class="svg-ink">R (${tPlain('法向反作用力', 'Normal Reaction')})</text>
               ${isUp
                 ? `<line x1="0" y1="-20" x2="-80" y2="-20" class="svg-secondary"></line><polygon points="-87,-20 -75,-25 -75,-15" class="svg-secondary-fill"></polygon><text x="-135" y="-28" class="svg-ink">f (${tPlain('向下阻礙上滑', 'Down-slope')})</text>`
                 : `<line x1="0" y1="-20" x2="80" y2="-20" class="svg-secondary"></line><polygon points="87,-20 75,-25 75,-15" class="svg-secondary-fill"></polygon><text x="48" y="-30" class="svg-ink">f (${tPlain('向上阻礙下滑', 'Up-slope')})</text>`}
             </g>
-            <!-- Weight W straight down from (312, 113) -->
             <line x1="312" y1="113" x2="312" y2="205" class="svg-error"></line>
             <polygon points="312,212 307,200 317,200" class="svg-error-fill"></polygon>
             <text x="322" y="198" class="svg-ink">W = mg (${tPlain('豎直向下', 'Vertical')})</text>
           </svg>
         `;
         noteHtml = isUp
-          ? tPlain('上衝粗糙斜面：動摩擦力 f 沿斜面向下，與 mg sinθ 同向，加速減速更明顯！', 'Sliding UP rough slope: friction f points DOWN-slope alongside mg sinθ.')
-          : tPlain('沿粗糙斜面下滑（或靜止）：摩擦力 f 沿斜面向上抗衡下滑趨勢。', 'Sliding DOWN (or at rest): friction f points UP-slope opposing motion.');
+          ? tPlain('上衝粗糙斜面孤立物體圖：動摩擦力 f 沿斜面向下，與 mg sinθ 同向，故上衝減速度大於下滑加速度！', 'Sliding UP rough slope FBD: friction f points DOWN-slope alongside mg sinθ.')
+          : tPlain('沿粗糙斜面下滑（或靜止）孤立物體圖：摩擦力 f 沿斜面向上抗衡下滑趨勢；注意切勿把分力 mg sinθ 與原重力 W 重複畫在同一張孤立物體圖上！', 'Sliding DOWN (or at rest) FBD: friction f points UP-slope; never draw both W and its components on the same FBD!');
       } else if (mode === 1) {
         const rLen = lift === 'up' ? 98 : (lift === 'steady' ? 72 : 44);
         const rLabel = lift === 'up' ? 'R = m(g + a) > mg' : (lift === 'steady' ? 'R = mg' : 'R = m(g − a) < mg');
         svgHtml = `
           <svg viewBox="0 0 600 260" aria-label="Lift passenger free-body diagram">
             <rect x="0" y="0" width="600" height="260" rx="12" class="svg-bg"></rect>
-            <!-- Lift cabin -->
             <rect x="210" y="25" width="180" height="210" rx="14" class="svg-card"></rect>
-            <!-- Scale & Person -->
             <rect x="260" y="195" width="80" height="14" rx="3" class="svg-plank"></rect>
             <circle cx="300" cy="110" r="14" class="svg-primary-soft" stroke="var(--primary)" stroke-width="2"></circle>
             <rect x="285" y="128" width="30" height="62" rx="8" class="svg-primary-soft" stroke="var(--primary)" stroke-width="2"></rect>
-            <!-- R upward -->
             <line x1="280" y1="155" x2="280" y2="${155 - rLen}" class="svg-green"></line>
             <polygon points="280,${148 - rLen} 275,${160 - rLen} 285,${160 - rLen}" class="svg-green-fill"></polygon>
-            <text x="110" y="75" class="svg-ink">${rLabel}</text>
-            <!-- W downward -->
+            <text x="104" y="75" class="svg-ink">${rLabel}</text>
             <line x1="320" y1="155" x2="320" y2="227" class="svg-error"></line>
             <polygon points="320,234 315,222 325,222" class="svg-error-fill"></polygon>
             <text x="345" y="220" class="svg-ink">W = mg</text>
           </svg>
         `;
         noteHtml = lift === 'up'
-          ? tPlain('加速度 a 向上（向上加速或向下減速）：磅秤向上推力 R 必須大於重力 W！', 'Acceleration UPWARD: normal reaction R > mg (heavier feeling).')
-          : (lift === 'steady' ? tPlain('靜止或勻速行駛 (a = 0)：向上 R 與向下 W 平衡相等。', 'At rest or constant speed (a = 0): R = mg.') : tPlain('加速度 a 向下（向下加速或向上減速）：R < mg（感覺變輕）。', 'Acceleration DOWNWARD: R < mg (lighter feeling).'));
+          ? tPlain('加速度 a 向上（向上加速或向下減速）：磅秤法向反作用力 R 必須大於重力 W！', 'Acceleration UPWARD: normal reaction R > mg (heavier feeling).')
+          : (lift === 'steady' ? tPlain('靜止或勻速行駛 (a = 0)：向上法向反作用力 R 與向下 W 平衡相等。', 'At rest or constant speed (a = 0): R = mg.') : tPlain('加速度 a 向下（向下加速或向上減速）：法向反作用力 R < mg（視重變輕）。', 'Acceleration DOWNWARD: R < mg (lighter feeling).'));
       } else {
         svgHtml = `
           <svg viewBox="0 0 600 270" aria-label="Pulley connected system free-body diagram">
             ${svgArrowDefs('pul')}
             <rect x="0" y="0" width="600" height="270" rx="12" class="svg-bg"></rect>
-            <!-- Table & Pulley -->
             <rect x="70" y="128" width="320" height="118" rx="8" class="svg-card"></rect>
             <circle cx="400" cy="120" r="16" class="svg-plank"></circle>
             <circle cx="400" cy="120" r="3" class="svg-ink"></circle>
-            <!-- Block A -->
             <rect x="160" y="82" width="68" height="44" rx="6" class="svg-primary-soft" stroke="var(--primary)" stroke-width="2"></rect>
-            <text x="188" y="109" class="svg-ink">A</text>
-            <!-- String -->
+            <text x="194" y="109" text-anchor="middle" class="svg-ink">A (${mA.toFixed(1)}kg)</text>
             <line x1="228" y1="104" x2="400" y2="104" stroke="var(--on-surface)" stroke-width="2"></line>
             <line x1="416" y1="120" x2="416" y2="174" stroke="var(--on-surface)" stroke-width="2"></line>
-            <!-- Block B -->
-            <rect x="392" y="174" width="48" height="42" rx="6" class="svg-secondary-fill" opacity="0.2" stroke="var(--data-2)" stroke-width="2"></rect>
-            <text x="411" y="200" class="svg-ink">B</text>
-            <!-- Forces on A: R_A (up), W_A (down), T (right), f (left) -->
+            <rect x="388" y="174" width="56" height="42" rx="6" class="svg-secondary-fill" opacity="0.2" stroke="var(--data-2)" stroke-width="2"></rect>
+            <text x="416" y="200" text-anchor="middle" class="svg-ink">B (${mB.toFixed(1)}kg)</text>
             <line x1="194" y1="82" x2="194" y2="34" class="svg-green" marker-end="url(#pul-green)"></line>
-            <text x="204" y="46" class="svg-ink">R<tspan baseline-shift="sub" font-size="80%">A</tspan></text>
+            <text x="204" y="46" class="svg-ink">R_A = ${(mA*gVal).toFixed(1)} N</text>
             <line x1="194" y1="126" x2="194" y2="176" class="svg-error" marker-end="url(#pul-error)"></line>
-            <text x="204" y="174" class="svg-ink">W<tspan baseline-shift="sub" font-size="80%">A</tspan></text>
+            <text x="204" y="174" class="svg-ink">W_A</text>
             <line x1="228" y1="104" x2="300" y2="104" class="svg-primary" marker-end="url(#pul-primary)"></line>
-            <text x="266" y="92" class="svg-ink">T</text>
-            <line x1="160" y1="104" x2="100" y2="104" class="svg-secondary" marker-end="url(#pul-secondary)"></line>
-            <text x="116" y="92" class="svg-ink">f</text>
-            <!-- Forces on B: T (up), W_B (down, longer than T) -->
+            <text x="270" y="92" class="svg-ink">T = ${tensP.toFixed(1)} N</text>
+            <line x1="160" y1="104" x2="104" y2="104" class="svg-secondary" marker-end="url(#pul-secondary)"></line>
+            <text x="108" y="92" class="svg-ink">f = 4.0 N</text>
             <line x1="416" y1="174" x2="416" y2="136" class="svg-primary" marker-end="url(#pul-primary)"></line>
-            <text x="430" y="152" class="svg-ink">T (&lt; m<tspan baseline-shift="sub" font-size="80%">B</tspan>g)</text>
+            <text x="432" y="150" class="svg-ink">T = ${tensP.toFixed(1)} N (&lt; W_B!)</text>
             <line x1="416" y1="216" x2="416" y2="262" class="svg-error" marker-end="url(#pul-error)"></line>
-            <text x="430" y="256" class="svg-ink">W<tspan baseline-shift="sub" font-size="80%">B</tspan> = m<tspan baseline-shift="sub" font-size="80%">B</tspan>g</text>
+            <text x="432" y="256" class="svg-ink">W_B = ${wB.toFixed(1)} N</text>
           </svg>
         `;
-        noteHtml = tPlain('兩步法精髓：物體 A 水平方向受張力 T 與摩擦力 f、垂直受 R_A 與 W_A；懸垂物 B 下落加速時 W_B > T，因此張力 T 必小於 m_B g！', 'Two-step pulley FBD: A feels T, f, R_A, W_A; hanging B accelerates down so W_B > T (T < m_B g).');
+        noteHtml = tPlain(
+          `定量驗證（桌面摩擦 f = 4.0 N）：共同加速度 a = (${wB.toFixed(1)} − 4.0) / (${mA.toFixed(1)} + ${mB.toFixed(1)}) = ${accP.toFixed(2)} m s⁻²；繩張力 T = m_B(g − a) = ${tensP.toFixed(1)} N，明顯小於懸垂物重 W_B = ${wB.toFixed(1)} N！`,
+          `Quantitative check (f = 4.0 N): Common a = ${accP.toFixed(2)} m s⁻²; String tension T = ${tensP.toFixed(1)} N < hanging weight W_B = ${wB.toFixed(1)} N!`
+        );
       }
 
       host.innerHTML = `
@@ -2898,7 +2942,7 @@
           <div class="segmented" role="group" aria-label="FBD Scenario">
             <button class="seg-btn ${mode === 0 ? 'active' : ''}" onclick="setCh2Fbd(0)">${tPlain('① 粗糙斜面', '① Rough Slope')}</button>
             <button class="seg-btn ${mode === 1 ? 'active' : ''}" onclick="setCh2Fbd(1)">${tPlain('② 升降機', '② Lift')}</button>
-            <button class="seg-btn ${mode === 2 ? 'active' : ''}" onclick="setCh2Fbd(2)">${tPlain('③ 滑輪連接體', '③ Pulley System')}</button>
+            <button class="seg-btn ${mode === 2 ? 'active' : ''}" onclick="setCh2Fbd(2)">${tPlain('③ 滑輪連接體（可調質量）', '③ Pulley System')}</button>
           </div>
           ${mode === 0 ? `
             <div class="segmented">
@@ -2912,6 +2956,18 @@
               <button class="seg-btn ${lift === 'down' ? 'active' : ''}" onclick="setCh2Lift('down')">${tPlain('a 向下', 'a Downward')}</button>
             </div>` : ''}
         </div>
+        ${mode === 2 ? `
+          <div class="sim-controls" style="padding-top:0;">
+            <div class="slider-field">
+              <div class="slider-header"><label>${tPlain('桌面物體質量 m_A', 'Table Mass m_A')}</label><span>${mA.toFixed(1)} kg</span></div>
+              <input type="range" min="1" max="8" step="0.5" value="${mA}" oninput="updateCh2Pulley('ch2_mA', this.value)">
+            </div>
+            <div class="slider-field">
+              <div class="slider-header"><label>${tPlain('懸垂物體質量 m_B', 'Hanging Mass m_B')}</label><span>${mB.toFixed(1)} kg</span></div>
+              <input type="range" min="1" max="6" step="0.5" value="${mB}" oninput="updateCh2Pulley('ch2_mB', this.value)">
+            </div>
+          </div>
+        ` : ''}
         <div class="svg-canvas-box">${svgHtml}</div>
         <div class="readout-card" style="text-align:left;">${formatMathHTML(noteHtml)}</div>
       `;
@@ -3125,7 +3181,7 @@
             <!-- Tipping warning -->
             ${isTipping
               ? `<rect x="165" y="14" width="270" height="32" rx="16" class="svg-error-fill"></rect><text x="192" y="35" fill="var(--on-error)" font-weight="700" font-size="13">⚠ R<tspan baseline-shift="sub" font-size="80%">X</tspan> = 0 N！木板開始繞 Y 傾倒</text>`
-              : `<text x="175" y="32" class="svg-muted">${tPlain('臨界點：x = 3.33 m 時 R<tspan baseline-shift="sub" font-size="80%">X</tspan> 剛好降至 0 N', 'Tipping point: R<tspan baseline-shift="sub" font-size="80%">X</tspan> hits 0 N at x = 3.33 m')}</text>`}
+              : `<text x="175" y="32" class="svg-muted">${tPlain('臨界點：x = 3.33 m 時 Rₓ 剛好降至 0 N', 'Tipping point: R<tspan baseline-shift="sub" font-size="80%">X</tspan> hits 0 N at x = 3.33 m')}</text>`}
           </svg>
         </div>
         <div class="sim-controls">
@@ -3135,8 +3191,8 @@
           </div>
         </div>
         <div class="sim-readout-grid">
-          <div class="readout-card"><div class="r-label">${tPlain('支點 X 支持力 <i>R</i><sub>X</sub>', 'Support <i>R</i><sub>X</sub>')}</div><div class="r-val" style="color:${isTipping ? 'var(--error)' : 'var(--on-surface)'}">${Rx.toFixed(0)} N</div></div>
-          <div class="readout-card"><div class="r-label">${tPlain('支點 Y 支持力 <i>R</i><sub>Y</sub>', 'Support <i>R</i><sub>Y</sub>')}</div><div class="r-val">${Ry.toFixed(0)} N</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('支點 X 法向反作用力 <i>R</i><sub>X</sub>', 'Support <i>R</i><sub>X</sub>')}</div><div class="r-val" style="color:${isTipping ? 'var(--error)' : 'var(--on-surface)'}">${Rx.toFixed(0)} N</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('支點 Y 法向反作用力 <i>R</i><sub>Y</sub>', 'Support <i>R</i><sub>Y</sub>')}</div><div class="r-val">${Ry.toFixed(0)} N</div></div>
           <div class="readout-card"><div class="r-label">${tPlain('狀態', 'Status')}</div><div class="r-val">${isTipping ? tPlain('已傾倒', 'Tipping!') : tPlain('平衡', 'Balanced')}</div></div>
         </div>
       `;
@@ -3315,7 +3371,7 @@
             <path d="${hardPath}" class="svg-error"></path>
             <text x="16" y="34" class="svg-ink">F / N</text>
             <text x="530" y="232" class="svg-ink">t / s</text>
-            <text x="135" y="52" class="svg-ink" fill="var(--error)">${tPlain('硬著地：短時高尖峰 (F<tspan baseline-shift="sub" font-size="80%">peak</tspan> = 480 N)', 'Hard: Short High Peak (480 N)')}</text>
+            <text x="135" y="52" class="svg-ink" fill="var(--error)">${tPlain('硬著地：短時高尖峰 (F_peak = 480 N)', 'Hard: Short High Peak (480 N)')}</text>
             <text x="235" y="${Math.min(148, Math.max(88, yAvgSoft - 28)).toFixed(1)}" class="svg-ink">${tPlain('軟墊緩衝：平滑鐘形面積 Δp 相同，衝力大降！', 'Cushioned: Smooth Bell, Same Area Δp, Lower F!')}</text>
           </svg>
         </div>
@@ -3326,7 +3382,7 @@
           </div>
         </div>
         <div class="sim-readout-grid">
-          <div class="readout-card"><div class="r-label">${tPlain('固定衝量 (面積 Δp)', 'Fixed Impulse Δp')}</div><div class="r-val">${impulse.toFixed(1)} N s</div></div>
+          <div class="readout-card"><div class="r-label">${tPlain('固定動量改變 (面積 Δp)', 'Fixed Change in Momentum Δp')}</div><div class="r-val">${impulse.toFixed(1)} N s</div></div>
           <div class="readout-card"><div class="r-label">${tPlain('硬地平均衝力 (0.05 s)', 'Hard Avg Force')}</div><div class="r-val" style="color:var(--error);">${fHard.toFixed(0)} N</div></div>
           <div class="readout-card"><div class="r-label">${tPlain('軟墊平均衝力', 'Cushioned Avg Force')}</div><div class="r-val" style="color:var(--positive);">${fSoft.toFixed(0)} N</div></div>
         </div>
